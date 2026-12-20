@@ -53,3 +53,7 @@ Both need Python 3.9 or later and no packages. Both run on every pull request.
 ## What is deliberately not here
 
 Repository profiles. A profile (`.adlc/profile.md`) describes one codebase - its locations, its own tools, its hazards - and lives in that codebase. This repository holds only the blank house-style template.
+
+## Licence
+
+MIT. Copyright (c) 2026 S. Lakshmanaraj. You may copy, change and share everything here - the playbooks, the skills, the scripts and these guides - provided the copyright notice and the licence text stay with it. See [`LICENSE`](LICENSE).

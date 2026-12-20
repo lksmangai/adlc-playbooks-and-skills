@@ -62,7 +62,7 @@ Name teams, not one person.
 
 A private repository can be made public later; a public one cannot be made un-seen. Before changing visibility:
 
-- Decide on a licence. There is none here, which means all rights reserved.
+- Confirm the licence. This repository is MIT-licensed (see `LICENSE`); change it before going public if that is not what you want, because a licence already granted cannot be withdrawn from copies people have taken.
 - Re-read the playbooks and `skill-library/` for anything internal. Repository profiles are already kept out.
 - Remember the git history becomes public too, not only the current files.
 
