@@ -12,6 +12,17 @@ Each playbook has a "Quick start" and a half-day course marked with stars in its
 
 Requirements: Python 3.9 or later for the helper scripts. No packages.
 
+### Getting the files
+
+| You want | Do this |
+| --- | --- |
+| Everything, no git | On the repository page: **Code > Download ZIP**. The skills are in `skill-library/skills/` |
+| Everything, with updates | `git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git`, then `git pull` later |
+| One skill | Download its `.skill` file from [`skill-library/dist/`](../skill-library/dist/) (open the file, then **Download raw file**). It is a ZIP of that skill's folder; rename it to `.zip` to unpack it, or add it in the Claude app as it is |
+| A fixed version | The **Releases** page: the source ZIP for that version, and the packaged files if they are attached |
+
+The playbooks link to the same files: each "Skills for this playbook" table has a download link under every skill name.
+
 1. Copy every folder under `skill-library/skills/` except `_template` to where your coding agent loads skills from.
    - Claude Code, for one repository: `.claude/skills/`, then commit.
    - Claude Code, for yourself everywhere: `~/.claude/skills/`.

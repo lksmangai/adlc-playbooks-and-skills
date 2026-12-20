@@ -27,6 +27,8 @@ A playbook explains a practice once and says why. A skill does it every time: wh
 3. **Ask**, in a new session: *"Set up ADLC here and map this repo."* It reads the code and writes a profile, a code map and an inventory. It changes nothing else.
 4. **Then ask** the question this standard starts from: *"Which controls actually run?"*
 
+No git? Use **Code > Download ZIP** on this page, or take a single skill as a `.skill` file from [`skill-library/dist/`](skill-library/dist/).
+
 Python 3.9 or later for the helper scripts; no packages, no service, no cost. Other agents and the fuller set-up are in [Getting started](docs/getting-started.md).
 
 ## Three ideas worth taking

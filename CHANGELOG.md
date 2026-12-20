@@ -8,6 +8,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - Every playbook footer links to this repository.
 - The skills link to the newer playbook sections.
 - README reworked around a ten-minute start; release notes added in `docs/release-notes.md`.
+- Packaged skills committed in `skill-library/dist/`: one `.skill` file per skill and one ZIP of the library. The playbooks link to them, with a download link under every skill name and a link to download everything.
 
 ## 1.2.0 - 2026-12-20
 

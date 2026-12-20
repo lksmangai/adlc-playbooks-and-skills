@@ -41,6 +41,7 @@ Read [`skill-library/CONTRIBUTING.md`](../skill-library/CONTRIBUTING.md) first. 
 4. Add routing cases to `skill-library/tests/routing-cases.json`: phrases that should reach the skill, and near-misses that should not.
 5. Run `python3 skill-library/tools/check_library.py`.
 6. Bump `skill-library/VERSION` and add a line to `skill-library/CHANGELOG.md`.
+7. Run `python3 skill-library/tools/package.py` and commit `skill-library/dist/`. The playbooks link to the `.skill` files there, so a skill changed without repackaging leaves the download behind the source. Remove the previous version's `adlc-skills-<version>.zip` in the same commit.
 
 No skill names an organisation, a customer, a colour or a template. Those belong in a repository's profile.
 
