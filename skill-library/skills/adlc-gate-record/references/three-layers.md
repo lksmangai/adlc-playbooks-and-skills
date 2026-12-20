@@ -1,0 +1,45 @@
+# Auditing a gate
+
+## Three layers
+
+1. **Flow.** The gate is a step the pipeline reaches. No mode, flag or deadline setting goes round it.
+2. **Record.** A row a program can read: gate, `open` or `passed`, who, when, evidence, blocking findings.
+3. **Lock.** The next stage, the push and the deploy refuse while the row says `open`. One override, named and logged.
+
+## Audit from the receiving end
+
+For each gate, open the stage it is meant to stop and answer with `path:line`:
+
+1. Where, before its first action, does this stage read the gate record?
+2. What does it do when the row says `open`?
+3. What does it do when the row is missing?
+4. What does it do when the record cannot be read?
+
+Then prove it. On a scratch branch:
+
+```
+python3 scripts/gate.py set <gate> --status open --by audit --evidence none --blocking 1
+<try to start the stage, push, deploy>          # expect: refused, naming the gate
+mv .adlc/gates.json .adlc/gates.json.bak        # expect: refused (missing)
+echo '{' > .adlc/gates.json                     # expect: refused (unreadable)
+mv .adlc/gates.json.bak .adlc/gates.json
+```
+
+## Grade
+
+| Finding | Grade |
+| --- | --- |
+| The verdict is written; nothing reads it | 1 declared |
+| The receiving stage reads it before it starts | 2 wired |
+| Three dated refusals are on record (open, missing, unreadable) | 3 evidenced |
+
+## A pre-push lock
+
+```sh
+#!/bin/sh
+# .git/hooks/pre-push - refuse while any recorded gate is open
+python3 "$(git rev-parse --show-toplevel)/.adlc/bin/gate.py" list --open-only --quiet || {
+  echo "gate open - see .adlc/gates.json (override once: git push --no-verify)"; exit 1; }
+```
+
+Copy `scripts/gate.py` to `.adlc/bin/gate.py` when installing the hook. Offer the hook; install it only when the person says yes.

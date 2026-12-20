@@ -1,0 +1,39 @@
+# How the playbooks and the skills fit
+
+A playbook section explains a practice and why it exists. The matching skill does the practice in a repository. Read the section once; use the skill every time.
+
+| Stage of work | Playbook section | Skill | What the skill leaves behind |
+| --- | --- | --- | --- |
+| Meet an existing codebase | Developer: the repository profile | `adlc-codebase-onboard` | `.adlc/profile.md`, code map, inventory |
+| Meet an existing system | Modernise: path gates, inherited constraints, hazards | `adlc-modernise` | Path declaration, seam register, handover pack |
+| Frame | Engineering lesson 01 | `adlc-frame-brief` | One-page brief; change impact note |
+| Requirements | Engineering lesson 01: a requirement that can be failed | `adlc-requirements` | Requirements document, generated traceability, readiness score |
+| Architecture | Architecture lessons 05 to 11 | `adlc-architecture-review` | Decision record, fitness functions |
+| Process flow | Architecture lesson 11: a flow is evidence | `adlc-process-flow` | A checked flow and its diagram |
+| Plan | Engineering lesson 01: the plan says what the customer sees | `adlc-delivery-plan` | Gantt chart; what the customer sees each period |
+| Design document | Engineering lesson 01: each document has one reader | `adlc-design-document` | The technical exhibit |
+| Declare an agent | Developer: the Pod | `adlc-pod-manifest` | The manifest, reviewed |
+| Change a model | Developer: weights, cycle sheet, promotion record | `adlc-model-change` | Cycle sheet, estimate, promotion evidence |
+| Guard the harness | Developer: practice register and change guard | `adlc-harness-guard` | Protected-path verdicts, guard findings |
+| Run unattended | Developer: the unattended contract | `adlc-unattended-run` | Run state, assumptions, stop record |
+| Run in parallel | Developer: fan-out in waves | `adlc-parallel-waves` | Wave plan, validated completion reports |
+| Prove a control | QA: tests seen to fail; scenario classes | `adlc-control-test` | A test seen red, then green |
+| Review | QA: review lenses | `adlc-code-review` | Findings with file, line and severity |
+| Debug | Developer: one hypothesis at a time | `adlc-debug` | Hypothesis ledger, regression test |
+| Check wiring | Developer: wiring coverage | `adlc-wiring-audit` | Six scans and a fix order |
+| Record a gate | Engineering lesson 01: nine gates | `adlc-gate-record` | Decision record and machine-readable state |
+| Grade readiness | Readiness audit sheet | `adlc-readiness-audit` | Grid code, capping rail, first move |
+| Measure | Measurement: metric cards, pairs, leaks, estimates | `adlc-measure` | Metric card, break notice |
+| Operate | Operations: swaps, incidents, compensation review | `adlc-operate` | Watch card, incident record |
+| Policy and registers | Operations lesson 13: policy, control, record | `adlc-controlled-document` | A controlled document |
+| Present | Engineering: each document has one reader | `adlc-walkthrough-deck` | A gate-review deck |
+
+## Three rules that hold across both
+
+1. **The repository comes first.** A skill reads the repository's profile before anything else and uses the repository's own tools and policy.
+2. **A person decides at a gate.** Skills prepare evidence and record outcomes.
+3. **A claim cites what was run.** A number comes from a command; a statement about code cites a file and line; anything else is reported as not checked yet.
+
+## When they disagree
+
+If a skill and a playbook say different things, that is a defect in one of them. Open an issue naming the section and the skill. Until it is settled, the playbook is the standard and the repository's profile is the local rule.

@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Read an ADLC readiness grid code and apply the cap. Nothing here averages.
+
+  grid.py ADLC1-<49 chars 0-4 or ->  [--rung A3]
+The 49 characters are rail-major: 7 rails x 7 stages. Ungraded ('-') reads as absent (0).
+Exit 0 when the rung (if given) is within the cap, 2 when it exceeds it, 1 on a malformed code.
+"""
+import re, sys
+
+RAILS = ["Evaluation & observability", "Security & guardrails", "Governance & oversight", "Cost & token economics",
+         "Context & memory", "Value & outcome", "Reliability & recovery"]
+STAGES = ["Frame", "Ground", "Design", "Build", "Evaluate", "Deploy", "Operate"]
+WORD = ["absent", "declared", "wired", "evidenced", "self-verifying"]
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    rung = None
+    if "--rung" in sys.argv:
+        rung = sys.argv[sys.argv.index("--rung") + 1].upper(); args = [a for a in args if a.upper() != rung]
+    m = re.fullmatch(r"ADLC1-([0-4-]{49})", "".join(args).strip()) if args else None
+    if not m:
+        print("not a grid code: expected ADLC1- followed by 49 characters, each 0-4 or -", file=sys.stderr); return 1
+    body = m.group(1); ungraded = body.count("-")
+    levels, weakest = [], []
+    for r in range(7):
+        cells = [0 if c == "-" else int(c) for c in body[r * 7:(r + 1) * 7]]
+        lo = min(cells); levels.append(lo)
+        weakest.append([STAGES[i] for i, c in enumerate(cells) if c == lo])
+    system = min(levels)
+    print(f"{'rail':30} level  weakest stage(s)")
+    for name, lv, ws in zip(RAILS, levels, weakest):
+        mark = "  <- caps the system" if lv == system else ""
+        print(f"{name:30} L{lv + 1} ({WORD[lv]:14}) {', '.join(ws)}{mark}")
+    print(f"\nsystem level: L{system + 1} ({WORD[system]})  ->  autonomy ceiling A{system + 1}")
+    if ungraded:
+        print(f"provisional: {ungraded} of 49 cells ungraded, read as absent")
+    if rung:
+        n = int(rung[1:])
+        if n > system + 1:
+            print(f"rung {rung} EXCEEDS the cap A{system + 1}: step down, or raise the capping rail first"); return 2
+        print(f"rung {rung} is within the cap")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

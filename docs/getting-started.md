@@ -1,0 +1,47 @@
+# Getting started
+
+Three steps: read enough to share the vocabulary, put the skills in one repository, and run one piece of work through them.
+
+## 1. Read the minimum
+
+Open `playbooks/engineeringplaybook/index.html` in a browser. Read the summary and lessons 00 to 03. That gives you the fourteen stages, the nine gates, the two ladders (readiness level L1 to L5, autonomy rung A1 to A5) and the cap that ties them: autonomy never above the weakest rail.
+
+Each playbook has a "Quick start" and a half-day course marked with stars in its facilitator table. The full set is long; nobody is expected to read it in one sitting. Use [the playbook guide](playbooks.md) to find the part your role needs.
+
+## 2. Put the skills in a repository
+
+Requirements: Python 3.9 or later for the helper scripts. No packages.
+
+1. Copy every folder under `skill-library/skills/` except `_template` to where your coding agent loads skills from.
+   - Claude Code, for one repository: `.claude/skills/`, then commit.
+   - Claude Code, for yourself everywhere: `~/.claude/skills/`.
+   - Another harness: wherever it reads `SKILL.md` folders.
+   - The Claude app: run `python3 skill-library/tools/package.py`. It writes one `.skill` file per skill to `skill-library/dist/`, which you can add in the app if your organisation allows uploaded skills.
+2. Start a new session so the skills are picked up.
+3. Say: "Set up ADLC here and map this repo." `adlc-codebase-onboard` reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.
+4. Read what it wrote. Every fact is marked extracted, inferred or ambiguous. Correct the ones it flags for confirmation.
+5. Commit `.adlc/`.
+
+Install all twenty-four. The skills hand work to each other, and a missing one shows up as a dead end in the middle of a task.
+
+## 3. Run one piece of work
+
+Pick something small and real. A typical path:
+
+```
+onboard -> frame brief -> requirements -> gate 1
+        -> architecture review -> gate 2 -> pod manifest
+        -> build -> control tests -> code review -> gate 3
+        -> wiring audit -> readiness audit -> go-live -> operate + measure
+```
+
+You do not have to name a skill. "Write a frame brief for renewal triage", "which controls actually run?" and "can we go to A3?" each route to the right one. The table of what to say is in [`skill-library/README.md`](../skill-library/README.md).
+
+Every arrow that crosses a gate is a person's decision. The skills prepare the evidence and record the outcome. They never decide.
+
+## What to expect from the skills
+
+- They report what was checked and what was not. "Not checked yet", with the check that would settle it, is a normal answer.
+- They run your repository's own tools before their own, and follow its commit policy.
+- They stop and ask before anything that destroys data, spends money or cannot be undone.
+- They have not been tested against every phrasing. If a request routes to the wrong skill, add the phrase to `skill-library/tests/routing-cases.json` and to that skill's description (see CONTRIBUTING).

@@ -1,0 +1,15 @@
+## House style (documents and decks; leave blank where none)
+<!-- Paste into .adlc/profile.md and fill in. This is the only place an organisation's name, numbering, templates or colours appear. -->
+Organisation    : [name as written in documents]      Partners : [names as written]
+Numbering       : requirements documents [scheme]   design documents [scheme]   policies [scheme]   records [scheme]
+Templates       : requirements [path or skill]   design [path or skill]   policy [path or skill]   deck [path or skill]
+Builders        : [script or skill that applies each template]
+Identifiers     : [requirement prefixes in use, e.g. FR, NFR, and any platform or regulatory families]
+Mandatory conditions : [the standing data-protection and tenancy conditions every requirements document carries]
+Domain          : [the regulatory domain requirements are reviewed against]
+Wording         : spelling [variant]   dates [format]   references [style]   defined terms [list]
+File naming     : [pattern per document type]
+Theme           : background [ ]  card [ ]  text [ ] [ ]  accents [ ] [ ] [ ]  font [ ]  retired colours [ ]
+Logo            : dark background [file]   light background [file]   large mark [file]
+Footer          : [text]        Classification : [wording]
+Figure style    : [the figure skill or template to use for flows and plans, or "library default"]

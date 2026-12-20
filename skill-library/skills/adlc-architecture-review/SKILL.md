@@ -1,0 +1,29 @@
+---
+name: adlc-architecture-review
+description: "Write or review an architecture decision record and design for an agentic capability before build: deterministic-first decisions, the governed boundary, tool contracts, fitness functions, and how a capability is described when exposed to other agents. Covers ADR, gate 2, decision ladder, choke point, egress, idempotency key, fitness function, MCP exposure, tool description, 'design review'."
+---
+
+# Architecture review
+
+Covers the design that goes to gate 2. It does not write the Pod manifest (**adlc-pod-manifest**) or check what is actually wired in code (**adlc-wiring-audit**).
+
+## Routing
+
+1. **Write or review an ADR / a design**
+   - Load: `references/adr.md`
+2. **Add structural checks to CI; "how do we stop this eroding"**
+   - Load: `references/fitness-functions.md`
+3. **Expose a capability as a tool; write or review a tool description**
+   - Load: `references/exposure.md`
+
+## Procedure
+
+1. Read `.adlc/code-map.md` and the frame brief in `.adlc/frame/`.
+2. Answer the eight ADR questions. Answer from the code where it exists, citing `path:line`; mark a design intention as intention.
+3. For every side effect, name: the tool, reversible or not, the approval policy, the idempotency key, what happens on timeout.
+4. List what you could not verify.
+5. Write to the decision-record location in the profile, following its naming rule; with none, `.adlc/adr/<nnnn>-<slug>.md`. Records are append-only: never edit a past decision, add a new one that supersedes it. Identifiers are unique across branches.
+
+## The test
+
+A reviewer can name the owner, the authority, the data boundaries, the tool permissions, the approval path, the run state, the recovery, the evidence, the cost limit and the replacement seams - without reading a prompt. If the design needs the prompt to answer any of these, say which.

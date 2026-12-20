@@ -1,0 +1,167 @@
+# ADLC skill library - team guide
+
+Twenty-four skills that make an AI coding agent work the way our eight playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
+
+You do not need to know the skill names. Ask for what you want in plain words, or start with `/adlc`.
+
+The playbooks themselves are in `../playbooks/`, and the wider documentation is in `../docs/`.
+
+## Set-up (ten minutes, once per repository)
+
+1. **Install the whole library.** Skills hand work to each other, so install all twenty-four folders from `skills/` (not `_template`).
+   - Claude Code, for one repository: copy them into `.claude/skills/` and commit.
+   - Claude Code, for yourself everywhere: copy them into `~/.claude/skills/`.
+   - Another harness: copy them to wherever it loads `SKILL.md` folders from.
+   - The Claude app: `python3 tools/package.py` builds one `.skill` file per skill into `dist/`. You can add those there if your organisation allows uploaded skills.
+2. **Start a new session** so the skills are picked up.
+3. **Onboard the repository.** Say: *"Set up ADLC here and map this repo."* This runs `adlc-codebase-onboard`, which reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.
+   The profile is the important one. It tells every skill where this repository keeps things, which of its own scripts to run, its commit policy, its dangerous commands and its rules that must not break. The repository's own conventions win over the library's defaults.
+4. **Read what it wrote.** It marks every fact as extracted, inferred or ambiguous, and lists the three things most worth your confirmation. Correct them. Everything later builds on this map.
+5. **Commit `.adlc/`.** It is shared state: the map, decisions, gate records, audits and reviews.
+
+Requirements: Python 3.9 or later for the helper scripts. No packages to install.
+
+## What to say, and what happens
+
+| You want to | Say something like | Skill | You get |
+| --- | --- | --- | --- |
+| Start in an existing repo | "Map this repo" | `adlc-codebase-onboard` | Profile, code map, inventory |
+| Decide how agents meet a legacy system | "Should we wrap or rebuild the policy system?" | `adlc-modernise` | A path declaration (O, M or R), seam register, handover pack |
+| Start a capability | "Write a frame brief for renewal triage" | `adlc-frame-brief` | One page for gate 1; or a change impact note |
+| Write the requirements | "Write the BRD for this" | `adlc-requirements` | A requirements document whose every row can be failed, with stories, scenarios and a generated traceability matrix |
+| Design it | "Draft the ADR for this" | `adlc-architecture-review` | ADR answering the eight questions; fitness functions |
+| Draw the process | "Draw the to-be flow" | `adlc-process-flow` | A checked flow: every step owned, every failure routed |
+| Plan the delivery | "Build the Gantt chart" | `adlc-delivery-plan` | The plan figure and the table of what the customer sees |
+| Write it up for a customer | "Write the design document" | `adlc-design-document` | The technical exhibit to an agreement |
+| Declare an agent | "Write the manifest for this agent" | `adlc-pod-manifest` | The manifest in this repository's schema, and a review against the blocking list |
+| Change a model | "Plan the next fine-tuning cycle" / "Can we promote this?" | `adlc-model-change` | Cycle sheet, calculated estimate, promotion evidence |
+| Know what an agent may edit | "Can I change the workflow file?" / "Check this branch before the PR" | `adlc-harness-guard` | Protected-path verdict, change-guard findings |
+| Let it run on its own | "Run this unattended" / "Why did it stop?" | `adlc-unattended-run` | Settings resolved, assumptions logged, a stop record |
+| Use several agents at once | "Split these tasks across agents" | `adlc-parallel-waves` | A computed wave plan and validated reports |
+| Prove a control | "Write a test for the approval gate" | `adlc-control-test` | A test seen red, then green, with the record |
+| Review a change | "Review this PR" / "Review phase 2" | `adlc-code-review` | Findings with `file:line` and severity |
+| Fix a fault | "The run is stuck" / "This is broken" | `adlc-debug` | A hypothesis ledger, the smallest fix, a regression test |
+| Find what is not connected | "Which controls actually run?" | `adlc-wiring-audit` | Six scans, wiring coverage, a fix order |
+| Record a gate | "Record gate 2 as approved by ..." | `adlc-gate-record` | A decision record and machine-readable state |
+| Know where you stand | "What level are we? Can we go to A3?" | `adlc-readiness-audit` | Rail levels, the capping rail, the ceiling |
+| Defend a number | "Is this metric safe to report?" | `adlc-measure` | A metric card, its pair, the break events |
+| Run it in production | "Plan the model swap" / "Write up the incident" | `adlc-operate` | Watch card, rehearsal bar, incident record |
+| Write a policy or register | "Put this policy in our format" | `adlc-controlled-document` | A controlled document, checked as an auditor would |
+| Present it | "Build the gate review deck" | `adlc-walkthrough-deck` | Slides with one claim each, in the house theme |
+
+`adlc` itself is the router. It picks among the others and holds the rules they all share.
+
+## A typical path through a piece of work
+
+```
+onboard -> (modernise: declare the path) -> frame brief -> gate 1
+        -> architecture review -> gate 2 -> pod manifest
+        -> build (unattended / parallel if you choose) -> control tests -> code review -> gate 3
+        -> wiring audit -> readiness audit -> go-live -> operate + measure
+```
+
+Each arrow that says *gate* is a person's decision. The skills prepare the evidence and record the outcome; they never decide.
+
+## Documents, and your house style
+
+The six document skills carry method, not branding. None names an organisation, a colour or a template. Those live in one place: the `House style` block of `.adlc/profile.md` (a blank one is in `profiles/house-style.template.md`). Fill it once and every document skill uses it.
+
+If you already have a skill that lays documents out on your template, keep it. Use these skills for what goes in the document and whether it holds together, and the template skill for how it looks.
+
+```
+frame brief -> requirements document -> gate 1
+            -> decision records -> process flows + delivery plan -> design document -> gate 2
+policy, standard, register: whenever one is needed        deck: for every gate review
+```
+
+## What the skills will not do - by design
+
+- **Approve anything on your behalf.** A binding gate needs a named person. `gate.py` refuses a blank or placeholder name, and refuses `passed` while blocking findings are open.
+- **Weaken a check to pass it.** No skipped tests, loosened assertions or lowered thresholds. If a check looks wrong the agent says so and asks.
+- **Read credential files, or run destructive commands without showing you the exact target.**
+- **Invent a number, an owner or a baseline.** Unknown fields are left marked unknown and listed as questions.
+- **Rank people.** Every measure is about the system or the team.
+- **Edit a protected path.** CI workflows, code owners, hooks, baselines, thresholds and golden sets: the agent stops and asks.
+- **Commit or push against the repository's policy.** Where the profile says `Commits: never`, changes stay in the working tree.
+- **Offer a likely cause as an answer.** Until it is checked it says "not checked yet" and names the check.
+
+If an agent using these skills does any of the above, that is a defect in the library. Raise it.
+
+## Where things are kept
+
+Everything lives in `.adlc/` at the repository root.
+
+| Path | What | Written by |
+| --- | --- | --- |
+| `profile.md`, `code-map.md`, `inventory.md` | The map of the repository | onboard |
+| `frame/`, `adr/` | Frame briefs and decision records | frame-brief, architecture-review |
+| `gates.json`, `gates/` | Gate state and decision records | gate-record |
+| `settings`, `run_state.json`, `progress.md` | Unattended-run settings, why it stopped, where it is | unattended-run |
+| `decisions.md` | Decisions, including every one marked `approved_by: agent` | unattended-run |
+| `tasks.json` | The task list for parallel work | parallel-waves |
+| `reviews/`, `bugs/`, `audit/` | Review reports, fault ledgers, audits | code-review, debug, audits |
+| `handover/` | The two handover packs | modernise |
+
+Before you approve a pull request built by an agent, filter `decisions.md` for `approved_by: agent`. That list is everything nobody decided.
+
+## The helper scripts
+
+The agent runs these; you can too. Where a repository has its own gate, coverage or guard script, the skills run that one and these are the fallback. They exist so that schedules, gate state and levels are computed, not reasoned about.
+
+```
+python3 skills/adlc-gate-record/scripts/gate.py list
+python3 skills/adlc-gate-record/scripts/gate.py check g3-merge          # exit 0 only when passed
+python3 skills/adlc-unattended-run/scripts/run_state.py mode
+python3 skills/adlc-unattended-run/scripts/run_state.py status
+python3 skills/adlc-parallel-waves/scripts/waves.py plan .adlc/tasks.json --max-width 3
+python3 skills/adlc-readiness-audit/scripts/grid.py ADLC1-<49 characters> --rung A3
+python3 skills/adlc-wiring-audit/scripts/call_sites.py src/controls --root src
+python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
+python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
+python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd
+python3 skills/adlc-delivery-plan/scripts/gantt.py plan.json -o plan.svg
+```
+
+To make gates a hard lock, ask the agent to "install the pre-push gate hook". It copies `gate.py` into `.adlc/bin/` and blocks a push while any recorded gate is open.
+
+## Running unattended - read this before you do
+
+Three settings, in `.adlc/settings` or as environment variables:
+
+```
+EXECUTION=attended     # attended | unattended
+SIGNOFF=person         # person | agent   - who accepts the agent's own working drafts
+CONTINUE=stop          # stop | continue  - after a passed phase check
+```
+
+Start with the defaults. Change one at a time. `SIGNOFF=agent` never covers a binding gate. When a run stops, `run_state.py status` tells you why and, if it needs you, the exact question.
+
+## The playbooks behind the skills
+
+| Playbook | Question it answers |
+| --- | --- |
+| [Engineering](https://agentic-ai-engineering-playbook.netlify.app/) | What is the standard: stages, gates, rungs, rails |
+| [Architecture](https://agentic-ai-architecture-playbook.netlify.app/) | Where each control lives |
+| [Dev](https://agentic-ai-dev-playbook.netlify.app/) | How to wire the controls |
+| [QA](https://agentic-ai-qa-playbook.netlify.app/) | How to prove the controls refuse |
+| [Measurement](https://agentic-ai-measurement-playbook.netlify.app/) | How to show it was worth it |
+| [Operations](https://agentic-ai-operations-playbook.netlify.app/) | How to keep it running |
+| [Modernise or overlay](https://agentic-ai-modernise-or-overlay.netlify.app/) | How agents meet an existing system |
+| [Audit sheet](https://agentic-ai-adlc-audit.netlify.app/) | Grade seven stages against seven rails |
+
+Each reference file ends with a link to the section it is drawn from. When a skill and a playbook disagree, the playbook is right and the skill has a defect.
+
+## When something goes wrong
+
+| Symptom | Likely cause | Do |
+| --- | --- | --- |
+| The agent ignores the skills | Not installed where the harness looks, or the session is old | Check the folder; start a new session |
+| The wrong skill is used | Two descriptions overlap | Say what outcome you want; then report it so the router's precedence can be fixed |
+| "No code map" | Onboarding not run | "Map this repo" |
+| The map is wrong | The repository changed, or an inference was wrong | Correct `.adlc/code-map.md` in the same change; re-run onboarding for that area |
+| A script path is not found | Skills installed separately | Install the whole library |
+| It stopped and you do not know why | - | `run_state.py status` |
+
+## Changing the library
+
+See `CONTRIBUTING.md`. In short: copy `skills/_template/`, write the description first, run `python3 tools/check_library.py`, add routing cases to `tests/routing-cases.json`, bump the version, then `python3 tools/package.py`.

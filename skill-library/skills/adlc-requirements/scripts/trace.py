@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Build the traceability matrix for a requirements document and report every gap.
+
+  trace.py <document.md | document.docx> [--csv out.csv] [--prefixes FR,NFR,...] [--strict]
+
+Reads requirement rows (an identifier alone in the first cell of a table row), user stories (a line starting
+USnn, with a "Traces to ..." line) and scenarios (a line starting Snn, with "Exercises USnn" and optionally
+"Class X"). Exit 1 when a join is missing; with --strict also when a writing rule is broken.
+Never claim coverage without running this first.
+"""
+import argparse, csv, re, sys, zipfile
+from html import unescape
+
+
+def blocks_docx(path):
+    xml = zipfile.ZipFile(path).read("word/document.xml").decode("utf8")
+    txt = lambda x: unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", x))).strip()
+    out = []
+    for m in re.finditer(r"<w:tbl>.*?</w:tbl>|<w:p[ >].*?</w:p>", xml[xml.find("<w:body"):], re.S):
+        b = m.group(0)
+        if b.startswith("<w:tbl>"):
+            for r in re.findall(r"<w:tr[ >].*?</w:tr>", b, re.S):
+                out.append(("row", [txt(c) for c in re.findall(r"<w:tc>.*?</w:tc>", r, re.S)]))
+        else:
+            t = txt(b)
+            if t:
+                out.append(("p", t))
+    return out
+
+
+def blocks_md(path):
+    out = []
+    for line in open(path, encoding="utf-8"):
+        s = line.strip()
+        if s.startswith("|") and s.endswith("|"):
+            cells = [c.strip().strip("*`") for c in s.strip("|").split("|")]
+            if not all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+                out.append(("row", cells))
+        elif s:
+            out.append(("p", re.sub(r"^[#>*\-\s]+", "", s).replace("**", "")))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("doc"); ap.add_argument("--csv"); ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--prefixes", default="FR,NFR,KM,AR,AS,RC")
+    a = ap.parse_args()
+    pre = "|".join(sorted((re.escape(p) for p in a.prefixes.split(",")), key=len, reverse=True))
+    RID = re.compile(rf"(?:{pre})-[A-Z]?\d{{2,4}}")
+    blocks = blocks_docx(a.doc) if a.doc.lower().endswith(".docx") else blocks_md(a.doc)
+
+    reqs, stories, scen, cur = {}, {}, {}, None
+    for kind, b in blocks:
+        if kind == "row":
+            if b and RID.fullmatch(b[0]):
+                sentence = max(b[1:], key=len) if len(b) > 1 else ""
+                pri = next((c for c in b if c.lower() in ("must", "should", "could", "won't", "wont")), "")
+                reqs[b[0]] = {"text": sentence, "pri": pri.lower()}
+            continue
+        m = re.match(r"(US\d{2,3})\b", b)
+        n = re.match(r"(S\d{2,3})\b", b)
+        if m:
+            cur = ("US", m.group(1)); stories[cur[1]] = {"traces": set(), "title": b[:80]}
+        elif n:
+            cur = ("S", n.group(1)); scen[cur[1]] = {"us": set(), "cls": "", "title": b[:80]}
+        if cur and cur[0] == "US" and re.search(r"traces to", b, re.I):
+            stories[cur[1]]["traces"] |= set(RID.findall(b))
+        if cur and cur[0] == "S":
+            if re.search(r"exercises", b, re.I):
+                scen[cur[1]]["us"] |= set(re.findall(r"US\d{2,3}", b.split("xercises", 1)[-1]))
+            c = re.search(r"\bclass\s+([A-L])\b", b, re.I)
+            if c:
+                scen[cur[1]]["cls"] = c.group(1).upper()
+
+    gaps, lint = [], []
+    by_req = {r: sorted(u for u, s in stories.items() if r in s["traces"]) for r in reqs}
+    by_us = {u: sorted(s for s, d in scen.items() if u in d["us"]) for u in stories}
+    for r in reqs:
+        if not by_req[r]:
+            gaps.append(f"{r}: no user story reaches it")
+        elif not any(by_us[u] for u in by_req[r]):
+            gaps.append(f"{r}: its stories have no scenario")
+        t = reqs[r]["text"]
+        if "shall not" in t.lower() and not any(scen[s]["cls"] == "G" for u in by_req[r] for s in by_us[u]):
+            gaps.append(f"{r}: a prohibition with no must-not-happen (class G) scenario")
+        k = len(re.findall(r"\bshall\b", t, re.I))
+        if k != 1:
+            lint.append(f"{r}: {k} 'shall' in the sentence; one per row")
+        if re.search(r"(?<![A-Za-z\-])\d", RID.sub("", t)):
+            lint.append(f"{r}: a literal number in the sentence; name the quantity and register it")
+    for u, s in stories.items():
+        for r in sorted(s["traces"] - set(reqs)):
+            gaps.append(f"{u}: traces to {r}, which is not in a requirement table")
+        if not s["traces"]:
+            gaps.append(f"{u}: no 'Traces to'")
+        if not by_us[u]:
+            gaps.append(f"{u}: no scenario exercises it")
+    for s, d in scen.items():
+        for u in sorted(d["us"] - set(stories)):
+            gaps.append(f"{s}: exercises {u}, which does not exist")
+        if not d["us"]:
+            gaps.append(f"{s}: no 'Exercises USnn'")
+    frs = [r for r in reqs if r.startswith("FR")]
+    must = [r for r in frs if reqs[r]["pri"] == "must"]
+    if frs and len(must) * 3 >= len(frs) * 2:
+        lint.append(f"{len(must)} of {len(frs)} functional requirements are Must; fewer than two thirds should be")
+
+    print("| Requirement | Stories | Scenarios |\n|---|---|---|")
+    for r in reqs:
+        ss = sorted({s for u in by_req[r] for s in by_us[u]})
+        print(f"| {r} | {', '.join(by_req[r]) or '-'} | {', '.join(ss) or '-'} |")
+    if a.csv:
+        with open(a.csv, "w", newline="", encoding="utf-8") as f:
+            wr = csv.writer(f); wr.writerow(["requirement", "stories", "scenarios"])
+            for r in reqs:
+                wr.writerow([r, " ".join(by_req[r]), " ".join(sorted({s for u in by_req[r] for s in by_us[u]}))])
+    print(f"\n{len(reqs)} requirements, {len(stories)} stories, {len(scen)} scenarios")
+    for g in gaps: print("GAP ", g)
+    for l in lint: print("RULE", l)
+    print(f"{len(gaps)} gap(s), {len(lint)} writing-rule finding(s)")
+    return 1 if gaps or (a.strict and lint) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

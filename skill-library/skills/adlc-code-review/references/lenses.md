@@ -1,0 +1,37 @@
+# Five lenses
+
+One pass each. A pass may only answer its own question.
+
+| Lens | Its question | What it flags |
+| --- | --- | --- |
+| Silent failure | Where can this fail without anyone finding out? | An empty catch. An error logged then swallowed. A default served in place of a result with no record. Optional access on a value that must exist. An unawaited async call. One handler covering "the lookup failed" and "the verdict was no". A tool error read as an empty answer. Success inferred from absence |
+| Contract | Does what crosses each boundary match what was declared? | A response parsed but not validated. A type widened to quiet the compiler. A schema and its code disagreeing. A tool call outside the manifest. An idempotency key with a run id in it. Enforcement added at a call site instead of the choke point |
+| Test adequacy | If the behaviour were wrong, would a test notice? | Tests of implementation detail. No unhappy path. An assertion that accepts anything truthy. A new test that passes on the base commit. Tests that pass only in order. A control test never seen red |
+| Stated intent | Do comments and documents still describe this code? | A comment contradicting the code. A renamed thing still named in prose. A stale to-do. An instruction file or code map the change made untrue |
+| Simplicity | What could be removed with behaviour unchanged? | Dead exports. Nesting a guard clause would flatten. An abstraction with one caller. A dependency for one call. A refactor riding along with a fix |
+
+## From this repository, inside the lenses
+
+- A bug fix that does not say what the bug *was*. A reader who does not know which behaviour was wrong will restore it.
+- A new control without all three of: the call site, the entry in the list of control names, the catalogue row.
+- A departure from a spec with no `DEVIATION FROM SPEC:` note.
+- A measured figure written over a target, or a count changed without re-running its command.
+- A preview, dry run or what-if path that can write.
+- A direct read of the clock where the codebase injects one.
+- An error message that does not say what is wrong and what to do.
+
+## Agentic-specific checks, inside the lenses
+
+- A prompt instruction where a code gate is needed.
+- A new code path that defaults to permissive.
+- A budget checked after the call.
+- Per-run state in a module global.
+- Retrieved content treated as trusted.
+- A child agent given a fresh budget or wider authority than its parent.
+- A refusal retried as if transient.
+
+## Positions, for a decision rather than a diff
+
+Brief three or four reviewers to argue deliberately opposed priorities: speed of delivery, correctness, operability, cost. Record where they disagree beside the decision. Agreement from one prompt asked three times is one opinion.
+
+Go deeper: https://agentic-ai-qa-playbook.netlify.app/#lenses

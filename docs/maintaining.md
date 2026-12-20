@@ -1,0 +1,55 @@
+# Maintaining
+
+## Changing a playbook
+
+Each playbook is one hand-edited HTML file. Four things break when one is edited, and the checker catches them:
+
+| What you changed | What else must change |
+| --- | --- |
+| Added or removed a figure | Renumber every later `id="fig-N"` and its caption; update in-text "Fig N" references; update the list and the count under "Figures in this playbook"; update any other playbook that cites the figure by number |
+| Added a section with an `id` | Add it to the sidebar navigation; if it introduces a term, add the term to that playbook's key terms |
+| Renamed or removed an `id` | Search all eight files for links to it, including links from other playbooks |
+| Changed a shared number or name (stages, gates, rails, grades, levels, rungs) | Change it in all eight |
+
+Then:
+
+```
+python3 tools/check_playbooks.py
+```
+
+It fails on figure numbers out of sequence, a caption that disagrees with its id, a figure missing from the index, a wrong index count, a cross-playbook link with no target and unbalanced structure. It warns on duplicate ids and dead same-page links.
+
+House style, so a change does not stand out:
+
+- British spelling. A spaced hyphen, not a long dash.
+- New figures are inline SVG using the palette and components already in that file. Six playbooks share one design; QA and the audit sheet each have their own.
+- Every figure has a title, a text description for screen readers and a caption that says what to notice.
+- A dated external fact says when it was checked. Re-check those before each release; standards, regulations and tool versions move.
+- Update the month in the footer and `dateModified` in the page metadata.
+
+### Publishing a playbook change
+
+The published sites are separate from this repository. After a change is merged, deploy each changed folder to its site the way you do today. Because the playbooks link to each other's sections, publish all the changed ones together.
+
+## Changing a skill
+
+Read [`skill-library/CONTRIBUTING.md`](../skill-library/CONTRIBUTING.md) first. In short:
+
+1. Copy `skill-library/skills/_template/` for a new skill. The folder name is the skill name.
+2. Keep `SKILL.md` short; put detail in `references/`.
+3. Add or update the entry in `skill-library/index.json` and the table in `skill-library/README.md`.
+4. Add routing cases to `skill-library/tests/routing-cases.json`: phrases that should reach the skill, and near-misses that should not.
+5. Run `python3 skill-library/tools/check_library.py`.
+6. Bump `skill-library/VERSION` and add a line to `skill-library/CHANGELOG.md`.
+
+No skill names an organisation, a customer, a colour or a template. Those belong in a repository's profile.
+
+## Keeping the two in step
+
+When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request.
+
+## Releases
+
+- The skill library is versioned in `skill-library/VERSION` (semantic versioning: a new skill or rule is a minor version, a changed meaning is a major one).
+- Tag the repository when the version changes: `git tag v1.2.0 && git push --tags`.
+- To hand the skills to people who do not use git, run `python3 skill-library/tools/package.py` and attach the files from `skill-library/dist/` to the release.

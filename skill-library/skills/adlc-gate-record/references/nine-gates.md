@@ -1,0 +1,19 @@
+# The nine gates
+
+One name in the Accountable column, always.
+
+| Gate | Where | Accountable | The decision | Applies |
+| --- | --- | --- | --- | --- |
+| 1 Requirement baseline | 03 | Business approver | Are requirements, acceptance criteria and non-functional needs complete and agreed, each traced to an outcome and a test? | Every change |
+| 2 Architecture and impact | 06 | Architect | Is the design secure, affordable and not over-built, and is the impact understood and accepted? | Every change |
+| 3 Merge | 14 | Reviewing engineer, not the requester | Can I explain this change, and does it meet the acceptance criteria? | Every change |
+| 4 Change approval | 01-03 | Business approver | Given the impact analysis, is this change worth its cost, risk and regression scope? | Each change request |
+| 5 Go / no-go | 11 | Business approver | Are we ready to put this release live? | Each release |
+| 6 Data readiness | 05-06 | Data owner | Is the data fit for use, and are we permitted to use it? | When data is in scope |
+| 7 Evaluation set approval | Before 08 | Lead domain expert, independent of the build | Is this the right answer key, with a held-out slice? | When AI behaviour is in scope |
+| 8 Severity call | 12-13 | Quality lead | How badly does this hurt, against the agreed severity matrix? | Exceptions only |
+| 9 Autonomy change | In operation | Business sponsor, as risk owner | Has the evidence earned a step up, or does a severe event require a step down? | Any rung change |
+
+Gate ids for `gate.py`: `g1-baseline g2-architecture g3-merge g4-change g5-golive g6-data g7-evalset g8-severity g9-autonomy`. Phase review gates inside a build use `phase-<n>`.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates

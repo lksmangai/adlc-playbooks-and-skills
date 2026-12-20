@@ -1,0 +1,125 @@
+{
+  "version": "1.2.0",
+  "skills": [
+    {
+      "name": "adlc",
+      "purpose": "Router",
+      "playbook": "All"
+    },
+    {
+      "name": "adlc-codebase-onboard",
+      "purpose": "Map an existing repository",
+      "playbook": "Dev, Modernise"
+    },
+    {
+      "name": "adlc-modernise",
+      "purpose": "Overlay, modernise or replace",
+      "playbook": "Modernise"
+    },
+    {
+      "name": "adlc-frame-brief",
+      "purpose": "Frame brief and change impact",
+      "playbook": "Engineering"
+    },
+    {
+      "name": "adlc-requirements",
+      "purpose": "Requirements document (BRD) with traceability",
+      "playbook": "Engineering"
+    },
+    {
+      "name": "adlc-architecture-review",
+      "purpose": "ADR, fitness functions, exposure",
+      "playbook": "Architecture"
+    },
+    {
+      "name": "adlc-process-flow",
+      "purpose": "Process flows with owners and failure routes",
+      "playbook": "Engineering, Architecture"
+    },
+    {
+      "name": "adlc-delivery-plan",
+      "purpose": "Delivery plan and Gantt chart",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-design-document",
+      "purpose": "Solution design document for one customer",
+      "playbook": "Architecture"
+    },
+    {
+      "name": "adlc-pod-manifest",
+      "purpose": "Write and review agent.yaml",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-model-change",
+      "purpose": "Training, eval sets, promotion",
+      "playbook": "Dev, QA"
+    },
+    {
+      "name": "adlc-harness-guard",
+      "purpose": "Guard rails on coding agents",
+      "playbook": "Dev, QA"
+    },
+    {
+      "name": "adlc-unattended-run",
+      "purpose": "Run with nobody watching",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-parallel-waves",
+      "purpose": "Fan work out safely",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-control-test",
+      "purpose": "Prove a control refuses",
+      "playbook": "QA"
+    },
+    {
+      "name": "adlc-code-review",
+      "purpose": "Five-lens review",
+      "playbook": "QA, Dev"
+    },
+    {
+      "name": "adlc-debug",
+      "purpose": "Hypothesis-led debugging",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-wiring-audit",
+      "purpose": "Which controls actually run",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-gate-record",
+      "purpose": "Make a gate hold",
+      "playbook": "Engineering"
+    },
+    {
+      "name": "adlc-readiness-audit",
+      "purpose": "Grade the 7x7 grid",
+      "playbook": "Audit sheet"
+    },
+    {
+      "name": "adlc-measure",
+      "purpose": "Metric cards, pairs, spend leaks",
+      "playbook": "Measurement"
+    },
+    {
+      "name": "adlc-operate",
+      "purpose": "Swaps, incidents, run record",
+      "playbook": "Operations"
+    },
+    {
+      "name": "adlc-controlled-document",
+      "purpose": "Policies, standards, registers",
+      "playbook": "Dev (compliance)"
+    },
+    {
+      "name": "adlc-walkthrough-deck",
+      "purpose": "Walkthrough and gate-review decks",
+      "playbook": "Engineering"
+    }
+  ]
+}

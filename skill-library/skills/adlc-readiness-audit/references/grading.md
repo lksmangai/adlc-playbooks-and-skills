@@ -1,0 +1,42 @@
+# Grading a cell
+
+## Stages and rails
+
+Stages: Frame, Ground, Design, Build, Evaluate, Deploy, Operate.
+
+| Rail | Its question |
+| --- | --- |
+| Evaluation and observability | Can we see what it did, and score it against intent? |
+| Security and guardrails | Blocking controls, least privilege, untrusted input kept out of tool loops |
+| Governance and oversight | Named owners, approval authority, decision records |
+| Cost and token economics | Cost per successful outcome, with ceilings that actually stop spend |
+| Context and memory | What it may remember, for how long, and who can delete it |
+| Value and outcome | Was it worth building? |
+| Reliability and recovery | Which way each control fails, and a rollback that has been run |
+
+## The scale
+
+| Grade | Word | What the grader is shown |
+| --- | --- | --- |
+| 0 | absent | Nothing is declared |
+| 1 | declared | A policy, a diagram, a line in a standard. Nothing on the execution path calls it |
+| 2 | wired | It runs on the execution path and can fail the build |
+| 3 | evidenced | It was proved red once with the control removed, and someone outside the team can be shown the result |
+| 4 | self-verifying | The proof re-runs on every change without anyone asking |
+
+Level = grade + 1.
+
+## First move by level
+
+| Weakest cell | First move | Hand off to |
+| --- | --- | --- |
+| 0 | Write the control down: owner, rule, the case it must refuse | adlc-pod-manifest |
+| 1 | Find the call site, or admit there is none | adlc-wiring-audit |
+| 2 | Remove the control, watch the test go red, record the build | adlc-control-test |
+| 3 | Put the re-proof in the pipeline | adlc-control-test |
+
+## The grid code
+
+`ADLC1-` then 49 characters, rail-major: the seven stages of rail one, then rail two, in the order of the tables above. Each character is `0`-`4`, or `-` for ungraded.
+
+Go deeper: https://agentic-ai-adlc-audit.netlify.app/
