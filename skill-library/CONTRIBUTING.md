@@ -33,9 +33,10 @@ skills/adlc-<name>/
 1. Copy `skills/_template/` to `skills/adlc-<name>/` and rename `SKILL.md.template` to `SKILL.md`.
 2. Write the description. Then the routes. Then the references.
 3. `python3 tools/check_library.py`. It names everything structural that is missing, including the three touchpoints: `index.json`, the README table, and the router's dependency order.
-4. Add at least three must-select and two near-miss prompts to `tests/routing-cases.json`.
-5. Bump `VERSION`, `index.json` and add a `CHANGELOG.md` heading. New skill: minor. Anything else: patch.
-6. `python3 tools/package.py`.
+4. Add at least three must-select and two near-miss prompts to `tests/routing-cases.json`, and add one near miss to a neighbouring skill whose right answer is the new skill. A boundary is tested from both sides or it is not tested.
+5. If the skill has a script, add a class to `tests/test_scripts.py`: each documented exit code and each refusal, run as a subprocess in a temporary directory. See the new test fail once before the script passes it.
+6. Bump `VERSION`, `index.json` and add a `CHANGELOG.md` heading. New skill: minor. Anything else: patch.
+7. `python3 -m unittest discover -s tests`, then `python3 tools/package.py`.
 
 ### What adding a skill does not require
 
@@ -45,11 +46,14 @@ skills/adlc-<name>/
 
 ## What the check cannot see
 
-`check_library.py` proves structure: front matter, names, references that exist, no orphan files, the index and folders agreeing in both directions, scripts that compile, no credential-shaped strings, versions that match.
+`check_library.py` proves structure: front matter, names, references that exist and end in their playbook link, no orphan files, the index and folders agreeing in both directions, the profile pointer in every skill, routing cases on both sides of every boundary, scripts that compile, no credential-shaped strings, versions that match. It reads only: it writes nothing into the tree it checks.
+
+`tests/test_scripts.py` proves the helper scripts: every documented exit code and every refusal, including malformed input. The library's own rule applies to its programs - extraction is the agent's job, computation is a program's, and a program that judges is tested like any other control. `tests/test_checker.py` plants one defect at a time in a copy of the library and expects the checker to name it.
 
 It cannot tell whether the right skill is chosen for a real request. That rests on description quality. So:
 
 - `tests/routing-cases.json` holds prompts that must select each skill and near misses that must not. Run them in your harness in a fresh session, several times each, whenever a description or the router changes. Record selection rate; one pass in three is not a pass.
+- `tests/routing_score.py` scores what your harness recorded and exits non-zero when any must-select prompt missed. It makes no model calls. Keep each scored run in `tests/ROUTING-RESULTS.md`.
 - A description edit that moves either set is reviewed like a regression.
 
 ## Control or scaffold
@@ -62,6 +66,6 @@ Keep the generic skills generic. Put what is specific to a repository in that re
 
 The same applies to a house skill that mixes method with branding: take the method into a neutral skill, turn every organisation-specific value into a `House style` field in the profile, and leave the template, artwork and colours in the house skill.
 
-When a repository does something better than the library, harvest it: generalise it (remove names and paths, keep the rule and its reason), put the rule in the skill that owns it and the reason here, and record the source in `ADOPTION.md`. Starter profiles live in `profiles/`; they are a snapshot and the onboarding skill corrects them.
+When a repository does something better than the library, harvest it: generalise it (remove names and paths, keep the rule and its reason), put the rule in the skill that owns it and the reason here, and say in the `CHANGELOG.md` entry what kind of repository taught it, without naming it. A repository's own profile stays in that repository; `profiles/house-style.template.md` is the only profile material kept here.
 
 The profile may tighten a library rule and may redirect a location or a tool. It may not loosen a rule in the router. If a repository needs a rule loosened, that is a change to the library, reviewed here.

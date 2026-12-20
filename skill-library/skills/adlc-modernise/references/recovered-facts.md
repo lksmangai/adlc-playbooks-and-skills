@@ -24,3 +24,5 @@ Every entry in a dependency map, a constraints register or an entry-point invent
 | Reasons | Decision records, each with a scope and an owner |
 
 A conversation is not a home.
+
+Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#provenance

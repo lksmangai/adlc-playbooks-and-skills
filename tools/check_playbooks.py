@@ -3,11 +3,12 @@
 
 Fails (exit 1) on: figure numbers out of sequence, a caption whose number differs from its id,
 a figure missing from the figure index, an index count that is wrong, a link from one playbook
-to a section of another that does not exist, an unbalanced <section>/<figure>/<table>.
+to a section of another that does not exist, a link whose text says "lesson 04" or "section 12" but lands
+in a different numbered section, an unbalanced <section>/<figure>/<table>.
 Warns (exit 0) on: duplicate ids and same-page links with no target.
 Standard library only. Usage: python3 tools/check_playbooks.py [playbooks-dir]
 """
-import re, sys, pathlib, collections
+import bisect, html, re, sys, pathlib, collections
 
 HOSTS = {'engineering-playbook': 'engineeringplaybook', 'architecture-playbook': 'archplaybook',
          'dev-playbook': 'devplaybook', 'qa-playbook': 'qaplybook', 'measurement-playbook': 'measurementbook',
@@ -20,6 +21,25 @@ for name in HOSTS.values():
         print(f'FAIL  {name}: index.html not found'); sys.exit(1)
     docs[name] = p.read_text(encoding='utf-8')
 ids = {b: collections.Counter(re.findall(r'\sid="([^"]+)"', s)) for b, s in docs.items()}
+
+
+def section_of(s):
+    """id -> the number of the numbered section that contains it (None where the section has no number)."""
+    starts = [m.start() for m in re.finditer(r'<section[^>]*>', s)]
+    nums = []
+    for k, p in enumerate(starts):
+        nxt = starts[k + 1] if k + 1 < len(starts) else len(s)
+        m = re.search(r'class="(?:secnum|sec-num)"[^>]*>([^<]+)<', s[p:min(nxt, p + 1500)])
+        d = re.search(r'(\d{1,2})\s*$', html.unescape(m.group(1)).strip()) if m else None
+        nums.append(int(d.group(1)) if d else None)
+    out = {}
+    for m in re.finditer(r'\sid="([^"]+)"', s):
+        k = bisect.bisect_right(starts, m.start()) - 1
+        out.setdefault(m.group(1), nums[k] if k >= 0 else None)
+    return out
+
+
+sections = {b: section_of(s) for b, s in docs.items()}
 fails = warns = 0
 for b, s in docs.items():
     f, w = [], []
@@ -41,6 +61,15 @@ for b, s in docs.items():
     for host, frag in re.findall(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', s):
         if host in HOSTS and frag not in ids[HOSTS[host]]:
             f.append(f'link to {host}#{frag}: no such section')
+    for m in re.finditer(r'<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>', s, re.S):
+        href, text = m.group(1), html.unescape(re.sub(r'<[^>]+>', '', m.group(2)))
+        ext = re.match(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', href)
+        if ext and ext.group(1) in HOSTS: tb, frag = HOSTS[ext.group(1)], ext.group(2)
+        elif href.startswith('#'): tb, frag = b, href[1:]
+        else: continue
+        said = re.search(r'(?:§|[Ll]esson|[Ss]ection)\s*(\d{1,2})\b', text)
+        if said and frag in sections[tb] and sections[tb][frag] != int(said.group(1)):
+            f.append(f'link "{text.strip()[:40]}" says {said.group(1)} but #{frag} is in section {sections[tb][frag]} of {tb}')
     for tag in ('section', 'figure', 'table', 'svg'):
         o, c = len(re.findall(rf'<{tag}[\s>]', s)), len(re.findall(rf'</{tag}>', s))
         if o != c: f.append(f'<{tag}> opened {o} times, closed {c}')

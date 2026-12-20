@@ -7,6 +7,8 @@ description: "Write or review the one-page frame brief that starts an agentic ca
 
 Covers what is written before stage 01 and what a change request owes. It does not design the solution (use **adlc-architecture-review**) or record the gate decision (use **adlc-gate-record**).
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **A new capability, an idea, "we want an agent that..."**

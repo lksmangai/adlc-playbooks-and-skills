@@ -7,6 +7,8 @@ description: "Build or restyle the walkthrough or gate-review deck for a capabil
 
 A deck for people who decide. One claim a slide, the evidence beside it, and the decisions asked stated plainly. It carries nothing the documents do not: it is a view of them.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Build a walkthrough or gate-review deck**

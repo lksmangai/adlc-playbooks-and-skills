@@ -7,6 +7,8 @@ description: "Review a change, a pull request or a phase of work through five se
 
 Reads a change that works. For a change that misbehaves use **adlc-debug**. For "does this control run" use **adlc-wiring-audit**. The review produces findings; the merge decision is a person's (gate 3).
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Review a diff, a pull request or a phase**

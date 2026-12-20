@@ -2,6 +2,18 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 1.3.0 - 2026-12-20
+
+The proof layer: what shows that the skills, their programs and the checks themselves work.
+
+- Tests for the ten helper scripts, the library checker and the two repository checkers: 90 in all, standard library only, run on every pull request.
+- Fixes to nine helper scripts, each with a test that failed before the fix. Details in the skill library changelog.
+- `tools/check_links.py`: the playbooks, the skills and the packaged downloads are checked against each other, and the grid script's names against the audit sheet.
+- `tools/check_playbooks.py` also fails a link whose text names the wrong lesson or section.
+- Every skill points at the repository profile; every reference ends with its playbook link; routing cases cover the router and both sides of every boundary.
+- Developer playbook: a new section, "The programs that judge are code: test them like controls", with a figure.
+- The automated check also confirms that the checks leave the tree as they found it.
+
 ## 1.2.1 - 2026-12-20
 
 - Every playbook gains a "Skills for this playbook" section: a figure, a table of the skills that carry that playbook out, the section to read first, and a link to this repository. The audit sheet gains the same as a short panel.

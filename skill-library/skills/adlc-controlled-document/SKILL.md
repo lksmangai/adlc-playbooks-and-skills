@@ -7,6 +7,8 @@ description: "Write, reformat or review a controlled document - a policy, standa
 
 For documents an auditor reads and an owner signs. The owner signs for every "shall", so nothing is added quietly. Requirements for a capability are **adlc-requirements**; a decision record is **adlc-architecture-review**.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Write a new one, or reformat a draft into the house structure**

@@ -7,6 +7,8 @@ description: "Grade an agentic capability on the seven-stage by seven-rail readi
 
 Grades; it does not fix. After naming the capping rail it hands off to the skill that owns the fix.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **A grid code is given, or "what level are we?"**

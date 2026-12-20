@@ -1,6 +1,23 @@
 {
-  "how_to_run": "Fresh session, library installed. Send each prompt alone, 3 times. Record which skill loaded. must_select should load the skill every time; near_miss should load the named other skill, never this one.",
+  "how_to_run": "Fresh session, library installed. Send each prompt alone, 3 times. Record which skill loaded. must_select should load the skill every time; near_miss should load the named other skill, never this one. Score a recorded run with tests/routing_score.py and keep the result in tests/ROUTING-RESULTS.md.",
   "cases": {
+    "adlc": {
+      "must_select": [
+        "We need to do ADLC for the claims agent - where do we start?",
+        "What is the next step in the ADLC process for this capability?",
+        "Which ADLC skill should I be using for this?"
+      ],
+      "near_miss": [
+        [
+          "Map this repo before we start",
+          "adlc-codebase-onboard"
+        ],
+        [
+          "Record that gate 2 passed this morning",
+          "adlc-gate-record"
+        ]
+      ]
+    },
     "adlc-codebase-onboard": {
       "must_select": [
         "Set up ADLC in this repository",
@@ -49,6 +66,31 @@
         [
           "Draft the ADR for the triage design",
           "adlc-architecture-review"
+        ],
+        [
+          "We have a legacy claims system: should the agents wrap it or replace it?",
+          "adlc-modernise"
+        ]
+      ]
+    },
+    "adlc-requirements": {
+      "must_select": [
+        "Write the BRD for renewal triage",
+        "Review this requirements document and run the traceability check",
+        "Add a requirement to the issued BRD and keep the stories and scenarios in step"
+      ],
+      "near_miss": [
+        [
+          "Write a one-page frame brief",
+          "adlc-frame-brief"
+        ],
+        [
+          "Draft the ADR for the hosting choice",
+          "adlc-architecture-review"
+        ],
+        [
+          "Write the policy that governs how we approve requirements",
+          "adlc-controlled-document"
         ]
       ]
     },
@@ -69,6 +111,61 @@
         ]
       ]
     },
+    "adlc-process-flow": {
+      "must_select": [
+        "Draw the to-be process flow for intake",
+        "Turn these discovery notes into a workflow diagram",
+        "Check that every failure in this flow has an exception route"
+      ],
+      "near_miss": [
+        [
+          "Draw the delivery plan",
+          "adlc-delivery-plan"
+        ],
+        [
+          "Write the current versus proposed workflow section",
+          "adlc-design-document"
+        ]
+      ]
+    },
+    "adlc-delivery-plan": {
+      "must_select": [
+        "Build the Gantt chart from these phase dates",
+        "Write the bi-weekly build table",
+        "Update the delivery plan with the new go-live milestone"
+      ],
+      "near_miss": [
+        [
+          "Plan the next fine-tuning cycle and estimate how long it takes",
+          "adlc-model-change"
+        ],
+        [
+          "Split these tasks across agents",
+          "adlc-parallel-waves"
+        ]
+      ]
+    },
+    "adlc-design-document": {
+      "must_select": [
+        "Write the platform design document for this customer",
+        "Check the PDD before it goes to the customer",
+        "Write the agent specifications section of the design document"
+      ],
+      "near_miss": [
+        [
+          "Write the functional requirements",
+          "adlc-requirements"
+        ],
+        [
+          "Draw the renewal process flow",
+          "adlc-process-flow"
+        ],
+        [
+          "Turn the design into slides for the gate review",
+          "adlc-walkthrough-deck"
+        ]
+      ]
+    },
     "adlc-pod-manifest": {
       "must_select": [
         "Write agent.yaml for this agent",
@@ -83,6 +180,40 @@
         [
           "Can we raise this agent to A3?",
           "adlc-readiness-audit"
+        ]
+      ]
+    },
+    "adlc-model-change": {
+      "must_select": [
+        "Plan the next fine-tuning cycle and estimate how long it takes",
+        "Can we promote the policy-v3 adapter?",
+        "Review this change to the frozen eval set"
+      ],
+      "near_miss": [
+        [
+          "The provider is retiring the hosted model - plan the swap",
+          "adlc-operate"
+        ],
+        [
+          "Write the eval block in pod.yaml",
+          "adlc-pod-manifest"
+        ]
+      ]
+    },
+    "adlc-harness-guard": {
+      "must_select": [
+        "Can I edit the CI workflow to fix this?",
+        "Check this branch for removed tests or added skips before I open the PR",
+        "Add a ratchet for broad exception handlers"
+      ],
+      "near_miss": [
+        [
+          "Write a test that the approval gate refuses",
+          "adlc-control-test"
+        ],
+        [
+          "Which runtime controls have no call sites?",
+          "adlc-wiring-audit"
         ]
       ]
     },
@@ -134,6 +265,10 @@
         [
           "The validator test is failing and I don't know why",
           "adlc-debug"
+        ],
+        [
+          "May I edit the hook so this test passes?",
+          "adlc-harness-guard"
         ]
       ]
     },
@@ -151,6 +286,10 @@
         [
           "Record the merge gate as passed by Arun",
           "adlc-gate-record"
+        ],
+        [
+          "I have just cloned this repository; map it before I review anything",
+          "adlc-codebase-onboard"
         ]
       ]
     },
@@ -202,6 +341,10 @@
         [
           "Write the brief that goes to gate 1",
           "adlc-frame-brief"
+        ],
+        [
+          "Which skill do I start with for this capability?",
+          "adlc"
         ]
       ]
     },
@@ -253,108 +396,6 @@
         [
           "The staging run fails on step 3",
           "adlc-debug"
-        ]
-      ]
-    },
-    "adlc-harness-guard": {
-      "must_select": [
-        "Can I edit the CI workflow to fix this?",
-        "Check this branch for removed tests or added skips before I open the PR",
-        "Add a ratchet for broad exception handlers"
-      ],
-      "near_miss": [
-        [
-          "Write a test that the approval gate refuses",
-          "adlc-control-test"
-        ],
-        [
-          "Which runtime controls have no call sites?",
-          "adlc-wiring-audit"
-        ]
-      ]
-    },
-    "adlc-model-change": {
-      "must_select": [
-        "Plan the next fine-tuning cycle and estimate how long it takes",
-        "Can we promote the policy-v3 adapter?",
-        "Review this change to the frozen eval set"
-      ],
-      "near_miss": [
-        [
-          "The provider is retiring the hosted model - plan the swap",
-          "adlc-operate"
-        ],
-        [
-          "Write the eval block in pod.yaml",
-          "adlc-pod-manifest"
-        ]
-      ]
-    },
-    "adlc-requirements": {
-      "must_select": [
-        "Write the BRD for renewal triage",
-        "Review this requirements document and run the traceability check",
-        "Add a requirement to the issued BRD and keep the stories and scenarios in step"
-      ],
-      "near_miss": [
-        [
-          "Write a one-page frame brief",
-          "adlc-frame-brief"
-        ],
-        [
-          "Draft the ADR for the hosting choice",
-          "adlc-architecture-review"
-        ]
-      ]
-    },
-    "adlc-design-document": {
-      "must_select": [
-        "Write the platform design document for this customer",
-        "Check the PDD before it goes to the customer",
-        "Write the agent specifications section of the design document"
-      ],
-      "near_miss": [
-        [
-          "Write the functional requirements",
-          "adlc-requirements"
-        ],
-        [
-          "Draw the renewal process flow",
-          "adlc-process-flow"
-        ]
-      ]
-    },
-    "adlc-process-flow": {
-      "must_select": [
-        "Draw the to-be process flow for intake",
-        "Turn these discovery notes into a workflow diagram",
-        "Check that every failure in this flow has an exception route"
-      ],
-      "near_miss": [
-        [
-          "Draw the delivery plan",
-          "adlc-delivery-plan"
-        ],
-        [
-          "Write the current versus proposed workflow section",
-          "adlc-design-document"
-        ]
-      ]
-    },
-    "adlc-delivery-plan": {
-      "must_select": [
-        "Build the Gantt chart from these phase dates",
-        "Write the bi-weekly build table",
-        "Update the delivery plan with the new go-live milestone"
-      ],
-      "near_miss": [
-        [
-          "Plan the next fine-tuning cycle and estimate how long it takes",
-          "adlc-model-change"
-        ],
-        [
-          "Split these tasks across agents",
-          "adlc-parallel-waves"
         ]
       ]
     },

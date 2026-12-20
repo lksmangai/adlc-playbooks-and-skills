@@ -7,6 +7,8 @@ description: "Write or review the solution design document for one customer or d
 
 Says how the capability is configured and behaves for one customer. It does not restate commercial, legal or data-protection terms: it points to the clause. What must be true is **adlc-requirements**; why the design is as it is, is **adlc-architecture-review**.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Write or revise a design document**

@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Tests for the helper scripts: each documented exit code and each refusal, run as a user would run them.
+
+  python3 -m unittest discover -s tests -v      (from the library root; standard library only)
+
+Every test runs the script as a subprocess in a temporary directory, so nothing here imports the scripts
+and nothing is written into the source tree.
+"""
+import json, os, pathlib, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SK = ROOT / "skills"
+ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+for k in ("ADLC_EXECUTION", "ADLC_SIGNOFF", "ADLC_CONTINUE"):
+    ENV.pop(k, None)
+
+
+class Case(unittest.TestCase):
+    script = None
+
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+
+    def run_(self, *args, env=None, cwd=None):
+        r = subprocess.run([sys.executable, str(SK / self.script), *map(str, args)], cwd=cwd or self.tmp,
+                           env={**ENV, **(env or {})}, capture_output=True, text=True, timeout=60)
+        self.assertNotIn("Traceback", r.stderr, f"{self.script} {args}: a traceback is never the documented answer")
+        return r
+
+    def write(self, name, content):
+        p = self.tmp / name; p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
+        return p
+
+
+class Gate(Case):
+    script = "adlc-gate-record/scripts/gate.py"
+
+    def set(self, gate="G1", status="passed", by="R. Iyer", blocking=0):
+        return self.run_("set", gate, "--status", status, "--by", by, "--evidence", "run 41", "--blocking", blocking)
+
+    def test_missing_record_is_not_a_pass(self):
+        self.assertEqual(self.run_("check", "G1").returncode, 3)
+
+    def test_passed_then_check(self):
+        self.assertEqual(self.set().returncode, 0)
+        self.assertEqual(self.run_("check", "G1").returncode, 0)
+
+    def test_unrecorded_gate(self):
+        self.set()
+        self.assertEqual(self.run_("check", "G2").returncode, 3)
+
+    def test_open_gate_stops(self):
+        self.set(status="open", blocking=2)
+        self.assertEqual(self.run_("check", "G1").returncode, 2)
+        self.assertEqual(self.run_("list", "--open-only").returncode, 2)
+
+    def test_passed_with_blocking_is_refused_and_writes_nothing(self):
+        self.assertNotEqual(self.set(blocking=2).returncode, 0)
+        self.assertFalse((self.tmp / ".adlc" / "gates.json").exists())
+
+    def test_placeholder_approver_is_refused(self):
+        for by in ("", "TBD", "TBD.", "todo", "n/a", "Agent", "Agent (auto)", "AI", "claude"):
+            self.assertNotEqual(self.set(by=by).returncode, 0, by)
+        self.assertFalse((self.tmp / ".adlc" / "gates.json").exists())
+
+    def test_a_real_name_containing_a_placeholder_word_is_accepted(self):
+        self.assertEqual(self.set(by="Ai Tanaka").returncode, 0)
+
+    def test_unreadable_record_is_its_own_answer(self):
+        self.write(".adlc/gates.json", "{not json")
+        self.assertEqual(self.run_("check", "G1").returncode, 4)
+        self.assertEqual(self.set().returncode, 4)
+        self.assertEqual((self.tmp / ".adlc" / "gates.json").read_text(), "{not json", "an unreadable record is never overwritten")
+
+    def test_history_keeps_every_decision(self):
+        self.set(status="open", blocking=1); self.set(status="passed")
+        g = json.loads((self.tmp / ".adlc" / "gates.json").read_text())["gates"]["G1"]
+        self.assertEqual([h["status"] for h in g["history"]], ["open", "passed"])
+        self.assertEqual(g["status"], "passed")
+        self.assertIn("T", g["at"])
+
+    def test_a_record_written_before_history_existed_is_kept(self):
+        self.write(".adlc/gates.json", {"gates": {"G1": {"status": "open", "by": "R. Iyer", "evidence": "e", "blocking": 1, "date": "2026-01-05"}}})
+        self.set(status="passed")
+        g = json.loads((self.tmp / ".adlc" / "gates.json").read_text())["gates"]["G1"]
+        self.assertEqual([h["status"] for h in g["history"]], ["open", "passed"])
+
+
+class RunState(Case):
+    script = "adlc-unattended-run/scripts/run_state.py"
+
+    def test_defaults(self):
+        out = self.run_("mode").stdout.lower()
+        for word in ("attended", "person", "stop"):
+            self.assertIn(word, out)
+
+    def test_environment_beats_project_file(self):
+        self.write(".adlc/settings", "EXECUTION=attended\n")
+        self.assertIn("unattended", self.run_("mode", env={"ADLC_EXECUTION": "unattended"}).stdout)
+
+    def test_invalid_setting_is_refused(self):
+        self.assertNotEqual(self.run_("mode", env={"ADLC_SIGNOFF": "whoever"}).returncode, 0)
+
+    def test_no_stop_record_is_not_complete(self):
+        self.assertEqual(self.run_("status").returncode, 4)
+
+    def test_needs_person_requires_the_question(self):
+        self.assertNotEqual(self.run_("stop", "needs_person", "--reason", "ambiguous").returncode, 0)
+        self.assertEqual(self.run_("stop", "needs_person", "--reason", "ambiguous", "--question", "Which tenant?").returncode, 0)
+        self.assertEqual(self.run_("status").returncode, 2)
+
+    def test_status_codes(self):
+        for state, code in (("failed", 3), ("complete", 0), ("phase_done", 0)):
+            self.run_("stop", state, "--reason", "r")
+            self.assertEqual(self.run_("status").returncode, code, state)
+
+    def test_fix_cycle_bound(self):
+        self.assertEqual([self.run_("fix-cycle", "lint").returncode for _ in range(3)], [0, 0, 2])
+
+    def test_decisions_are_numbered_and_marked(self):
+        self.assertIn("D-001", self.run_("decide", "--stage", "plan", "--chose", "x", "--why", "y").stdout)
+        self.assertIn("D-002", self.run_("decide", "--stage", "plan", "--chose", "z", "--why", "y").stdout)
+        self.assertIn("approved_by: agent", (self.tmp / ".adlc" / "decisions.md").read_text())
+
+
+class Grid(Case):
+    script = "adlc-readiness-audit/scripts/grid.py"
+    FULL = "ADLC1-" + "3" * 49
+
+    def test_weakest_rail_sets_the_level(self):
+        code = "ADLC1-" + "3" * 7 + "3331333" + "3" * 35      # one cell at 1 in the second rail
+        r = self.run_(code)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("system level: L2", r.stdout)
+        self.assertIn("autonomy ceiling A2", r.stdout)
+        line = next(l for l in r.stdout.splitlines() if "caps the system" in l)
+        self.assertTrue(line.startswith("Security"), line)
+        self.assertIn("Build", line)
+
+    def test_rung_within_and_above_the_cap(self):
+        self.assertEqual(self.run_(self.FULL, "--rung", "A4").returncode, 0)
+        self.assertEqual(self.run_(self.FULL, "--rung", "A5").returncode, 2)
+
+    def test_ungraded_reads_as_absent(self):
+        r = self.run_("ADLC1-" + "-" + "4" * 48)
+        self.assertIn("system level: L1", r.stdout); self.assertIn("provisional", r.stdout)
+
+    def test_malformed_code_and_rung(self):
+        self.assertEqual(self.run_("ADLC1-123").returncode, 1)
+        self.assertEqual(self.run_("ADLC1-" + "5" * 49).returncode, 1)
+        for rung in ("X", "A9", "A0", "3"):
+            self.assertEqual(self.run_(self.FULL, "--rung", rung).returncode, 1, rung)
+        self.assertEqual(self.run_(self.FULL, "--rung").returncode, 1)
+
+
+class Waves(Case):
+    script = "adlc-parallel-waves/scripts/waves.py"
+
+    def plan(self, tasks, hubs=(), *args):
+        self.write("tasks.json", {"hub_files": list(hubs), "tasks": tasks})
+        r = self.run_("plan", "tasks.json", "--json", *args)
+        return r, (json.loads(r.stdout) if r.returncode == 0 else None)
+
+    def T(self, i, deps=(), writes=("x",), reads=()):
+        return {"id": i, "deps": list(deps), "writes": None if writes is None else list(writes), "reads": list(reads)}
+
+    def test_independent_tasks_share_a_wave(self):
+        _, out = self.plan([self.T("T1", writes=["a"]), self.T("T2", writes=["b"])])
+        self.assertEqual(out["waves"], [["T1", "T2"]])
+
+    def test_dependency_orders_waves(self):
+        _, out = self.plan([self.T("T2", deps=["T1"], writes=["b"]), self.T("T1", writes=["a"])])
+        self.assertEqual(out["waves"], [["T1"], ["T2"]])
+
+    def test_write_write_and_read_write_conflicts_wait(self):
+        _, out = self.plan([self.T("T1", writes=["a"]), self.T("T2", writes=["a"]), self.T("T3", writes=["c"], reads=["a"])])
+        self.assertEqual(out["waves"][0], ["T1"])
+        self.assertNotIn("T2", out["waves"][0]); self.assertNotIn("T3", out["waves"][0])
+
+    def test_unknown_writes_and_hub_edits_run_alone(self):
+        _, out = self.plan([self.T("T1", writes=None), self.T("T2", writes=["hub.py"]), self.T("T3", writes=["c"])], ["hub.py"])
+        for w in out["waves"]:
+            if "T1" in w or "T2" in w:
+                self.assertEqual(len(w), 1, out["waves"])
+
+    def test_same_input_same_plan(self):
+        tasks = [self.T(f"T{i}", writes=[f"f{i % 3}"]) for i in range(9)]
+        self.assertEqual(self.plan(tasks)[0].stdout, self.plan(list(reversed(tasks)))[0].stdout)
+
+    def test_width_cap(self):
+        _, out = self.plan([self.T(f"T{i}", writes=[f"f{i}"]) for i in range(5)], (), "--max-width", "2")
+        self.assertTrue(all(len(w) <= 2 for w in out["waves"]))
+
+    def test_nothing_is_scheduled_on_a_bad_list(self):
+        bad = {"cycle": [self.T("T1", deps=["T2"]), self.T("T2", deps=["T1"])],
+               "self": [self.T("T1", deps=["T1"])],
+               "unknown": [self.T("T1", deps=["T9"])],
+               "duplicate": [self.T("T1"), self.T("T1")]}
+        for name, tasks in bad.items():
+            r, _ = self.plan(tasks)
+            self.assertEqual(r.returncode, 1, name); self.assertEqual(r.stdout, "", name)
+        self.assertIn("depends on itself", self.plan(bad["self"])[0].stderr)
+
+    def test_width_below_one_is_refused(self):
+        r, _ = self.plan([self.T("T1")], (), "--max-width", "0")
+        self.assertEqual(r.returncode, 1)
+
+    def test_coordinator_only_file_is_called_out_per_task(self):
+        _, out = self.plan([self.T("T1", writes=["a", ".adlc/decisions.md"]), self.T("T2", writes=["b", ".adlc/decisions.md"])])
+        self.assertEqual(out["single_writer_files"], [".adlc/decisions.md"])
+        self.assertEqual(sorted(n["task"] for n in out["notes"] if "coordinator-only" in n["why"]), ["T1", "T2"])
+
+    def test_unreadable_file(self):
+        self.write("tasks.json", "{nope")
+        self.assertEqual(self.run_("plan", "tasks.json").returncode, 1)
+        self.assertEqual(self.run_("plan", "absent.json").returncode, 1)
+
+
+class ReportCheck(Case):
+    script = "adlc-parallel-waves/scripts/report_check.py"
+
+    def report(self, **over):
+        r = {"task_id": "T1", "status": "done", "files_modified": [], "files_created": [], "tests": {"passed": 4, "total": 4},
+             "criteria": [{"text": "c1", "met": True}], "blockers": [], "decisions": [], "error": None}
+        r.update(over); self.write("r.json", r)
+        return self.run_("r.json")
+
+    def test_statuses(self):
+        self.assertEqual(self.report().returncode, 0)
+        self.assertEqual(self.report(status="partial").returncode, 2)
+        self.assertEqual(self.report(status="failed", error="boom").returncode, 3)
+
+    def test_done_is_downgraded(self):
+        self.assertEqual(self.report(criteria=[{"text": "c1", "met": False}]).returncode, 2)
+        self.assertEqual(self.report(tests={"passed": 3, "total": 4}).returncode, 2)
+
+    def test_invalid_is_never_repaired(self):
+        self.assertEqual(self.report(status="finished").returncode, 4)
+        self.assertEqual(self.report(tests={"passed": 5, "total": 4}).returncode, 4)
+        self.assertEqual(self.report(tests={"passed": -1, "total": 4}).returncode, 4)
+        self.write("r.json", {"task_id": "T1"}); self.assertEqual(self.run_("r.json").returncode, 4)
+        self.write("r.json", "not json"); self.assertEqual(self.run_("r.json").returncode, 4)
+
+
+DOC = """# Requirements
+
+| ID | Requirement | Priority | Notes |
+| --- | --- | --- | --- |
+| FR-001 | When a reference does not resolve, the intake shall reject it. | Must | A long note that is deliberately longer than the requirement sentence so the widest cell is the wrong one, and it mentions 3 things. |
+| FR-002 | The intake shall not file a document against a closed account. | Should | - |
+{extra}
+US01 As a handler I want unresolved references rejected
+Traces to FR-001, FR-002
+
+S01 Reject an unknown reference
+Exercises US01. Class C
+{scenario}
+"""
+
+
+class Trace(Case):
+    script = "adlc-requirements/scripts/trace.py"
+
+    def doc(self, extra="", scenario="S02 Never file against a closed account\nExercises US01. Class G"):
+        self.write("brd.md", DOC.format(extra=extra, scenario=scenario))
+        return self.run_("brd.md", "--strict")
+
+    def test_clean_document(self):
+        r = self.doc()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("| FR-001 | US01 | S01, S02 |", r.stdout)
+
+    def test_requirement_text_comes_from_its_column_not_the_widest_cell(self):
+        self.assertNotIn("literal number", self.doc().stdout)
+
+    def test_prohibition_without_a_must_not_happen_scenario(self):
+        r = self.doc(scenario="")
+        self.assertEqual(r.returncode, 1); self.assertIn("class G", r.stdout)
+
+    def test_unreached_requirement_is_a_gap(self):
+        r = self.doc(extra="| FR-003 | The intake shall log the rejection. | Could | - |")
+        self.assertEqual(r.returncode, 1); self.assertIn("FR-003: no user story reaches it", r.stdout)
+
+    def test_two_shalls_fail_only_under_strict(self):
+        extra = "| FR-003 | The intake shall log it and shall notify the handler. | Could | - |"
+        self.write("brd.md", DOC.format(extra=extra, scenario="S02 x\nExercises US01. Class G").replace("FR-001, FR-002", "FR-001, FR-002, FR-003"))
+        self.assertEqual(self.run_("brd.md").returncode, 0)
+        r = self.run_("brd.md", "--strict")
+        self.assertEqual(r.returncode, 1); self.assertIn("2 'shall'", r.stdout)
+
+
+FLOW = {"title": "Intake", "tracks": ["Email"], "agents": ["Intake agent"],
+        "steps": [{"id": "a1", "track": "Email", "kind": "source", "text": "Email arrives"},
+                  {"id": "a2", "track": "Email", "kind": "agent", "text": "Extract", "owner": "Intake agent", "can_fail": True},
+                  {"id": "a3", "track": "Email", "kind": "system", "text": "File it", "owner": "Records"},
+                  {"id": "x1", "track": "Email", "kind": "exception", "text": "Review queue"}],
+        "edges": [["a1", "a2"], ["a2", "a3"], ["a2", "x1", {"type": "exception", "label": "Unreadable"}]],
+        "exceptions": [{"from": "a2", "route": "Unreadable email goes to the review queue"}]}
+
+
+class Flow(Case):
+    script = "adlc-process-flow/scripts/flow.py"
+
+    def flow(self, **over):
+        self.write("flow.json", {**FLOW, **over})
+        return self.run_("flow.json", "-o", "flow.mmd")
+
+    def test_clean_flow_writes_the_chart(self):
+        r = self.flow()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(json.loads(r.stdout)["problems"], [])
+        self.assertIn("flowchart", (self.tmp / "flow.mmd").read_text())
+
+    def test_failure_without_a_route_is_reported(self):
+        r = self.flow(exceptions=[])
+        self.assertEqual(r.returncode, 2)
+        self.assertTrue(any("no exception route" in p for p in json.loads(r.stdout)["problems"]))
+
+    def test_malformed_input_is_a_message_not_a_traceback(self):
+        self.write("flow.json", "{nope")
+        r = self.run_("flow.json", "-o", "flow.mmd")
+        self.assertEqual(r.returncode, 2); self.assertIn("nothing written", r.stderr)
+        self.assertFalse((self.tmp / "flow.mmd").exists())
+        self.write("flow.json", {"title": "no steps"})
+        self.assertEqual(self.run_("flow.json", "-o", "flow.mmd").returncode, 2)
+        self.assertEqual(self.run_("absent.json").returncode, 2)
+
+
+PLAN = {"title": "Plan", "range": ["2027-01-01", "2027-03-31"],
+        "phases": [{"n": "1.0", "name": "Discovery", "tasks": [{"name": "Walkthroughs", "start": "2027-01-04", "end": "2027-01-22", "type": "discovery"}]},
+                   {"n": "2.0", "name": "Build", "tasks": [{"name": "Intake agent", "start": "2027-01-25", "end": "2027-03-12", "type": "build"}]}],
+        "milestones": [{"id": "M1", "name": "Design signed", "date": "2027-01-29"}]}
+
+
+class Gantt(Case):
+    script = "adlc-delivery-plan/scripts/gantt.py"
+
+    def test_clean_plan_draws(self):
+        self.write("plan.json", PLAN)
+        r = self.run_("plan.json", "-o", "plan.svg")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("<svg", (self.tmp / "plan.svg").read_text())
+
+    def test_task_outside_the_range_is_a_problem(self):
+        p = json.loads(json.dumps(PLAN)); p["phases"][0]["tasks"][0]["end"] = "2027-06-30"
+        self.write("plan.json", p)
+        self.assertEqual(self.run_("plan.json", "-o", "plan.svg").returncode, 2)
+
+    def test_too_many_rows_says_how_they_were_counted(self):
+        p = json.loads(json.dumps(PLAN))
+        p["phases"][0]["tasks"] = [{"name": f"Task {i}", "start": "2027-01-04", "end": "2027-01-08", "type": "build"} for i in range(40)]
+        self.write("plan.json", p)
+        r = self.run_("plan.json", "-o", "plan.svg")
+        self.assertEqual(r.returncode, 2); self.assertIn("phase headings", r.stdout + r.stderr)
+
+    def test_malformed_input_is_a_message_not_a_traceback(self):
+        self.write("plan.json", "{nope")
+        r = self.run_("plan.json", "-o", "plan.svg")
+        self.assertEqual(r.returncode, 2); self.assertIn("nothing written", r.stderr)
+        self.write("plan.json", {"title": "no range"})
+        self.assertEqual(self.run_("plan.json", "-o", "plan.svg").returncode, 2)
+
+
+class CallSites(Case):
+    script = "adlc-wiring-audit/scripts/call_sites.py"
+
+    def repo(self, base):
+        self.write(f"{base}/controls/approval.py", "def approve(x):\n    return x\n")
+        self.write(f"{base}/controls/ceiling.py", "def cap(x):\n    return x\n")
+        self.write(f"{base}/app/run.py", "from controls.approval import approve\n# cap(1) in a comment does not count\nr = approve(1); s = approve(2)\n")
+        self.write(f"{base}/tests/test_ceiling.py", "from controls.ceiling import cap\ncap(1)\n")
+        return self.run_(self.tmp / base / "controls", "--root", self.tmp / base)
+
+    def test_declared_but_not_wired(self):
+        r = self.repo("src")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("wiring coverage: 1/2 = 50%", r.stdout)
+        self.assertIn("declared, not wired", next(l for l in r.stdout.splitlines() if l.startswith("ceiling.py")))
+
+    def test_two_uses_on_one_line_count_once(self):
+        self.assertIn("  1 use(s)", next(l for l in self.repo("src").stdout.splitlines() if l.startswith("approval.py")))
+
+    def test_a_checkout_under_a_folder_called_test_is_still_read(self):
+        self.assertIn("wiring coverage: 1/2", self.repo("test/proj").stdout)
+
+
+@unittest.skipUnless(shutil.which("git"), "git is not installed")
+class GuardScan(Case):
+    script = "adlc-harness-guard/scripts/guard_scan.py"
+
+    def git(self, *args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *args],
+                       cwd=self.tmp, check=True, capture_output=True)
+
+    def base(self):
+        self.write("tests/test_a.py", "def test_one():\n    assert 1\n\ndef test_two():\n    assert 2\n")
+        self.write("setup.cfg", "[coverage]\nfail_under = 80\n")
+        self.write("src/a.py", "x = 1\n")
+        self.git("init", "-q", "-b", "main"); self.git("add", "-A"); self.git("commit", "-qm", "base")
+        self.git("checkout", "-qb", "work")
+
+    def test_clean_branch(self):
+        self.base(); self.write("src/a.py", "x = 2\n"); self.git("commit", "-qam", "change")
+        self.assertEqual(self.run_("--base", "main").returncode, 0)
+
+    def test_weakenings_are_found(self):
+        self.base()
+        self.write("tests/test_a.py", "import pytest\n\n@pytest.mark.skip\ndef test_one():\n    assert 1\n")
+        self.write("setup.cfg", "[coverage]\nfail_under = 60\n")
+        self.write(".github/workflows/ci.yml", "on: push\n")
+        self.git("add", "-A"); self.git("commit", "-qm", "weaken")
+        r = self.run_("--base", "main", "--json")
+        self.assertEqual(r.returncode, 2)
+        text = r.stdout.lower()
+        for needle in ("skip", "test_two", "fail_under", ".github/workflows/ci.yml"):
+            self.assertIn(needle, text, needle)
+
+    def test_not_a_repository(self):
+        self.assertEqual(self.run_("--base", "main").returncode, 1)
+
+
+class NothingWrittenToTheSourceTree(unittest.TestCase):
+    def test_no_bytecode_left_beside_the_skills(self):
+        self.assertEqual([str(p.relative_to(ROOT)) for p in SK.rglob("__pycache__")], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

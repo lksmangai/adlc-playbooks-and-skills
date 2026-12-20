@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.3.0
+
+The proof layer: what shows the skills and their programs work.
+
+- **Tests for the ten helper scripts** (`tests/test_scripts.py`, standard library only): every documented exit code and every refusal, run as a subprocess in a temporary directory. Each new test was run once against the scripts as they were and seen to fail.
+- **Script fixes**, each with a test:
+  - `gate.py` keeps a `history` for every gate, so a later pass no longer overwrites an earlier refusal; a placeholder approver is refused by meaning (`TBD.`, `Agent (auto)`) while a real name that contains such a word is accepted.
+  - `grid.py` rejects an invalid or missing `--rung` with a message.
+  - `flow.py` and `gantt.py` answer unreadable or malformed input with a message and exit 2, never a stack trace.
+  - `waves.py` refuses a width below 1 and a task that depends on itself, and notes each task that lists a coordinator-only file.
+  - `report_check.py` rejects impossible test counts.
+  - `trace.py` takes the requirement sentence from its column, not from the widest cell.
+  - `call_sites.py` no longer skips a whole repository checked out under a folder named `test` or `tests`.
+  - `gantt.py`, `call_sites.py` and `guard_scan.py` say more exactly what they count and what they miss.
+- **Checker** (`tools/check_library.py`): reads only and leaves no bytecode behind; new rules for routing cases on both sides of every boundary, the playbook link at the end of every reference, the profile pointer in every skill, files the guides point at, and the licence. `tests/test_checker.py` plants one defect at a time and expects it to be named.
+- **Routing**: cases for the router; every skill is now the right answer to at least one neighbour's near miss. `tests/routing_score.py` scores a recorded run; `tests/ROUTING-RESULTS.md` is where runs are kept. No run is recorded yet.
+- **Every skill** points at `.adlc/profile.md`; **every reference** ends with its playbook link.
+- **Router**: a quick index by literal phrase.
+- `LICENSE` included in the library; the state-directory table in the README is complete; `package.py` runs the tests before packaging.
+
 ## v1.2.1
 
 - Nineteen more "Go deeper" links from the skills to the playbook sections added this month (failable requirements, practice register, repository profile, scenario classes, process flow, policy chain, estimates, hazards, cycle sheet).

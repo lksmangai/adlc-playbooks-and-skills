@@ -2,8 +2,10 @@
 """Structural check for the skill library. Each failure names what it wants. Exit 1 on any failure.
 
   python3 tools/check_library.py
+
+Reads only: it compiles scripts in memory and writes nothing into the tree it checks.
 """
-import json, pathlib, py_compile, re, sys
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SK = ROOT / "skills"
@@ -81,9 +83,9 @@ for n in dirs:
             continue
         if p.suffix == ".py":
             try:
-                py_compile.compile(str(p), doraise=True)
-            except py_compile.PyCompileError as e:
-                fail(f"{p.relative_to(ROOT)} does not compile: {e.msg.strip().splitlines()[-1]}")
+                compile(p.read_text(encoding="utf-8"), str(p), "exec")
+            except SyntaxError as e:
+                fail(f"{p.relative_to(ROOT)} does not compile: line {e.lineno}: {e.msg}")
         if p.suffix in (".md", ".py", ".json", ".template"):
             t = p.read_text(encoding="utf-8", errors="replace")
             for other in set(re.findall(r"\*\*(adlc(?:-[a-z]+)*)\*\*", t)):
@@ -93,6 +95,12 @@ for n in dirs:
                 fail(f"{p.relative_to(ROOT)} contains something shaped like a credential")
             if re.search(r"\bTODO\b|\bTBD\b|\bFIXME\b", t) and p.name != "gate.py":
                 fail(f"{p.relative_to(ROOT)} contains an unfinished marker (TODO/TBD/FIXME)")
+    if ".adlc/profile.md" not in text:
+        fail(f"skills/{n}/SKILL.md: add the one-line pointer to `.adlc/profile.md` (the repository comes first)")
+    for p in sorted((d / "references").glob("*.md")) if (d / "references").is_dir() else []:
+        tail = ([l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] or [""])[-1]
+        if not re.match(r"Go deeper:.*https://", tail):
+            fail(f"{p.relative_to(ROOT)}: the last line must be 'Go deeper: <playbook link>'")
     if n != "adlc" and readme and f"`{n}`" not in readme:
         fail(f"README.md: the skill table does not list `{n}`")
     if n != "adlc" and router and n not in router:
@@ -103,6 +111,47 @@ if (SK / "_template" / "SKILL.md").exists():
 for other in set(re.findall(r"adlc-[a-z-]+[a-z]", router)):
     if other not in dirs:
         fail(f"skills/adlc/SKILL.md names {other}, which does not exist")
+
+# routing cases: every skill is tested from both sides of its boundary
+try:
+    cases = json.loads((ROOT / "tests" / "routing-cases.json").read_text(encoding="utf-8")).get("cases", {})
+except (OSError, ValueError) as e:
+    cases = {}; fail(f"tests/routing-cases.json cannot be read: {e}")
+targets, seen = set(), {}
+for n in dirs:
+    c = cases.get(n)
+    if not isinstance(c, dict):
+        fail(f"tests/routing-cases.json: add an entry for {n} (at least 3 must_select and 2 near_miss)"); continue
+    if len(c.get("must_select", [])) < 3 or len(c.get("near_miss", [])) < 2:
+        fail(f"tests/routing-cases.json: {n} needs at least 3 must_select and 2 near_miss")
+    for prompt in c.get("must_select", []):
+        if seen.setdefault(prompt.strip().lower(), n) != n:
+            fail(f"tests/routing-cases.json: the prompt {prompt!r} must select both {seen[prompt.strip().lower()]} and {n}")
+    for pair in c.get("near_miss", []):
+        if not (isinstance(pair, list) and len(pair) == 2):
+            fail(f"tests/routing-cases.json: {n} near_miss entries are [prompt, the skill that should be chosen]"); continue
+        if pair[1] == n:
+            fail(f"tests/routing-cases.json: {n} lists itself as the right answer to its own near miss {pair[0]!r}")
+        elif pair[1] not in dirs:
+            fail(f"tests/routing-cases.json: {n} near miss points at {pair[1]}, which is not a skill")
+        targets.add(pair[1])
+for n in cases:
+    if n not in dirs:
+        fail(f"tests/routing-cases.json has cases for {n}, which is not a skill")
+for n in dirs:
+    if cases and n not in targets:
+        fail(f"tests/routing-cases.json: no other skill has a near miss that should land on {n}; add one to a neighbour")
+
+# every file the library's own documents tell a reader to open exists
+for doc in ("README.md", "CONTRIBUTING.md"):
+    t = (ROOT / doc).read_text(encoding="utf-8") if (ROOT / doc).exists() else ""
+    for ref in sorted(set(re.findall(r"`((?:tools|tests|profiles|skills)/[\w./-]+\.[a-z]+|[A-Z][A-Z_-]+\.md|LICENSE|VERSION)`", t)) - {"SKILL.md"}):
+        if not (ROOT / ref).exists():
+            fail(f"{doc} points at `{ref}`, which is not in the library")
+if not (ROOT / "LICENSE").exists():
+    fail("add LICENSE: a library meant to be copied says under what terms")
+if list(SK.rglob("__pycache__")):
+    fail("remove __pycache__ from skills/: something wrote bytecode into the tree (run scripts with PYTHONDONTWRITEBYTECODE=1)")
 
 version = (ROOT / "VERSION").read_text().strip()
 m = re.search(r"^## v(\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)

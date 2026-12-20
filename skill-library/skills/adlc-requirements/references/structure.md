@@ -29,6 +29,8 @@ Risks come after requirements and decisions because every mitigation cites one o
 - **Second-pass re-check.** Re-read the sources after the draft settles and record what was found.
 - **Appendices.** Stakeholders and personas (agents included); use cases; measures, with unmeasured baselines marked; implementation status and how each was verified; an instantiation guide for a new customer; the exception class register; the **parameter register**, where every number lives; the traceability matrix.
 
+`trace.py` takes the requirement sentence from the column whose heading contains "Requirement" or "Statement"; without such a heading it takes the cell that contains "shall". Keep the identifier alone in the first column, and keep notes out of the sentence.
+
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#baseline3
 
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#failable

@@ -73,3 +73,5 @@ Arrive: ingest, enrich, parse, classify, retrieve. Decide: bound, score, tag, dr
 ## Mandatory conditions every document carries
 
 Take them from the profile. With none stated, carry at least: encrypted at rest and in transit; no source document retained beyond the declared period, and deletion from every location including compute hosts; tenant isolation; a model only where the stated model posture permits; no customer or system identity reaching a rule. Each is implemented by a requirement and proved by a scenario.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#failable

@@ -7,6 +7,8 @@ description: "<One sentence saying what to use this skill for, in the words a te
 
 <One or two sentences of scope, stated as a boundary: what this covers, what it does not, and which skill does.>
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **<The first kind of request>**

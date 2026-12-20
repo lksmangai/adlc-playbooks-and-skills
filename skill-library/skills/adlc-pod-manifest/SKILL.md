@@ -7,6 +7,8 @@ description: "Write, review or migrate a Pod manifest - the file that declares w
 
 A Pod is governable only if it declares what it does. This skill writes and reviews the declaration. Whether the platform enforces it is **adlc-wiring-audit**.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Write a manifest for a new or existing agent**

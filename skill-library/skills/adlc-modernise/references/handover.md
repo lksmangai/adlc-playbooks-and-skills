@@ -19,3 +19,5 @@ One set of facts - requirement baseline, decision log, registers, test results -
 Could a team that has never seen this system take it over using only the artefacts, in a stated number of weeks? Rehearse it once with someone outside the build, using the second pack only. What they have to ask is the gap. Date the rehearsal.
 
 Write packs to `.adlc/handover/<date>/run/` and `.adlc/handover/<date>/change/`.
+
+Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#handoverpack

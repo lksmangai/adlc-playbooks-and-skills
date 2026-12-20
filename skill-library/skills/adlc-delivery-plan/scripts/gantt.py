@@ -2,6 +2,7 @@
 """Draw a delivery plan as an SVG Gantt chart from a plan file, and check it.
 
   gantt.py plan.json -o plan.svg        exit 0 clean, 2 when a check fails (the chart is still written)
+                                      or the file cannot be read (nothing is written)
 
 plan.json:
 {"title": "Delivery plan", "range": ["2027-01-01", "2027-06-30"],
@@ -45,7 +46,7 @@ def main():
             if t.get("type") not in cats: problems.append(f"{t['name']}: unknown work type {t.get('type')!r}")
             rows.append(("task", t["name"], (s, e, cats.get(t.get("type"), "#888888"))))
     ntask = sum(1 for r in rows if r[0] == "task")
-    if len(rows) > MAX_ROWS: problems.append(f"{len(rows)} rows: split into two figures rather than shrinking the type")
+    if len(rows) > MAX_ROWS: problems.append(f"{len(rows)} rows ({ntask} tasks plus {len(rows) - ntask} phase headings; the limit is {MAX_ROWS} rows): split into two figures rather than shrinking the type")
     for m in p.get("milestones", []):
         if not (r0 <= d(m["date"]) <= r1): problems.append(f"{m['id']}: outside the chart range")
     ids = [m["id"] for m in p.get("milestones", [])]
@@ -88,4 +89,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
+        print(f"error - nothing written: the plan file is missing, not JSON or not in the documented shape ({type(e).__name__}: {e})", file=sys.stderr)
+        sys.exit(2)

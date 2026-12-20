@@ -15,3 +15,5 @@
 - Treat a fallback that fired as a success without recording that it was a fallback.
 - Debug from a summary of the run. Use the trace.
 - Change the prompt to fix what is a missing code gate.
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#hypothesis

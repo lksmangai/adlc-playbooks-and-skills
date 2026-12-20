@@ -6,7 +6,10 @@
 tasks.json: {"hub_files": ["src/core/types.py"], "tasks": [
   {"id": "T1", "deps": [], "writes": ["a.py"], "reads": ["b.py"], "size": "S"}, ...]}
 "writes": null means the task cannot say what it touches; it runs alone.
-Exit 1 on a dependency cycle, unknown dependency or duplicate id - nothing is scheduled.
+A task that lists a coordinator-only file (below) in "writes" is still scheduled, with a note: the sub-agent
+reports the change and the coordinator applies it once.
+Exit 1 on a dependency cycle, a task depending on itself, an unknown dependency, a duplicate id or a width
+below 1 - nothing is scheduled.
 """
 import argparse, json, sys
 
@@ -19,13 +22,20 @@ def plan(doc, max_width=None):
     ids = [t["id"] for t in tasks]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate task id")
+    if max_width is not None and max_width < 1:
+        raise ValueError("--max-width must be 1 or more (leave it out for no cap)")
     by = {t["id"]: t for t in tasks}
     for t in tasks:
+        if t["id"] in t.get("deps", []):
+            raise ValueError(f"{t['id']} depends on itself")
         for d in t.get("deps", []):
             if d not in by:
                 raise ValueError(f"{t['id']} depends on unknown task {d}")
     hubs = set(doc.get("hub_files", []))
     done, pending, waves, notes = set(), sorted(ids), [], []
+    for t in sorted(tasks, key=lambda t: t["id"]):
+        for f in sorted(set(t.get("writes") or []) & SINGLE_WRITER):
+            notes.append((t["id"], f"must not write {f} itself: coordinator-only, report the change instead"))
     while pending:
         ready = [i for i in pending if all(d in done for d in by[i].get("deps", []))]
         if not ready:
@@ -65,7 +75,7 @@ def main():
     a = ap.parse_args()
     try:
         out = plan(json.load(open(a.file, encoding="utf-8")), a.max_width)
-    except (ValueError, KeyError, json.JSONDecodeError) as e:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         print(f"error - nothing scheduled: {e}", file=sys.stderr); return 1
     if a.json:
         print(json.dumps(out, indent=2)); return 0

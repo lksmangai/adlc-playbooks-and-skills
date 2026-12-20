@@ -23,3 +23,5 @@ Then write the outputs, and finish by stating:
 - which skill to run next: usually **adlc-wiring-audit**.
 
 Large repository: map one top-level area per session, writing `.adlc/progress.md` between sessions. Do not summarise an area you did not open.
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#profile

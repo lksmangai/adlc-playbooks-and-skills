@@ -50,13 +50,20 @@ def main():
     RID = re.compile(rf"(?:{pre})-[A-Z]?\d{{2,4}}")
     blocks = blocks_docx(a.doc) if a.doc.lower().endswith(".docx") else blocks_md(a.doc)
 
-    reqs, stories, scen, cur = {}, {}, {}, None
+    reqs, stories, scen, cur, hdr = {}, {}, {}, None, []
     for kind, b in blocks:
         if kind == "row":
             if b and RID.fullmatch(b[0]):
-                sentence = max(b[1:], key=len) if len(b) > 1 else ""
+                col = next((i for i, h in enumerate(hdr) if i and re.search(r"requirement|statement|shall", h, re.I)), None)
+                shall = [c for c in b[1:] if re.search(r"\bshall\b", c, re.I)]
+                if col is not None and col < len(b) and b[col]:
+                    sentence = b[col]
+                else:
+                    sentence = max(shall or b[1:], key=len) if len(b) > 1 else ""
                 pri = next((c for c in b if c.lower() in ("must", "should", "could", "won't", "wont")), "")
                 reqs[b[0]] = {"text": sentence, "pri": pri.lower()}
+            else:
+                hdr = b
             continue
         m = re.match(r"(US\d{2,3})\b", b)
         n = re.match(r"(S\d{2,3})\b", b)

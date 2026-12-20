@@ -3,7 +3,8 @@
 
   grid.py ADLC1-<49 chars 0-4 or ->  [--rung A3]
 The 49 characters are rail-major: 7 rails x 7 stages. Ungraded ('-') reads as absent (0).
-Exit 0 when the rung (if given) is within the cap, 2 when it exceeds it, 1 on a malformed code.
+Exit 0 when the rung (if given) is within the cap, 2 when it exceeds it, 1 on a malformed code or rung.
+The rail and stage names below are the audit sheet's; change them there and here together.
 """
 import re, sys
 
@@ -17,7 +18,11 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     rung = None
     if "--rung" in sys.argv:
-        rung = sys.argv[sys.argv.index("--rung") + 1].upper(); args = [a for a in args if a.upper() != rung]
+        i = sys.argv.index("--rung")
+        rung = sys.argv[i + 1].upper() if i + 1 < len(sys.argv) else ""
+        if not re.fullmatch(r"A[1-5]", rung):
+            print(f"not a rung: {rung or '(nothing)'} - expected A1 to A5", file=sys.stderr); return 1
+        args = [a for a in args if a.upper() != rung]
     m = re.fullmatch(r"ADLC1-([0-4-]{49})", "".join(args).strip()) if args else None
     if not m:
         print("not a grid code: expected ADLC1- followed by 49 characters, each 0-4 or -", file=sys.stderr); return 1

@@ -11,3 +11,5 @@
 4. Write the next stop record.
 
 `.adlc/progress.md` holds: current phase, tasks done, the task in hand, what was verified and how, what is next. It is written by the coordinating session only.
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#unattendedrun

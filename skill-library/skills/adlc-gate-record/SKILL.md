@@ -7,6 +7,8 @@ description: "Record, check or audit a delivery gate so that it holds: write the
 
 A gate holds in three layers - flow, record, lock - and at both ends. This skill writes the record and checks the reading end. It never decides a gate: a named person does.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **A gate was just decided, or a review just finished**

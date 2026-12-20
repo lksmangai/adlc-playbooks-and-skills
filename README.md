@@ -65,7 +65,7 @@ Every skill reads the repository's own profile first and uses its tools and its 
 | [`playbooks/`](playbooks/) | Eight self-contained HTML pages. Open any `index.html` in a browser; nothing to install |
 | [`skill-library/`](skill-library/) | The skills, their index, routing test cases and two tools. Version in `skill-library/VERSION` |
 | [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes |
-| [`tools/`](tools/) | `check_playbooks.py`, which checks figure numbering, figure indexes and links between playbooks |
+| [`tools/`](tools/) | `check_playbooks.py` and `check_links.py`, with their own tests |
 | `.github/` | The automated check, and templates for issues and pull requests |
 
 ## Start here
@@ -82,11 +82,16 @@ Every skill reads the repository's own profile first and uses its tools and its 
 ## Checks
 
 ```
-python3 tools/check_playbooks.py
-python3 skill-library/tools/check_library.py
+python3 tools/check_playbooks.py                      # figures, indexes, links, lesson numbers
+python3 skill-library/tools/check_library.py          # skill structure, routing cases, links
+python3 tools/check_links.py                          # playbooks, skills and downloads agree
+python3 -m unittest discover -s skill-library/tests   # the helper scripts and the checker
+python3 -m unittest discover -s tools/tests           # the repository checkers
 ```
 
-Both need Python 3.9 or later and no packages. Both run on every pull request.
+All need Python 3.9 or later and no packages, and all run on every pull request. The checkers read only. Each checker is itself tested by planting one defect at a time in a copy and expecting it to be named.
+
+What none of this measures is whether an agent picks the right skill for a real request. That is recorded by hand in [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md), and no run has been recorded yet.
 
 ## What is deliberately not here
 

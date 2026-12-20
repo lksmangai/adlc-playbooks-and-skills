@@ -9,6 +9,8 @@ One document carries what a spec-driven pipeline spreads across several: the pro
 
 The reader test for every section: the approver asks *is what is written correct?*, the builder asks *is what is missing material?* A section that serves neither is decoration.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Write or restructure a requirements document**

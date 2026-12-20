@@ -34,3 +34,4 @@ Each row is a control on the agents that build the software. Each is proved red 
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#unattendedtests
 
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#scenarioclasses
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#judges

@@ -7,6 +7,8 @@ description: "Write or review tests that prove a control refuses - gates, ceilin
 
 A test that has never failed is not a test. Use for any test whose subject is a control. Ordinary feature tests are outside this skill, except that the same three rules apply.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Write or review a test for a control**

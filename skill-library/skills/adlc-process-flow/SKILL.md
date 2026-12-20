@@ -7,6 +7,8 @@ description: "Draw or check a process flow for a capability: intake tracks, the 
 
 Collect the process before drawing it. The figure is evidence for the requirements and the design document, so every step has an owner and every failure has a route.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Draw a flow, or turn notes into one**

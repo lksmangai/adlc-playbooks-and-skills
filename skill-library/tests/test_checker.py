@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""The checker is a program that judges, so it is tested like one: plant one defect in a copy of the library
+and expect the checker to fail and to name it. Also covers routing_score.py.
+
+  python3 -m unittest discover -s tests -v
+"""
+import json, os, pathlib, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+
+
+class Checker(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-lib-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.lib = self.tmp / "lib"
+        shutil.copytree(ROOT, self.lib, ignore=shutil.ignore_patterns("__pycache__", "dist", ".git"))
+
+    def check(self):
+        r = subprocess.run([sys.executable, str(self.lib / "tools" / "check_library.py")], env=ENV, capture_output=True, text=True, timeout=120)
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def expect(self, needle):
+        r = self.check()
+        self.assertEqual(r.returncode, 1, r.stdout[-600:])
+        self.assertIn(needle, r.stdout)
+
+    def edit(self, rel, fn):
+        p = self.lib / rel; p.write_text(fn(p.read_text(encoding="utf-8")), encoding="utf-8")
+
+    def cases(self, fn):
+        p = self.lib / "tests" / "routing-cases.json"; d = json.loads(p.read_text(encoding="utf-8")); fn(d["cases"]); p.write_text(json.dumps(d), encoding="utf-8")
+
+    def test_the_library_as_shipped_passes_and_is_left_untouched(self):
+        before = sorted(str(p.relative_to(self.lib)) for p in self.lib.rglob("*"))
+        r = self.check()
+        self.assertEqual(r.returncode, 0, r.stdout[-800:])
+        self.assertEqual(before, sorted(str(p.relative_to(self.lib)) for p in self.lib.rglob("*")), "the checker wrote into the tree it checked")
+
+    def test_name_must_equal_folder(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("name: adlc-debug", "name: adlc-debugging", 1))
+        self.expect("must equal the folder name")
+
+    def test_description_needs_covers(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("Covers ", "Includes ", 1))
+        self.expect("Covers")
+
+    def test_orphan_reference(self):
+        (self.lib / "skills/adlc-debug/references/extra.md").write_text("x\n\nGo deeper: https://example.com/\n")
+        self.expect("never routed to")
+
+    def test_route_to_a_missing_file(self):
+        (self.lib / "skills/adlc-debug/references/procedure.md").unlink()
+        self.expect("which does not exist")
+
+    def test_script_that_does_not_compile(self):
+        self.edit("skills/adlc-gate-record/scripts/gate.py", lambda t: t + "\ndef broken(:\n")
+        self.expect("does not compile")
+
+    def test_reference_without_its_playbook_link(self):
+        self.edit("skills/adlc-debug/references/procedure.md", lambda t: t.rstrip("\n") + "\n\nA closing remark.\n")
+        self.expect("the last line must be 'Go deeper")
+
+    def test_skill_without_the_profile_pointer(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace(".adlc/profile.md", "the profile"))
+        self.expect("pointer to `.adlc/profile.md`")
+
+    def test_skill_without_routing_cases(self):
+        self.cases(lambda c: c.pop("adlc-debug"))
+        self.expect("add an entry for adlc-debug")
+
+    def test_too_few_routing_cases(self):
+        self.cases(lambda c: c["adlc-debug"].update(must_select=c["adlc-debug"]["must_select"][:2]))
+        self.expect("adlc-debug needs at least 3 must_select")
+
+    def test_near_miss_pointing_at_itself_or_nothing(self):
+        self.cases(lambda c: c["adlc-debug"]["near_miss"].append(["x", "adlc-debug"]))
+        self.expect("lists itself as the right answer")
+        self.cases(lambda c: c["adlc-debug"]["near_miss"].append(["y", "adlc-nothing"]))
+        self.expect("which is not a skill")
+
+    def test_skill_no_neighbour_tests_against(self):
+        def strip(c):
+            for v in c.values():
+                v["near_miss"] = [p for p in v["near_miss"] if p[1] != "adlc-walkthrough-deck"] + [["a", "adlc"], ["b", "adlc-measure"]]
+            c["adlc"]["near_miss"] = [["c", "adlc-measure"], ["d", "adlc-debug"]]
+            c["adlc-measure"]["near_miss"] = [["e", "adlc"], ["f", "adlc-debug"]]
+        self.cases(strip)
+        self.expect("should land on adlc-walkthrough-deck")
+
+    def test_document_pointing_at_a_missing_file(self):
+        self.edit("CONTRIBUTING.md", lambda t: t + "\nRecord it in `HISTORY.md`.\n")
+        self.expect("points at `HISTORY.md`")
+
+    def test_missing_licence(self):
+        (self.lib / "LICENSE").unlink()
+        self.expect("add LICENSE")
+
+    def test_version_out_of_step(self):
+        (self.lib / "VERSION").write_text("9.9.9\n")
+        self.expect("version must match")
+
+    def test_bytecode_in_the_tree(self):
+        (self.lib / "skills/adlc-gate-record/scripts/__pycache__").mkdir()
+        self.expect("remove __pycache__")
+
+    def test_unfinished_marker_and_credential_shape(self):
+        self.edit("skills/adlc-debug/references/procedure.md", lambda t: "TO" + "DO finish this\n" + t)
+        self.expect("unfinished marker")
+
+
+class RoutingScore(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-rs-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.cases = {"cases": {"adlc-a": {"must_select": ["p1"], "near_miss": [["p2", "adlc-b"]]},
+                                "adlc-b": {"must_select": ["p3"], "near_miss": []}}}
+        (self.tmp / "cases.json").write_text(json.dumps(self.cases))
+
+    def score(self, rows, *args):
+        (self.tmp / "r.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+        r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(self.tmp / "r.jsonl"), "--cases", str(self.tmp / "cases.json"), *args],
+                           env=ENV, capture_output=True, text=True, timeout=60)
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def rows(self, **sel):
+        want = {"p1": "adlc-a", "p2": "adlc-b", "p3": "adlc-b", **sel}
+        return [{"prompt": p, "selected": s} for p, s in want.items() for _ in range(3)]
+
+    def test_all_pass(self):
+        r = self.score(self.rows())
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("3/3 prompts passed", r.stdout)
+
+    def test_one_miss_in_three_fails(self):
+        rows = self.rows(); rows[0]["selected"] = "adlc-b"
+        r = self.score(rows)
+        self.assertEqual(r.returncode, 2); self.assertIn("2/3 runs loaded adlc-a", r.stdout)
+
+    def test_near_miss_that_loaded_the_wrong_skill_fails(self):
+        self.assertEqual(self.score(self.rows(p2="adlc-a")).returncode, 2)
+
+    def test_too_few_runs_is_not_a_pass(self):
+        self.assertEqual(self.score(self.rows()[:-1]).returncode, 2)
+
+    def test_unknown_prompt_and_unreadable_input(self):
+        self.assertEqual(self.score([{"prompt": "never heard of it", "selected": "adlc-a"}]).returncode, 1)
+        (self.tmp / "r.jsonl").write_text("{nope")
+        r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(self.tmp / "r.jsonl")], env=ENV, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1); self.assertNotIn("Traceback", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

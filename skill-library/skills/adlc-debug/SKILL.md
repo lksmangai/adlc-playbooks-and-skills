@@ -7,6 +7,8 @@ description: "Diagnose and fix a fault in an agentic system or its build the dis
 
 No fix before a reproduction. No reproduction before the contract has been read.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Any report of unexpected behaviour**

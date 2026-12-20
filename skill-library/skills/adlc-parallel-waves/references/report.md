@@ -40,3 +40,5 @@
 | 4 | invalid | Treat as failed. Do not repair or reinterpret the report |
 
 After the wave, apply each report's `decisions` and `map_update` to the coordinator-only files once. Commit only where the profile allows it.
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#waves

@@ -36,3 +36,5 @@ Add, drop or renumber sections to fit the engagement. Keep the order.
 | Agent specifications | Each agent's manifest | The readiness audit: declared against wired |
 | Exception routing | The process flows | The control tests: each route exercised |
 | Autonomy described | The rung and the level that allows it | Gate 9 if it changes |
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers

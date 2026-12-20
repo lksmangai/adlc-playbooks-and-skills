@@ -15,9 +15,12 @@ New here? Issues labelled `good first issue` are small and self-contained: a dat
 ```
 python3 tools/check_playbooks.py
 python3 skill-library/tools/check_library.py
+python3 tools/check_links.py
+python3 -m unittest discover -s skill-library/tests
+python3 -m unittest discover -s tools/tests
 ```
 
-Both must pass. They need Python 3.9 or later and nothing else.
+All must pass. They need Python 3.9 or later and nothing else.
 
 - A playbook change that adds or removes a figure renumbers the figures after it and updates that playbook's figure index.
 - A skill change updates `skill-library/index.json`, the routing cases and the changelog.

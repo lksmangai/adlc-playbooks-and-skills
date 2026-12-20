@@ -7,6 +7,8 @@ description: "Split a task list across several code agents safely: extract depen
 
 Use when more than one agent will work a task list at once. Extract with judgement; schedule with the program. Never work the schedule out by reasoning.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Plan the fan-out**

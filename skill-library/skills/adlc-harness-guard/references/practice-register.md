@@ -27,3 +27,5 @@ Instructions, reviews and pull requests cite a practice **id**, not a document. 
 ```
 
 Mapping to the readiness scale: ASPIRATIONAL is grade 1, PARTIAL is 1 to 2 by cell, VERIFIED is 2, ENFORCED with a proof seen red is 3.
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#practicereg

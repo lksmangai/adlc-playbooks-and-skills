@@ -7,6 +7,8 @@ description: "Write or review an architecture decision record and design for an 
 
 Covers the design that goes to gate 2. It does not write the Pod manifest (**adlc-pod-manifest**) or check what is actually wired in code (**adlc-wiring-audit**).
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Write or review an ADR / a design**

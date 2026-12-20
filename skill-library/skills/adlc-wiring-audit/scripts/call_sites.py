@@ -3,8 +3,8 @@
 
   call_sites.py <controls-dir> --root <src> [--min N]
 
-Counts calls and attribute/name loads found by parsing (not text search), so comments, docstrings and a bare
-import do not score. It does NOT prove a call site is reachable from an entrypoint: open each one.
+Counts the distinct lines (file:line) where a control's name is loaded, found by parsing (not text search), so
+comments, docstrings and a bare import do not score, and two uses on one line count once. It does NOT prove a call site is reachable from an entrypoint: open each one.
 Python sources only. Exit 2 when any control has fewer than --min uses (default 1).
 """
 import argparse, ast, pathlib, sys
@@ -26,7 +26,7 @@ def main():
     controls = {p: public_names(p) for p in sorted(cdir.rglob("*.py")) if p.name != "__init__.py"}
     uses = {p: [] for p in controls}
     for f in sorted(root.rglob("*.py")):
-        if SKIP & set(f.parts) or f.name.startswith("test_") or cdir in f.resolve().parents:
+        if SKIP & set(f.relative_to(root).parts) or f.name.startswith("test_") or cdir in f.resolve().parents:
             continue
         try:
             tree = ast.parse(f.read_text(encoding="utf-8", errors="replace"))

@@ -7,6 +7,8 @@ description: "Build or check a delivery plan: phases, tasks with dates, work typ
 
 Draws the plan from dates somebody agreed. It does not estimate: sizing the work is the Dev Playbook's formula, and a date nobody agreed is not drawn.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Draw or update the plan figure**

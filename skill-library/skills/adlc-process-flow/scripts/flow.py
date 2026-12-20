@@ -2,6 +2,7 @@
 """Check a process-flow description and write it as a Mermaid flowchart.
 
   flow.py flow.json [-o flow.mmd]        exit 0 clean, 2 when a check fails (the chart is still written)
+                                       or the file cannot be read (nothing is written)
 
 flow.json:
 {"title": "Renewal intake", "tracks": ["Email", "Portal"], "agents": ["Intake agent"],
@@ -79,4 +80,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
+        print(f"error - nothing written: the flow file is missing, not JSON or not in the documented shape ({type(e).__name__}: {e})", file=sys.stderr)
+        sys.exit(2)

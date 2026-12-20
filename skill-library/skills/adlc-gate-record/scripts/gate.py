@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Gate state for .adlc/gates.json. Exit: 0 passed, 2 open, 3 missing, 4 unreadable, 1 usage."""
-import argparse, datetime, json, os, sys
+"""Gate state for .adlc/gates.json. Exit: 0 passed, 2 open, 3 missing, 4 unreadable, 1 usage.
+
+Every `set` is appended to that gate's `history`, so an earlier decision is never overwritten.
+"""
+import argparse, datetime, json, os, re, sys
 
 PATH = os.path.join(".adlc", "gates.json")
+NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "agent", "ai", "claude", "auto", "automatic", "bot", "system", "unknown"}
+
+
+def names_a_person(by):
+    """False when every word of --by is a placeholder: 'TBD.', 'Agent (auto)', 'n/a'."""
+    words = re.findall(r"[a-z/]+", by.lower())
+    return bool(words) and not all(w in NOT_A_PERSON for w in words)
 
 
 def load():
@@ -33,14 +43,18 @@ def main():
     if a.cmd == "set":
         if a.status == "passed" and a.blocking != 0:
             sys.exit("refused: 'passed' with blocking findings outstanding")
-        if a.by.strip().lower() in {"", "tbd", "todo", "n/a", "agent", "ai", "claude", "auto"}:
+        if not names_a_person(a.by):
             sys.exit("refused: --by must name the person who decided")
         data, code = load()
         if code == 4:
             sys.exit(4)
         data = data or {"gates": {}}
-        data["gates"][a.gate] = {"status": a.status, "by": a.by, "evidence": a.evidence, "blocking": a.blocking,
-                                 "date": datetime.date.today().isoformat()}
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        entry = {"status": a.status, "by": a.by, "evidence": a.evidence, "blocking": a.blocking,
+                 "date": now.date().isoformat(), "at": now.isoformat()}
+        prev = data["gates"].get(a.gate) or {}
+        earlier = prev.get("history") or ([{k: v for k, v in prev.items() if k != "history"}] if prev else [])
+        data["gates"][a.gate] = {**entry, "history": earlier + [entry]}
         os.makedirs(".adlc", exist_ok=True)
         tmp = PATH + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:

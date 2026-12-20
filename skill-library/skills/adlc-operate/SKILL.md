@@ -7,6 +7,8 @@ description: "Operate a live agentic capability: plan and judge a model or provi
 
 For a capability that is live. Build-time faults go to **adlc-debug**; defining a metric goes to **adlc-measure**. This skill prepares records and checks; severity, rollback and rung decisions are people's.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **A model version is changing, retiring, or behaving differently**

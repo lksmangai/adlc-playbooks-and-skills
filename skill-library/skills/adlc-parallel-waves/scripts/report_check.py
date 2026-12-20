@@ -20,6 +20,8 @@ def check(r):
     t = r["tests"]
     if not (isinstance(t.get("passed"), int) and isinstance(t.get("total"), int)):
         errs.append("tests needs integer passed and total")
+    elif t["passed"] < 0 or t["total"] < 0 or t["passed"] > t["total"]:
+        errs.append(f"tests counts are impossible: passed {t['passed']} of total {t['total']}")
     for c in r["criteria"]:
         if not (isinstance(c, dict) and isinstance(c.get("text"), str) and isinstance(c.get("met"), bool)):
             errs.append("each criterion needs text and met")

@@ -7,6 +7,8 @@ description: "Define, defend or review a number about agentic delivery: write a 
 
 Defines and checks numbers. It does not read production dashboards for an incident (**adlc-operate**) or grade readiness (**adlc-readiness-audit**).
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Define a metric, or review one on a slide or dashboard**

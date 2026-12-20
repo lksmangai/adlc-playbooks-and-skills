@@ -7,6 +7,8 @@ description: "Set up, check or work within the guard rails on coding agents in a
 
 A session cannot edit its own contract. This skill covers the controls on the agents that write the code. Controls on the agents you ship are **adlc-control-test** and **adlc-wiring-audit**.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **"May I change this file?" / a change touches CI, hooks, baselines, thresholds, golden sets or tests**

@@ -4,6 +4,8 @@
   guard_scan.py --base <ref> [--protected .adlc/protected-paths] [--json]
 
 A text scan of `git diff`: it over-reports on purpose and every finding is read by a person.
+It also under-reports: a threshold lowered under a renamed variable, or on a line that was moved or
+rewritten, is not matched. A clean scan is not proof that nothing was weakened.
 Exit 0 no findings, 2 findings, 1 git error. Prefer the repository's own change guard where one exists.
 """
 import argparse, fnmatch, json, os, re, subprocess, sys

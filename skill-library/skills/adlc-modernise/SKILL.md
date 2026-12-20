@@ -7,6 +7,8 @@ description: "Decide and declare how agents meet an existing system - overlay it
 
 Use whenever an existing executor already does the work. With nothing running today, this skill does not apply: go to **adlc-frame-brief**.
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **"Should we wrap it, rebuild it or replace it?" / declare the path**

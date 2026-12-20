@@ -4,7 +4,7 @@ Twenty-four skills that make an AI coding agent work the way our eight playbooks
 
 You do not need to know the skill names. Ask for what you want in plain words, or start with `/adlc`.
 
-The playbooks themselves are in `../playbooks/`, and the wider documentation is in `../docs/`.
+In the full repository the playbooks are in `../playbooks/` and the wider guides in `../docs/`. A packaged copy of this library does not include them; the playbook addresses under "The playbooks behind the skills" are then the reference.
 
 ## Set-up (ten minutes, once per repository)
 
@@ -97,10 +97,13 @@ Everything lives in `.adlc/` at the repository root.
 | `frame/`, `adr/` | Frame briefs and decision records | frame-brief, architecture-review |
 | `gates.json`, `gates/` | Gate state and decision records | gate-record |
 | `settings`, `run_state.json`, `progress.md` | Unattended-run settings, why it stopped, where it is | unattended-run |
+| `fix_cycles.json` | How many fix cycles each check has used, against the bound of two | unattended-run |
 | `decisions.md` | Decisions, including every one marked `approved_by: agent` | unattended-run |
 | `tasks.json` | The task list for parallel work | parallel-waves |
 | `reviews/`, `bugs/`, `audit/` | Review reports, fault ledgers, audits | code-review, debug, audits |
 | `handover/` | The two handover packs | modernise |
+| `protected-paths` | The paths an agent may not edit, one pattern a line; the guard scan reads it | harness-guard, by a person |
+| `bin/` | The pre-push gate hook, when you ask for gates to be a hard lock | gate-record |
 
 Before you approve a pull request built by an agent, filter `decisions.md` for `approved_by: agent`. That list is everything nobody decided.
 

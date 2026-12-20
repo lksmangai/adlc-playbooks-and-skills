@@ -24,3 +24,5 @@ Time in queue          : [raised] -> [decided] = [days]
 For a review gate, `--blocking` is the count of findings at the top two severities. `passed` requires zero.
 
 Fill the record from what the accountable person said. Do not draft their reasoning for them; ask.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates

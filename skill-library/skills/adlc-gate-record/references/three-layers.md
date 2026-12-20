@@ -43,3 +43,7 @@ python3 "$(git rev-parse --show-toplevel)/.adlc/bin/gate.py" list --open-only --
 ```
 
 Copy `scripts/gate.py` to `.adlc/bin/gate.py` when installing the hook. Offer the hook; install it only when the person says yes.
+
+`gate.py set` appends to the gate's `history` rather than overwriting it, so a gate that was open and then passed shows both decisions, each with who, when and on what evidence. Read the history before trusting a pass that followed a refusal.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gatelayers

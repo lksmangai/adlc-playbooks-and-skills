@@ -34,3 +34,5 @@ Footer     : [text]  ·  Prepared for <audience>  ·  [classification]
 - The logo is the real one, in the right variant for its background.
 - When restyling: the text and slide order are unchanged - compare the extracted text before and after.
 - You looked at the rendered slides, not only at the script's output.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers

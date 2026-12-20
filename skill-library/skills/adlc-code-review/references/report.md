@@ -30,3 +30,5 @@ Counts     : S1 [a]  S2 [b]  S3 [c]  S4 [d]      -> blocking: [a+b]
 ```
 
 Report the overturn count of agent-approved decisions. A rising rate means sign-off should go back to a person.
+
+Go deeper: https://agentic-ai-qa-playbook.netlify.app/#lenses

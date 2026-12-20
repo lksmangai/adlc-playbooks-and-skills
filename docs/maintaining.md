@@ -17,7 +17,7 @@ Then:
 python3 tools/check_playbooks.py
 ```
 
-It fails on figure numbers out of sequence, a caption that disagrees with its id, a figure missing from the index, a wrong index count, a cross-playbook link with no target and unbalanced structure. It warns on duplicate ids and dead same-page links.
+It fails on figure numbers out of sequence, a caption that disagrees with its id, a figure missing from the index, a wrong index count, a cross-playbook link with no target, a link that says "lesson 04" but lands in another lesson, and unbalanced structure. It warns on duplicate ids and dead same-page links.
 
 House style, so a change does not stand out:
 
@@ -39,7 +39,7 @@ Read [`skill-library/CONTRIBUTING.md`](../skill-library/CONTRIBUTING.md) first. 
 2. Keep `SKILL.md` short; put detail in `references/`.
 3. Add or update the entry in `skill-library/index.json` and the table in `skill-library/README.md`.
 4. Add routing cases to `skill-library/tests/routing-cases.json`: phrases that should reach the skill, and near-misses that should not.
-5. Run `python3 skill-library/tools/check_library.py`.
+5. Run `python3 skill-library/tools/check_library.py` and `python3 -m unittest discover -s skill-library/tests`. A script change comes with a test that failed before the change.
 6. Bump `skill-library/VERSION` and add a line to `skill-library/CHANGELOG.md`.
 7. Run `python3 skill-library/tools/package.py` and commit `skill-library/dist/`. The playbooks link to the `.skill` files there, so a skill changed without repackaging leaves the download behind the source. Remove the previous version's `adlc-skills-<version>.zip` in the same commit.
 
@@ -47,12 +47,12 @@ No skill names an organisation, a customer, a colour or a template. Those belong
 
 ## Keeping the two in step
 
-Each playbook has a "Skills for this playbook" table that links to skill folders in this repository, and skills carry `Go deeper:` links to playbook sections on the published sites. Renaming a skill folder or a section `id` breaks one of those; the two checkers do not yet test links between the playbooks and GitHub, so search for the old name before you rename.
+Each playbook has a "Skills for this playbook" table that links to skill folders in this repository, and skills carry `Go deeper:` links to playbook sections on the published sites. Renaming a skill folder or a section `id` breaks one of those; `python3 tools/check_links.py` fails when either side points at something the other no longer has, when a packaged `.skill` file differs from its folder, and when the grid script's rail or stage names drift from the audit sheet.
 
 When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request.
 
 ## Releases
 
 - The skill library is versioned in `skill-library/VERSION` (semantic versioning: a new skill or rule is a minor version, a changed meaning is a major one).
-- Tag the repository when the version changes: `git tag v1.2.1 && git push --tags`.
+- Tag the repository when the version changes: `git tag v1.3.0 && git push --tags`.
 - To hand the skills to people who do not use git, run `python3 skill-library/tools/package.py` and attach the files from `skill-library/dist/` to the release.

@@ -8,8 +8,9 @@
 
 ## Checks
 
-- [ ] `python3 tools/check_playbooks.py` passes
-- [ ] `python3 skill-library/tools/check_library.py` passes
+- [ ] The three checkers and both test suites pass (commands in `CONTRIBUTING.md`)
+- [ ] A script or checker change comes with a test that failed before the change
+- [ ] `skill-library/dist/` repackaged (if a skill changed)
 - [ ] Figures renumbered and the figure index updated (if a figure was added or removed)
 - [ ] `index.json`, routing cases and changelog updated (if a skill changed)
 - [ ] No organisation, customer or private system is named

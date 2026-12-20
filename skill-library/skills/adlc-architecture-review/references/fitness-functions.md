@@ -19,3 +19,5 @@ An automated check that fails the build when a boundary is breached. Write each 
 2. Implement as a test in the repository's own test framework: import graph or AST for 1, 4, 5; registry inspection for 2, 3, 8; a text scan for 7.
 3. Run it. If it fails today, that is a finding: record it, do not weaken the check. Start it as a ratchet - the list of known violations may only shrink.
 4. Breach the boundary on purpose, see red, revert. Record the build.
+
+Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#fitness

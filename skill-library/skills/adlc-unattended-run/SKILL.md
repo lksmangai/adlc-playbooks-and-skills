@@ -7,6 +7,8 @@ description: "Run a build pipeline with nobody watching, or resume one: resolve 
 
 Use when a run has no person at the keyboard, when someone asks to set how much runs automatically, or when resuming after a stop. It does not schedule parallel work (**adlc-parallel-waves**) or record a person's gate decision (**adlc-gate-record**).
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Set or explain the mode; start an unattended run**

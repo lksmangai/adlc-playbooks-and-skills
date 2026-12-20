@@ -6,7 +6,7 @@ Eight self-contained HTML pages. Each is one file with its styles, figures and s
 | --- | --- | --- | --- | --- |
 | Engineering | `engineeringplaybook` | 12 | 24 | https://agentic-ai-engineering-playbook.netlify.app/ |
 | Architecture | `archplaybook` | 12 | 24 | https://agentic-ai-architecture-playbook.netlify.app/ |
-| Developer | `devplaybook` | 39 | 79 | https://agentic-ai-dev-playbook.netlify.app/ |
+| Developer | `devplaybook` | 39 | 80 | https://agentic-ai-dev-playbook.netlify.app/ |
 | QA | `qaplybook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
 | Operations | `opsplaybook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
 | Measurement | `measurementbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |

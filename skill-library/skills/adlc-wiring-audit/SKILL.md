@@ -7,6 +7,8 @@ description: "Find out which controls actually run: count call sites, find irrev
 
 A control that exists is not a control that runs. This skill counts. It does not judge design (**adlc-architecture-review**) or write the missing tests (**adlc-control-test**).
 
+Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
+
 ## Routing
 
 1. **Full pre-flight on a repository**
