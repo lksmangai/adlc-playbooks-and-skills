@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-20
+
+- Nineteen more "Go deeper" links from the skills to the playbook sections added this month (failable requirements, practice register, repository profile, scenario classes, process flow, policy chain, estimates, hazards, cycle sheet).
+
 ## v1.2.0
 
 - Six document and figure skills, organisation-neutral: `adlc-requirements` (with `trace.py`), `adlc-design-document`, `adlc-process-flow` (with `flow.py`), `adlc-delivery-plan` (with `gantt.py`), `adlc-controlled-document`, `adlc-walkthrough-deck`.

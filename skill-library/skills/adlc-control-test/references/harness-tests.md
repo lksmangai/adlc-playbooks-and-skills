@@ -32,3 +32,5 @@ Each row is a control on the agents that build the software. Each is proved red 
 | The right skill is chosen | Must-select and near-miss prompts both hold, with pass^k; index and folders agree both ways |
 
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#unattendedtests
+
+Go deeper: https://agentic-ai-qa-playbook.netlify.app/#scenarioclasses

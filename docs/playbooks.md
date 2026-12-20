@@ -4,13 +4,13 @@ Eight self-contained HTML pages. Each is one file with its styles, figures and s
 
 | Playbook | Folder | Lessons | Figures | Published at |
 | --- | --- | --- | --- | --- |
-| Engineering | `engineeringplaybook` | 12 | 23 | https://agentic-ai-engineering-playbook.netlify.app/ |
-| Architecture | `archplaybook` | 12 | 23 | https://agentic-ai-architecture-playbook.netlify.app/ |
-| Developer | `devplaybook` | 39 | 78 | https://agentic-ai-dev-playbook.netlify.app/ |
-| QA | `qaplybook` | 24 | 36 | https://agentic-ai-qa-playbook.netlify.app/ |
-| Operations | `opsplaybook` | 14 | 21 | https://agentic-ai-operations-playbook.netlify.app/ |
-| Measurement | `measurementbook` | 25 | 42 | https://agentic-ai-measurement-playbook.netlify.app/ |
-| Modernise or overlay | `modernize` | 20 | 38 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
+| Engineering | `engineeringplaybook` | 12 | 24 | https://agentic-ai-engineering-playbook.netlify.app/ |
+| Architecture | `archplaybook` | 12 | 24 | https://agentic-ai-architecture-playbook.netlify.app/ |
+| Developer | `devplaybook` | 39 | 79 | https://agentic-ai-dev-playbook.netlify.app/ |
+| QA | `qaplybook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
+| Operations | `opsplaybook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
+| Measurement | `measurementbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |
+| Modernise or overlay | `modernize` | 20 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
 | Readiness audit sheet | `adlcchecklist` | - | 9 diagrams | https://agentic-ai-adlc-audit.netlify.app/ |
 
 The files in this repository may be ahead of the published sites. See [Maintaining](maintaining.md#publishing-a-playbook-change).

@@ -81,3 +81,6 @@ Show it; write it only on approval. Where one already exists, do not replace it:
 - A review finding that cites something the map says wrongly: fix the map in the same change.
 - Re-run the counts by their recorded commands each release. A count that cannot be reproduced is removed.
 - Re-map an area when its directory layout changes.
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#profile
+Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#hazards

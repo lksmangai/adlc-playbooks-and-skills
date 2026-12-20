@@ -26,3 +26,5 @@ permanent_case      : [the regression case added, and when]
 5. Every incident adds a permanent regression case. Track the time from incident to case.
 
 Go deeper: https://agentic-ai-operations-playbook.netlify.app/#incident
+
+Go deeper: https://agentic-ai-operations-playbook.netlify.app/#scaffoldreview

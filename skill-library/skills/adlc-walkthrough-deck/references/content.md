@@ -38,3 +38,5 @@ Map from the readiness grades: 3-4 live, 2 partly live, 0-1 new build. Use a wor
 End on the decision slide. State what the approver could not be shown. A recorded "no" is a gate working.
 
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers

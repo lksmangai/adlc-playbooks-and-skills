@@ -42,3 +42,6 @@ Hard rails            : [the rails that decide this path]
 List every entry point to the executor: interactive screens, APIs, batch jobs, file drops, direct database access. For each: covered by the governed layer or not, and the evidence. The seam is a choke point only if it is exclusive - report coverage as n of m.
 
 Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#chooser
+
+Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#hazards
+Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#handoverpack

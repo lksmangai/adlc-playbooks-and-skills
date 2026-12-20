@@ -44,3 +44,5 @@ controls refuse   NOT_RUN  - why
 ```
 
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#aitests
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#practicereg

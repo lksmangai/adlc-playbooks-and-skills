@@ -43,3 +43,5 @@ Give every requirement a home in the delivery lifecycle, or it stays a sentence:
 A requirement with nothing in the middle column is ASPIRATIONAL in the practice register. Say so in the reply; do not write it as though it were met.
 
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#comply
+
+Go deeper: https://agentic-ai-operations-playbook.netlify.app/#policychain

@@ -46,6 +46,8 @@ No skill names an organisation, a customer, a colour or a template. Those belong
 
 ## Keeping the two in step
 
+Each playbook has a "Skills for this playbook" table that links to skill folders in this repository, and skills carry `Go deeper:` links to playbook sections on the published sites. Renaming a skill folder or a section `id` breaks one of those; the two checkers do not yet test links between the playbooks and GitHub, so search for the old name before you rename.
+
 When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request.
 
 ## Releases

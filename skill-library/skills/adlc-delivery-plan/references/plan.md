@@ -47,3 +47,5 @@ The third column is a demonstration the customer can watch. It is never an inter
 - The readiness table for retiring the old way uses the same weeks.
 
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#sizing
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers

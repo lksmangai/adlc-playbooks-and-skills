@@ -30,3 +30,6 @@ Risks come after requirements and decisions because every mitigation cites one o
 - **Appendices.** Stakeholders and personas (agents included); use cases; measures, with unmeasured baselines marked; implementation status and how each was verified; an instantiation guide for a new customer; the exception class register; the **parameter register**, where every number lives; the traceability matrix.
 
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#baseline3
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#failable
+Go deeper: https://agentic-ai-qa-playbook.netlify.app/#scenarioclasses

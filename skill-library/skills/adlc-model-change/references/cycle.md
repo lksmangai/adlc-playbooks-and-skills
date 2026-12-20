@@ -40,3 +40,6 @@ Label every input measured (with its source) or assumed (with a range and what w
 The pipeline definition - not a manual add - records the config, generator, parameters and seed that produced the bytes, so "regenerate batch 001" is a command. Push data through the one writer. Commit the pointers and the lock file.
 
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#learn
+
+Go deeper: https://agentic-ai-dev-playbook.netlify.app/#cyclesheet
+Go deeper: https://agentic-ai-measurement-playbook.netlify.app/#estimates

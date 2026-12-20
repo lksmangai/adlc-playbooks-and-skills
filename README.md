@@ -7,6 +7,8 @@ The working standard for building, testing, measuring and running agentic AI, in
 - **Eight playbooks** that explain the standard, lesson by lesson, for people.
 - **Twenty-four skills** that carry the same standard in a form an AI coding agent follows.
 
+Each playbook has a "Skills for this playbook" section that names the skills which carry it out, and each skill links back to the playbook sections it implements. The playbooks are also published as web pages; the addresses are in [the playbook guide](docs/playbooks.md).
+
 The playbooks say what good looks like and why. The skills say what to read first, which template to fill, which command produces the number, and when to stop and ask a person.
 
 ## What is here

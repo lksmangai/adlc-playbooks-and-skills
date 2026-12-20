@@ -18,3 +18,5 @@ Render to pages and look at each one.
 ## Reviewing someone else's
 
 Report: statements that contradict the agreement or the requirements baseline; an agent described as doing something its manifest does not declare; an autonomy claim above the readiness level; an exception with no route; a success criterion nobody could fail.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers
