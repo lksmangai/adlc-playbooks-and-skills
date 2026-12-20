@@ -7,6 +7,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - Every playbook gains a "Skills for this playbook" section: a figure, a table of the skills that carry that playbook out, the section to read first, and a link to this repository. The audit sheet gains the same as a short panel.
 - Every playbook footer links to this repository.
 - The skills link to the newer playbook sections.
+- README reworked around a ten-minute start; release notes added in `docs/release-notes.md`.
 
 ## 1.2.0 - 2026-12-20
 

@@ -1,0 +1,38 @@
+# Release notes
+
+Text to paste into **Releases > Create a new release** on GitHub. Tag `v1.2.1`, target `main`.
+
+## Title
+
+1.2.1 - first public release
+
+## Notes
+
+A working standard for agentic AI you can trust with autonomy: eight playbooks for people and twenty-four skills for AI coding agents. MIT licence - free to download, use and change.
+
+**What is in it**
+
+- Eight playbooks: Engineering, Architecture, Developer, QA, Operations, Measurement, Modernise or overlay, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
+- Skill library 1.2.1: twenty-four skills, each a short instruction file, references loaded on demand and, for nine of them, standard-library scripts for the checks.
+- Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
+- Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
+- Two checkers and an automated check on every pull request.
+
+**Try it**
+
+```
+git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git /tmp/adlc
+mkdir -p .claude/skills
+cp -r /tmp/adlc/skill-library/skills/adlc* .claude/skills/
+```
+
+Then, in a new session of your coding agent: "Set up ADLC here and map this repo."
+
+**Known limits**
+
+- The skills have been exercised script by script, including their refusal paths. Whether an agent picks the right skill for every phrasing has not been measured; routing cases are in `skill-library/tests/routing-cases.json`.
+- Dated external facts in the playbooks say when they were checked. Confirm them before relying on one.
+
+## Attachments (optional)
+
+Run `python3 skill-library/tools/package.py` and attach the files it writes to `skill-library/dist/`, for people who do not use git.

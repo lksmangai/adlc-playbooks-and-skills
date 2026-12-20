@@ -8,6 +8,8 @@ Corrections, new practices and new skills are welcome. This page is the short ve
 - **Propose a practice.** Say what failure it prevents and how you would check it is followed. A practice nobody can check tends not to be merged.
 - **Send a change.** Fork, branch, change, run the checks, open a pull request.
 
+New here? Issues labelled `good first issue` are small and self-contained: a dated fact to re-check, a routing case to add, a figure caption to tighten.
+
 ## Before you open a pull request
 
 ```
