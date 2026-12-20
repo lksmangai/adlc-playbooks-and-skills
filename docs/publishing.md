@@ -58,6 +58,15 @@ Name teams, not one person.
 - The **Actions** tab shows a green `check` run on the first push.
 - Open a small pull request that breaks a figure number in a copy of a playbook; the check should fail. Close it without merging.
 
+## Going public: the usual checklist
+
+- **About box** (top right of the repository page): add a one-line description and topics such as `agentic-ai`, `ai-agents`, `playbook`, `agent-skills`, `ai-governance`.
+- **Releases > Create a new release:** tag `v1.2.0`, title "1.2.0", notes from `CHANGELOG.md`. Attach the packaged skills from `python3 skill-library/tools/package.py` for people who do not use git.
+- **Settings > General > Features:** keep Issues on; turn Discussions on if you want questions kept out of Issues.
+- **Settings > Code security:** turn on private vulnerability reporting (so `SECURITY.md` works as written) and secret scanning.
+- **Labels:** create `correction`, `skill` and `proposal`, which the issue templates use.
+- **Branch protection** as in step 4, so outside pull requests cannot merge without the check and a review.
+
 ## Before you ever make it public
 
 A private repository can be made public later; a public one cannot be made un-seen. Before changing visibility:

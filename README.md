@@ -1,5 +1,7 @@
 # ADLC playbooks and skills
 
+[![check](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml/badge.svg)](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 The working standard for building, testing, measuring and running agentic AI, in two forms:
 
 - **Eight playbooks** that explain the standard, lesson by lesson, for people.
@@ -15,7 +17,7 @@ The playbooks say what good looks like and why. The skills say what to read firs
 | [`skill-library/`](skill-library/) | The skills, their index, routing test cases and two tools. Version in `skill-library/VERSION` |
 | [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing |
 | [`tools/`](tools/) | `check_playbooks.py`, which checks figure numbering, figure indexes and links between playbooks |
-| `.github/workflows/` | Runs both checkers on every pull request |
+| `.github/` | The automated check, and templates for issues and pull requests |
 
 ## Start here
 
@@ -53,6 +55,18 @@ Both need Python 3.9 or later and no packages. Both run on every pull request.
 ## What is deliberately not here
 
 Repository profiles. A profile (`.adlc/profile.md`) describes one codebase - its locations, its own tools, its hazards - and lives in that codebase. This repository holds only the blank house-style template.
+
+## Contributing
+
+Corrections and proposals are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
+
+## A note on use
+
+The playbooks describe a working standard, not legal or regulatory advice. Dated facts about regulations, standards and tools say when they were checked; confirm them before relying on one. The skills advise an AI coding agent and do not replace your own review or your organisation's approvals.
+
+## Acknowledgements
+
+Some practices here were sharpened by studying how other open agent-skill projects are organised, among them exasol-agent-skills, vibe-skill and antigravity-skill-engine. The text, figures and code in this repository are original.
 
 ## Licence
 
