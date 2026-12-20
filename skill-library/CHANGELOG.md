@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.1 - 2026-12-20
+## v1.2.1
 
 - Nineteen more "Go deeper" links from the skills to the playbook sections added this month (failable requirements, practice register, repository profile, scenario classes, process flow, policy chain, estimates, hazards, cycle sheet).
 
