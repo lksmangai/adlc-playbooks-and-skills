@@ -12,7 +12,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 ## Routing
 
 1. **A new capability, an idea, "we want an agent that..."**
-   - Load: `references/frame-brief.md`
+   - Load: `references/interview.md`, then `references/frame-brief.md`
 2. **"Do we need an agent for this?"**
    - Load: `references/frame-brief.md` (section: three shapes)
 3. **A change to something already baselined or live**
@@ -21,7 +21,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 ## Procedure
 
 1. Read `.adlc/code-map.md` if it exists, for the systems of record involved.
-2. Fill the template from what the person has said. Leave a field as `[unknown]` rather than inventing it, and list the unknowns at the end as questions.
+2. Interview first: one question at a time, each with the answer you would recommend, never asking what the code map or the documents already say. Then fill the template from what the person has said. Leave a field as `[unknown]` rather than inventing it, and list the unknowns at the end as questions.
 3. Refuse to fill *Outcome and target* without today's number and its source. A target with no baseline is the commonest defect in a brief.
 4. Write the result to `.adlc/frame/<capability>.md`.
 5. State which gate reads it and who is accountable, by role if no name was given.

@@ -9,7 +9,7 @@
 Most teams building AI agents can show you their safety controls in code. Fewer can show which of those controls is actually called when a real request runs. This repository is how to close that gap, in two forms:
 
 - **Eight playbooks** that explain the standard, lesson by lesson, for people.
-- **Twenty-four skills** that carry the same standard out inside a repository, for an AI coding agent to follow.
+- **Twenty-five skills** that carry the same standard out inside a repository, for an AI coding agent to follow.
 
 A playbook explains a practice once and says why. A skill does it every time: what to read first, which template to fill, which command produces the number, and when to stop and ask a person. Each playbook names the skills that carry it out, and each skill links back to the section it implements.
 
@@ -54,7 +54,7 @@ The same pages are in [`playbooks/`](playbooks/) as self-contained HTML; open an
 
 ## The skills
 
-Twenty-four, grouped by when you reach for them: start, frame and design, build, prove, decide and run, documents. You do not need the names - ask in plain words, or begin with `/adlc`, and the router picks. See the [skill catalogue](docs/skills.md) and [what to say for each](skill-library/README.md).
+Twenty-five, grouped by when you reach for them: start, frame and design, build, prove, decide and run, documents. You do not need the names - ask in plain words, or begin with `/adlc`, and the router picks. See the [skill catalogue](docs/skills.md) and [what to say for each](skill-library/README.md).
 
 Every skill reads the repository's own profile first and uses its tools and its commit policy. At every gate a person decides; the skills prepare the evidence and record the outcome.
 
@@ -111,7 +111,7 @@ Star the repository so other people can find it, and open an issue when a practi
 
 ## Acknowledgements
 
-Some practices here were sharpened by studying how other open agent-skill projects are organised, among them exasol-agent-skills, vibe-skill and antigravity-skill-engine. The text, figures and code in this repository are original.
+Some practices here were sharpened by studying how other open agent-skill projects are organised, among them exasol-agent-skills, vibe-skill and antigravity-skill-engine. The build-a-change skill draws on ideas that several widely used skill collections share: interviewing before building (popularised by Matt Pocock's grill-me), test first (Superpowers and others), the smallest change and reuse before writing (the Karpathy-inspired guidelines and ponytail), short replies (caveman), tracing how code connects (graphify, Understand-Anything) and care over the surface a person decides from (impeccable). The text, figures and code in this repository are original.
 
 ## Licence
 

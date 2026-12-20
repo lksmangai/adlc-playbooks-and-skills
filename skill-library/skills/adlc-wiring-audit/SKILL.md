@@ -1,6 +1,6 @@
 ---
 name: adlc-wiring-audit
-description: "Find out which controls actually run: count call sites, find irreversible actions without a key or approval, second doors out of the perimeter, policy held in prompts, unmarked untrusted input and excess authority. Covers wiring coverage, pre-flight, six scans, call_sites.py, 'declared but not wired', choke point, 'is this control connected', 'nothing calls it'."
+description: "Find out which controls actually run: count call sites, find irreversible actions without a key or approval, second doors out of the perimeter, policy held in prompts, unmarked untrusted input and excess authority. Covers wiring coverage, pre-flight, six scans, call_sites.py, reach.py, request path, entry point, reachable, 'declared but not wired', choke point, 'is this control connected', 'nothing calls it'."
 ---
 
 # Wiring audit
@@ -15,7 +15,9 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/six-scans.md`
 2. **"Is control X wired?"**
    - Run `python3 scripts/call_sites.py <controls-dir> --root <src>`; then open each reported call site.
-3. **A gate or handoff between two stages or two skills**
+3. **"Is it on the request path?" / a control that is used but may never run**
+   - Run `python3 scripts/reach.py <controls-dir> --root <src> --entry <handler.py[:function]>`; "NO PATH" is the finding, and a printed path is a lead to open, not proof.
+4. **A gate or handoff between two stages or two skills**
    - Use **adlc-gate-record**, which audits a gate from the receiving end.
 
 ## Procedure
@@ -31,6 +33,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 ## Rules
 
 - A count comes from a command run in this session. Print the command beside the number.
+- A call site is not a path. A control called only from a script nobody runs, or from an old handler, is wired on paper. Name the real entry points and ask `reach.py`.
 - `grep` finding the name is not a call site. A comment, a docstring, an import with no use and a test do not count.
 - Zero hits counts only if the pattern was derived from what is installed, not from memory.
 - Do not fix during the audit. Report first.

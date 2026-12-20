@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.4.0
+
+- **New skill `adlc-build-change`**: the ordinary act of writing or changing code. The agent interviews before it builds (one question at a time, each with a recommended answer, never asking what the repository can tell it), walks a seven-rung reuse ladder before writing anything new, writes the test first and sees it fail, makes the smallest change, reads its own diff, and measures the change against its agreed scope with `scope_check.py`.
+- **`adlc-wiring-audit`**: `reach.py` asks whether each control lies on a path from a named entry point. A call site is not a path; "no path" is the finding.
+- **`adlc-frame-brief`**: an interview before the brief, with the eight questions a brief cannot be written without.
+- **`adlc-architecture-review`**: the approval surface - what an approver must see, how it is laid out, and five checks before gate 2.
+- **`adlc-codebase-onboard`**: the code map records one real request traced end to end, and later sessions read the map before the files.
+- **Router**: building is routed to the new skill; a rule on spending words only where they inform.
+- Tests for both new scripts.
+
 ## v1.3.0
 
 The proof layer: what shows the skills and their programs work.

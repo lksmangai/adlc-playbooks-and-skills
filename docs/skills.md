@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 1.3.0. Twenty-four skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 9 cases helper scripts (10 in all) that use the Python standard library only.
+Version 1.4.0. Twenty-five skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -37,10 +37,11 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
+| [`adlc-build-change`](../skill-library/skills/adlc-build-change/SKILL.md) | Make a change: ask, reuse, test first, smallest diff | `scope_check.py` | Dev |
 | [`adlc-control-test`](../skill-library/skills/adlc-control-test/SKILL.md) | Prove a control refuses | - | QA |
 | [`adlc-code-review`](../skill-library/skills/adlc-code-review/SKILL.md) | Five-lens review | - | QA, Dev |
 | [`adlc-debug`](../skill-library/skills/adlc-debug/SKILL.md) | Hypothesis-led debugging | - | Dev |
-| [`adlc-wiring-audit`](../skill-library/skills/adlc-wiring-audit/SKILL.md) | Which controls actually run | `call_sites.py` | Dev |
+| [`adlc-wiring-audit`](../skill-library/skills/adlc-wiring-audit/SKILL.md) | Which controls actually run | `call_sites.py`, `reach.py` | Dev |
 
 ## Decide and run
 

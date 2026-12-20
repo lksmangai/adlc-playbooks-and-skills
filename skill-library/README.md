@@ -1,6 +1,6 @@
 # ADLC skill library - team guide
 
-Twenty-four skills that make an AI coding agent work the way our eight playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
+Twenty-five skills that make an AI coding agent work the way our eight playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
 
 You do not need to know the skill names. Ask for what you want in plain words, or start with `/adlc`.
 
@@ -8,7 +8,7 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 
 ## Set-up (ten minutes, once per repository)
 
-1. **Install the whole library.** Skills hand work to each other, so install all twenty-four folders from `skills/` (not `_template`).
+1. **Install the whole library.** Skills hand work to each other, so install all twenty-five folders from `skills/` (not `_template`).
    - Claude Code, for one repository: copy them into `.claude/skills/` and commit.
    - Claude Code, for yourself everywhere: copy them into `~/.claude/skills/`.
    - Another harness: copy them to wherever it loads `SKILL.md` folders from.
@@ -40,6 +40,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Use several agents at once | "Split these tasks across agents" | `adlc-parallel-waves` | A computed wave plan and validated reports |
 | Prove a control | "Write a test for the approval gate" | `adlc-control-test` | A test seen red, then green, with the record |
 | Review a change | "Review this PR" / "Review phase 2" | `adlc-code-review` | Findings with `file:line` and severity |
+| Make a change | "Implement this" / "Add the field" / "Refactor that" | `adlc-build-change` | Questions before code, a reuse check, a test seen to fail, the smallest diff, a scope report |
 | Fix a fault | "The run is stuck" / "This is broken" | `adlc-debug` | A hypothesis ledger, the smallest fix, a regression test |
 | Find what is not connected | "Which controls actually run?" | `adlc-wiring-audit` | Six scans, wiring coverage, a fix order |
 | Record a gate | "Record gate 2 as approved by ..." | `adlc-gate-record` | A decision record and machine-readable state |
@@ -119,6 +120,8 @@ python3 skills/adlc-unattended-run/scripts/run_state.py status
 python3 skills/adlc-parallel-waves/scripts/waves.py plan .adlc/tasks.json --max-width 3
 python3 skills/adlc-readiness-audit/scripts/grid.py ADLC1-<49 characters> --rung A3
 python3 skills/adlc-wiring-audit/scripts/call_sites.py src/controls --root src
+python3 skills/adlc-wiring-audit/scripts/reach.py src/controls --root src --entry src/app/handler.py
+python3 skills/adlc-build-change/scripts/scope_check.py --base main --scope 'src/intake/*'
 python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
 python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
 python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd

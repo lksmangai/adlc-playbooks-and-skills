@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Ask whether each control can be reached from where requests actually enter.
+
+  reach.py <controls-dir> --root <src> --entry <file.py[:function]> [--entry ...] [--json]
+
+call_sites.py shows that a control is used somewhere. This shows whether any use lies on a path from an entry
+point: the request handler, the worker loop, the command a person runs. Python sources only.
+
+It builds a graph by parsing, and links a name to every function in the tree with that name. So it
+over-connects on purpose: "NO PATH" is the strong answer, and a path it prints is a lead to open and read,
+not proof. It cannot see a call made through a string, a registry filled at run time or a framework's own
+routing - name those handlers as entries. Tests are not searched.
+Exit 0 every control has a path, 2 at least one has none, 1 an entry or directory was not found.
+"""
+import argparse, ast, collections, json, pathlib, sys
+
+SKIP = {"tests", "test", "__pycache__", ".venv", "venv", "node_modules", ".git"}
+DEFS = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+
+def names_used(nodes):
+    out = set()
+    for n in nodes:
+        for x in ast.walk(n):
+            if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load):
+                out.add(x.id)
+            elif isinstance(x, ast.Attribute):
+                out.add(x.attr)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("controls"); ap.add_argument("--root", required=True)
+    ap.add_argument("--entry", action="append", required=True); ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    root, cdir = pathlib.Path(a.root).resolve(), pathlib.Path(a.controls).resolve()
+    if not root.is_dir() or not cdir.is_dir():
+        print("error: --root and the controls directory must both exist", file=sys.stderr); return 1
+
+    uses, by_name, modules, imports = {}, collections.defaultdict(set), {}, {}
+    for f in sorted(root.rglob("*.py")):
+        rel = f.relative_to(root)
+        if SKIP & set(rel.parts) or f.name.startswith("test_"):
+            continue
+        try:
+            tree = ast.parse(f.read_text(encoding="utf-8", errors="replace"))
+        except SyntaxError:
+            continue
+        mod = (str(rel), "<module>"); modules[str(rel)] = f
+        top, imported = [], set()
+        for n in tree.body:
+            if isinstance(n, (ast.Import, ast.ImportFrom)):
+                imported |= {(al.name if isinstance(n, ast.Import) else (n.module or "")).split(".")[-1] for al in n.names}
+                imported |= {al.name for al in n.names} if isinstance(n, ast.ImportFrom) else set()
+        stack = [(n, "") for n in tree.body]
+        while stack:
+            n, prefix = stack.pop()
+            if isinstance(n, DEFS):
+                node = (str(rel), prefix + n.name)
+                uses[node] = names_used(n.body) | names_used(n.args.defaults)
+                by_name[n.name].add(node)
+                if n.decorator_list:           # registered by a decorator: reachable from its own module
+                    top.append(ast.Name(id=n.name, ctx=ast.Load()))
+                    top.extend(n.decorator_list)
+                stack += [(c, prefix + n.name + ".") for c in n.body if isinstance(c, DEFS + (ast.ClassDef,))]
+            elif isinstance(n, ast.ClassDef):
+                by_name[n.name] |= {(str(rel), prefix + n.name + ".__init__")}
+                top += n.decorator_list + n.bases
+                stack += [(c, prefix + n.name + ".") for c in n.body]
+            elif not prefix or not isinstance(n, (ast.Import, ast.ImportFrom)):
+                if not prefix:
+                    top.append(n)
+        uses[mod] = names_used(top); imports[mod] = imported
+
+    stems = collections.defaultdict(set)
+    for rel in modules:
+        stems[pathlib.PurePath(rel).stem].add((rel, "<module>"))
+        if pathlib.PurePath(rel).name == "__init__.py":
+            stems[pathlib.PurePath(rel).parent.name].add((rel, "<module>"))
+
+    def out_edges(node):
+        t = set()
+        for name in uses.get(node, ()):
+            t |= {x for x in by_name.get(name, ()) if x in uses}
+        for name in imports.get(node, ()):
+            t |= stems.get(name, set())
+        if node[1] != "<module>":
+            t.add((node[0], "<module>"))       # a function runs with its module already imported
+        return t
+
+    starts = []
+    for e in a.entry:
+        path, _, func = e.partition(":")
+        rel = str(pathlib.Path(path).resolve().relative_to(root)) if pathlib.Path(path).exists() else path
+        if rel not in modules:
+            print(f"error: entry file not found under --root: {path}", file=sys.stderr); return 1
+        if func:
+            hit = [n for n in uses if n[0] == rel and n[1].split(".")[-1] == func]
+            if not hit:
+                print(f"error: no function {func} in {path}", file=sys.stderr); return 1
+            starts += hit
+        else:
+            starts.append((rel, "<module>"))
+
+    parent, queue = {s: None for s in starts}, collections.deque(starts)
+    while queue:
+        n = queue.popleft()
+        for m in sorted(out_edges(n)):
+            if m not in parent:
+                parent[m] = n; queue.append(m)
+
+    results, missing = [], 0
+    for f in sorted(cdir.rglob("*.py")):
+        if f.name == "__init__.py":
+            continue
+        rel = str(f.relative_to(root)) if root in f.parents else str(f)
+        public = [n for n in uses if n[0] == rel and n[1] != "<module>" and not n[1].split(".")[-1].startswith("_")]
+        hit = next((n for n in sorted(public) if n in parent), None)
+        chain = []
+        while hit is not None:
+            chain.append(f"{hit[0]}:{hit[1]}"); hit = parent[hit]
+        missing += not chain
+        results.append({"control": rel, "reachable": bool(chain), "path": list(reversed(chain))})
+
+    if a.json:
+        print(json.dumps({"entries": a.entry, "controls": results}, indent=2))
+    else:
+        for r in results:
+            print(f"{r['control']}: " + ("on a path - open each step:" if r["reachable"] else "NO PATH from any entry point   <- used somewhere is not on the path"))
+            for step in r["path"]:
+                print(f"    {step}")
+        print(f"\n{len(results) - missing}/{len(results)} controls have a path from {len(starts)} entry point(s)")
+    return 2 if missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

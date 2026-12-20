@@ -386,6 +386,106 @@ class CallSites(Case):
         self.assertIn("wiring coverage: 1/2", self.repo("test/proj").stdout)
 
 
+class Reach(Case):
+    script = "adlc-wiring-audit/scripts/reach.py"
+
+    def repo(self):
+        self.write("src/controls/approval.py", "def approve(x):\n    return x\n")
+        self.write("src/controls/ceiling.py", "def cap(x):\n    return x\n")
+        self.write("src/controls/validator.py", "def validate(x):\n    return x\n")
+        self.write("src/app/service.py", "from controls.approval import approve\n\ndef file_it(x):\n    return approve(x)\n")
+        self.write("src/app/handler.py", "from app.service import file_it\n\ndef handle(req):\n    return file_it(req)\n\ndef unused(req):\n    return req\n")
+        self.write("src/scripts/old_job.py", "from controls.ceiling import cap\n\ndef run():\n    return cap(1)\n")
+        self.write("src/tests/test_validator.py", "from controls.validator import validate\nvalidate(1)\n")
+        return self.tmp / "src"
+
+    def reach(self, *entries, extra=()):
+        root = self.repo()
+        args = [root / "controls", "--root", root, *extra]
+        for e in entries:
+            args += ["--entry", e]
+        return self.run_(*args)
+
+    def test_used_somewhere_is_not_on_the_path(self):
+        r = self.reach(self.tmp / "src/app/handler.py:handle", extra=["--json"])
+        self.assertEqual(r.returncode, 2)
+        got = {c["control"]: c for c in json.loads(r.stdout)["controls"]}
+        self.assertTrue(got["controls/approval.py"]["reachable"])
+        self.assertEqual(got["controls/approval.py"]["path"][0], "app/handler.py:handle")
+        self.assertEqual(got["controls/approval.py"]["path"][-1], "controls/approval.py:approve")
+        self.assertFalse(got["controls/ceiling.py"]["reachable"], "called only from a script that is not an entry point")
+        self.assertFalse(got["controls/validator.py"]["reachable"], "called only from a test")
+
+    def test_a_second_entry_point_reaches_more(self):
+        r = self.reach(self.tmp / "src/app/handler.py:handle", self.tmp / "src/scripts/old_job.py:run", extra=["--json"])
+        got = {c["control"]: c["reachable"] for c in json.loads(r.stdout)["controls"]}
+        self.assertEqual(got, {"controls/approval.py": True, "controls/ceiling.py": True, "controls/validator.py": False})
+
+    def test_an_entry_function_that_calls_nothing(self):
+        r = self.reach(self.tmp / "src/app/handler.py:unused")
+        self.assertEqual(r.returncode, 2); self.assertIn("0/3 controls have a path", r.stdout)
+
+    def test_unknown_entry(self):
+        self.assertEqual(self.reach(self.tmp / "src/app/nowhere.py").returncode, 1)
+        self.assertEqual(self.reach(self.tmp / "src/app/handler.py:nothing").returncode, 1)
+
+
+@unittest.skipUnless(shutil.which("git"), "git is not installed")
+class ScopeCheck(Case):
+    script = "adlc-build-change/scripts/scope_check.py"
+
+    def git(self, *args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *args],
+                       cwd=self.tmp, check=True, capture_output=True)
+
+    def base(self):
+        self.write("src/intake/client.py", "def fetch():\n    return 1\n")
+        self.write("src/billing/ledger.py", "x = 1\n")
+        self.write("tests/test_client.py", "def test_fetch():\n    assert True\n")
+        self.write("requirements.txt", "requests\n")
+        self.git("init", "-q", "-b", "main"); self.git("add", "-A"); self.git("commit", "-qm", "base")
+
+    def flags(self, *args):
+        r = self.run_("--base", "main", "--json", *args)
+        return r, sorted(f["kind"] for f in json.loads(r.stdout)["flags"])
+
+    def test_a_change_inside_its_scope_with_a_test_is_clean(self):
+        self.base()
+        self.write("src/intake/client.py", "def fetch():\n    return 2\n")
+        self.write("tests/test_client.py", "def test_fetch():\n    assert 2\n")
+        r, kinds = self.flags("--scope", "src/intake/*", "--scope", "tests/*")
+        self.assertEqual((r.returncode, kinds), (0, []))
+        self.assertEqual(json.loads(r.stdout)["files"], 2)
+
+    def test_file_outside_the_scope(self):
+        self.base()
+        self.write("src/intake/client.py", "def fetch():\n    return 2\n")
+        self.write("tests/test_client.py", "def test_fetch():\n    assert 2\n")
+        self.write("src/billing/ledger.py", "x = 2\n")
+        r, kinds = self.flags("--scope", "src/intake/*", "--scope", "tests/*")
+        self.assertEqual((r.returncode, kinds), (2, ["outside-scope"]))
+        self.assertIn("src/billing/ledger.py", r.stdout)
+
+    def test_code_without_a_test_a_new_dependency_and_size(self):
+        self.base()
+        self.write("src/intake/client.py", "def fetch():\n    return 2\n" + "y = 1\n" * 30)
+        self.write("requirements.txt", "requests\nleft-pad\n")
+        r, kinds = self.flags("--max-lines", "10")
+        self.assertEqual((r.returncode, kinds), (2, ["dependency", "no-test", "too-large"]))
+
+    def test_untracked_and_committed_work_both_count(self):
+        self.base(); self.git("checkout", "-qb", "work")
+        self.write("src/intake/client.py", "def fetch():\n    return 3\n"); self.git("commit", "-qam", "c")
+        self.write("src/intake/new_module.py", "z = 1\n")
+        r, kinds = self.flags("--scope", "src/intake/*")
+        self.assertEqual(json.loads(r.stdout)["files"], 2); self.assertEqual(kinds, ["no-test"])
+
+    def test_not_a_repository_or_unknown_base(self):
+        self.assertEqual(self.run_("--base", "main").returncode, 1)
+        self.base()
+        self.assertEqual(self.run_("--base", "no-such-ref").returncode, 1)
+
+
 @unittest.skipUnless(shutil.which("git"), "git is not installed")
 class GuardScan(Case):
     script = "adlc-harness-guard/scripts/guard_scan.py"

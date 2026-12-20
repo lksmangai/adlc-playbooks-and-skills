@@ -82,5 +82,11 @@ Show it; write it only on approval. Where one already exists, do not replace it:
 - Re-run the counts by their recorded commands each release. A count that cannot be reproduced is removed.
 - Re-map an area when its directory layout changes.
 
+## One request, end to end
+
+Add to the code map one real request traced from where it enters to where it has an effect: each hop as `path:line`, each control it passes, and each place it leaves the perimeter. Mark every hop extracted or inferred. A map of folders says where things are; a traced request says what actually runs, and it is the list of entry points the wiring audit needs.
+
+Then use the map. In later sessions read `.adlc/code-map.md` before opening source files, and open only what the map points at. Re-reading the tree to rediscover what the map already says is the largest avoidable cost in a long session. When the map is wrong, correct it in the same change.
+
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#profile
 Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#hazards

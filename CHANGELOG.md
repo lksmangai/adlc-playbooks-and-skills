@@ -2,6 +2,12 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 1.4.0 - 2026-12-20
+
+- Skill library 1.4.0: a twenty-fifth skill, `adlc-build-change`, and additions to four others. Details in the skill library changelog.
+- Developer playbook: a new section, "Before the first edit: ask, reuse, then the smallest change", with a figure of the reuse ladder; a note that a call site is not a path; and the approval surface as part of the control.
+- The Developer playbook's skills table lists the new skill.
+
 ## 1.3.0 - 2026-12-20
 
 The proof layer: what shows that the skills, their programs and the checks themselves work.

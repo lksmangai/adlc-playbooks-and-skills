@@ -54,5 +54,5 @@ When a playbook gains a practice, ask whether a skill should carry it. When a sk
 ## Releases
 
 - The skill library is versioned in `skill-library/VERSION` (semantic versioning: a new skill or rule is a minor version, a changed meaning is a major one).
-- Tag the repository when the version changes: `git tag v1.3.0 && git push --tags`.
+- Tag the repository when the version changes: `git tag v1.4.0 && git push --tags`.
 - To hand the skills to people who do not use git, run `python3 skill-library/tools/package.py` and attach the files from `skill-library/dist/` to the release.

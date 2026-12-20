@@ -15,10 +15,10 @@ From the unpacked folder:
 ```
 git init -b main
 git add .
-git commit -m "ADLC playbooks and skill library 1.3.0"
+git commit -m "ADLC playbooks and skill library 1.4.0"
 git remote add origin https://github.com/<owner>/adlc-playbooks-and-skills.git
 git push -u origin main
-git tag v1.3.0 && git push --tags
+git tag v1.4.0 && git push --tags
 ```
 
 With the GitHub command-line tool, steps 1 and 2 are one command after the commit:
@@ -61,7 +61,7 @@ Name teams, not one person.
 ## Going public: the usual checklist
 
 - **About box** (top right of the repository page): add a one-line description and topics such as `agentic-ai`, `ai-agents`, `playbook`, `agent-skills`, `ai-governance`.
-- **Releases > Create a new release:** tag `v1.3.0`, title and notes from [`release-notes.md`](release-notes.md). Attach the packaged skills from `python3 skill-library/tools/package.py` for people who do not use git.
+- **Releases > Create a new release:** tag `v1.4.0`, title and notes from [`release-notes.md`](release-notes.md). Attach the packaged skills from `python3 skill-library/tools/package.py` for people who do not use git.
 - **Settings > General > Features:** keep Issues on; turn Discussions on if you want questions kept out of Issues.
 - **Settings > Code security:** turn on private vulnerability reporting (so `SECURITY.md` works as written) and secret scanning.
 - **Labels:** create `correction`, `skill` and `proposal`, which the issue templates use.

@@ -17,10 +17,11 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Guard the harness | Developer: practice register and change guard | `adlc-harness-guard` | Protected-path verdicts, guard findings |
 | Run unattended | Developer: the unattended contract | `adlc-unattended-run` | Run state, assumptions, stop record |
 | Run in parallel | Developer: fan-out in waves | `adlc-parallel-waves` | Wave plan, validated completion reports |
+| Make a change | Developer: ask, reuse, then the smallest change | `adlc-build-change` | Agreed scope, a test seen to fail, a scope report |
 | Prove a control | QA: tests seen to fail; scenario classes | `adlc-control-test` | A test seen red, then green |
 | Review | QA: review lenses | `adlc-code-review` | Findings with file, line and severity |
 | Debug | Developer: one hypothesis at a time | `adlc-debug` | Hypothesis ledger, regression test |
-| Check wiring | Developer: wiring coverage | `adlc-wiring-audit` | Six scans and a fix order |
+| Check wiring | Developer: wiring coverage; a call site is not a path | `adlc-wiring-audit` | Six scans, reachability from entry points, a fix order |
 | Record a gate | Engineering lesson 01: nine gates | `adlc-gate-record` | Decision record and machine-readable state |
 | Grade readiness | Readiness audit sheet | `adlc-readiness-audit` | Grid code, capping rail, first move |
 | Measure | Measurement: metric cards, pairs, leaks, estimates | `adlc-measure` | Metric card, break notice |

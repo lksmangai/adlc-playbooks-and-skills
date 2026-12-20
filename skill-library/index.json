@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "skills": [
     {
       "name": "adlc",
@@ -69,6 +69,11 @@
     {
       "name": "adlc-parallel-waves",
       "purpose": "Fan work out safely",
+      "playbook": "Dev"
+    },
+    {
+      "name": "adlc-build-change",
+      "purpose": "Make a change: ask, reuse, test first, smallest diff",
       "playbook": "Dev"
     },
     {

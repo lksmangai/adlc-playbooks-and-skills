@@ -1,6 +1,6 @@
 ---
 name: adlc-architecture-review
-description: "Write or review an architecture decision record and design for an agentic capability before build: deterministic-first decisions, the governed boundary, tool contracts, fitness functions, and how a capability is described when exposed to other agents. Covers ADR, gate 2, decision ladder, choke point, egress, idempotency key, fitness function, MCP exposure, tool description, 'design review'."
+description: "Write or review an architecture decision record and design for an agentic capability before build: deterministic-first decisions, the governed boundary, tool contracts, fitness functions, and how a capability is described when exposed to other agents. Covers ADR, gate 2, decision ladder, choke point, egress, idempotency key, fitness function, MCP exposure, tool description, approval screen, approval surface, 'design review'."
 ---
 
 # Architecture review
@@ -17,6 +17,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/fitness-functions.md`
 3. **Expose a capability as a tool; write or review a tool description**
    - Load: `references/exposure.md`
+4. **A person approves or rejects in a screen, a message or a queue; "design the approval step"**
+   - Load: `references/approval-surface.md`
 
 ## Procedure
 

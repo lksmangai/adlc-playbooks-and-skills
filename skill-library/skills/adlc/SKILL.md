@@ -16,6 +16,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Weights before swaps.** Training, fine-tuning, an adapter, quantisation, an eval set or promoting a model is **adlc-model-change**. Moving a live capability onto a released model is **adlc-operate**.
 - **Wiring before review.** "Is this control real / connected / enforced" is **adlc-wiring-audit**, not **adlc-code-review**, even when a diff is attached.
 - **Control tests before general tests.** A test whose subject is a control, gate, ceiling, allow-list or approval is **adlc-control-test**.
+- **Building is its own skill.** Writing or changing code - implement, add, extend, refactor - is **adlc-build-change**: ask first, reuse before writing, test first, the smallest diff.
 - **A fault before a review.** Unexpected behaviour, a failing run or "it stopped" is **adlc-debug**. Reading a change that works is **adlc-code-review**.
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
 - **Path before plan on a legacy system.** Any request to wrap, rebuild or replace an existing system starts at **adlc-modernise**.
@@ -35,7 +36,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 5. adlc-pod-manifest, adlc-model-change
 6. adlc-harness-guard
 7. adlc-unattended-run, then adlc-parallel-waves
-8. adlc-control-test, adlc-code-review, adlc-debug
+8. adlc-build-change, then adlc-control-test, adlc-code-review, adlc-debug
 9. adlc-wiring-audit
 10. adlc-gate-record
 11. adlc-readiness-audit
@@ -61,6 +62,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | metric card, paired metric, spend leak | adlc-measure |
 | incident, model swap, T-60 / T-30 / T-7 | adlc-operate |
 | fine-tune, adapter, eval set, promotion | adlc-model-change |
+| implement, add a feature, refactor, test first | adlc-build-change |
 
 ## When the request is ambiguous
 
@@ -88,5 +90,6 @@ Read `.adlc/profile.md` at the start of every session. It names this repository'
 - An estimate shows its arithmetic and labels each input measured or assumed.
 - Never weaken, skip, delete or re-threshold a check in order to pass it.
 - "Fixed" and "works" mean it was run. Say on what, and say what was not run.
+- Spend words only where they inform: no preamble, no restating the request, no closing recap. In sub-agent and unattended work the structured report is the whole reply. Never shorten a command, a path, a number or a warning.
 - Report in plain words, answer first. Say what it means for the reader, then the detail, then the commands. Name the part you are least confident in.
 - All working state lives under `.adlc/` at the repository root.

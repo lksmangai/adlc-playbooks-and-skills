@@ -251,6 +251,23 @@
         ]
       ]
     },
+    "adlc-build-change": {
+      "must_select": [
+        "Implement the retry on the intake client",
+        "Add a field for the broker reference to the renewal form",
+        "Refactor the extraction step so the parser can be swapped"
+      ],
+      "near_miss": [
+        [
+          "The intake client retries forever on a 500 - why?",
+          "adlc-debug"
+        ],
+        [
+          "Read my change to the intake client before I merge",
+          "adlc-code-review"
+        ]
+      ]
+    },
     "adlc-control-test": {
       "must_select": [
         "Write a test that proves the approval gate refuses",
@@ -290,6 +307,10 @@
         [
           "I have just cloned this repository; map it before I review anything",
           "adlc-codebase-onboard"
+        ],
+        [
+          "Make the change the reviewer asked for in the intake client",
+          "adlc-build-change"
         ]
       ]
     },
@@ -307,6 +328,10 @@
         [
           "Write up the production incident from Tuesday",
           "adlc-operate"
+        ],
+        [
+          "Now add the feature flag we discussed to the intake client",
+          "adlc-build-change"
         ]
       ]
     },
