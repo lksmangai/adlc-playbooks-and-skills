@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 1.4.0. Twenty-five skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
+Version 1.5.0. Twenty-six skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -19,6 +19,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Frame brief and change impact | - | Engineering |
 | [`adlc-requirements`](../skill-library/skills/adlc-requirements/SKILL.md) | Requirements document (BRD) with traceability | `trace.py` | Engineering |
 | [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure | - | Architecture |
+| [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role | - | Architecture |
 | [`adlc-process-flow`](../skill-library/skills/adlc-process-flow/SKILL.md) | Process flows with owners and failure routes | `flow.py` | Engineering, Architecture |
 | [`adlc-delivery-plan`](../skill-library/skills/adlc-delivery-plan/SKILL.md) | Delivery plan and Gantt chart | `gantt.py` | Dev |
 | [`adlc-design-document`](../skill-library/skills/adlc-design-document/SKILL.md) | Solution design document for one customer | - | Architecture |

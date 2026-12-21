@@ -88,5 +88,18 @@ Add to the code map one real request traced from where it enters to where it has
 
 Then use the map. In later sessions read `.adlc/code-map.md` before opening source files, and open only what the map points at. Re-reading the tree to rediscover what the map already says is the largest avoidable cost in a long session. When the map is wrong, correct it in the same change.
 
+## Real, simulated, or not connected
+
+In the inventory, mark every component with one of four states, from the code and not from the description:
+
+| State | Means | Evidence |
+| --- | --- | --- |
+| Real | Does what it says against the real thing | A call site and a test that exercises it |
+| Simulated | A stand-in behind the real interface, by design | Where it is selected, and what selects the real one |
+| Built, not connected | Runs end to end but lacks a credential, a registration or an agreement | What is missing, named |
+| Known limit | Works within a stated bound | The bound, and the production path |
+
+A stand-in must say it is one wherever its output appears. A message that was not delivered is recorded as captured, never as sent. A status of "connected" is computed from what is configured, and names what is missing when it is false. Where a document describes the system, check that it carries the same four-way split; a description that lists only the first column is the finding.
+
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#profile
 Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#hazards

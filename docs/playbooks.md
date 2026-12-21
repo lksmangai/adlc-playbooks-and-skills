@@ -4,9 +4,9 @@ Eight self-contained HTML pages. Each is one file with its styles, figures and s
 
 | Playbook | Folder | Lessons | Figures | Published at |
 | --- | --- | --- | --- | --- |
-| Engineering | `engineeringplaybook` | 12 | 24 | https://agentic-ai-engineering-playbook.netlify.app/ |
-| Architecture | `archplaybook` | 12 | 24 | https://agentic-ai-architecture-playbook.netlify.app/ |
-| Developer | `devplaybook` | 39 | 81 | https://agentic-ai-dev-playbook.netlify.app/ |
+| Engineering | `engineeringplaybook` | 12 | 25 | https://agentic-ai-engineering-playbook.netlify.app/ |
+| Architecture | `archplaybook` | 12 | 26 | https://agentic-ai-architecture-playbook.netlify.app/ |
+| Developer | `devplaybook` | 39 | 82 | https://agentic-ai-dev-playbook.netlify.app/ |
 | QA | `qaplybook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
 | Operations | `opsplaybook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
 | Measurement | `measurementbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |

@@ -1,19 +1,19 @@
 # Release notes
 
-Text to paste into **Releases > Create a new release** on GitHub. Tag `v1.4.0`, target `main`.
+Text to paste into **Releases > Create a new release** on GitHub. Tag `v1.5.0`, target `main`.
 
 ## Title
 
-1.4.0 - build a change
+1.5.0 - the human loop
 
 ## Notes
 
-A working standard for agentic AI you can trust with autonomy: eight playbooks for people and twenty-five skills for AI coding agents. MIT licence - free to download, use and change.
+A working standard for agentic AI you can trust with autonomy: eight playbooks for people and twenty-six skills for AI coding agents. MIT licence - free to download, use and change.
 
 **What is in it**
 
 - Eight playbooks: Engineering, Architecture, Developer, QA, Operations, Measurement, Modernise or overlay, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
-- Skill library 1.4.0: twenty-five skills, each a short instruction file, references loaded on demand and, for ten of them, standard-library scripts for the checks.
+- Skill library 1.5.0: twenty-six skills, each a short instruction file, references loaded on demand and, for ten of them, standard-library scripts for the checks.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
 - Three checkers and 99 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.

@@ -2,7 +2,7 @@
 
 ## Test first
 
-1. Write one test for one behaviour from the agreed scope. Name it for the behaviour.
+1. Write one test for one behaviour from the agreed scope. Name it as a sentence that states the behaviour - `a_message_nobody_claims_is_kept_with_its_reason`, not `test_inbox_2`. The list of test names should read as the specification.
 2. Run it. It fails. Read the failure: it must fail because the behaviour is missing, not because of a typing error or an import.
 3. Write the least code that makes it pass.
 4. Run the whole suite, not only the new test.

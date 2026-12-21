@@ -4,16 +4,17 @@ A playbook section explains a practice and why it exists. The matching skill doe
 
 | Stage of work | Playbook section | Skill | What the skill leaves behind |
 | --- | --- | --- | --- |
-| Meet an existing codebase | Developer: the repository profile | `adlc-codebase-onboard` | `.adlc/profile.md`, code map, inventory |
+| Meet an existing codebase | Developer: the repository profile; Engineering: say which parts are real | `adlc-codebase-onboard` | `.adlc/profile.md`, code map, inventory |
 | Meet an existing system | Modernise: path gates, inherited constraints, hazards | `adlc-modernise` | Path declaration, seam register, handover pack |
 | Frame | Engineering lesson 01 | `adlc-frame-brief` | One-page brief; change impact note |
 | Requirements | Engineering lesson 01: a requirement that can be failed | `adlc-requirements` | Requirements document, generated traceability, readiness score |
-| Architecture | Architecture lessons 05 to 11 | `adlc-architecture-review` | Decision record, fitness functions |
+| Architecture | Architecture lessons 02 and 05 to 11: composition, a run that pauses | `adlc-architecture-review` | Decision record, fitness functions, the additive-change checklist |
+| Where people meet it | Architecture lessons 03 and 04: how work arrives, the review queue, what each role sees | `adlc-human-loop` | A review of each door, queue, approval screen and role view |
 | Process flow | Architecture lesson 11: a flow is evidence | `adlc-process-flow` | A checked flow and its diagram |
 | Plan | Engineering lesson 01: the plan says what the customer sees | `adlc-delivery-plan` | Gantt chart; what the customer sees each period |
 | Design document | Engineering lesson 01: each document has one reader | `adlc-design-document` | The technical exhibit |
 | Declare an agent | Developer: the Pod | `adlc-pod-manifest` | The manifest, reviewed |
-| Change a model | Developer: weights, cycle sheet, promotion record | `adlc-model-change` | Cycle sheet, estimate, promotion evidence |
+| Change a model | Developer: weights, cycle sheet, promotion record, corrections as assets | `adlc-model-change` | Cycle sheet, estimate, promotion evidence |
 | Guard the harness | Developer: practice register and change guard | `adlc-harness-guard` | Protected-path verdicts, guard findings |
 | Run unattended | Developer: the unattended contract | `adlc-unattended-run` | Run state, assumptions, stop record |
 | Run in parallel | Developer: fan-out in waves | `adlc-parallel-waves` | Wave plan, validated completion reports |

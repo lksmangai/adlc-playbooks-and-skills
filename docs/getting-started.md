@@ -33,7 +33,7 @@ The playbooks link to the same files: each "Skills for this playbook" table has 
 4. Read what it wrote. Every fact is marked extracted, inferred or ambiguous. Correct the ones it flags for confirmation.
 5. Commit `.adlc/`.
 
-Install all twenty-five. The skills hand work to each other, and a missing one shows up as a dead end in the middle of a task.
+Install all twenty-six. The skills hand work to each other, and a missing one shows up as a dead end in the middle of a task.
 
 ## 3. Run one piece of work
 

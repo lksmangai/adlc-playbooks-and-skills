@@ -2,6 +2,16 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 1.5.0 - 2026-12-21
+
+Practices taken from a working agent platform, generalised.
+
+- Skill library 1.5.0: a twenty-sixth skill, `adlc-human-loop`, and additions to five others. Details in the skill library changelog.
+- Architecture playbook, five new sections: composition and the additive-change test (lesson 02); authority shapes what a person sees (lesson 03); how work arrives, and the review queue, each with a figure (lesson 04); a run that pauses (lesson 09).
+- Engineering playbook: "Say which parts are real", with a figure.
+- Developer playbook: "Corrections are assets: learning without touching the weights", with a figure.
+- The playbooks' skills tables list the new skill and the new sections.
+
 ## 1.4.0 - 2026-12-20
 
 - Skill library 1.4.0: a twenty-fifth skill, `adlc-build-change`, and additions to four others. Details in the skill library changelog.

@@ -26,4 +26,14 @@ A caller chooses on name and description. The schema is read afterwards.
 
 Keep routing cases: requests that must select the capability, and near misses that must not. A description edit that moves either set is an interface change.
 
+## A run that pauses, and what a caller is told
+
+- **A paused run is a result.** The reply says: not finished, what is being asked, who decides, by when - and that this connection cannot make the decision. It is not an error and not a success.
+- **A missing or failed thing is a result the calling model can read**, in words, not a crash or an empty reply. An unknown method is a protocol error.
+- **Say that it is real.** The instructions a client reads before it calls anything state that these tools start real work against live systems, and to confirm with the person first.
+- **Exposure is a decision per capability**, taken when it goes live. Connecting a new client never silently widens what that client can start. Leave out the capabilities whose mistakes cannot be undone.
+- **The catalogue a caller sees is filtered by that caller's own permission.** A read-only identity is not offered the tools that run things. The connection's token is the caller's identity, not a shared one.
+- **Do not claim what the server does not do.** If it does not stream, it does not advertise streaming.
+- **Every call lands in the same audit trail** as a run started any other way.
+
 Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#toolrouting

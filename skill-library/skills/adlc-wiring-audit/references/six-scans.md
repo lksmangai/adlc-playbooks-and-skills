@@ -27,4 +27,13 @@ First three fixes, by blast radius: ...
 Could not determine: ...
 ```
 
+## Also look for: knowledge that nothing reads
+
+A rule book, a knowledge base or a policy store can be filled, displayed and edited while the list handed to the model at run time is empty. It is the same defect as an unwired control, and it hides better, because the screen looks complete.
+
+- Find where grounding is assembled for a model call. Is the list built from the store, or fixed?
+- Run one case and read the decision log: which passages was the model shown, and with what score? No record means no evidence.
+- Ask for an unrelated case. It should retrieve nothing. Returning the nearest passage regardless is worse than returning none.
+- Edit a shared rule set. Does the screen say which other agents the edit changes?
+
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#preflight

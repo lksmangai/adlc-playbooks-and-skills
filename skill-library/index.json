@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "skills": [
     {
       "name": "adlc",
@@ -29,6 +29,11 @@
     {
       "name": "adlc-architecture-review",
       "purpose": "ADR, fitness functions, exposure",
+      "playbook": "Architecture"
+    },
+    {
+      "name": "adlc-human-loop",
+      "purpose": "Intake, review queue, approval surface, disclosure by role",
       "playbook": "Architecture"
     },
     {

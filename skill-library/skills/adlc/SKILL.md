@@ -16,6 +16,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Weights before swaps.** Training, fine-tuning, an adapter, quantisation, an eval set or promoting a model is **adlc-model-change**. Moving a live capability onto a released model is **adlc-operate**.
 - **Wiring before review.** "Is this control real / connected / enforced" is **adlc-wiring-audit**, not **adlc-code-review**, even when a diff is attached.
 - **Control tests before general tests.** A test whose subject is a control, gate, ceiling, allow-list or approval is **adlc-control-test**.
+- **People meeting the capability** - how work arrives, the review queue, the approval screen, what each role sees - is **adlc-human-loop**.
 - **Building is its own skill.** Writing or changing code - implement, add, extend, refactor - is **adlc-build-change**: ask first, reuse before writing, test first, the smallest diff.
 - **A fault before a review.** Unexpected behaviour, a failing run or "it stopped" is **adlc-debug**. Reading a change that works is **adlc-code-review**.
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
@@ -31,7 +32,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 1. adlc-codebase-onboard (the map exists)
 2. adlc-modernise (path declared, where a legacy executor is involved)
 3. adlc-frame-brief, then adlc-requirements
-4. adlc-architecture-review
+4. adlc-architecture-review, adlc-human-loop
    adlc-process-flow and adlc-delivery-plan, then adlc-design-document
 5. adlc-pod-manifest, adlc-model-change
 6. adlc-harness-guard
@@ -63,6 +64,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | incident, model swap, T-60 / T-30 / T-7 | adlc-operate |
 | fine-tune, adapter, eval set, promotion | adlc-model-change |
 | implement, add a feature, refactor, test first | adlc-build-change |
+| trigger, inbox, review queue, approval screen | adlc-human-loop |
 
 ## When the request is ambiguous
 
@@ -91,5 +93,6 @@ Read `.adlc/profile.md` at the start of every session. It names this repository'
 - Never weaken, skip, delete or re-threshold a check in order to pass it.
 - "Fixed" and "works" mean it was run. Say on what, and say what was not run.
 - Spend words only where they inform: no preamble, no restating the request, no closing recap. In sub-agent and unattended work the structured report is the whole reply. Never shorten a command, a path, a number or a warning.
+- Say what is real, what is simulated and what is built but not connected. An unsent message is recorded as captured, never as sent.
 - Report in plain words, answer first. Say what it means for the reader, then the detail, then the commands. Name the part you are least confident in.
 - All working state lives under `.adlc/` at the repository root.

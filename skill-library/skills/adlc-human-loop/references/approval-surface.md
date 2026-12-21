@@ -32,3 +32,4 @@ Where a person approves or rejects an agent's action, the screen or message they
 5. Record approve and decline rates per approver. An approver who has never declined is not evidence that the agent is right.
 
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#approvalchannel
+Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#reviewqueue

@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.5.0
+
+Practices taken from a working agent platform, generalised.
+
+- **New skill `adlc-human-loop`**: the four places a person meets a running capability.
+  - *Intake*: store before you route; every arrival ends routed, ignored or failed with a reason in plain words; a rule the owner of the work can read, and try before trusting.
+  - *The review queue*: a row names the business object and the business deadline; ordered by consequence, then deadline, then money; the same question asked once, and one decision releases every run behind it.
+  - *The approval surface* (moved here from `adlc-architecture-review`).
+  - *Disclosure by role*: navigation follows the work; one permission model for the screen and the interface behind it; how to audit an interface that has grown.
+- **`adlc-architecture-review`**: a reference on composition - structured hand-offs between agents, nested runs, conditions as data, loop caps, registries that enforce their contract at start-up, the additive-change checklist, deliberate trade-offs. Exposure gains what a caller is told when a run pauses, exposure as a decision per capability, and a catalogue filtered by the caller's own permission.
+- **`adlc-model-change`**: learning from reviewer corrections without touching the weights - capture, triage, compile, evaluate, replay, roll back, with attribution and reversibility.
+- **`adlc-codebase-onboard`**: the inventory marks every component real, simulated, built but not connected, or a known limit.
+- **`adlc-wiring-audit`**: knowledge that nothing reads at run time.
+- **`adlc-build-change`**: a test is named as a sentence that states the behaviour.
+- **Router**: routes the new skill; a shared rule on saying what is real.
+
 ## v1.4.0
 
 - **New skill `adlc-build-change`**: the ordinary act of writing or changing code. The agent interviews before it builds (one question at a time, each with a recommended answer, never asking what the repository can tell it), walks a seven-rung reuse ladder before writing anything new, writes the test first and sees it fail, makes the smallest change, reads its own diff, and measures the change against its agreed scope with `scope_check.py`.

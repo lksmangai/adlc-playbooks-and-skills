@@ -108,6 +108,27 @@
         [
           "Is the approval check actually on the filing path?",
           "adlc-wiring-audit"
+        ],
+        [
+          "Lay out the screen the approver decides from",
+          "adlc-human-loop"
+        ]
+      ]
+    },
+    "adlc-human-loop": {
+      "must_select": [
+        "How should work reach the renewal agent - an inbox, or a task from the policy system?",
+        "Design the review queue for paused runs",
+        "The navigation is too technical for the service team - what should each role see?"
+      ],
+      "near_miss": [
+        [
+          "Does sending the renewal need an approval gate at all?",
+          "adlc-architecture-review"
+        ],
+        [
+          "Write a test proving the approval gate denies on timeout",
+          "adlc-control-test"
         ]
       ]
     },
@@ -125,6 +146,10 @@
         [
           "Write the current versus proposed workflow section",
           "adlc-design-document"
+        ],
+        [
+          "Which messages should start the intake agent, and what happens to the rest?",
+          "adlc-human-loop"
         ]
       ]
     },

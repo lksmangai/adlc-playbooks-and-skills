@@ -15,7 +15,9 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/cycle.md`
 2. **Build, change or review an eval or golden set**
    - Load: `references/eval-set.md`
-3. **"Can we promote this?" / compare a candidate with its parent**
+3. **Reviewer corrections, "learn from the edits", a rule set compiled from feedback**
+   - Load: `references/corrections.md`, then `references/promotion.md` for the gate
+4. **"Can we promote this?" / compare a candidate with its parent**
    - Load: `references/promotion.md`
 
 ## Procedure
