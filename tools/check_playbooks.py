@@ -58,6 +58,19 @@ for b, s in docs.items():
         if listed != figs: f.append(f'index omits or misorders: {sorted(set(figs) ^ set(listed))}')
     elif figs:
         f.append('figures present but no figure index')
+    # the side menu lists sections in the order they come on the page
+    menus = [(m.start(), m.end()) for m in re.finditer(r'<(nav|aside)\b[^>]*>.*?</\1>', s, re.S)]
+    if menus:
+        a0, z0 = max(menus, key=lambda r: s.count('href="#', r[0], r[1]))
+        page, high = s[:a0] + ' ' * (z0 - a0) + s[z0:], -1
+        for m in re.finditer(r'<a[^>]*href="#([^"]+)"[^>]*>(.*?)</a>', s[a0:z0], re.S):
+            t = re.search(r'\sid="%s"' % re.escape(m.group(1)), page)
+            label = html.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
+            if not t:
+                f.append(f'menu entry "{label}" points at #{m.group(1)}, which is not on the page')
+            elif t.start() < high:
+                f.append(f'menu entry "{label}" is listed after a section that comes later on the page')
+            high = max(high, t.start() if t else high)
     for host, frag in re.findall(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', s):
         if host in HOSTS and frag not in ids[HOSTS[host]]:
             f.append(f'link to {host}#{frag}: no such section')
