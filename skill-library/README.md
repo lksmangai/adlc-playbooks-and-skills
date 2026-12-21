@@ -153,7 +153,7 @@ Start with the defaults. Change one at a time. `SIGNOFF=agent` never covers a bi
 | [QA](https://agentic-ai-qa-playbook.netlify.app/) | How to prove the controls refuse |
 | [Measurement](https://agentic-ai-measurement-playbook.netlify.app/) | How to show it was worth it |
 | [Operations](https://agentic-ai-operations-playbook.netlify.app/) | How to keep it running |
-| [Modernise or overlay](https://agentic-ai-modernise-or-overlay.netlify.app/) | How agents meet an existing system |
+| [Overlay, modernise or replace](https://agentic-ai-modernise-or-overlay.netlify.app/) | How agents meet an existing system |
 | [Audit sheet](https://agentic-ai-adlc-audit.netlify.app/) | Grade seven stages against seven rails |
 
 Each reference file ends with a link to the section it is drawn from. When a skill and a playbook disagree, the playbook is right and the skill has a defect.

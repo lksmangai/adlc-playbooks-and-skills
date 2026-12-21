@@ -10,7 +10,7 @@ Eight self-contained HTML pages. Each is one file with its styles, figures and s
 | QA | `qaplybook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
 | Operations | `opsplaybook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
 | Measurement | `measurementbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |
-| Modernise or overlay | `modernize` | 20 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
+| Overlay, modernise or replace | `modernize` | 20 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
 | Readiness audit sheet | `adlcchecklist` | - | 9 diagrams | https://agentic-ai-adlc-audit.netlify.app/ |
 
 The files in this repository may be ahead of the published sites. See [Maintaining](maintaining.md#publishing-a-playbook-change).
@@ -25,7 +25,7 @@ The files in this repository may be ahead of the published sites. See [Maintaini
 | How do I prove a control refuses? | QA |
 | What changes after go-live? | Operations |
 | Is this number safe to report? | Measurement |
-| We have an existing system. Wrap it, change it or replace it? | Modernise or overlay |
+| We have an existing system. Wrap it, change it or replace it? | Overlay, modernise or replace |
 | Where do we stand, and how much autonomy is allowed? | Readiness audit sheet |
 
 ## How they refer to each other

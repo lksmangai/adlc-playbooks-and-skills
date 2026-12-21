@@ -47,7 +47,7 @@ Python 3.9 or later for the helper scripts; no packages, no service, no cost. Ot
 | QA | [open](https://agentic-ai-qa-playbook.netlify.app/) | A test that has never failed is not a test |
 | Operations | [open](https://agentic-ai-operations-playbook.netlify.app/) | Agents are not boring. Operating them must be |
 | Measurement | [open](https://agentic-ai-measurement-playbook.netlify.app/) | Deployment is not an outcome |
-| Modernise or overlay | [open](https://agentic-ai-modernise-or-overlay.netlify.app/) | Overlay first, then modernise what it proved |
+| Overlay, modernise or replace | [open](https://agentic-ai-modernise-or-overlay.netlify.app/) | Overlay first, then modernise what it proved |
 | Readiness audit sheet | [open](https://agentic-ai-adlc-audit.netlify.app/) | Seven stages by seven rails, graded 0 to 4. Autonomy never above the weakest rail |
 
 The same pages are in [`playbooks/`](playbooks/) as self-contained HTML; open any `index.html` in a browser.

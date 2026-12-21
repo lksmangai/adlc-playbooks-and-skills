@@ -25,6 +25,7 @@ Practices taken from a working agent platform, generalised.
   - Every helper script must have a test class.
   - The number of skills the README states must be the number of skill folders.
   - `package.py` re-opens every package it builds and compares it, file by file, with the folder it came from.
+- **Name**: the playbook on existing systems is called "Overlay, modernise or replace" in the guide and in `adlc-modernise`; links are unchanged.
 - **Headings**: rules sit under `## Rules` in every skill; `CONTRIBUTING.md` says when a fourth heading is allowed.
 - **A fresh pass over the helper scripts, as a stranger would run them.** Each was fed several hundred malformed inputs and a deliberately messy repository; 80 stack traces were found and removed, and eight cases where a script answered "clean" or "wired" about something it had not read.
   - `guard_scan.py` **read commits only and missed the bluntest weakenings.** It now reads commits, staged and unstaged edits and new files (`--committed-only` for a pull-request check), and reports a deleted test file, a deleted evaluation set, a protected file renamed away, files with non-ASCII names, and directories listed in the protected paths. Its summary line says what was read.

@@ -11,6 +11,7 @@ Practices taken from a working agent platform, generalised.
 - Engineering playbook: "Say which parts are real", with a figure.
 - Developer playbook: "Corrections are assets: learning without touching the weights", with a figure.
 - The playbooks' skills tables list the new skill and the new sections.
+- The playbook on existing systems is now named "Overlay, modernise or replace" wherever it is mentioned, so the name shows all three paths it covers. Its web address is unchanged.
 - Developer playbook: six more rules in "The programs that judge are code", on the ways a checker says "clean" about work it never saw.
 - Corrections found on a final read before release. The change guard now reads uncommitted work and reports deleted and renamed files; damaged state files stop a run instead of crashing the script; the wiring counter no longer credits a same-named module; the routing cases no longer use one prompt on both sides of a boundary; the checkers catch five more kinds of drift. 142 tests.
 
@@ -44,7 +45,7 @@ The proof layer: what shows that the skills, their programs and the checks thems
 
 First public release.
 
-- Eight playbooks: Engineering, Architecture, Developer, QA, Operations, Measurement, Modernise or overlay, and the readiness audit sheet.
+- Eight playbooks: Engineering, Architecture, Developer, QA, Operations, Measurement, Overlay, modernise or replace, and the readiness audit sheet.
 - Skill library 1.2.0: twenty-four skills, their index, routing cases and two tools.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
 - `tools/check_playbooks.py` and an automated check on every pull request.
