@@ -10,7 +10,9 @@ It builds a graph by parsing, and links a name to every function in the tree wit
 over-connects on purpose: "NO PATH" is the strong answer, and a path it prints is a lead to open and read,
 not proof. It cannot see a call made through a string, a registry filled at run time or a framework's own
 routing - name those handlers as entries. Tests are not searched.
-Exit 0 every control has a path, 2 at least one has none, 1 an entry or directory was not found.
+An --entry may be written relative to the current directory or to --root.
+Exit 0 every control has a path, 2 at least one has none, 1 an entry or directory was not found or lies
+outside --root.
 """
 import argparse, ast, collections, json, pathlib, sys
 
@@ -68,9 +70,16 @@ def main():
                 by_name[n.name] |= {(str(rel), prefix + n.name + ".__init__")}
                 top += n.decorator_list + n.bases
                 stack += [(c, prefix + n.name + ".") for c in n.body]
-            elif not prefix or not isinstance(n, (ast.Import, ast.ImportFrom)):
+            else:
                 if not prefix:
                     top.append(n)
+                # a function may be defined inside if / try / with / for at any level: find it there too
+                for field in ("body", "orelse", "finalbody", "handlers"):
+                    for c in getattr(n, field, None) or []:
+                        if isinstance(c, ast.ExceptHandler):
+                            stack += [(x, prefix) for x in c.body if isinstance(x, ast.stmt)]
+                        elif isinstance(c, ast.stmt):
+                            stack.append((c, prefix))
         uses[mod] = names_used(top); imports[mod] = imported
 
     stems = collections.defaultdict(set)
@@ -92,7 +101,12 @@ def main():
     starts = []
     for e in a.entry:
         path, _, func = e.partition(":")
-        rel = str(pathlib.Path(path).resolve().relative_to(root)) if pathlib.Path(path).exists() else path
+        given = pathlib.Path(path)
+        found = given if given.exists() else root / given          # also accept a path written relative to --root
+        try:
+            rel = str(found.resolve().relative_to(root)) if found.exists() else path
+        except ValueError:
+            print(f"error: entry is outside --root: {path}", file=sys.stderr); return 1
         if rel not in modules:
             print(f"error: entry file not found under --root: {path}", file=sys.stderr); return 1
         if func:

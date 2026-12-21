@@ -31,7 +31,7 @@ python3 scripts/gate.py list
 
 State file: `.adlc/gates.json`. Never edit it by hand, and never write `passed` while any blocking finding is outstanding - the script refuses.
 
-## Notes
+## Rules
 
 - `--by` is the person who decided. If the decision came from an agent on its own draft, it is not a gate: record it with **adlc-unattended-run** instead.
 - Missing means not reviewed. Unreadable never means proceed.

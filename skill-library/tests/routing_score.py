@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score a recorded routing run against tests/routing-cases.json. Makes no model calls.
 
-  routing_score.py results.jsonl [--cases tests/routing-cases.json] [--min-runs 3]
+  routing_score.py results.jsonl [--cases tests/routing-cases.json] [--min-runs 3] [--verbose]
 
 results.jsonl: one line per run of one prompt, written by whatever harness you used:
   {"prompt": "This run is stuck in running", "selected": "adlc-debug"}
@@ -9,7 +9,8 @@ results.jsonl: one line per run of one prompt, written by whatever harness you u
 
 A must-select prompt passes only when its skill loaded on every run. A near-miss prompt passes only when the
 named other skill loaded on every run. Exit 0 all pass, 2 any prompt failed or was run fewer than --min-runs
-times, 1 unreadable input or a prompt that is not in the cases file.
+times, 1 unreadable input, a prompt that is not in the cases file, or a prompt the cases file lists twice.
+--verbose also lists every prompt that passed, so a results row can be filled in from the output alone.
 """
 import argparse, collections, json, pathlib, sys
 
@@ -18,17 +19,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("results")
     ap.add_argument("--cases", default=str(pathlib.Path(__file__).resolve().parent / "routing-cases.json"))
-    ap.add_argument("--min-runs", type=int, default=3)
+    ap.add_argument("--min-runs", type=int, default=3); ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
     try:
         cases = json.loads(pathlib.Path(a.cases).read_text(encoding="utf-8"))["cases"]
         runs = [json.loads(l) for l in pathlib.Path(a.results).read_text(encoding="utf-8").splitlines() if l.strip()]
         expected = {}  # prompt -> (owning skill, kind, skill that should load)
         for skill, c in cases.items():
-            for p in c.get("must_select", []):
-                expected[p] = (skill, "must_select", skill)
-            for p, other in c.get("near_miss", []):
-                expected[p] = (skill, "near_miss", other)
+            for p, kind, want in [(p, "must_select", skill) for p in c.get("must_select", [])] + \
+                                 [(p, "near_miss", other) for p, other in c.get("near_miss", [])]:
+                if p in expected:
+                    print(f"error: the cases file lists the prompt {p!r} twice ({expected[p][0]} and {skill}); "
+                          "one expectation would be dropped", file=sys.stderr); return 1
+                expected[p] = (skill, kind, want)
         got = collections.defaultdict(list)
         for r in runs:
             if r["prompt"] not in expected:
@@ -38,11 +41,13 @@ def main():
         print(f"error: cannot read the input ({type(e).__name__}: {e})", file=sys.stderr); return 1
 
     tally = collections.defaultdict(lambda: [0, 0])  # (skill, kind) -> [passed, total]
-    bad = []
+    bad, good = [], []
     for prompt, (skill, kind, want) in expected.items():
         sel = got.get(prompt, [])
         ok = len(sel) >= a.min_runs and all(s == want for s in sel)
         tally[(skill, kind)][1] += 1; tally[(skill, kind)][0] += ok
+        if ok:
+            good.append(f"  pass {kind:11} {skill}: {prompt!r} - {len(sel)}/{len(sel)} runs loaded {want}")
         if not ok:
             why = f"run {len(sel)} time(s), need {a.min_runs}" if len(sel) < a.min_runs else \
                   f"{sum(s == want for s in sel)}/{len(sel)} runs loaded {want}; others loaded " + ", ".join(sorted({str(s) for s in sel if s != want}))
@@ -53,8 +58,8 @@ def main():
         print(f"{skill:28} {m[0]}/{m[1]:<10} {n[0]}/{n[1]}")
     tot = [sum(v[i] for v in tally.values()) for i in (0, 1)]
     print(f"\n{tot[0]}/{tot[1]} prompts passed on every one of at least {a.min_runs} runs")
-    for b in bad:
-        print(b)
+    for line in (good if a.verbose else []) + bad:
+        print(line)
     return 2 if bad else 0
 
 

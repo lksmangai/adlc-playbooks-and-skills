@@ -42,6 +42,6 @@ Diff:         <files, lines added and removed; anything outside the agreed scope
 Least sure:   <the part a reviewer should read first>
 ```
 
-`scripts/scope_check.py` prints the *Diff* row and flags files outside the scope, a dependency file that changed, and code that changed with no test. It over-reports on purpose: a flag is a question for the description to answer, not a refusal.
+`scripts/scope_check.py --format report` prints the *Diff* row ready to paste, so the numbers in the report are the script's and not retyped. It flags files outside the scope, a dependency file that changed, and code that changed with no test. It over-reports on purpose: a flag is a question for the description to answer, not a refusal.
 
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#buildchange

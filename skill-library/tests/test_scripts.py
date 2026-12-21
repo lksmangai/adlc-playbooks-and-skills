@@ -425,6 +425,26 @@ class Reach(Case):
         r = self.reach(self.tmp / "src/app/handler.py:unused")
         self.assertEqual(r.returncode, 2); self.assertIn("0/3 controls have a path", r.stdout)
 
+    def test_an_entry_outside_the_root_is_a_message(self):
+        outside = self.write("elsewhere/stray.py", "x = 1\n")
+        r = self.reach(outside)
+        self.assertEqual(r.returncode, 1); self.assertIn("entry is outside --root", r.stderr)
+
+    def test_an_entry_written_relative_to_the_root_is_found_from_another_directory(self):
+        root = self.repo()
+        r = self.run_(root / "controls", "--root", root, "--entry", "app/handler.py:handle", "--json", cwd=self.tmp)
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertTrue({c["control"]: c["reachable"] for c in json.loads(r.stdout)["controls"]}["controls/approval.py"])
+
+    def test_a_handler_defined_inside_a_block_or_registered_by_a_decorator_is_found(self):
+        root = self.repo()
+        self.write("src/app/wrapped.py", "from controls.ceiling import cap\ntry:\n    def guarded(req):\n        return cap(req)\nexcept ImportError:\n    pass\n")
+        self.write("src/app/routes.py", "from controls.validator import validate\n\ndef route(path):\n    return lambda fn: fn\n\n@route('/x')\ndef registered(req):\n    return validate(req)\n")
+        r = self.run_(root / "controls", "--root", root, "--entry", root / "app/wrapped.py:guarded", "--entry", root / "app/routes.py", "--json")
+        got = {c["control"]: c["reachable"] for c in json.loads(r.stdout)["controls"]}
+        self.assertTrue(got["controls/ceiling.py"], "an entry function inside try: was not found")
+        self.assertTrue(got["controls/validator.py"], "a decorated handler is reachable from its module")
+
     def test_unknown_entry(self):
         self.assertEqual(self.reach(self.tmp / "src/app/nowhere.py").returncode, 1)
         self.assertEqual(self.reach(self.tmp / "src/app/handler.py:nothing").returncode, 1)
@@ -479,6 +499,22 @@ class ScopeCheck(Case):
         self.write("src/intake/new_module.py", "z = 1\n")
         r, kinds = self.flags("--scope", "src/intake/*")
         self.assertEqual(json.loads(r.stdout)["files"], 2); self.assertEqual(kinds, ["no-test"])
+
+    def test_run_from_a_subdirectory_reads_the_same_paths(self):
+        self.base()
+        self.write("src/intake/new_module.py", "z = 1\n")
+        self.write("tests/test_new.py", "def test_z():\n    assert True\n")
+        r = self.run_("--base", "main", "--json", "--scope", "src/intake/*", "--scope", "tests/*", cwd=self.tmp / "src" / "intake")
+        out = json.loads(r.stdout)
+        self.assertEqual((r.returncode, out["flags"], out["files"]), (0, [], 2), r.stdout)
+
+    def test_report_format_prints_the_diff_row(self):
+        self.base()
+        self.write("src/billing/ledger.py", "x = 2\n")
+        r = self.run_("--base", "main", "--format", "report", "--scope", "src/intake/*")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("Diff:         1 file(s), +1 -1 against main; outside the agreed scope: src/billing/ledger.py", r.stdout)
+        self.assertIn("flag - no-test", r.stdout)
 
     def test_not_a_repository_or_unknown_base(self):
         self.assertEqual(self.run_("--base", "main").returncode, 1)

@@ -23,7 +23,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 3. Read `.adlc/progress.md`. Start from the file, not from a summary of an earlier conversation.
 4. Before ending for any reason: `run_state.py stop <state> --reason ...`. A session with no stop record reads as a crash.
 
-## Hard rules
+## Rules
 
 - Unattended is not a lighter mode. Every gate, hook and test runs.
 - Never choose "skip" for a review, a test run or a design check.

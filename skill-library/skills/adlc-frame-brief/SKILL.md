@@ -26,7 +26,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 4. Write the result to `.adlc/frame/<capability>.md`.
 5. State which gate reads it and who is accountable, by role if no name was given.
 
-## Notes
+## Rules
 
 - Write for the business owner: no file paths, no framework names.
 - If a rule, a form or a single model call would do the job, say so and stop. Record the rejected shape in one line.

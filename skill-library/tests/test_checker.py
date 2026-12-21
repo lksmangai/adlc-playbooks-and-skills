@@ -90,6 +90,20 @@ class Checker(unittest.TestCase):
         self.cases(strip)
         self.expect("should land on adlc-walkthrough-deck")
 
+    def test_prompt_on_both_sides_of_a_boundary(self):
+        self.cases(lambda c: c["adlc-debug"]["near_miss"].append([c["adlc-code-review"]["must_select"][0], "adlc-code-review"]))
+        self.expect("is both a must_select and a near_miss")
+
+    def test_script_without_a_test_class(self):
+        (self.lib / "skills/adlc-debug/scripts").mkdir()
+        (self.lib / "skills/adlc-debug/scripts/probe.py").write_text("print('x')\n")
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t + "\nRun `scripts/probe.py`.\n")
+        self.expect("add a test class for it in tests/test_scripts.py")
+
+    def test_readme_count_that_no_longer_matches(self):
+        self.edit("README.md", lambda t: t.replace("Twenty-six skills", "Twenty-five skills", 1))
+        self.expect("README.md says 'Twenty-five' skills or folders")
+
     def test_document_pointing_at_a_missing_file(self):
         self.edit("CONTRIBUTING.md", lambda t: t + "\nRecord it in `HISTORY.md`.\n")
         self.expect("points at `HISTORY.md`")
@@ -144,6 +158,17 @@ class RoutingScore(unittest.TestCase):
 
     def test_too_few_runs_is_not_a_pass(self):
         self.assertEqual(self.score(self.rows()[:-1]).returncode, 2)
+
+    def test_a_prompt_listed_twice_is_an_error_not_last_write_wins(self):
+        self.cases["cases"]["adlc-b"]["near_miss"].append(["p1", "adlc-a"])
+        (self.tmp / "cases.json").write_text(json.dumps(self.cases))
+        r = self.score(self.rows())
+        self.assertEqual(r.returncode, 1); self.assertIn("lists the prompt 'p1' twice", r.stderr)
+
+    def test_verbose_lists_what_passed(self):
+        r = self.score(self.rows(), "--verbose")
+        self.assertEqual(r.stdout.count("  pass "), 3)
+        self.assertNotIn("  pass ", self.score(self.rows()).stdout)
 
     def test_unknown_prompt_and_unreadable_input(self):
         self.assertEqual(self.score([{"prompt": "never heard of it", "selected": "adlc-a"}]).returncode, 1)

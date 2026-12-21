@@ -9,7 +9,7 @@
       ],
       "near_miss": [
         [
-          "Map this repo before we start",
+          "We have just cloned it and nobody has looked inside yet",
           "adlc-codebase-onboard"
         ],
         [
@@ -161,7 +161,7 @@
       ],
       "near_miss": [
         [
-          "Plan the next fine-tuning cycle and estimate how long it takes",
+          "How long will the fine-tuning run take? I need a figure for the plan",
           "adlc-model-change"
         ],
         [

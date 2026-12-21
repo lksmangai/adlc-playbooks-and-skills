@@ -44,29 +44,9 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 12. adlc-measure, adlc-operate
 13. adlc-controlled-document and adlc-walkthrough-deck, whenever asked
 
-## Quick index by literal phrase
-
-Literal matches only. Anything that needs judgement is settled by Precedence above.
-
-| The request mentions | Skill |
-| --- | --- |
-| `agent.yaml`, `pod.yaml`, a manifest block | adlc-pod-manifest |
-| BRD, FR- / NFR-, traceability | adlc-requirements |
-| ADR, fitness function, tool description | adlc-architecture-review |
-| Gantt, milestones, phase table | adlc-delivery-plan |
-| swim lanes, exception route, flowchart | adlc-process-flow |
-| policy, SOP, exception register | adlc-controlled-document |
-| gate review deck, walkthrough deck | adlc-walkthrough-deck |
-| protected path, ratchet, change guard | adlc-harness-guard |
-| call sites, wiring coverage | adlc-wiring-audit |
-| grid code, `ADLC1-`, the cap | adlc-readiness-audit |
-| metric card, paired metric, spend leak | adlc-measure |
-| incident, model swap, T-60 / T-30 / T-7 | adlc-operate |
-| fine-tune, adapter, eval set, promotion | adlc-model-change |
-| implement, add a feature, refactor, test first | adlc-build-change |
-| trigger, inbox, review queue, approval screen | adlc-human-loop |
-
 ## When the request is ambiguous
+
+If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking.
 
 Ask one concrete question about the outcome the person wants. Never ask which skill.
 

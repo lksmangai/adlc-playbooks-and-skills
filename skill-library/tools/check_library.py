@@ -135,6 +135,34 @@ for n in dirs:
         elif pair[1] not in dirs:
             fail(f"tests/routing-cases.json: {n} near miss points at {pair[1]}, which is not a skill")
         targets.add(pair[1])
+both_sides = {}
+for n in dirs:
+    c = cases.get(n) or {}
+    for prompt in c.get("must_select", []):
+        both_sides.setdefault(prompt.strip().lower(), set()).add("must_select")
+    for pair in c.get("near_miss", []):
+        if isinstance(pair, list) and pair:
+            both_sides.setdefault(str(pair[0]).strip().lower(), set()).add("near_miss")
+for prompt, kinds in sorted(both_sides.items()):
+    if len(kinds) > 1:
+        fail(f"tests/routing-cases.json: the prompt {prompt!r} is both a must_select and a near_miss; reword one, or the scorer drops an expectation")
+
+# every helper script has a test class
+tests_src = (ROOT / "tests" / "test_scripts.py").read_text(encoding="utf-8") if (ROOT / "tests" / "test_scripts.py").exists() else ""
+for p in sorted(SK.glob("*/scripts/*.py")):
+    if f'script = "{p.relative_to(SK).as_posix()}"' not in tests_src:
+        fail(f"{p.relative_to(ROOT)}: add a test class for it in tests/test_scripts.py (script = \"{p.relative_to(SK).as_posix()}\")")
+
+# the README's count of skills is the number of skill folders
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty"}
+def in_words(k):
+    return WORDS[k] if k < 20 else TENS[k // 10 * 10] + ("-" + WORDS[k % 10] if k % 10 else "")
+want = in_words(len(dirs)) if len(dirs) < 60 else str(len(dirs))
+for said in re.findall(r"\b((?:twenty|thirty|forty|fifty)(?:-[a-z]+)?|\d+) (?:skills|folders)\b", readme, re.I):
+    if said.lower() not in (want, str(len(dirs))):
+        fail(f"README.md says {said!r} skills or folders; there are {len(dirs)} ({want})")
+
 for n in cases:
     if n not in dirs:
         fail(f"tests/routing-cases.json has cases for {n}, which is not a skill")

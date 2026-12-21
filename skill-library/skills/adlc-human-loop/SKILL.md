@@ -26,7 +26,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 2. For each door, each queue and each approval, write down who the person is, what they know, and what they are in the middle of when it reaches them.
 3. Check the design against the reference for that surface. Cite `path:line` where a surface exists in code; mark the rest as intention.
 4. Run the reference's checks with a person who has not seen the design, and record what they did.
-5. Write findings to `.adlc/reviews/human-loop-<date>.md`: the surface, the rule it breaks, the evidence, and whether it weakens a control.
+5. Write the record to `.adlc/reviews/human-loop-<date>.md` using `references/review-record.md`: the surface, the rule it breaks, the evidence, and whether it weakens a control.
 
 ## Rules
 

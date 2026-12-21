@@ -48,6 +48,8 @@ skills/adlc-<name>/
 
 `check_library.py` proves structure: front matter, names, references that exist and end in their playbook link, no orphan files, the index and folders agreeing in both directions, the profile pointer in every skill, routing cases on both sides of every boundary, scripts that compile, no credential-shaped strings, versions that match. It reads only: it writes nothing into the tree it checks.
 
+Section headings in a `SKILL.md`: `## Routing`, `## Procedure` and `## Rules` are the standard three. A skill may add one more where it has something the three do not hold - a list of commands, a single closing test, a fixed order for every session - but what is a rule goes under `## Rules`.
+
 `tests/test_scripts.py` proves the helper scripts: every documented exit code and every refusal, including malformed input. The library's own rule applies to its programs - extraction is the agent's job, computation is a program's, and a program that judges is tested like any other control. `tests/test_checker.py` plants one defect at a time in a copy of the library and expects the checker to name it.
 
 It cannot tell whether the right skill is chosen for a real request. That rests on description quality. So:

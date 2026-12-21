@@ -14,7 +14,19 @@ Practices taken from a working agent platform, generalised.
 - **`adlc-codebase-onboard`**: the inventory marks every component real, simulated, built but not connected, or a known limit.
 - **`adlc-wiring-audit`**: knowledge that nothing reads at run time.
 - **`adlc-build-change`**: a test is named as a sentence that states the behaviour.
-- **Router**: routes the new skill; a shared rule on saying what is real.
+- **Router**: routes the new skill; a shared rule on saying what is real. The index of literal phrases moved one layer down to `references/quick-index.md`, so the router is 78 lines and sessions that never need the index no longer load it.
+- **`adlc-human-loop`**: a record template, `references/review-record.md`, for the review file the skill writes.
+- **Scripts**
+  - `reach.py`: an entry outside `--root` is a message and exit 1, no longer a stack trace; an entry may be written relative to `--root`; a handler defined inside `try`, `if`, `with` or a loop is found.
+  - `scope_check.py`: gives the same answer from any directory inside the repository (paths and `--scope` patterns are relative to its top); `--format report` prints the *Diff* row of the change report ready to paste.
+  - `routing_score.py`: a prompt listed twice in the cases file is an error instead of one expectation being dropped silently; `--verbose` lists what passed.
+- **Checks**
+  - No prompt may be a must-select for one skill and a near miss for another; two that were have been reworded.
+  - Every helper script must have a test class.
+  - The number of skills the README states must be the number of skill folders.
+  - `package.py` re-opens every package it builds and compares it, file by file, with the folder it came from.
+- **Headings**: rules sit under `## Rules` in every skill; `CONTRIBUTING.md` says when a fourth heading is allowed.
+- 95 tests in this folder (85 before), each new one seen to fail against the code it corrects.
 
 ## v1.4.0
 

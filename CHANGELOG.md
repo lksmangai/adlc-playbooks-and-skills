@@ -11,6 +11,7 @@ Practices taken from a working agent platform, generalised.
 - Engineering playbook: "Say which parts are real", with a figure.
 - Developer playbook: "Corrections are assets: learning without touching the weights", with a figure.
 - The playbooks' skills tables list the new skill and the new sections.
+- Corrections found on a final read before release: two helper scripts handle awkward inputs, the routing cases no longer use one prompt on both sides of a boundary, and the checkers catch four more kinds of drift. 109 tests.
 
 ## 1.4.0 - 2026-12-20
 
