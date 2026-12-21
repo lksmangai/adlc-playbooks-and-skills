@@ -147,6 +147,18 @@ for prompt, kinds in sorted(both_sides.items()):
     if len(kinds) > 1:
         fail(f"tests/routing-cases.json: the prompt {prompt!r} is both a must_select and a near_miss; reword one, or the scorer drops an expectation")
 
+# an option shown beside a script in a skill's documents must exist in that script
+for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith("_")):
+    sources = {p.name: p.read_text(encoding="utf-8") for p in d.glob("scripts/*.py")}
+    for md in [d / "SKILL.md", *sorted(d.glob("references/*.md"))]:
+        if not md.exists():
+            continue
+        for line in md.read_text(encoding="utf-8").splitlines():
+            for m in re.finditer(r"\b([a-z_]+\.py)\b([^`|#\n]*)", line):
+                for opt in re.findall(r"(?<![\w-])--[a-z][a-z-]+", m.group(2)) if m.group(1) in sources else []:
+                    if f'"{opt}"' not in sources[m.group(1)]:
+                        fail(f"{md.relative_to(ROOT)}: shows {m.group(1)} {opt}, and the script has no such option")
+
 # every helper script has a test class
 tests_src = (ROOT / "tests" / "test_scripts.py").read_text(encoding="utf-8") if (ROOT / "tests" / "test_scripts.py").exists() else ""
 for p in sorted(SK.glob("*/scripts/*.py")):

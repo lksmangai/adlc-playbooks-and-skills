@@ -15,6 +15,8 @@ WORD = ["absent", "declared", "wired", "evidenced", "self-verifying"]
 
 
 def main():
+    if not sys.argv[1:] or sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip()); return 0 if sys.argv[1:] else 1
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     rung = None
     if "--rung" in sys.argv:

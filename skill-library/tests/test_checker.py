@@ -94,6 +94,10 @@ class Checker(unittest.TestCase):
         self.cases(lambda c: c["adlc-debug"]["near_miss"].append([c["adlc-code-review"]["must_select"][0], "adlc-code-review"]))
         self.expect("is both a must_select and a near_miss")
 
+    def test_document_showing_an_option_the_script_does_not_have(self):
+        self.edit("skills/adlc-gate-record/SKILL.md", lambda t: t + "\nRun `python3 scripts/gate.py list --all-open`.\n")
+        self.expect("shows gate.py --all-open, and the script has no such option")
+
     def test_script_without_a_test_class(self):
         (self.lib / "skills/adlc-debug/scripts").mkdir()
         (self.lib / "skills/adlc-debug/scripts/probe.py").write_text("print('x')\n")
@@ -164,6 +168,11 @@ class RoutingScore(unittest.TestCase):
         (self.tmp / "cases.json").write_text(json.dumps(self.cases))
         r = self.score(self.rows())
         self.assertEqual(r.returncode, 1); self.assertIn("lists the prompt 'p1' twice", r.stderr)
+
+    def test_a_cases_file_of_the_wrong_shape_is_a_message(self):
+        for bad in ({"cases": None}, {"cases": []}, {"cases": {"adlc-a": None}}):
+            (self.tmp / "cases.json").write_text(json.dumps(bad))
+            self.assertEqual(self.score(self.rows()).returncode, 1, bad)
 
     def test_verbose_lists_what_passed(self):
         r = self.score(self.rows(), "--verbose")

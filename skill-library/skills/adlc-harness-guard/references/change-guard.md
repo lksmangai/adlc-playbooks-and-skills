@@ -9,17 +9,24 @@ The hook protects sessions that load it. The change guard runs on every pull req
 | Protected path edited | Any file matching the protected list |
 | Baseline raised or entry added | A `*baseline*` file that grew |
 | Floor or threshold lowered | `min_accuracy`, a coverage floor, `--min` lowered; `--max-errors` raised |
-| Test removed | A `def test_` / `it(` / `test(` deleted and not re-added |
-| Golden case removed | Lines deleted from a golden or eval set |
+| Test removed | A `def test_` / `it(` / `test(` deleted and not re-added; a whole test file deleted |
+| Golden case removed | Lines deleted from a golden or eval set; the file itself deleted |
 | Skip added | `skip`, `xfail`, `importorskip`, `.skip(`, `xit(`, a quarantine entry |
 | Assertion removed | An `assert` / `expect(` deleted from a test file with none added |
 
 `guard_scan.py` reports the first, the third in common spellings, and the fourth to seventh. It is a text scan of `git diff`: it over-reports, and every finding is read by a person.
 
 ```
-python3 scripts/guard_scan.py --base origin/main            # exit 2 when there are findings
+python3 scripts/guard_scan.py --base origin/main                     # exit 2 when there are findings
+python3 scripts/guard_scan.py --base origin/main --committed-only    # in a pull-request check: commits alone
 python3 scripts/guard_scan.py --base origin/main --json
 ```
+
+What it reads, and why it matters:
+
+- **Everything that differs from the base**, not only what was committed: staged and unstaged edits and files not yet added. A guard that reads commits alone answers "clean" in the middle of a session, which is exactly when an agent asks it.
+- **Deletions and renames under the old path.** Deleting a test file, a golden set or a protected file is the bluntest way to weaken a contract; renaming one away is the quietest. Both are reported.
+- **The summary line says which of the two it read.** Quote that line with the result, so "0 findings" is never read as covering work it did not see.
 
 ## Rolling one out
 

@@ -25,6 +25,8 @@ def main():
         cases = json.loads(pathlib.Path(a.cases).read_text(encoding="utf-8"))["cases"]
         runs = [json.loads(l) for l in pathlib.Path(a.results).read_text(encoding="utf-8").splitlines() if l.strip()]
         expected = {}  # prompt -> (owning skill, kind, skill that should load)
+        if not isinstance(cases, dict) or not all(isinstance(c, dict) for c in cases.values()):
+            raise ValueError("'cases' must map each skill to its must_select and near_miss lists")
         for skill, c in cases.items():
             for p, kind, want in [(p, "must_select", skill) for p in c.get("must_select", [])] + \
                                  [(p, "near_miss", other) for p, other in c.get("near_miss", [])]:

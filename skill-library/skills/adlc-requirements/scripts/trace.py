@@ -5,7 +5,8 @@
 
 Reads requirement rows (an identifier alone in the first cell of a table row), user stories (a line starting
 USnn, with a "Traces to ..." line) and scenarios (a line starting Snn, with "Exercises USnn" and optionally
-"Class X"). Exit 1 when a join is missing; with --strict also when a writing rule is broken.
+"Class X"). Exit 1 when a join is missing; with --strict also when a writing rule is broken; 2 when the
+document cannot be read or the --csv file cannot be written (nothing is reported).
 Never claim coverage without running this first.
 """
 import argparse, csv, re, sys, zipfile
@@ -46,9 +47,20 @@ def main():
     ap.add_argument("doc"); ap.add_argument("--csv"); ap.add_argument("--strict", action="store_true")
     ap.add_argument("--prefixes", default="FR,NFR,KM,AR,AS,RC")
     a = ap.parse_args()
-    pre = "|".join(sorted((re.escape(p) for p in a.prefixes.split(",")), key=len, reverse=True))
+    given = [p.strip() for p in a.prefixes.split(",") if p.strip()]
+    if not given:
+        print("error: --prefixes needs at least one prefix, such as FR,NFR", file=sys.stderr); return 2
+    pre = "|".join(sorted((re.escape(p) for p in given), key=len, reverse=True))
     RID = re.compile(rf"(?:{pre})-[A-Z]?\d{{2,4}}")
-    blocks = blocks_docx(a.doc) if a.doc.lower().endswith(".docx") else blocks_md(a.doc)
+    try:
+        blocks = blocks_docx(a.doc) if a.doc.lower().endswith(".docx") else blocks_md(a.doc)
+    except (OSError, UnicodeDecodeError, KeyError, zipfile.BadZipFile) as e:
+        print(f"error: {a.doc} cannot be read as a {'Word' if a.doc.lower().endswith('.docx') else 'text'} document: {e}", file=sys.stderr); return 2
+    if a.csv:
+        try:
+            open(a.csv, "a", encoding="utf-8").close()
+        except OSError as e:
+            print(f"error: cannot write --csv {a.csv}: {e}", file=sys.stderr); return 2
 
     reqs, stories, scen, cur, hdr = {}, {}, {}, None, []
     for kind, b in blocks:

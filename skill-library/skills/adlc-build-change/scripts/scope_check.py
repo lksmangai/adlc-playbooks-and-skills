@@ -6,11 +6,13 @@
 Reads `git diff <base>` (committed and uncommitted work) and untracked files. Flags:
   outside-scope   a changed file that matches no --scope pattern (only when --scope is given)
   dependency      a dependency or lock file changed: say why existing code or the platform could not do it
-  no-test         code changed and no test file changed
+  no-test         code changed and no test file was added or edited (a deleted test does not count)
+  test-deleted    a test file was deleted
   too-large       more changed lines than --max-lines
 It over-reports on purpose: a flag is a question the change description must answer. Renamed files are counted
 under their new path. Paths and --scope patterns are relative to the top of the repository, from whichever
-directory inside it the script is run. `--format report` prints the Diff row of the change report, ready to paste. Exit 0 no flags, 2 flags, 1 not a repository or an unknown base.
+directory inside it the script is run. `--format report` prints the Diff row of the change report, ready to paste.
+Exit 0 no flags, 2 flags, 1 not a repository or an unknown base.
 """
 import argparse, fnmatch, json, os, subprocess, sys
 
@@ -20,7 +22,7 @@ NOT_CODE = ("*.md", "*.txt", "*.rst", "*.png", "*.jpg", "*.svg", "LICENSE", ".gi
 
 
 def git(*args):
-    r = subprocess.run(["git", *args], capture_output=True, text=True)
+    r = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "git failed")
     return r.stdout
@@ -43,17 +45,24 @@ def main():
     ap.add_argument("--max-lines", type=int); ap.add_argument("--json", action="store_true")
     ap.add_argument("--format", choices=["text", "report"], default="text")
     a = ap.parse_args()
+    if a.json and a.format == "report":
+        ap.error("--json and --format report are two different outputs; give one")
     try:
         os.chdir(git("rev-parse", "--show-toplevel").strip())
         git("rev-parse", "--verify", "--quiet", a.base + "^{commit}")
-        rows = [l.split("\t") for l in git("diff", "--numstat", "-M", a.base).splitlines() if l.strip()]
-        new = [l for l in git("ls-files", "--others", "--exclude-standard").splitlines() if l.strip()]
+        raw = git("diff", "--numstat", "-M", "-z", a.base).split("\0")
+        new = [f for f in git("ls-files", "--others", "--exclude-standard", "-z").split("\0") if f]
     except (RuntimeError, OSError) as e:
         print(f"error: {e}", file=sys.stderr); return 1
-    files = {}
-    for add, rem, path in rows:
-        path = path.split(" => ")[-1].replace("}", "").replace("{", "") if "=>" in path else path
+    files, i = {}, 0
+    while i < len(raw) and raw[i]:
+        add, rem, path = raw[i].split("\t", 2)
+        if path:
+            i += 1
+        else:                                     # a rename: the old and the new path follow, each on its own
+            path = raw[i + 2]; i += 3
         files[path] = (0 if add == "-" else int(add), 0 if rem == "-" else int(rem))
+    deleted = {f for f in files if not os.path.lexists(f)}
     for path in new:
         try:
             files[path] = (sum(1 for _ in open(path, encoding="utf-8", errors="replace")), 0)
@@ -65,8 +74,9 @@ def main():
         flags += [("outside-scope", f) for f in sorted(files) if not match(f, a.scope)]
     flags += [("dependency", f) for f in sorted(files) if match(f, DEPS)]
     code = [f for f in files if not is_test(f) and not match(f, NOT_CODE) and not match(f, DEPS)]
-    if code and not any(is_test(f) for f in files):
-        flags.append(("no-test", f"{len(code)} code file(s) changed and no test file did"))
+    if code and not any(is_test(f) for f in files if f not in deleted):
+        flags.append(("no-test", f"{len(code)} code file(s) changed and no test file was added or edited"))
+    flags += [("test-deleted", f) for f in sorted(deleted) if is_test(f)]
     if a.max_lines is not None and added + removed > a.max_lines:
         flags.append(("too-large", f"{added + removed} changed lines; the limit given was {a.max_lines}"))
     out = {"base": a.base, "files": len(files), "added": added, "removed": removed, "flags": [{"kind": k, "what": w} for k, w in flags]}

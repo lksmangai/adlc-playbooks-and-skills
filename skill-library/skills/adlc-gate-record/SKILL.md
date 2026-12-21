@@ -25,7 +25,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 ```
 python3 scripts/gate.py set <gate> --status open|passed --by "<person>" --evidence <path> [--blocking N]
-python3 scripts/gate.py check <gate>      # exit 0 passed; 2 open; 3 missing; 4 unreadable
+python3 scripts/gate.py check <gate>      # exit 0 passed; 2 open; 3 not reviewed; 4 unreadable; anything but 0 means stop
 python3 scripts/gate.py list
 ```
 

@@ -1,6 +1,6 @@
 # Protected paths
 
-Take the list from the profile (`Guard: protected paths`) or `.adlc/protected-paths` (one glob per line). Where neither exists, treat these as protected and propose the file.
+Take the list from the profile (`Guard: protected paths`) or `.adlc/protected-paths` (one pattern per line: a glob such as `*baseline*`, a file, or a directory such as `evals/`, which covers everything under it; `#` starts a comment). Where neither exists, treat these as protected and propose the file.
 
 | Class | Typical paths | Why |
 | --- | --- | --- |

@@ -19,6 +19,9 @@ SINGLE_WRITER = {".adlc/tasks.json", ".adlc/code-map.md", ".adlc/decisions.md", 
 
 def plan(doc, max_width=None):
     tasks = doc.get("tasks", [])
+    for t in tasks:
+        if not isinstance(t.get("id"), str) or not t["id"].strip():
+            raise ValueError("every task needs an id that is a non-empty string")
     ids = [t["id"] for t in tasks]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate task id")

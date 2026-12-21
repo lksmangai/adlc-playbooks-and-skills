@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Scan the diff against a base ref for changes that weaken the contract a change is judged by.
+"""Scan the work against a base ref for changes that weaken the contract a change is judged by.
 
-  guard_scan.py --base <ref> [--protected .adlc/protected-paths] [--json]
+  guard_scan.py --base <ref> [--protected .adlc/protected-paths] [--committed-only] [--json]
 
-A text scan of `git diff`: it over-reports on purpose and every finding is read by a person.
+Reads everything that differs from where the branch left <ref>: commits, staged and unstaged edits, and new
+files not yet added. --committed-only reads commits alone, which is what a pull-request check wants.
+A deleted or renamed file is reported under the path it had. In the protected list, one pattern per line:
+a glob (`*baseline*`), a file, or a directory (`evals/` or `evals`) meaning everything under it.
+
+A text scan: it over-reports on purpose and every finding is read by a person.
 It also under-reports: a threshold lowered under a renamed variable, or on a line that was moved or
 rewritten, is not matched. A clean scan is not proof that nothing was weakened.
-Exit 0 no findings, 2 findings, 1 git error. Prefer the repository's own change guard where one exists.
+Exit 0 no findings, 2 findings, 1 git error or an unreadable protected list. Prefer the repository's own
+change guard where one exists.
 """
 import argparse, fnmatch, json, os, re, subprocess, sys
 
@@ -28,49 +34,100 @@ def is_golden(path):
     return re.search(r"golden|eval[_-]?set|parity|frozen", path, re.I) is not None and path.endswith((".jsonl", ".json", ".csv", ".yaml", ".yml"))
 
 
+def git(*args):
+    r = subprocess.run(["git", "-c", "core.quotepath=off", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "git failed")
+    return r.stdout
+
+
+def unquote(p):
+    """git quotes a path that holds a quote, a backslash or a control character."""
+    if len(p) > 1 and p[0] == p[-1] == '"':
+        p = p[1:-1].replace('\\"', '"').replace("\\t", "\t").replace("\\\\", "\\")
+    return p
+
+
+def protected(path, globs):
+    for g in globs:
+        d = g.rstrip("/")
+        if fnmatch.fnmatch(path, g) or fnmatch.fnmatch(os.path.basename(path), g) or (d and path.startswith(d + "/")):
+            return g
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", required=True); ap.add_argument("--protected", default=".adlc/protected-paths"); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--base", required=True); ap.add_argument("--protected", default=".adlc/protected-paths")
+    ap.add_argument("--committed-only", action="store_true"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    try:
+        os.chdir(git("rev-parse", "--show-toplevel").strip())
+        git("rev-parse", "--verify", "--quiet", a.base + "^{commit}")
+        try:
+            start = git("merge-base", a.base, "HEAD").strip()
+        except RuntimeError:                      # no commit yet on this branch, or unrelated histories
+            start = a.base
+        rng = [start, "HEAD"] if a.committed_only else [start]
+        status = git("diff", "--name-status", "--no-renames", "-z", *rng).split("\0")
+        diff = git("diff", "--unified=0", "--no-color", "--no-renames", *rng)
+        new = [] if a.committed_only else [f for f in git("ls-files", "--others", "--exclude-standard", "-z").split("\0") if f]
+    except (RuntimeError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr); return 1
     globs = list(DEFAULT_PROTECTED)
     if os.path.exists(a.protected):
-        globs += [l.strip() for l in open(a.protected, encoding="utf-8") if l.strip() and not l.startswith("#")]
-    try:
-        diff = subprocess.run(["git", "diff", "--unified=0", "--no-color", f"{a.base}...HEAD"], capture_output=True, text=True, check=True).stdout
-    except (subprocess.CalledProcessError, FileNotFoundError) as e:
-        print(f"git diff failed: {getattr(e, 'stderr', e)}", file=sys.stderr); return 1
-    files, cur = {}, None
+        try:
+            with open(a.protected, encoding="utf-8") as fh:
+                globs += [l.strip() for l in fh if l.strip() and not l.strip().startswith("#")]
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"error: the protected list {a.protected} cannot be read: {e}", file=sys.stderr); return 1
+
+    files = {}                                     # path -> {"add": [...], "del": [...], "st": "A|M|D|T"}
+    for st, path in zip(status[0::2], status[1::2]):
+        files[path] = {"add": [], "del": [], "st": st[:1]}
+    cur = None
     for line in diff.splitlines():
         if line.startswith("diff --git"):
             cur = None
-        elif line.startswith("+++ "):
-            p = line[4:]; cur = p[2:] if p.startswith("b/") else None
-            if cur: files.setdefault(cur, {"add": [], "del": []})
-        elif line.startswith("--- ") and line[4:].startswith("a/") and cur is None:
-            cur = line[6:]; files.setdefault(cur, {"add": [], "del": []})
-        elif cur and line.startswith("+") and not line.startswith("+++"):
+        elif line.startswith("--- ") or line.startswith("+++ "):
+            p = unquote(line[4:].rstrip("\t"))
+            if p[:2] in ("a/", "b/") and p[2:] in files:
+                cur = p[2:]
+        elif cur and line.startswith("+"):
             files[cur]["add"].append(line[1:])
-        elif cur and line.startswith("-") and not line.startswith("---"):
+        elif cur and line.startswith("-"):
             files[cur]["del"].append(line[1:])
+    for path in new:
+        try:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                files[path] = {"add": fh.read().splitlines(), "del": [], "st": "A"}
+        except OSError:
+            files[path] = {"add": [], "del": [], "st": "A"}
+
     out = []
     for path, ch in sorted(files.items()):
-        for g in globs:
-            if fnmatch.fnmatch(path, g) or fnmatch.fnmatch(os.path.basename(path), g):
-                out.append((path, "protected path edited", g)); break
-        if "baseline" in os.path.basename(path).lower() and len(ch["add"]) > len(ch["del"]):
+        gone = ch["st"] == "D"
+        g = protected(path, globs)
+        if g:
+            out.append((path, "protected path deleted" if gone else "protected path edited", g))
+        if "baseline" in os.path.basename(path).lower() and len(ch["add"]) > len(ch["del"]) and ch["st"] != "A":
             out.append((path, "baseline grew", f"+{len(ch['add'])} -{len(ch['del'])}"))
-        if is_golden(path) and len(ch["del"]) > 0:
-            out.append((path, "golden or eval case removed or edited", f"-{len(ch['del'])} +{len(ch['add'])}"))
+        if is_golden(path) and (gone or len(ch["del"]) > 0):
+            out.append((path, "golden or eval file deleted" if gone else "golden or eval case removed or edited", f"-{len(ch['del'])} +{len(ch['add'])}"))
         for l in ch["add"]:
             if SKIP.search(l):
                 out.append((path, "skip, xfail or .only added", l.strip()[:90]))
         if is_test(path):
             names = lambda ls: {m.group(1) or m.group(2) for m in map(TESTDEF.match, ls) if m}
-            for n in sorted(names(ch["del"]) - names(ch["add"])):
-                out.append((path, "test removed", n))
-            da, aa = sum(bool(ASSERT.search(l)) for l in ch["del"]), sum(bool(ASSERT.search(l)) for l in ch["add"])
-            if da > aa:
-                out.append((path, "assertions removed", f"{da} removed, {aa} added"))
+            lost = sorted(names(ch["del"]) - names(ch["add"]))
+            if gone:
+                out.append((path, "test file deleted", f"{len(lost)} test(s): {', '.join(lost)[:70]}" if lost else "the whole file"))
+            else:
+                for n in lost:
+                    out.append((path, "test removed", n))
+                da, aa = sum(bool(ASSERT.search(l)) for l in ch["del"]), sum(bool(ASSERT.search(l)) for l in ch["add"])
+                if da > aa:
+                    out.append((path, "assertions removed", f"{da} removed, {aa} added"))
         old = {m.group(1): float(m.group(2)) for l in ch["del"] for m in THRESH.finditer(l)}
         for l in ch["add"]:
             for m in THRESH.finditer(l):
@@ -86,7 +143,8 @@ def main():
     else:
         for p, f, d in out:
             print(f"{f:40} {p}   {d}")
-        print(f"\n{len(out)} finding(s) in {len(files)} changed file(s) against {a.base}")
+        print(f"\n{len(out)} finding(s) in {len(files)} changed file(s) against {a.base}"
+              + (" (commits only)" if a.committed_only else " (commits, uncommitted edits and new files)"))
     return 2 if out else 0
 
 

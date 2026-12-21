@@ -11,8 +11,8 @@ over-connects on purpose: "NO PATH" is the strong answer, and a path it prints i
 not proof. It cannot see a call made through a string, a registry filled at run time or a framework's own
 routing - name those handlers as entries. Tests are not searched.
 An --entry may be written relative to the current directory or to --root.
-Exit 0 every control has a path, 2 at least one has none, 1 an entry or directory was not found or lies
-outside --root.
+Exit 0 every control has a path, 2 at least one has none or could not be parsed, 1 an entry or directory was
+not found, cannot be parsed, or lies outside --root.
 """
 import argparse, ast, collections, json, pathlib, sys
 
@@ -40,15 +40,15 @@ def main():
     if not root.is_dir() or not cdir.is_dir():
         print("error: --root and the controls directory must both exist", file=sys.stderr); return 1
 
-    uses, by_name, modules, imports = {}, collections.defaultdict(set), {}, {}
+    uses, by_name, modules, imports, unparsed, methods = {}, collections.defaultdict(set), {}, {}, set(), {}
     for f in sorted(root.rglob("*.py")):
         rel = f.relative_to(root)
         if SKIP & set(rel.parts) or f.name.startswith("test_"):
             continue
         try:
             tree = ast.parse(f.read_text(encoding="utf-8", errors="replace"))
-        except SyntaxError:
-            continue
+        except (SyntaxError, ValueError):
+            unparsed.add(str(rel)); continue
         mod = (str(rel), "<module>"); modules[str(rel)] = f
         top, imported = [], set()
         for n in tree.body:
@@ -67,7 +67,9 @@ def main():
                     top.extend(n.decorator_list)
                 stack += [(c, prefix + n.name + ".") for c in n.body if isinstance(c, DEFS + (ast.ClassDef,))]
             elif isinstance(n, ast.ClassDef):
-                by_name[n.name] |= {(str(rel), prefix + n.name + ".__init__")}
+                cls = (str(rel), prefix + n.name)          # using a class reaches every method it defines
+                uses[cls] = set(); by_name[n.name].add(cls)
+                methods[cls] = [(str(rel), prefix + n.name + "." + c.name) for c in n.body if isinstance(c, DEFS)]
                 top += n.decorator_list + n.bases
                 stack += [(c, prefix + n.name + ".") for c in n.body]
             else:
@@ -94,6 +96,7 @@ def main():
             t |= {x for x in by_name.get(name, ()) if x in uses}
         for name in imports.get(node, ()):
             t |= stems.get(name, set())
+        t |= set(methods.get(node, ()))
         if node[1] != "<module>":
             t.add((node[0], "<module>"))       # a function runs with its module already imported
         return t
@@ -107,6 +110,8 @@ def main():
             rel = str(found.resolve().relative_to(root)) if found.exists() else path
         except ValueError:
             print(f"error: entry is outside --root: {path}", file=sys.stderr); return 1
+        if rel in unparsed:
+            print(f"error: entry file cannot be parsed as Python: {path}", file=sys.stderr); return 1
         if rel not in modules:
             print(f"error: entry file not found under --root: {path}", file=sys.stderr); return 1
         if func:
@@ -135,13 +140,14 @@ def main():
         while hit is not None:
             chain.append(f"{hit[0]}:{hit[1]}"); hit = parent[hit]
         missing += not chain
-        results.append({"control": rel, "reachable": bool(chain), "path": list(reversed(chain))})
+        results.append({"control": rel, "reachable": bool(chain), "path": list(reversed(chain)), "parsed": rel not in unparsed})
 
     if a.json:
         print(json.dumps({"entries": a.entry, "controls": results}, indent=2))
     else:
         for r in results:
-            print(f"{r['control']}: " + ("on a path - open each step:" if r["reachable"] else "NO PATH from any entry point   <- used somewhere is not on the path"))
+            print(f"{r['control']}: " + ("on a path - open each step:" if r["reachable"] else "could not be parsed as Python - no answer for it" if not r["parsed"]
+                                         else "NO PATH from any entry point   <- used somewhere is not on the path"))
             for step in r["path"]:
                 print(f"    {step}")
         print(f"\n{len(results) - missing}/{len(results)} controls have a path from {len(starts)} entry point(s)")

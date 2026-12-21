@@ -29,4 +29,4 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 - Never choose "skip" for a review, a test run or a design check.
 - A binding gate stops the run with `needs_person`, whatever `SIGNOFF` says.
 - Every accepted draft and every assumption is recorded with `run_state.py decide` before the work that depends on it.
-- A failing check gets `run_state.py fix-cycle <check>` before each attempt. Exit 2 means stop. The check itself is never edited.
+- A failing check gets `run_state.py fix-cycle <check>` before each attempt. Exit 2 means stop: the bound is exceeded, or the count cannot be read. The check itself is never edited.

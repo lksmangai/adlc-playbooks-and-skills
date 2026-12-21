@@ -31,6 +31,23 @@ Each row is a control on the agents that build the software. Each is proved red 
 | Regression scope follows the mark | Certain dependant fully re-tested; inferred sampled; ambiguous raised as a question |
 | The right skill is chosen | Must-select and near-miss prompts both hold, with pass^k; index and folders agree both ways |
 
+## The programs that judge
+
+The guard, the gate reader, the counters and the checker are trusted without being read. Each of these is a place one of them says "clean" about work it never saw.
+
+| Testing | The test, and the failure it must produce |
+| --- | --- |
+| It reads the work, not only the commits | Leave a weakening unstaged, and a new file never added -> both are reported; the summary says what was read |
+| Deleting and renaming are changes | Delete a whole test file and an eval set; rename a protected file away -> each is reported under its old path |
+| A damaged record is not a good one | Empty, truncated, wrong-shaped and one-bad-entry versions of each state file -> the documented "stop" exit, the file left as found |
+| Misuse has its own exit code | Drop a required argument -> never the code that means "open" or "needs a person"; nothing is written |
+| A matching name is not the same thing | A second module with a control's file name, imported instead of it -> the control still reads as not wired |
+| An unreadable source is not a pass | A control file that will not parse -> listed as unread, counted against coverage |
+| What the document shows, the program accepts | Add an option to a guide that the script lacks -> the library check fails and names it |
+| Names are not assumed to be Latin | An approver's name in another script is accepted; a placeholder in any spelling is refused |
+
+Stress each one before trusting it: feed every data-file script an empty file, a truncated one, the wrong JSON type at every level and a directory, and count the stack traces. The target is zero.
+
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#unattendedtests
 
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#scenarioclasses

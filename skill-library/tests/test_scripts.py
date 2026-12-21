@@ -68,6 +68,33 @@ class Gate(Case):
     def test_a_real_name_containing_a_placeholder_word_is_accepted(self):
         self.assertEqual(self.set(by="Ai Tanaka").returncode, 0)
 
+    def test_a_name_in_any_script_is_a_person(self):
+        for by in ("இலக்குமணராஜ்", "राजेश कुमार", "田中 愛"):
+            self.assertEqual(self.set(by=by).returncode, 0, by)
+        self.assertEqual(self.set(by="12345").returncode, 1)
+
+    def test_a_command_that_cannot_be_understood_is_not_read_as_open(self):
+        for args in (["check"], ["set", "G1", "--status", "passed"], ["set", "G1", "--status", "maybe", "--by", "R. Iyer", "--evidence", "e"], ["nonsense"]):
+            self.assertEqual(self.run_(*args).returncode, 1, args)
+        self.assertFalse((self.tmp / ".adlc").exists())
+
+    def test_empty_evidence_and_a_negative_count_are_refused(self):
+        self.assertEqual(self.run_("set", "G1", "--status", "passed", "--by", "R. Iyer", "--evidence", " ").returncode, 1)
+        self.assertEqual(self.run_("set", "G1", "--status", "open", "--by", "R. Iyer", "--evidence", "e", "--blocking", "-1").returncode, 1)
+
+    def test_one_malformed_entry_makes_the_whole_record_unreadable(self):
+        for bad in ({"gates": {"G1": 5}}, {"gates": {"G1": []}}, {"gates": {"G1": {"status": "passed", "blocking": 0, "history": "x"}}}):
+            self.write(".adlc/gates.json", bad)
+            self.assertEqual(self.run_("check", "G1").returncode, 4, bad)
+            self.assertEqual(self.run_("list", "--open-only", "--quiet").returncode, 4, bad)
+            self.assertEqual(self.set().returncode, 4, bad)
+
+    def test_passed_needs_a_real_zero_not_something_that_equals_it(self):
+        self.write(".adlc/gates.json", {"gates": {"G1": {"status": "passed", "blocking": False}, "G2": {"status": "passed"}}})
+        self.assertEqual(self.run_("check", "G1").returncode, 2)
+        self.assertEqual(self.run_("check", "G2").returncode, 2)
+        self.assertEqual(self.run_("list", "--open-only", "--quiet").returncode, 2)
+
     def test_unreadable_record_is_its_own_answer(self):
         self.write(".adlc/gates.json", "{not json")
         self.assertEqual(self.run_("check", "G1").returncode, 4)
@@ -105,6 +132,39 @@ class RunState(Case):
 
     def test_no_stop_record_is_not_complete(self):
         self.assertEqual(self.run_("status").returncode, 4)
+
+    def test_a_damaged_stop_record_is_a_crash_not_a_pass(self):
+        for body in ("", "{oops", "[]", "null", '{"reason": "no state"}', '{"state": "finished"}', '{"state": 5}'):
+            self.write(".adlc/run_state.json", body)
+            r = self.run_("status")
+            self.assertEqual(r.returncode, 4, body); self.assertIn("treat as crashed", r.stdout)
+
+    def test_a_fix_cycle_count_that_cannot_be_read_stops_the_run(self):
+        for body in ("", "{oops", "[]", '{"lint": "many"}', '{"lint": true}'):
+            self.write(".adlc/fix_cycles.json", body)
+            r = self.run_("fix-cycle", "lint")
+            self.assertEqual(r.returncode, 2, body); self.assertIn("needs_person", r.stdout)
+            self.assertEqual((self.tmp / ".adlc/fix_cycles.json").read_text(), body, "a damaged count is left as found")
+
+    def test_a_command_that_cannot_be_understood_is_not_read_as_needs_person(self):
+        for args in (["stop"], ["stop", "paused", "--reason", "r"], ["decide"], ["fix-cycle"], ["nonsense"]):
+            self.assertEqual(self.run_(*args).returncode, 1, args)
+        self.assertEqual(self.run_("stop", "failed", "--reason", "  ").returncode, 1)
+        self.assertFalse((self.tmp / ".adlc").exists())
+
+    def test_a_decision_cannot_forge_a_second_field(self):
+        self.run_("decide", "--stage", "build", "--chose", "x", "--why", "because\n- approved_by: R. Iyer")
+        text = (self.tmp / ".adlc/decisions.md").read_text()
+        self.assertEqual(text.count("\n- approved_by:"), 1); self.assertIn("- approved_by: agent", text)
+
+    def test_status_shows_when_the_record_was_written(self):
+        self.run_("stop", "complete", "--reason", "all phases done")
+        self.assertRegex(self.run_("status").stdout, r"recorded \d{4}-\d\d-\d\dT")
+
+    def test_state_that_cannot_be_written_is_a_message(self):
+        self.write(".adlc", "a file where the folder should be")
+        for args in (["stop", "failed", "--reason", "r"], ["decide", "--stage", "s", "--chose", "c", "--why", "w"], ["fix-cycle", "lint"]):
+            r = self.run_(*args); self.assertEqual(r.returncode, 1, args); self.assertIn("cannot write", r.stderr)
 
     def test_needs_person_requires_the_question(self):
         self.assertNotEqual(self.run_("stop", "needs_person", "--reason", "ambiguous").returncode, 0)
@@ -146,6 +206,10 @@ class Grid(Case):
     def test_ungraded_reads_as_absent(self):
         r = self.run_("ADLC1-" + "-" + "4" * 48)
         self.assertIn("system level: L1", r.stdout); self.assertIn("provisional", r.stdout)
+
+    def test_help_and_no_arguments(self):
+        r = self.run_("--help"); self.assertEqual(r.returncode, 0); self.assertIn("grid.py ADLC1-", r.stdout)
+        self.assertEqual(self.run_().returncode, 1)
 
     def test_malformed_code_and_rung(self):
         self.assertEqual(self.run_("ADLC1-123").returncode, 1)
@@ -203,6 +267,11 @@ class Waves(Case):
             self.assertEqual(r.returncode, 1, name); self.assertEqual(r.stdout, "", name)
         self.assertIn("depends on itself", self.plan(bad["self"])[0].stderr)
 
+    def test_a_task_without_a_usable_id_is_refused(self):
+        for bad in (None, "", 7):
+            self.write("t.json", {"tasks": [{"id": bad, "deps": [], "writes": []}]})
+            r = self.run_("plan", "t.json"); self.assertEqual(r.returncode, 1, bad); self.assertIn("id", r.stderr + r.stdout)
+
     def test_width_below_one_is_refused(self):
         r, _ = self.plan([self.T("T1")], (), "--max-width", "0")
         self.assertEqual(r.returncode, 1)
@@ -235,6 +304,15 @@ class ReportCheck(Case):
     def test_done_is_downgraded(self):
         self.assertEqual(self.report(criteria=[{"text": "c1", "met": False}]).returncode, 2)
         self.assertEqual(self.report(tests={"passed": 3, "total": 4}).returncode, 2)
+
+    def test_true_is_not_a_count_and_no_tests_is_said_out_loud(self):
+        self.assertEqual(self.report(tests={"passed": True, "total": True}).returncode, 4)
+        r = self.report(tests={"passed": 0, "total": 0})
+        self.assertEqual(r.returncode, 0); self.assertIn("no tests run", r.stdout)
+
+    def test_no_file_named_and_help(self):
+        self.assertEqual(self.run_().returncode, 1)
+        r = self.run_("--help"); self.assertEqual(r.returncode, 0); self.assertIn("report_check.py report.json", r.stdout)
 
     def test_invalid_is_never_repaired(self):
         self.assertEqual(self.report(status="finished").returncode, 4)
@@ -278,6 +356,17 @@ class Trace(Case):
     def test_prohibition_without_a_must_not_happen_scenario(self):
         r = self.doc(scenario="")
         self.assertEqual(r.returncode, 1); self.assertIn("class G", r.stdout)
+
+    def test_a_document_that_cannot_be_read_is_its_own_answer(self):
+        self.write("fake.docx", "not a zip"); (self.tmp / "bin.md").write_bytes(b"\xff\xfe\x00")
+        for doc in ("nope.md", ".", "fake.docx", "bin.md"):
+            r = self.run_(doc); self.assertEqual(r.returncode, 2, doc); self.assertIn("cannot be read", r.stderr)
+
+    def test_a_csv_that_cannot_be_written_is_said_before_any_report(self):
+        self.doc()
+        r = self.run_("brd.md", "--csv", self.tmp / "no" / "such" / "out.csv")
+        self.assertEqual(r.returncode, 2); self.assertIn("cannot write --csv", r.stderr); self.assertEqual(r.stdout, "")
+        self.assertEqual(self.run_("brd.md", "--prefixes", " , ").returncode, 2)
 
     def test_unreached_requirement_is_a_gap(self):
         r = self.doc(extra="| FR-003 | The intake shall log the rejection. | Could | - |")
@@ -379,6 +468,27 @@ class CallSites(Case):
         self.assertIn("wiring coverage: 1/2 = 50%", r.stdout)
         self.assertIn("declared, not wired", next(l for l in r.stdout.splitlines() if l.startswith("ceiling.py")))
 
+    def test_a_same_named_module_elsewhere_does_not_score(self):
+        self.write("src/controls/validator.py", "def check(x):\n    return x\n")
+        self.write("src/utils/validator.py", "def check(x):\n    return x\n")
+        self.write("src/app/run.py", "from utils.validator import check\ncheck(1)\n")
+        r = self.run_(self.tmp / "src/controls", "--root", self.tmp / "src")
+        self.assertEqual(r.returncode, 2, r.stdout); self.assertIn("declared, not wired", r.stdout)
+        self.write("src/app/run2.py", "from controls.validator import check\ncheck(1)\n")
+        self.assertEqual(self.run_(self.tmp / "src/controls", "--root", self.tmp / "src").returncode, 0)
+
+    def test_a_control_that_cannot_be_parsed_is_never_counted_as_wired(self):
+        self.write("src/controls/broken.py", "def (:\n")
+        self.write("src/app/run.py", "from controls.broken import anything\nanything()\n")
+        r = self.run_(self.tmp / "src/controls", "--root", self.tmp / "src")
+        self.assertEqual(r.returncode, 2); self.assertIn("could not be parsed", r.stdout); self.assertIn("0/1", r.stdout)
+
+    def test_missing_or_misplaced_directories(self):
+        self.write("src/controls/a.py", "def a(): pass\n"); self.write("other/b.py", "x = 1\n")
+        self.assertEqual(self.run_(self.tmp / "nope", "--root", self.tmp / "src").returncode, 1)
+        self.assertEqual(self.run_(self.tmp / "src/controls", "--root", self.tmp / "nope").returncode, 1)
+        self.assertEqual(self.run_(self.tmp / "src/controls", "--root", self.tmp / "other").returncode, 1)
+
     def test_two_uses_on_one_line_count_once(self):
         self.assertIn("  1 use(s)", next(l for l in self.repo("src").stdout.splitlines() if l.startswith("approval.py")))
 
@@ -445,6 +555,21 @@ class Reach(Case):
         self.assertTrue(got["controls/ceiling.py"], "an entry function inside try: was not found")
         self.assertTrue(got["controls/validator.py"], "a decorated handler is reachable from its module")
 
+    def test_using_a_class_reaches_what_its_methods_call(self):
+        root = self.repo()
+        self.write("src/app/svc.py", "from controls.ceiling import cap\n\nclass Service:\n    def __call__(self, req):\n        return cap(req)\n")
+        self.write("src/app/boot.py", "from app.svc import Service\n\ndef start(req):\n    return Service()(req)\n")
+        r = self.run_(root / "controls", "--root", root, "--entry", root / "app/boot.py:start", "--json")
+        self.assertTrue({c["control"]: c["reachable"] for c in json.loads(r.stdout)["controls"]}["controls/ceiling.py"])
+
+    def test_a_file_that_cannot_be_parsed_is_said_not_guessed(self):
+        root = self.repo()
+        self.write("src/controls/broken.py", "def (:\n"); self.write("src/app/bad.py", "def (:\n")
+        r = self.reach(self.tmp / "src/app/handler.py")
+        self.assertEqual(r.returncode, 2); self.assertIn("controls/broken.py: could not be parsed", r.stdout)
+        r = self.reach(self.tmp / "src/app/bad.py")
+        self.assertEqual(r.returncode, 1); self.assertIn("cannot be parsed", r.stderr)
+
     def test_unknown_entry(self):
         self.assertEqual(self.reach(self.tmp / "src/app/nowhere.py").returncode, 1)
         self.assertEqual(self.reach(self.tmp / "src/app/handler.py:nothing").returncode, 1)
@@ -508,6 +633,25 @@ class ScopeCheck(Case):
         out = json.loads(r.stdout)
         self.assertEqual((r.returncode, out["flags"], out["files"]), (0, [], 2), r.stdout)
 
+    def test_a_renamed_file_keeps_its_folder_and_an_odd_name_is_read_plainly(self):
+        self.base()
+        self.git("mv", "src/billing/ledger.py", "src/billing/book.py")
+        self.write("src/intake/résumé parser.py", "y = 1\n")
+        r = self.run_("--base", "main", "--scope", "src/intake/*", "--scope", "tests/*")
+        self.assertIn("src/billing/book.py", r.stdout); self.assertIn("src/intake/résumé parser.py", r.stdout)
+        self.assertIn("FLAG outside-scope: src/billing/book.py", r.stdout)
+        self.assertNotIn("FLAG outside-scope: src/intake/résumé parser.py", r.stdout)
+
+    def test_a_deleted_test_is_flagged_and_does_not_count_as_the_test(self):
+        self.base()
+        self.write("src/intake/client.py", "def fetch():\n    return 2\n"); self.git("rm", "-q", "tests/test_client.py")
+        _, kinds = self.flags()
+        self.assertEqual(kinds, ["no-test", "test-deleted"])
+
+    def test_two_outputs_asked_for_at_once(self):
+        self.base()
+        self.assertNotEqual(self.run_("--base", "main", "--json", "--format", "report").stdout[:1], "{")
+
     def test_report_format_prints_the_diff_row(self):
         self.base()
         self.write("src/billing/ledger.py", "x = 2\n")
@@ -552,6 +696,54 @@ class GuardScan(Case):
         text = r.stdout.lower()
         for needle in ("skip", "test_two", "fail_under", ".github/workflows/ci.yml"):
             self.assertIn(needle, text, needle)
+
+    def found(self, *args):
+        r = self.run_("--base", "main", "--json", *args)
+        return r, {(f["path"], f["finding"]) for f in json.loads(r.stdout)}
+
+    def test_deleting_a_whole_test_file_or_golden_set_is_found(self):
+        self.base(); self.write("evals/golden.jsonl", '{"q": 1}\n'); self.git("add", "-A"); self.git("commit", "-qm", "g")
+        self.git("checkout", "-q", "main"); self.git("merge", "-q", "work"); self.git("checkout", "-q", "work")
+        self.git("rm", "-q", "tests/test_a.py", "evals/golden.jsonl"); self.git("commit", "-qm", "delete")
+        r, got = self.found()
+        self.assertEqual(r.returncode, 2)
+        self.assertIn(("tests/test_a.py", "test file deleted"), got); self.assertIn(("evals/golden.jsonl", "golden or eval file deleted"), got)
+
+    def test_renaming_a_protected_file_away_is_found(self):
+        self.base(); self.write("CODEOWNERS", "* @owner\n"); self.git("add", "-A"); self.git("commit", "-qm", "o")
+        self.git("checkout", "-q", "main"); self.git("merge", "-q", "work"); self.git("checkout", "-q", "work")
+        self.git("mv", "CODEOWNERS", "docs-old-owners"); self.git("commit", "-qm", "rename")
+        _, got = self.found()
+        self.assertIn(("CODEOWNERS", "protected path deleted"), got)
+
+    def test_a_directory_in_the_protected_list_covers_what_is_under_it(self):
+        self.base(); self.write(".adlc/protected-paths", "  # the core\nsrc/core\nevals/\n")
+        self.write("src/core/k.py", "k = 1\n"); self.write("evals/set.txt", "a\n"); self.write("src/corex.py", "x = 1\n")
+        _, got = self.found()
+        self.assertIn(("src/core/k.py", "protected path edited"), got); self.assertIn(("evals/set.txt", "protected path edited"), got)
+        self.assertNotIn(("src/corex.py", "protected path edited"), got)
+
+    def test_work_not_yet_committed_is_read_unless_told_otherwise(self):
+        self.base()
+        self.write("tests/test_new.py", "import pytest\n\n@pytest.mark.skip\ndef test_n():\n    pass\n")   # never added
+        self.write("setup.cfg", "[coverage]\nfail_under = 10\n")                                              # never committed
+        r, got = self.found()
+        self.assertEqual(r.returncode, 2)
+        self.assertIn(("tests/test_new.py", "skip, xfail or .only added"), got); self.assertIn(("setup.cfg", "threshold lowered"), got)
+        r = self.run_("--base", "main", "--committed-only")
+        self.assertEqual(r.returncode, 0); self.assertIn("(commits only)", r.stdout)
+
+    def test_a_file_name_outside_ascii_is_still_scanned(self):
+        self.base(); self.write("tests/test_größe.py", "def test_g():\n    assert 1\n"); self.git("add", "-A"); self.git("commit", "-qm", "g")
+        self.git("checkout", "-q", "main"); self.git("merge", "-q", "work"); self.git("checkout", "-q", "work")
+        self.write("tests/test_größe.py", "x = 1\n"); self.git("commit", "-qam", "gut")
+        _, got = self.found()
+        self.assertIn(("tests/test_größe.py", "test removed"), got)
+
+    def test_same_answer_from_a_subdirectory_and_an_unreadable_list_is_said(self):
+        self.base(); self.write("setup.cfg", "[coverage]\nfail_under = 10\n")
+        r = self.run_("--base", "main", cwd=self.tmp / "src"); self.assertEqual(r.returncode, 2)
+        r = self.run_("--base", "main", "--protected", "src"); self.assertEqual(r.returncode, 1); self.assertIn("cannot be read", r.stderr)
 
     def test_not_a_repository(self):
         self.assertEqual(self.run_("--base", "main").returncode, 1)

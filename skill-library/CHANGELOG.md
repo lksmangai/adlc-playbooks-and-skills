@@ -26,7 +26,17 @@ Practices taken from a working agent platform, generalised.
   - The number of skills the README states must be the number of skill folders.
   - `package.py` re-opens every package it builds and compares it, file by file, with the folder it came from.
 - **Headings**: rules sit under `## Rules` in every skill; `CONTRIBUTING.md` says when a fourth heading is allowed.
-- 95 tests in this folder (85 before), each new one seen to fail against the code it corrects.
+- **A fresh pass over the helper scripts, as a stranger would run them.** Each was fed several hundred malformed inputs and a deliberately messy repository; 80 stack traces were found and removed, and eight cases where a script answered "clean" or "wired" about something it had not read.
+  - `guard_scan.py` **read commits only and missed the bluntest weakenings.** It now reads commits, staged and unstaged edits and new files (`--committed-only` for a pull-request check), and reports a deleted test file, a deleted evaluation set, a protected file renamed away, files with non-ASCII names, and directories listed in the protected paths. Its summary line says what was read.
+  - `call_sites.py` no longer credits a control when a different module with the same file name is imported, and a control file that cannot be parsed is listed as unread, never counted as wired.
+  - `scope_check.py`: a renamed file keeps its folder; names with spaces or non-ASCII letters are read plainly; a deleted test is flagged `test-deleted` and no longer counts as the test for a change.
+  - `gate.py` and `run_state.py`: a mistyped command exits 1, not the 2 that means "open" or "needs a person"; a damaged state file answers "stop" (gate 4, status 4, fix-cycle 2) and is left as found; one malformed gate entry makes the record unreadable; a name in any script is accepted as a person; empty evidence, an empty reason and a negative count are refused; a decision's text cannot forge a second field; `status` shows when the record was written.
+  - `reach.py`: using a class reaches what its methods call; a file that cannot be parsed is said, not guessed.
+  - `trace.py`, `waves.py`, `report_check.py`, `grid.py`, `routing_score.py`: unreadable input, an unwritable output and wrong-shaped data are messages with a documented exit; `--help` works everywhere; `true` is not a test count.
+- **Check**: an option shown beside a script in a skill's documents must exist in that script.
+- **`adlc-control-test`**: a section on testing the programs that judge, with the eight blind spots found here.
+- **`adlc-harness-guard`**: what the change guard reads and why; the format of the protected-paths list.
+- 128 tests in this folder (85 before), each new one seen to fail against the code it corrects.
 
 ## v1.4.0
 
