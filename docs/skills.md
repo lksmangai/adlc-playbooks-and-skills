@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 1.5.0. Twenty-six skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
+Version 1.6.0. Twenty-six skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
