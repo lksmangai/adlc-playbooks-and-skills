@@ -30,7 +30,7 @@ Then, in a new session of your coding agent: "Set up ADLC here and map this repo
 
 **Known limits**
 
-- The helper scripts are covered by tests for every documented exit code and refusal, and were stress-run on malformed input until none produced a stack trace. `guard_scan.py` is a text scan: it over-reports, and it can miss a threshold lowered under a new name. Whether an agent picks the right skill for every phrasing has not been measured; routing cases are in `skill-library/tests/routing-cases.json`.
+- The helper scripts are covered by tests for every documented exit code and refusal, and were stress-run on malformed input until none produced a stack trace. `guard_scan.py` is a text scan: it over-reports, and it can miss a threshold lowered under a new name. Skill selection was measured from the descriptions alone: a model shown only the 26 names and descriptions chose the intended skill for all 152 recorded prompts on three passes. That is not a run in a real harness; `skill-library/tests/ROUTING-RESULTS.md` says what it does and does not show.
 - Dated external facts in the playbooks say when they were checked. Confirm them before relying on one.
 
 ## Attachments (optional)

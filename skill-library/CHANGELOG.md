@@ -21,6 +21,7 @@ Practices the playbooks taught and no skill carried, now in the skills.
   - A released version's changelog entry cannot be rewritten: `releases.json` holds a hash of each, and `tools/package.py --seal` adds one after publishing.
   - Every skill has a `## Rules` heading and at most two headings of its own. Three skills did not have that heading; they do now.
   - A prompt cannot be a near miss for two skills.
+- **Routing, measured for the first time.** All 152 recorded prompts were put to a model that saw only the 26 names and descriptions, three passes. 150 passed; two boundaries failed on every pass and four descriptions were sharpened (`adlc-architecture-review`, `adlc-human-loop`, `adlc-pod-manifest`, `adlc-wiring-audit`); a second run passed 152 of 152. `tests/ROUTING-RESULTS.md` records both runs and says what the method does not show: it is not a run in a real harness.
 - 153 tests in this folder (128 in 1.5.0), each new one seen to fail against the code it corrects. The new commands were also run against damaged state files until none crashed.
 
 ## v1.5.0

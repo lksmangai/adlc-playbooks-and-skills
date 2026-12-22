@@ -1,6 +1,6 @@
 ---
 name: adlc-human-loop
-description: "Design or review the places where people meet a capability: how work arrives, the review queue, the screen a person approves from, and what each role is shown. Covers intake, trigger, inbox, mailbox, webhook, 'how does work reach the agent', review queue, needs review, work queue, approval screen, approval surface, human in the loop, HITL, human on the loop, HOTL, oversight mode, sampled review, exception monitoring, stop control, who sees what, role-based navigation, disclosure, attention list, 'only when it needs a person'."
+description: "Design or review the places where people meet a capability, once it is decided that a person is involved: how work arrives, the review queue, the screen a person approves from, and what each role is shown. Covers intake, trigger, inbox, mailbox, webhook, 'how does work reach the agent', review queue, needs review, work queue, approval screen, approval surface, human in the loop, HITL, human on the loop, HOTL, oversight mode, sampled review, exception monitoring, stop control, who sees what, role-based navigation, disclosure, attention list, 'only when it needs a person'."
 ---
 
 # The human loop
