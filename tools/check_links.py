@@ -79,13 +79,13 @@ for block in ("RAILS", "STAGES"):
         if name.lower() not in sheet:
             fails.append(f"grid.py {block} has '{name}', which the audit sheet does not use: change both together")
 
-for x in fails:
-    print("FAIL ", x)
 WORDS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine".split())}
 for folder, page in books.items():
     for tens, unit in re.findall(r"\b(twenty|thirty)-(\w+) skills\b", html.unescape(re.sub(r"<[^>]+>", " ", page)), re.I):
         said = {"twenty": 20, "thirty": 30}[tens.lower()] + WORDS.get(unit.lower(), -99)
         if said != len(skills):
             fails.append(f"playbooks/{folder} says {tens}-{unit} skills; the library has {len(skills)}"); break
+for x in fails:
+    print("FAIL ", x)
 print(f"{n1} playbook-to-repository links, {n2} links to playbook sections, {len(skills)} packaged skills checked: {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
