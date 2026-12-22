@@ -11,7 +11,7 @@ Nine self-contained HTML pages. Each is one file with its styles, figures and sc
 | QA | `qaplybook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
 | Operations | `opsplaybook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
 | Measurement | `measurementbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |
-| Overlay, modernise or replace | `modernize` | 20 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
+| Overlay, modernise or replace | `modernize` | 21 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
 | Readiness audit sheet | `adlcchecklist` | - | 9 diagrams | https://agentic-ai-adlc-audit.netlify.app/ |
 
 The files in this repository may be ahead of the published sites. See [Maintaining](maintaining.md#publishing-a-playbook-change).

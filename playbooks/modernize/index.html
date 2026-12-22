@@ -421,6 +421,9 @@ details.check[open] summary{border-bottom:1px solid var(--rule)}
     <a href="#seamreg">17 &nbsp;The seam register</a>
     <a href="#census">18 &nbsp;The estate census</a>
     <a href="#exitproof">19 &nbsp;What exit means</a>
+    <a href="#maturitysec">20 &nbsp;Maturity and self-check</a>
+    <a class="navsub" href="#maturity">Maturity levels</a>
+    <a class="navsub" href="#selfcheck">Self-check</a>
     <span class="navgrp">Appendix</span>
     <a href="#templates">A &nbsp;Templates to copy</a>
   </nav>
@@ -3323,6 +3326,41 @@ FAILED  : vendor sandbox 2026-11-04 - duplicate invoice_no returned 201, not 409
 
 
 <!-- A Templates to copy -->
+<section class="sec" id="maturitysec"><div class="wrap">
+  <div class="secnum">20</div>
+  <h2>Maturity and self-check</h2>
+  <p class="sub">Where one system’s modernisation stands, on the scale the whole set shares.</p>
+  <h3 id="maturity">The modernisation maturity model</h3>
+  <p>The five level names are the ones every playbook in the set uses - ad hoc, declared, wired, evidenced, self-verifying - so a level means the same thing whichever document you came from. The <a href="https://agentic-ai-engineering-playbook.netlify.app/#autonomy" target="_blank" rel="noopener">Engineering Playbook</a> defines them, and the <a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">audit sheet</a> is the graded instrument. The table says what each level looks like in modernisation, and the one move that takes you up. The self-check below reads the same scale: the lowest row, plus one, is the level.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col" style="width:170px">Level</th><th scope="col">What is true</th><th scope="col" style="width:300px">What moves you up</th></tr></thead><tbody>
+<tr><td><strong>L1 &middot; Ad hoc</strong></td><td>Agents are pointed at the old system through whatever access exists. No path has been named</td><td>Declare the path: overlay, modernise or replace</td></tr>
+<tr><td><strong>L2 &middot; Declared</strong></td><td>The path is declared and a seam register is started. Hazards are listed. Nothing enforces the seam</td><td>Route one real call through the seam and refuse it anywhere else</td></tr>
+<tr><td><strong>L3 &middot; Wired</strong></td><td>Every call to the old system crosses the seam. Inherited constraints and hazards are enforced there. Recovered facts carry their marks</td><td>Run parity, or the overlay’s own checks, on a schedule and keep the results</td></tr>
+<tr><td><strong>L4 &middot; Evidenced</strong></td><td>Parity results are kept over a period. The path gates were passed on evidence. The handover pack has passed an exit test</td><td>Make drift and bypass detect themselves</td></tr>
+<tr><td><strong>L5 &middot; Self-verifying</strong></td><td>A bypass of the seam, an unmarked fact or drift between old and new is detected automatically and blocks release. Exit is rehearsed on a calendar</td><td>Stay there: rehearse the exit again before each contract date</td></tr>
+</tbody></table></div>
+  <h3 id="selfcheck" style="margin-top:34px">Self-check: six rows, graded 0 to 4</h3>
+  <p><strong>Grading it straight.</strong> A 0 means nothing exists. A 1 means it exists on paper. A 3 or a 4 needs the artefact open beside the grade; without one the row is a 2. This is for orientation. The graded instrument is the <a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">ADLC audit sheet</a>.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col" style="width:170px">Row</th><th scope="col">A 2 looks like</th><th scope="col">A 3 looks like</th><th scope="col">A 4 looks like</th></tr></thead><tbody>
+<tr><td>1 &middot; Path declared</td><td>A path is talked about</td><td>Overlay, modernise or replace is declared and signed for each system</td><td>The declaration is re-read at every path gate</td></tr>
+<tr><td>2 &middot; The seam</td><td>A seam is drawn</td><td>Every call to the old system crosses it, shown by a scan</td><td>A call that goes round it fails the build</td></tr>
+<tr><td>3 &middot; Inherited hazards</td><td>Hazards are listed</td><td>Each destructive or billing command has a safe form enforced at the seam</td><td>A new hazard cannot be added without its safe form</td></tr>
+<tr><td>4 &middot; Recovered knowledge</td><td>Rules were read out of the code</td><td>Every recovered fact is marked extracted, inferred or ambiguous</td><td>An unmarked fact is refused in review</td></tr>
+<tr><td>5 &middot; Parity or end date</td><td>A comparison was run once</td><td>A parity set runs on a schedule and its results are kept; an overlay has an end date</td><td>A parity failure blocks the cut-over by itself</td></tr>
+<tr><td>6 &middot; Exit</td><td>A handover document exists</td><td>A team that has not seen the system passed the exit test from the artefacts alone</td><td>The exit is rehearsed again before each contract date</td></tr>
+</tbody></table></div>
+  <div class="oc-grid" id="ocgrid" role="group" aria-label="Self-check grades">
+    <div class="oc-row" data-row="Path declared"><span class="oc-name">1 &middot; Path declared</span><span class="oc-opts"></span></div>
+    <div class="oc-row" data-row="The seam"><span class="oc-name">2 &middot; The seam</span><span class="oc-opts"></span></div>
+    <div class="oc-row" data-row="Inherited hazards"><span class="oc-name">3 &middot; Inherited hazards</span><span class="oc-opts"></span></div>
+    <div class="oc-row" data-row="Recovered knowledge"><span class="oc-name">4 &middot; Recovered knowledge</span><span class="oc-opts"></span></div>
+    <div class="oc-row" data-row="Parity or end date"><span class="oc-name">5 &middot; Parity or end date</span><span class="oc-opts"></span></div>
+    <div class="oc-row" data-row="Exit"><span class="oc-name">6 &middot; Exit</span><span class="oc-opts"></span></div>
+  </div>
+  <div class="oc-out" id="ocout" aria-live="polite"><p class="oc-line">Choose a grade on every row. A grade you cannot show an artefact for is a 2 at most.</p></div>
+  <p style="font-size:.9rem;color:var(--ink-2,#42565F);margin-top:12px">The reading is the lowest row, as on the audit sheet. Grades stay in this browser tab and are not sent anywhere.</p>
+</div></section>
+
 <section class="sec" id="templates"><div class="wrap">
   <div class="secnum">A</div>
   <h2>Templates to copy</h2>
@@ -3693,6 +3731,61 @@ h2:hover>.ra-anchor,h3:hover>.ra-anchor,.ra-anchor:focus{opacity:1;color:var(--r
   var opened=[];
   window.addEventListener("beforeprint",function(){ opened=[]; document.querySelectorAll("details:not([open])").forEach(function(d){ d.open=true; opened.push(d); }); });
   window.addEventListener("afterprint",function(){ opened.forEach(function(d){ d.open=false; }); opened=[]; });
+})();
+</script>
+<style id="mod-selfcheck-css">
+.oc-grid{border:1.5px solid var(--ink);background:var(--card);margin:22px 0 0}
+.oc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:11px 16px;border-bottom:1px solid var(--rule)}
+.oc-row:last-child{border-bottom:0}
+.oc-name{flex:1 1 200px;font-weight:600;font-size:.95rem}
+.oc-opts{display:flex;gap:6px}
+.oc-opts label{font-family:var(--mono);font-size:12px;font-weight:600;border:1.5px solid var(--ink);padding:5px 11px;cursor:pointer;background:var(--paper);user-select:none}
+.oc-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.oc-opts input:checked+span{color:var(--paper)}
+.oc-opts label:has(input:checked){background:var(--ink);color:var(--paper)}
+.oc-opts label:has(input:focus-visible){outline:2.5px solid var(--verdigris);outline-offset:2px}
+.oc-out{border:1.5px solid var(--ink);border-top:0;background:var(--ink);color:var(--paper);padding:16px 18px}
+.oc-out p{margin:0 0 6px;color:#B9C7CB;font-size:.95rem}
+.oc-out p:last-child{margin-bottom:0}
+.oc-out b{color:var(--paper)}
+.oc-out .oc-level{font-family:var(--disp);font-weight:800;font-size:1.5rem;color:var(--copper-hi)}
+.oc-out button{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;background:transparent;color:var(--paper);border:1.5px solid #5A6E77;padding:6px 11px;cursor:pointer;margin-top:8px}
+.oc-out button:hover{background:var(--paper);color:var(--ink)}
+@media print{.oc-opts,.oc-out button{display:none}}
+</style>
+<script id="mod-selfcheck">
+(function(){
+  var grid=document.getElementById("ocgrid"), out=document.getElementById("ocout"); if(!grid||!out) return;
+  var rows=[].slice.call(grid.querySelectorAll(".oc-row"));
+  rows.forEach(function(r,i){
+    var box=r.querySelector(".oc-opts");
+    for(var g=0;g<=4;g++){
+      var l=document.createElement("label"), inp=document.createElement("input"), s=document.createElement("span");
+      inp.type="radio"; inp.name="oc"+i; inp.value=g; s.textContent=g;
+      inp.setAttribute("aria-label",r.getAttribute("data-row")+": grade "+g);
+      l.appendChild(inp); l.appendChild(s); box.appendChild(l);
+    }
+  });
+  function read(){
+    var g=[], done=true;
+    rows.forEach(function(r){ var c=r.querySelector("input:checked"); if(c) g.push(+c.value); else {g.push(null); done=false;} });
+    return {g:g,done:done};
+  }
+  function render(){
+    var s=read();
+    if(!s.done){ out.innerHTML='<p class="oc-line">Choose a grade on every row. A grade you cannot show an artefact for is a 2 at most.</p>'; return; }
+    var min=Math.min.apply(null,s.g), weak=[];
+    rows.forEach(function(r,i){ if(s.g[i]===min) weak.push(r.getAttribute("data-row")); });
+    var verdict= min>=3 ? "Sound. The path, the seam and the exit are evidenced." : (min===2 ? "Usable, with actions. Each row at 2 needs an owner and a date." : "Not yet safe to cut over. Repair the lowest row before the next path gate.");
+    var text="Modernisation self-check\n"+rows.map(function(r,i){return r.getAttribute("data-row")+": "+s.g[i];}).join("\n")+"\nLowest row: "+min+" (reads as L"+(min+1)+")\nWeakest: "+weak.join(", ")+"\nReading: "+verdict;
+    out.innerHTML='<p><span class="oc-level">L'+(min+1)+'</span> &nbsp; lowest row <b>'+min+'</b>, on <b>'+weak.join(", ")+'</b></p><p>'+verdict+'</p><p>Start with the lowest row. One grade higher there is worth more than a 4 anywhere else.</p><button type="button" id="occopy">Copy as text</button>';
+    document.getElementById("occopy").addEventListener("click",function(){
+      var b=this, done=function(ok){b.textContent=ok?"Copied":"Copy failed";setTimeout(function(){b.textContent="Copy as text";},1500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});}
+      else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done(ok);}
+    });
+  }
+  grid.addEventListener("change",render);
 })();
 </script>
 </body>

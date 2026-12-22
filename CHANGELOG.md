@@ -7,6 +7,8 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - A ninth playbook: **Discovery**. Sixteen lessons on the weeks before a capability has a brief - the mandate, five seats and the empty chair, the intake screen, twenty-eight questions with ten key ones, five grades of evidence, asking well, watching the work, the data and systems probe, whether the work is agent-shaped, assumptions and the stop line, options including none, one success measure, the playback, and a signed verdict of go, fix gaps or stop. Nine figures, eight artefacts to copy, a self-check, and a list of the sources its ideas come from. Address: https://agentic-ai-discovery-playbook.netlify.app/
 - The other eight documents point at it: the set figure in each playbook gains a Discovery box and its hand-off, the Engineering Playbook's front-door figure gains an eighth room, every footer lists it, and "the same topic in the other playbooks" names it. Engineering's "Before the brief" says when to use the long form.
 - QA playbook: "A pass rate has a sample size".
+- One place for "Skills for this playbook" in every playbook: straight after the quick start.
+- The same five maturity levels in every playbook. Architecture and Overlay, modernise or replace gain a maturity model and a six-row self-check; Operations and Discovery gain the level table beside the self-check they had; Engineering, which defines the levels, links to each discipline's reading of them.
 - Skill library 1.9.0: a new skill, `adlc-discovery`, with a checker that refuses. Details in the skill library changelog.
 - 220 tests.
 
