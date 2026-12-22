@@ -16,7 +16,7 @@ A working standard for agentic AI you can trust with autonomy: eight playbooks f
 - Skill library 1.5.0: twenty-six skills, each a short instruction file, references loaded on demand and, for ten of them, standard-library scripts for the checks.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
-- Three checkers and 142 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
+- Three checkers and 154 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
 
 **Try it**
 

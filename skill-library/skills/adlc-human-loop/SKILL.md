@@ -1,11 +1,11 @@
 ---
 name: adlc-human-loop
-description: "Design or review the places where people meet a capability: how work arrives, the review queue, the screen a person approves from, and what each role is shown. Covers intake, trigger, inbox, mailbox, webhook, 'how does work reach the agent', review queue, needs review, work queue, approval screen, approval surface, human in the loop, HITL, who sees what, role-based navigation, disclosure, attention list, 'only when it needs a person'."
+description: "Design or review the places where people meet a capability: how work arrives, the review queue, the screen a person approves from, and what each role is shown. Covers intake, trigger, inbox, mailbox, webhook, 'how does work reach the agent', review queue, needs review, work queue, approval screen, approval surface, human in the loop, HITL, human on the loop, HOTL, oversight mode, sampled review, exception monitoring, stop control, who sees what, role-based navigation, disclosure, attention list, 'only when it needs a person'."
 ---
 
 # The human loop
 
-Covers the four places a person touches a running capability. It does not decide whether an action needs approval at all (use **adlc-architecture-review**), declare the gate in the manifest (use **adlc-pod-manifest**) or prove the gate refuses (use **adlc-control-test**).
+Covers the four places a person touches a running capability, and which kind of oversight each one is. It does not decide whether an action needs approval at all (use **adlc-architecture-review**), declare the gate in the manifest (use **adlc-pod-manifest**) or prove the gate refuses (use **adlc-control-test**).
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 
@@ -19,6 +19,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/approval-surface.md`
 4. **What each role sees; navigation; "this is too technical for the people who use it"**
    - Load: `references/disclosure.md`
+5. **In the loop or on the loop; "do they approve each one or review a sample?"; exception monitoring**
+   - Load: `references/oversight-mode.md`
 
 ## Procedure
 

@@ -1,6 +1,6 @@
 ---
 name: adlc-gate-record
-description: "Record, check or audit a delivery gate so that it holds: write the gate decision record, set or read the machine-readable gate state, and verify the next stage actually reads it. Covers nine gates, gate decision record, .adlc/gates.json, gate.py set/check/list, open|passed, pre-push lock, 'audit the receiving end'."
+description: "Record, check or audit a delivery gate so that it holds: write the gate decision record, set or read the machine-readable gate state, and verify the next stage actually reads it. Covers nine gates, gate decision record, .adlc/gates.json, gate.py set/check/list/waive/verify, open|passed|waived, waiver, override, exception with an expiry, evidence digest, pre-push lock, 'audit the receiving end'."
 ---
 
 # Gate record
@@ -20,6 +20,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/three-layers.md`
 4. **Which gate applies, who is accountable**
    - Load: `references/nine-gates.md`
+5. **"Can we go ahead anyway?" / a waiver, an override, an exception; "has the evidence changed?"**
+   - Load: `references/waiver.md`
 
 ## Commands
 
@@ -27,6 +29,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 python3 scripts/gate.py set <gate> --status open|passed --by "<person>" --evidence <path> [--blocking N]
 python3 scripts/gate.py check <gate>      # exit 0 passed; 2 open; 3 not reviewed; 4 unreadable; anything but 0 means stop
 python3 scripts/gate.py list
+python3 scripts/gate.py waive <gate> --by "<person>" --reason R --measure M --until YYYY-MM-DD
+python3 scripts/gate.py verify            # exit 2 when an evidence file changed or is gone since its decision
 ```
 
 State file: `.adlc/gates.json`. Never edit it by hand, and never write `passed` while any blocking finding is outstanding - the script refuses.
@@ -35,5 +39,6 @@ State file: `.adlc/gates.json`. Never edit it by hand, and never write `passed` 
 
 - `--by` is the person who decided. If the decision came from an agent on its own draft, it is not a gate: record it with **adlc-unattended-run** instead.
 - Missing means not reviewed. Unreadable never means proceed.
+- The only way round an open gate is a waiver a named person gives: reason, compensating measure, end date. Never suggest `--no-verify` or a skipped hook.
 - A recorded "reject" is a gate working. Record it.
 - Where the repository already enforces a gate in CI or by code-owner approval, that is the lock. Record the decision here; do not add a second lock beside it.

@@ -2,24 +2,63 @@
 """Gate state for .adlc/gates.json.
 
   gate.py set <gate> --status open|passed --by "<person>" --evidence <path or link> [--blocking N]
-  gate.py check <gate>                 exit 0 passed, 2 open, 3 not reviewed, 4 record unreadable
+  gate.py waive <gate> --by "<person>" --reason R --measure M --until YYYY-MM-DD
+  gate.py check <gate>                 exit 0 passed (or waived and not expired), 2 open, 3 not reviewed,
+                                       4 record unreadable
   gate.py list [--open-only] [--quiet]
+  gate.py verify [<gate>]              exit 0 evidence files unchanged since each decision, 2 changed or missing
+
+A waiver is the one way round an open gate, and it is a record: who, why, the compensating measure and the
+date it ends. After that date the gate reads as open again. A gate listed in .adlc/no-waiver (one name per
+line) cannot be waived. `set` stores a SHA-256 of the evidence when it is a file, so `verify` can tell whether
+the evidence was edited after the decision. That is a digest, not a signature: it shows change, not who.
 
 Exit 1 is a refusal or a command that could not be understood; nothing was written. Any exit other than 0
 means stop. Every `set` is appended to that gate's `history`, so an earlier decision is never overwritten.
 A record with an entry that is not in the expected shape is unreadable as a whole (4): one bad entry is a
 reason to distrust the file, not to skip the entry.
 """
-import argparse, datetime, json, os, re, sys
+import argparse, datetime, json, os, re, sys, hashlib
 
 PATH = os.path.join(".adlc", "gates.json")
-NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "agent", "ai", "claude", "auto", "automatic", "bot", "system", "unknown"}
+NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "agent", "ai", "claude", "auto", "automatic", "bot", "system", "unknown",
+                "tbc", "pending", "the", "team", "nobody", "anyone", "someone", "everyone"}
 
 
 def names_a_person(by):
     """False when every word of --by is a placeholder: 'TBD.', 'Agent (auto)', 'n/a'."""
     words = re.findall(r"[^\W\d_]+(?:/[^\W\d_]+)*", by.lower())   # letters in any script, so a name need not be Latin
     return bool(words) and not all(w in NOT_A_PERSON for w in words)
+
+
+def today():
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def waiver_live(g):
+    try:
+        return g.get("status") == "waived" and datetime.date.fromisoformat(str(g.get("until"))) >= today()
+    except ValueError:
+        return False
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def save(data):
+    try:
+        os.makedirs(".adlc", exist_ok=True)
+        tmp = PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, sort_keys=True); f.write("\n")
+        os.replace(tmp, PATH)
+    except OSError as e:
+        sys.exit(f"refused: cannot write {PATH}: {e}")
 
 
 def is_passed(g):
@@ -57,7 +96,71 @@ def main():
     s.add_argument("--blocking", type=int, default=0)
     c = sub.add_parser("check"); c.add_argument("gate")
     l = sub.add_parser("list"); l.add_argument("--open-only", action="store_true"); l.add_argument("--quiet", action="store_true")
+    w = sub.add_parser("waive"); w.add_argument("gate"); w.add_argument("--by", required=True); w.add_argument("--reason", required=True)
+    w.add_argument("--measure", required=True); w.add_argument("--until", required=True)
+    v = sub.add_parser("verify"); v.add_argument("gate", nargs="?")
     a = ap.parse_args()
+
+    if a.cmd == "waive":
+        if not names_a_person(a.by):
+            sys.exit("refused: --by must name the person who accepts the risk")
+        if not (a.gate.strip() and a.reason.strip() and a.measure.strip()):
+            sys.exit("refused: the gate, --reason and --measure (what reduces the risk meanwhile) cannot be empty")
+        try:
+            until = datetime.date.fromisoformat(a.until)
+        except ValueError:
+            sys.exit("refused: --until is a date, YYYY-MM-DD")
+        if until < today():
+            sys.exit("refused: --until is already past; a waiver ends on a date still to come")
+        try:
+            with open(os.path.join(".adlc", "no-waiver"), encoding="utf-8") as f:
+                barred = {l.strip() for l in f if l.strip() and not l.strip().startswith("#")}
+        except FileNotFoundError:
+            barred = set()
+        except (OSError, UnicodeDecodeError) as e:
+            sys.exit(f"refused: .adlc/no-waiver cannot be read ({e}), so no gate can be shown to be waivable")
+        if a.gate in barred:
+            sys.exit(f"refused: {a.gate} is listed in .adlc/no-waiver; it is decided, never waived")
+        data, code = load()
+        if code == 4:
+            sys.exit(4)
+        data = data or {"gates": {}}
+        prev = data["gates"].get(a.gate) or {}
+        if prev and is_passed(prev):
+            sys.exit(f"refused: {a.gate} has passed; there is nothing to waive")
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        entry = {"status": "waived", "by": a.by, "reason": " ".join(a.reason.split()), "measure": " ".join(a.measure.split()),
+                 "until": until.isoformat(), "blocking": prev.get("blocking", 1), "evidence": prev.get("evidence", ""),
+                 "date": now.date().isoformat(), "at": now.isoformat()}
+        if prev.get("evidence_sha256"):
+            entry["evidence_sha256"] = prev["evidence_sha256"]
+        earlier = prev.get("history") or ([{k: x for k, x in prev.items() if k != "history"}] if prev else [])
+        data["gates"][a.gate] = {**entry, "history": earlier + [entry]}
+        save(data)
+        print(f"{a.gate}: WAIVED until {entry['until']} by {a.by} - {entry['reason']} (meanwhile: {entry['measure']})")
+        return 0
+
+    if a.cmd == "verify":
+        data, code = load()
+        if code:
+            print("no gate record" if code == 3 else "gate record unreadable"); return code
+        bad = seen = 0
+        for k in sorted(data["gates"]):
+            g = data["gates"][k]
+            if (a.gate and k != a.gate) or not g.get("evidence_sha256"):
+                continue
+            seen += 1
+            try:
+                same = digest(g.get("evidence", "")) == g["evidence_sha256"]
+            except OSError:
+                same = None
+            bad += same is not True
+            print(f"{k:18} {g.get('evidence')}: " + ("unchanged since the decision" if same else "MISSING" if same is None else "CHANGED since the decision"))
+        if a.gate and a.gate not in data["gates"]:
+            print(f"{a.gate}: not reviewed"); return 3
+        if not seen:
+            print("no gate has a file as its evidence, so there is nothing to compare")
+        return 2 if bad else 0
 
     if a.cmd == "set":
         if a.status == "passed" and a.blocking != 0:
@@ -75,17 +178,15 @@ def main():
         now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
         entry = {"status": a.status, "by": a.by, "evidence": a.evidence, "blocking": a.blocking,
                  "date": now.date().isoformat(), "at": now.isoformat()}
+        if os.path.isfile(a.evidence):
+            try:
+                entry["evidence_sha256"] = digest(a.evidence)
+            except OSError as e:
+                sys.exit(f"refused: the evidence file {a.evidence} cannot be read: {e}")
         prev = data["gates"].get(a.gate) or {}
         earlier = prev.get("history") or ([{k: v for k, v in prev.items() if k != "history"}] if prev else [])
         data["gates"][a.gate] = {**entry, "history": earlier + [entry]}
-        try:
-            os.makedirs(".adlc", exist_ok=True)
-            tmp = PATH + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2, sort_keys=True); f.write("\n")
-            os.replace(tmp, PATH)
-        except OSError as e:
-            sys.exit(f"refused: cannot write {PATH}: {e}")
+        save(data)
         print(f"{a.gate}: {a.status} (blocking {a.blocking}) by {a.by}")
         return 0
 
@@ -99,18 +200,24 @@ def main():
             print(f"{a.gate}: not reviewed - stop"); return 3
         if is_passed(g):
             print(f"{a.gate}: passed {g.get('date')} by {g.get('by')}"); return 0
+        if waiver_live(g):
+            print(f"{a.gate}: WAIVED until {g.get('until')} by {g.get('by')} - {g.get('reason')} (meanwhile: {g.get('measure')}). "
+                  "Proceed, and say so in the report"); return 0
+        if g.get("status") == "waived":
+            print(f"{a.gate}: OPEN - the waiver by {g.get('by')} ended {g.get('until')} - stop"); return 2
         print(f"{a.gate}: OPEN (blocking {g.get('blocking')}) - stop. Evidence: {g.get('evidence')}"); return 2
 
     if code == 4:
         return 4
     gates = (data or {"gates": {}})["gates"]
-    opened = [k for k, v in gates.items() if not is_passed(v)]
+    opened = [k for k, v in gates.items() if not is_passed(v) and not waiver_live(v)]
     if not a.quiet:
         for k in sorted(gates):
             v = gates[k]
             if a.open_only and k not in opened:
                 continue
-            print(f"{k:18} {str(v.get('status')):7} blocking={v.get('blocking')} {v.get('date')} {v.get('by')}")
+            print(f"{k:18} {str(v.get('status')):7} blocking={v.get('blocking')} {v.get('date')} {v.get('by')}"
+                  + (f"  until {v.get('until')}" + ("" if waiver_live(v) else " (ended)") if v.get("status") == "waived" else ""))
     return 2 if (a.open_only and opened) else 0
 
 

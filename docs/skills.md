@@ -19,7 +19,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Frame brief and change impact | - | Engineering |
 | [`adlc-requirements`](../skill-library/skills/adlc-requirements/SKILL.md) | Requirements document (BRD) with traceability | `trace.py` | Engineering |
 | [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure | - | Architecture |
-| [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role | - | Architecture |
+| [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role, in-the-loop or on-the-loop | - | Architecture |
 | [`adlc-process-flow`](../skill-library/skills/adlc-process-flow/SKILL.md) | Process flows with owners and failure routes | `flow.py` | Engineering, Architecture |
 | [`adlc-delivery-plan`](../skill-library/skills/adlc-delivery-plan/SKILL.md) | Delivery plan and Gantt chart | `gantt.py` | Dev |
 | [`adlc-design-document`](../skill-library/skills/adlc-design-document/SKILL.md) | Solution design document for one customer | - | Architecture |
@@ -31,7 +31,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
 | [`adlc-harness-guard`](../skill-library/skills/adlc-harness-guard/SKILL.md) | Guard rails on coding agents | `guard_scan.py` | Dev, QA |
-| [`adlc-unattended-run`](../skill-library/skills/adlc-unattended-run/SKILL.md) | Run with nobody watching | `run_state.py` | Dev |
+| [`adlc-unattended-run`](../skill-library/skills/adlc-unattended-run/SKILL.md) | Run with nobody watching, inside ceilings | `run_state.py` | Dev |
 | [`adlc-parallel-waves`](../skill-library/skills/adlc-parallel-waves/SKILL.md) | Fan work out safely | `report_check.py`, `waves.py` | Dev |
 
 ## Prove
@@ -48,10 +48,10 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
-| [`adlc-gate-record`](../skill-library/skills/adlc-gate-record/SKILL.md) | Make a gate hold | `gate.py` | Engineering |
+| [`adlc-gate-record`](../skill-library/skills/adlc-gate-record/SKILL.md) | Make a gate hold; named waivers; evidence digest | `gate.py` | Engineering |
 | [`adlc-readiness-audit`](../skill-library/skills/adlc-readiness-audit/SKILL.md) | Grade the 7x7 grid | `grid.py` | Audit sheet |
-| [`adlc-measure`](../skill-library/skills/adlc-measure/SKILL.md) | Metric cards, pairs, spend leaks | - | Measurement |
-| [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Swaps, incidents, run record | - | Operations |
+| [`adlc-measure`](../skill-library/skills/adlc-measure/SKILL.md) | Metric cards, pairs, spend leaks, measures of the delivery system | - | Measurement |
+| [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Release lanes, swaps, drift, incidents, run record, retirement | - | Operations |
 
 ## Documents
 

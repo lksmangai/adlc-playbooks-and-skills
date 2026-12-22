@@ -37,17 +37,17 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Declare an agent | "Write the manifest for this agent" | `adlc-pod-manifest` | The manifest in this repository's schema, and a review against the blocking list |
 | Change a model | "Plan the next fine-tuning cycle" / "Can we promote this?" | `adlc-model-change` | Cycle sheet, calculated estimate, promotion evidence |
 | Know what an agent may edit | "Can I change the workflow file?" / "Check this branch before the PR" | `adlc-harness-guard` | Protected-path verdict, change-guard findings |
-| Let it run on its own | "Run this unattended" / "Why did it stop?" | `adlc-unattended-run` | Settings resolved, assumptions logged, a stop record |
+| Let it run on its own | "Run this unattended" / "Why did it stop?" | `adlc-unattended-run` | Settings resolved, ceilings checked, assumptions logged, a stop record |
 | Use several agents at once | "Split these tasks across agents" | `adlc-parallel-waves` | A computed wave plan and validated reports |
 | Prove a control | "Write a test for the approval gate" | `adlc-control-test` | A test seen red, then green, with the record |
 | Review a change | "Review this PR" / "Review phase 2" | `adlc-code-review` | Findings with `file:line` and severity |
 | Make a change | "Implement this" / "Add the field" / "Refactor that" | `adlc-build-change` | Questions before code, a reuse check, a test seen to fail, the smallest diff, a scope report |
 | Fix a fault | "The run is stuck" / "This is broken" | `adlc-debug` | A hypothesis ledger, the smallest fix, a regression test |
 | Find what is not connected | "Which controls actually run?" | `adlc-wiring-audit` | Six scans, wiring coverage, a fix order |
-| Record a gate | "Record gate 2 as approved by ..." | `adlc-gate-record` | A decision record and machine-readable state |
+| Record a gate | "Record gate 2 as approved by ..." / "Can we go ahead anyway?" | `adlc-gate-record` | A decision record, machine-readable state, a named waiver with an end date |
 | Know where you stand | "What level are we? Can we go to A3?" | `adlc-readiness-audit` | Rail levels, the capping rail, the ceiling |
 | Defend a number | "Is this metric safe to report?" | `adlc-measure` | A metric card, its pair, the break events |
-| Run it in production | "Plan the model swap" / "Write up the incident" | `adlc-operate` | Watch card, rehearsal bar, incident record |
+| Run it in production | "Plan the model swap" / "We are changing the prompt" / "Is this drift?" / "Write up the incident" | `adlc-operate` | Release lane and record, watch card, drift signals, incident record, retirement list |
 | Write a policy or register | "Put this policy in our format" | `adlc-controlled-document` | A controlled document, checked as an auditor would |
 | Present it | "Build the gate review deck" | `adlc-walkthrough-deck` | Slides with one claim each, in the house theme |
 
@@ -115,7 +115,7 @@ The agent runs these; you can too. Where a repository has its own gate, coverage
 
 ```
 python3 skills/adlc-gate-record/scripts/gate.py list
-python3 skills/adlc-gate-record/scripts/gate.py check g3-merge          # exit 0 only when passed
+python3 skills/adlc-gate-record/scripts/gate.py check g3-merge          # exit 0 only when passed, or waived by a named person until a date
 python3 skills/adlc-unattended-run/scripts/run_state.py mode
 python3 skills/adlc-unattended-run/scripts/run_state.py status
 python3 skills/adlc-parallel-waves/scripts/waves.py plan .adlc/tasks.json --max-width 3

@@ -1,6 +1,6 @@
 ---
 name: adlc-operate
-description: "Operate a live agentic capability: plan and judge a model or provider swap, review the compensation left over from an older model, write an incident record, and check the run record and objectives. Covers model swap, swap rehearsal, model retirement, T-60/T-30/T-7 watch card, incident record, severity, run record, end_state, fallback, compensation review, fleet register."
+description: "Operate a live agentic capability: route a change to its release lane, plan and judge a model or provider swap, watch for drift, retire a capability, review the compensation left over from an older model, write an incident record, and check the run record and objectives. Covers release lane, prompt change, threshold or rule change, knowledge release, retrieval index, shadow, canary, rollback, drift, decommission, retire an agent, model swap, swap rehearsal, model retirement, T-60/T-30/T-7 watch card, incident record, severity, run record, end_state, fallback, compensation review, fleet register."
 ---
 
 # Operate
@@ -17,6 +17,12 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/incident.md`
 3. **"What should the run record hold?" / objectives / first queries**
    - Load: `references/run-record.md`
+4. **A prompt, threshold, rule, knowledge release, retrieval index or manifest is changing; "which lane?"; shadow or canary**
+   - Load: `references/release-lanes.md`
+5. **Behaviour moved and nothing was released; drift; "is the eval set still like production?"**
+   - Load: `references/drift.md`
+6. **Switch a capability off for good; decommission; an agent with no owner**
+   - Load: `references/retire.md`
 
 ## Rules
 

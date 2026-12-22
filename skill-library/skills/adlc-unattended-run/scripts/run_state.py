@@ -8,11 +8,17 @@
   run_state.py decide --stage S --chose C --why W [--type accepted|assumption]
   run_state.py fix-cycle <check>            counts a fix cycle; exit 2 when the bound (2) is exceeded, or when
                                             the count cannot be read and so cannot be shown to be within it
+  run_state.py limits [--base <ref>]        the run's ceilings: exit 0 within them, 2 one is exceeded or cannot be
+                                            measured. Set in .adlc/settings or the environment (ADLC_ prefix):
+                                            LIMIT_MINUTES since the run started, LIMIT_FILES and LIMIT_LINES changed
+                                            against LIMIT_BASE (or --base), .adlc/ not counted. An unset limit is
+                                            not checked.
 
+This script cannot see tokens or money. A spend ceiling is the harness's or the provider's to enforce.
 Exit 1 is a refusal or a command that could not be understood; nothing was written. A state file that is
 damaged is never read as "fine": status answers 4 and fix-cycle answers 2.
 """
-import argparse, datetime, json, os, sys
+import argparse, datetime, json, os, subprocess, sys
 
 D = ".adlc"
 DEFAULTS = {"EXECUTION": "attended", "SIGNOFF": "person", "CONTINUE": "stop"}
@@ -57,6 +63,72 @@ def write(path, obj):
         sys.exit(f"refused: cannot write {path}: {e}")
 
 
+def limits(base):
+    """Exit 0 within every ceiling that is set, 2 when one is exceeded or cannot be measured."""
+    raw = {}
+    p = os.path.join(D, "settings")
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as fh:
+                for line in fh.read().splitlines():
+                    line = line.split("#")[0].strip()
+                    if line.startswith("LIMIT_") and "=" in line:
+                        k, v = (x.strip() for x in line.split("=", 1)); raw[k] = v
+        except (OSError, UnicodeDecodeError) as e:
+            print(f"limits: {p} cannot be read ({e}) - stop with needs_person"); return 2
+    for k in ("LIMIT_MINUTES", "LIMIT_FILES", "LIMIT_LINES", "LIMIT_BASE"):
+        if os.environ.get("ADLC_" + k):
+            raw[k] = os.environ["ADLC_" + k]
+    base = base or raw.get("LIMIT_BASE", "")
+    want, over = {}, []
+    for k in ("LIMIT_MINUTES", "LIMIT_FILES", "LIMIT_LINES"):
+        if k in raw:
+            if not raw[k].isdigit() or int(raw[k]) < 1:
+                print(f"limits: {k}={raw[k]!r} is not a whole number above zero - stop with needs_person"); return 2
+            want[k] = int(raw[k])
+    if not want:
+        print("limits: none set (LIMIT_MINUTES, LIMIT_FILES, LIMIT_LINES in .adlc/settings)"); return 0
+    if "LIMIT_MINUTES" in want:
+        try:
+            with open(os.path.join(D, "run_state.json"), encoding="utf-8") as fh:
+                started = datetime.datetime.fromisoformat(json.load(fh)["started"])
+            used = int((datetime.datetime.now() - started).total_seconds() // 60)
+            print(f"minutes  {used}/{want['LIMIT_MINUTES']}")
+            if used > want["LIMIT_MINUTES"]:
+                over.append("minutes")
+        except (OSError, ValueError, KeyError, TypeError):
+            print("minutes  cannot be measured: no run start on record (run `stop running` when the run begins)"); over.append("minutes")
+    if "LIMIT_FILES" in want or "LIMIT_LINES" in want:
+        files = lines = None
+        if base:
+            g = lambda *args: subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            d, n = g("diff", "--numstat", "--no-renames", "-z", base, "--"), g("ls-files", "--others", "--exclude-standard", "-z")
+            if d.returncode == 0 and n.returncode == 0:
+                mine = lambda f: f.startswith(D + "/")       # the run's own working state is not the change
+                rows = [r.split("\t", 2) for r in d.stdout.split("\0") if r.count("\t") >= 2 and not mine(r.split("\t", 2)[2])]
+                new = [f for f in n.stdout.split("\0") if f and not mine(f)]
+                files = len(rows) + len(new)
+                lines = sum(int(x) for r in rows for x in r[:2] if x.isdigit())
+                for f in new:
+                    try:
+                        with open(f, "rb") as fh:
+                            lines += fh.read().count(b"\n")
+                    except OSError:
+                        pass
+        if files is None:
+            print("diff     cannot be measured: give --base or LIMIT_BASE a ref this repository has"); over.append("diff")
+        else:
+            for k, used, word in (("LIMIT_FILES", files, "files"), ("LIMIT_LINES", lines, "lines")):
+                if k in want:
+                    print(f"{word:8} {used}/{want[k]} against {base}")
+                    if used > want[k]:
+                        over.append(word)
+    if over:
+        print(f"over the ceiling or unmeasured: {', '.join(over)} - stop with needs_person; a person raises a limit, the run does not")
+        return 2
+    return 0
+
+
 class Parser(argparse.ArgumentParser):
     def error(self, message):                      # argparse would exit 2, which here means "needs a person"
         self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
@@ -71,9 +143,12 @@ def main():
     d = sub.add_parser("decide"); d.add_argument("--stage", required=True); d.add_argument("--chose", required=True)
     d.add_argument("--why", required=True); d.add_argument("--type", default="assumption", choices=["accepted", "assumption"])
     f = sub.add_parser("fix-cycle"); f.add_argument("check")
+    lim = sub.add_parser("limits"); lim.add_argument("--base", default="")
     a = ap.parse_args()
     now = datetime.datetime.now().isoformat(timespec="seconds")
 
+    if a.cmd == "limits":
+        return limits(a.base)
     if a.cmd == "mode":
         out, src = settings()
         for k in out:
@@ -85,8 +160,16 @@ def main():
             sys.exit("refused: needs_person requires --question with the exact question")
         if not a.reason.strip():
             sys.exit("refused: --reason cannot be empty")
+        started = now                                # a run starts at its first record and ends at "complete"
+        try:
+            with open(os.path.join(D, "run_state.json"), encoding="utf-8") as fh:
+                prev = json.load(fh)
+            if isinstance(prev, dict) and prev.get("state") != "complete" and isinstance(prev.get("started"), str):
+                started = prev["started"]
+        except (OSError, ValueError):
+            pass
         write(os.path.join(D, "run_state.json"), {"state": a.state, "reason": a.reason, "next_action": a.next,
-                                                   "question": a.question, "at": now})
+                                                   "question": a.question, "at": now, "started": started})
         print(f"{a.state}: {a.reason}"); return 0
     if a.cmd == "status":
         p = os.path.join(D, "run_state.json")

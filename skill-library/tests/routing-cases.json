@@ -112,6 +112,10 @@
         [
           "Lay out the screen the approver decides from",
           "adlc-human-loop"
+        ],
+        [
+          "Sample five percent of auto-approved claims for a person to check - how should that work?",
+          "adlc-human-loop"
         ]
       ]
     },
@@ -119,7 +123,8 @@
       "must_select": [
         "How should work reach the renewal agent - an inbox, or a task from the policy system?",
         "Design the review queue for paused runs",
-        "The navigation is too technical for the service team - what should each role see?"
+        "The navigation is too technical for the service team - what should each role see?",
+        "Should reviewers approve every renewal, or only watch a sample and the exceptions?"
       ],
       "near_miss": [
         [
@@ -222,6 +227,10 @@
         [
           "Write the eval block in pod.yaml",
           "adlc-pod-manifest"
+        ],
+        [
+          "We reworded the system prompt - how do we release it safely?",
+          "adlc-operate"
         ]
       ]
     },
@@ -246,7 +255,8 @@
       "must_select": [
         "Run the rest of this phase unattended",
         "Why did last night's run stop?",
-        "Continue the build from where it left off"
+        "Continue the build from where it left off",
+        "Cap the overnight run at two hours and 400 changed lines"
       ],
       "near_miss": [
         [
@@ -336,6 +346,10 @@
         [
           "Make the change the reviewer asked for in the intake client",
           "adlc-build-change"
+        ],
+        [
+          "The reviewer wants to merge with the coverage gate red - record the exception",
+          "adlc-gate-record"
         ]
       ]
     },
@@ -381,7 +395,8 @@
       "must_select": [
         "Record gate 2 as approved by Meera with two conditions",
         "Can we push - are any gates open?",
-        "Is our merge gate actually enforced anywhere?"
+        "Is our merge gate actually enforced anywhere?",
+        "The security gate is still open but we must ship Friday - can we go ahead anyway?"
       ],
       "near_miss": [
         [
@@ -412,6 +427,10 @@
         [
           "Record the autonomy gate decision",
           "adlc-gate-record"
+        ],
+        [
+          "Are waivers piling up on this team's gates?",
+          "adlc-measure"
         ]
       ]
     },
@@ -419,7 +438,8 @@
       "must_select": [
         "Write a metric card for straight-through processing",
         "Is cost per case safe to report on its own?",
-        "Where is our AI delivery spend going?"
+        "Where is our AI delivery spend going?",
+        "How often are our gates being waived or overridden?"
       ],
       "near_miss": [
         [
@@ -436,7 +456,10 @@
       "must_select": [
         "The provider is retiring our model in 60 days - plan the swap",
         "Write the incident record for the wrong filings",
-        "What should our run record contain?"
+        "What should our run record contain?",
+        "We are changing the extraction prompt in production - what review does that need?",
+        "Completion rate fell and nothing was released - is this drift?",
+        "Decommission the old reconciliation agent"
       ],
       "near_miss": [
         [
@@ -446,6 +469,10 @@
         [
           "The staging run fails on step 3",
           "adlc-debug"
+        ],
+        [
+          "Retrain the adapter on last month's corrections",
+          "adlc-model-change"
         ]
       ]
     },

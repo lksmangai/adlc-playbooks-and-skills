@@ -29,6 +29,9 @@ One pass each. A pass may only answer its own question.
 - Retrieved content treated as trusted.
 - A child agent given a fresh budget or wider authority than its parent.
 - A refusal retried as if transient.
+- A new or upgraded dependency, tool server, connector or model with no pinned version, no stated reason and no person's approval.
+- A secret, token or key in the diff, in a fixture or in a log line.
+- A prompt, threshold, rule or knowledge release changed in the same diff as code: two kinds of change in one release.
 
 ## Positions, for a decision rather than a diff
 

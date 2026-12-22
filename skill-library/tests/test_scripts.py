@@ -33,12 +33,18 @@ class Case(unittest.TestCase):
         p.write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
         return p
 
+    def read(self, name):
+        return json.loads((self.tmp / name).read_text(encoding="utf-8"))
+
+
+GIT_ENV = dict(ENV, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.com")
+
 
 class Gate(Case):
     script = "adlc-gate-record/scripts/gate.py"
 
-    def set(self, gate="G1", status="passed", by="R. Iyer", blocking=0):
-        return self.run_("set", gate, "--status", status, "--by", by, "--evidence", "run 41", "--blocking", blocking)
+    def set(self, gate="G1", status="passed", by="R. Iyer", blocking=0, evidence="run 41"):
+        return self.run_("set", gate, "--status", status, "--by", by, "--evidence", evidence, "--blocking", blocking)
 
     def test_missing_record_is_not_a_pass(self):
         self.assertEqual(self.run_("check", "G1").returncode, 3)
@@ -94,6 +100,61 @@ class Gate(Case):
         self.assertEqual(self.run_("check", "G1").returncode, 2)
         self.assertEqual(self.run_("check", "G2").returncode, 2)
         self.assertEqual(self.run_("list", "--open-only", "--quiet").returncode, 2)
+
+    def waive(self, gate="G1", by="R. Iyer", reason="vendor fix lands next week", measure="every run reviewed by hand", until="2099-01-01"):
+        return self.run_("waive", gate, "--by", by, "--reason", reason, "--measure", measure, "--until", until)
+
+    def test_a_waiver_lets_the_stage_start_and_says_who_and_until_when(self):
+        self.set(status="open", blocking=2)
+        self.assertEqual(self.run_("check", "G1").returncode, 2)
+        self.assertEqual(self.waive().returncode, 0)
+        r = self.run_("check", "G1")
+        self.assertEqual(r.returncode, 0)
+        for word in ("WAIVED", "R. Iyer", "2099-01-01", "every run reviewed by hand"):
+            self.assertIn(word, r.stdout)
+        self.assertEqual(self.run_("list", "--open-only", "--quiet").returncode, 0)
+        h = self.read(".adlc/gates.json")["gates"]["G1"]["history"]
+        self.assertEqual([e["status"] for e in h], ["open", "waived"])
+
+    def test_a_waiver_that_has_ended_reads_as_open_again(self):
+        self.set(status="open", blocking=1); self.waive()
+        data = self.read(".adlc/gates.json"); data["gates"]["G1"]["until"] = "2020-01-01"; self.write(".adlc/gates.json", data)
+        r = self.run_("check", "G1"); self.assertEqual(r.returncode, 2); self.assertIn("ended 2020-01-01", r.stdout)
+        self.assertEqual(self.run_("list", "--open-only", "--quiet").returncode, 2)
+        data["gates"]["G1"]["until"] = "soon"; self.write(".adlc/gates.json", data)
+        self.assertEqual(self.run_("check", "G1").returncode, 2, "a date that cannot be read is not a live waiver")
+
+    def test_what_a_waiver_refuses(self):
+        self.set(status="open", blocking=1)
+        before = (self.tmp / ".adlc/gates.json").read_text()
+        for kw in ({"by": "TBD"}, {"by": "the team"}, {"reason": " "}, {"measure": ""}, {"until": "2020-01-01"}, {"until": "next week"}):
+            self.assertEqual(self.waive(**kw).returncode, 1, kw)
+        self.write(".adlc/no-waiver", "# decided, never waived\nG1\n")
+        r = self.waive(); self.assertEqual(r.returncode, 1); self.assertIn("no-waiver", r.stderr)
+        self.assertEqual((self.tmp / ".adlc/gates.json").read_text(), before)
+        (self.tmp / ".adlc/no-waiver").unlink(); (self.tmp / ".adlc/no-waiver").mkdir()
+        self.assertEqual(self.waive().returncode, 1, "a list that cannot be read waives nothing")
+
+    def test_a_passed_gate_has_nothing_to_waive(self):
+        self.set()
+        self.assertEqual(self.waive().returncode, 1)
+
+    def test_evidence_edited_after_the_decision_is_noticed(self):
+        self.write("review.md", "two findings, both closed\n")
+        self.set(evidence="review.md")
+        r = self.run_("verify"); self.assertEqual(r.returncode, 0); self.assertIn("unchanged", r.stdout)
+        self.write("review.md", "no findings\n")
+        r = self.run_("verify"); self.assertEqual(r.returncode, 2); self.assertIn("CHANGED", r.stdout)
+        (self.tmp / "review.md").unlink()
+        r = self.run_("verify", "G1"); self.assertEqual(r.returncode, 2); self.assertIn("MISSING", r.stdout)
+
+    def test_a_waiver_keeps_the_digest_and_a_link_has_none(self):
+        self.write("review.md", "x\n"); self.set(status="open", blocking=1, evidence="review.md"); self.waive()
+        self.write("review.md", "y\n")
+        self.assertEqual(self.run_("verify").returncode, 2)
+        self.set(gate="G2", evidence="https://tracker.example.com/T-1")
+        r = self.run_("verify", "G2"); self.assertEqual(r.returncode, 0); self.assertIn("nothing to compare", r.stdout)
+        self.assertEqual(self.run_("verify", "G9").returncode, 3)
 
     def test_unreadable_record_is_its_own_answer(self):
         self.write(".adlc/gates.json", "{not json")
@@ -165,6 +226,46 @@ class RunState(Case):
         self.write(".adlc", "a file where the folder should be")
         for args in (["stop", "failed", "--reason", "r"], ["decide", "--stage", "s", "--chose", "c", "--why", "w"], ["fix-cycle", "lint"]):
             r = self.run_(*args); self.assertEqual(r.returncode, 1, args); self.assertIn("cannot write", r.stderr)
+
+    def test_no_ceiling_set_is_not_a_stop(self):
+        r = self.run_("limits"); self.assertEqual(r.returncode, 0); self.assertIn("none set", r.stdout)
+
+    def test_a_change_larger_than_its_ceiling_stops_the_run(self):
+        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, capture_output=True, text=True, env=GIT_ENV, check=True)
+        git("init", "-q", "-b", "main"); self.write("a.py", "x = 1\n"); git("add", "-A"); git("commit", "-qm", "base")
+        self.write(".adlc/settings", "LIMIT_FILES=2\nLIMIT_LINES=10\nLIMIT_BASE=main\n")
+        self.write("a.py", "x = 2\n"); self.write("b.py", "y = 1\n")
+        r = self.run_("limits"); self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("files    2/2", r.stdout)
+        self.write("c.py", "z = 1\n" * 20)
+        r = self.run_("limits"); self.assertEqual(r.returncode, 2); self.assertIn("files, lines", r.stdout); self.assertIn("needs_person", r.stdout)
+        self.assertEqual(self.run_("limits", "--base", "no-such-ref").returncode, 2, "a base git does not know cannot be measured")
+
+    def test_the_run_s_own_state_is_not_counted_as_the_change(self):
+        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, capture_output=True, text=True, env=GIT_ENV, check=True)
+        git("init", "-q", "-b", "main"); self.write("a.py", "x = 1\n"); git("add", "-A"); git("commit", "-qm", "base")
+        self.write(".adlc/settings", "LIMIT_FILES=1\nLIMIT_BASE=main\n"); self.run_("stop", "running", "--reason", "start")
+        self.run_("decide", "--stage", "s", "--chose", "c", "--why", "w"); self.write("a.py", "x = 2\n")
+        self.assertEqual(self.run_("limits").returncode, 0)
+
+    def test_elapsed_time_is_measured_from_the_first_record_of_the_run(self):
+        self.write(".adlc/settings", "LIMIT_MINUTES=30\n")
+        r = self.run_("limits"); self.assertEqual(r.returncode, 2); self.assertIn("cannot be measured", r.stdout)
+        self.run_("stop", "running", "--reason", "start")
+        self.assertEqual(self.run_("limits").returncode, 0)
+        rec = self.read(".adlc/run_state.json"); rec["started"] = "2020-01-01T00:00:00"; self.write(".adlc/run_state.json", rec)
+        self.run_("stop", "phase_done", "--reason", "phase 1")
+        self.assertEqual(self.read(".adlc/run_state.json")["started"], "2020-01-01T00:00:00", "a later record keeps the run's start")
+        r = self.run_("limits"); self.assertEqual(r.returncode, 2); self.assertIn("minutes", r.stdout)
+        self.run_("stop", "complete", "--reason", "done"); self.run_("stop", "running", "--reason", "next run")
+        self.assertNotEqual(self.read(".adlc/run_state.json")["started"], "2020-01-01T00:00:00", "a new run starts its own clock")
+
+    def test_a_ceiling_that_is_not_a_number_stops_the_run(self):
+        for bad in ("LIMIT_MINUTES=soon", "LIMIT_LINES=0", "LIMIT_FILES=-3"):
+            self.write(".adlc/settings", bad + "\n")
+            self.assertEqual(self.run_("limits").returncode, 2, bad)
+        r = subprocess.run([sys.executable, str(SK / self.script), "limits"], cwd=self.tmp, capture_output=True, text=True,
+                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", ADLC_LIMIT_MINUTES="x"))
+        self.assertEqual(r.returncode, 2)
 
     def test_needs_person_requires_the_question(self):
         self.assertNotEqual(self.run_("stop", "needs_person", "--reason", "ambiguous").returncode, 0)

@@ -1,6 +1,6 @@
 ---
 name: adlc-measure
-description: "Define, defend or review a number about agentic delivery: write a metric card, find the paired metric, send a measurement-break notice, set a baseline, or find where delivery spend leaks. Covers metric card, paired metric, baseline, straight-through processing, cost per completed case, measurement break, re-baseline, spend leaks, cost by size class S/M/L, 'is this metric safe'."
+description: "Define, defend or review a number about agentic delivery: write a metric card, find the paired metric, send a measurement-break notice, set a baseline, or find where delivery spend leaks. Covers metric card, paired metric, harness metrics, waiver count, gate bypass, rework rate, overturn rate, time to containment, baseline, straight-through processing, cost per completed case, measurement break, re-baseline, spend leaks, cost by size class S/M/L, 'is this metric safe'."
 ---
 
 # Measure
@@ -15,7 +15,9 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/metric-card.md`
 2. **"Where is the AI spend going?" / cost of the build pipeline**
    - Load: `references/spend-leaks.md`
-3. **A series changed because the model, prompt, harness or instrumentation changed**
+3. **"Is the process holding?" / waivers, overrides, rework, overturned decisions, time to containment**
+   - Load: `references/harness-metrics.md`
+4. **A series changed because the model, prompt, harness or instrumentation changed**
    - Load: `references/metric-card.md` (section: notices)
 
 ## Procedure for any reported number

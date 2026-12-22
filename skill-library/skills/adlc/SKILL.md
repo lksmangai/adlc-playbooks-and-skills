@@ -13,15 +13,16 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 
 - **Onboarding before everything on an unmapped repository.** If `.adlc/profile.md` does not exist and the request needs facts about the codebase, run **adlc-codebase-onboard** first.
 - **Guard rails before autonomy.** Protected paths, hooks, ratchets, baselines, a change guard or "may the agent edit this" is **adlc-harness-guard**.
-- **Weights before swaps.** Training, fine-tuning, an adapter, quantisation, an eval set or promoting a model is **adlc-model-change**. Moving a live capability onto a released model is **adlc-operate**.
+- **Weights before swaps.** Training, fine-tuning, an adapter, quantisation, an eval set or promoting a model is **adlc-model-change**. Moving a live capability onto a released model is **adlc-operate**, and so is releasing a prompt, threshold, rule or knowledge change: behaviour moved, no weights did.
 - **Wiring before review.** "Is this control real / connected / enforced" is **adlc-wiring-audit**, not **adlc-code-review**, even when a diff is attached.
 - **Control tests before general tests.** A test whose subject is a control, gate, ceiling, allow-list or approval is **adlc-control-test**.
+- **Three questions about a control, three skills.** Does it run on the request path: **adlc-wiring-audit**. Does it refuse when it should: **adlc-control-test**. How far has the whole capability got, and what caps it: **adlc-readiness-audit**.
 - **People meeting the capability** - how work arrives, the review queue, the approval screen, what each role sees - is **adlc-human-loop**.
 - **Building is its own skill.** Writing or changing code - implement, add, extend, refactor - is **adlc-build-change**: ask first, reuse before writing, test first, the smallest diff.
 - **A fault before a review.** Unexpected behaviour, a failing run or "it stopped" is **adlc-debug**. Reading a change that works is **adlc-code-review**.
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
 - **Path before plan on a legacy system.** Any request to wrap, rebuild or replace an existing system starts at **adlc-modernise**.
-- **Recording a decision** at a gate is **adlc-gate-record**. The one page that starts a capability is **adlc-frame-brief**; the full requirements baseline for gate 1 - a BRD - is **adlc-requirements**. Writing what goes to gate 2 is **adlc-architecture-review**.
+- **Recording a decision** at a gate, or a waiver of one, is **adlc-gate-record**. The one page that starts a capability is **adlc-frame-brief**; the full requirements baseline for gate 1 - a BRD - is **adlc-requirements**. Writing what goes to gate 2 is **adlc-architecture-review**.
 - **Documents by their reader.** What must be true: **adlc-requirements**. How it is configured for one customer, as an exhibit to an agreement: **adlc-design-document**. A policy, standard, procedure or register an auditor reads: **adlc-controlled-document**. Slides for people who decide: **adlc-walkthrough-deck**.
 - **Figures.** A flow of steps, owners and failures is **adlc-process-flow**. Phases, dates and milestones are **adlc-delivery-plan**. A document skill that needs a figure loads the figure skill; it does not draw its own.
 - **Running without a person, or in parallel**: settings, waits and the stop record are **adlc-unattended-run**. Splitting tasks across agents is **adlc-parallel-waves**. Parallel work under an unattended run needs both, unattended first.

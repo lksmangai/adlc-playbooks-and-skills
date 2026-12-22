@@ -21,10 +21,13 @@ Answers 1-8        : [one short answer each; path:line where code exists]
 Side effects       : [tool | reversible? | tier | approval | idempotency key | on_timeout]
 Alternatives       : [each with the reason it lost]
 Consequences       : [what gets harder]
+Boundary diagram   : [Mermaid text, in this file: components, the one choke point, each exit from the perimeter]
 Fitness functions  : [which checks protect this decision]
 Could not verify   : [explicit]
 Decided by         : [one name - left blank until gate 2]
 ```
+
+The diagram is text so that a change to the boundary shows up as a diff a reviewer reads. Keep it to what the decision moves: every arrow that crosses the perimeter, and the choke point each write passes. Draw a process with steps, owners and failure routes with **adlc-process-flow**, whose program checks it.
 
 ## Review findings to look for
 

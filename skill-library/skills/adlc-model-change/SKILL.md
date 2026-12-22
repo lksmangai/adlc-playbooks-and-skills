@@ -5,7 +5,7 @@ description: "Plan, check or review a change to model weights or to the data and
 
 # Model change
 
-For repositories that train, evaluate or serve models. Each weight change is a model swap for testing purposes. Moving a live capability onto the released artefact is **adlc-operate**; a Pod's `eval` block is **adlc-pod-manifest**.
+For repositories that train, evaluate or serve models. Each weight change is a model swap for testing purposes. Moving a live capability onto the released artefact is **adlc-operate**, and so is a prompt, threshold, rule or knowledge release change, which is a release with no weights in it; a Pod's `eval` block is **adlc-pod-manifest**.
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 

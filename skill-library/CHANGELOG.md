@@ -27,6 +27,12 @@ Practices taken from a working agent platform, generalised.
   - `package.py` re-opens every package it builds and compares it, file by file, with the folder it came from.
 - **Name**: the playbook on existing systems is called "Overlay, modernise or replace" in the guide and in `adlc-modernise`; links are unchanged.
 - **Headings**: rules sit under `## Rules` in every skill; `CONTRIBUTING.md` says when a fourth heading is allowed.
+- **Waivers and evidence** (`adlc-gate-record`): the lock's override used to be a skipped hook, which nobody named and nothing logged. `gate.py waive` records who, why, the compensating measure and the end date; after that date the gate reads as open again. Gates listed in `.adlc/no-waiver` cannot be waived. `gate.py set` stores a digest of a file given as evidence and `gate.py verify` reports evidence changed since the decision. A team or "pending" is no longer accepted as the person who decided.
+- **Run ceilings** (`adlc-unattended-run`): `run_state.py limits` stops a run that passes its elapsed-time or change-size ceiling, or that cannot measure one that is set. Spend is the harness's to cap, and the contract says so.
+- **In the loop or on the loop** (`adlc-human-loop`): `references/oversight-mode.md` - what moving a person from approving each case to watching the stream owes: a sample drawn by a program, a stop control, an overturn rate, a way back.
+- **Releases that are not builds** (`adlc-operate`): `references/release-lanes.md` - six kinds of change, three lanes, compared by slice, shadow that ends in a decision, and a release record. Also `references/drift.md` and `references/retire.md`. The router sends a prompt, threshold, rule or knowledge change here.
+- **Measuring the delivery system** (`adlc-measure`): `references/harness-metrics.md` - waivers and their age, gate reopens, overturned agent decisions, rework, time to containment, each read from a record the system already writes.
+- **Smaller additions**: a non-functional requirement names its measure, threshold, window and where it is checked; the decision record carries its boundary diagram as text; the review lenses flag an unpinned dependency, a secret in the diff and two kinds of change in one release; the router separates the three questions asked about a control.
 - **A fresh pass over the helper scripts, as a stranger would run them.** Each was fed several hundred malformed inputs and a deliberately messy repository; 80 stack traces were found and removed, and eight cases where a script answered "clean" or "wired" about something it had not read.
   - `guard_scan.py` **read commits only and missed the bluntest weakenings.** It now reads commits, staged and unstaged edits and new files (`--committed-only` for a pull-request check), and reports a deleted test file, a deleted evaluation set, a protected file renamed away, files with non-ASCII names, and directories listed in the protected paths. Its summary line says what was read.
   - `call_sites.py` no longer credits a control when a different module with the same file name is imported, and a control file that cannot be parsed is listed as unread, never counted as wired.
@@ -37,7 +43,7 @@ Practices taken from a working agent platform, generalised.
 - **Check**: an option shown beside a script in a skill's documents must exist in that script.
 - **`adlc-control-test`**: a section on testing the programs that judge, with the eight blind spots found here.
 - **`adlc-harness-guard`**: what the change guard reads and why; the format of the protected-paths list.
-- 128 tests in this folder (85 before), each new one seen to fail against the code it corrects.
+- 139 tests in this folder (85 before), each new one seen to fail against the code it corrects.
 
 ## v1.4.0
 

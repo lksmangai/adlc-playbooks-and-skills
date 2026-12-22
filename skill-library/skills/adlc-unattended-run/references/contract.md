@@ -25,9 +25,26 @@ Moving a setting towards *person*, *attended* or *stop* needs nobody's permissio
 
 ## When a person is genuinely required
 
-A credential or secret. Spending money. Deleting data. A new paid third-party service. A contradiction in the requirement that no assumption resolves. Any binding gate. A check that still fails after two fix cycles. A task that failed twice.
+A credential or secret. Spending money. Deleting data. A ceiling passed. A gate that is open and not waived by a person. A new paid third-party service. A contradiction in the requirement that no assumption resolves. Any binding gate. A check that still fails after two fix cycles. A task that failed twice.
 
 Do not look for another route round any of these.
+
+## Ceilings: what ends a run that is going wrong slowly
+
+A fix-cycle bound stops a run that fails loudly. These stop one that keeps "making progress".
+
+| Ceiling | Set as | Checked by |
+| --- | --- | --- |
+| Elapsed time | `LIMIT_MINUTES` in `.adlc/settings` | `run_state.py limits` |
+| Size of the change | `LIMIT_FILES`, `LIMIT_LINES` against `LIMIT_BASE` | `run_state.py limits` |
+| Fix cycles per check | Fixed at two | `run_state.py fix-cycle` |
+| Spend: tokens or money | In the harness or at the provider | The harness. This library's script cannot see spend |
+
+- Run `run_state.py stop running --reason ...` when the run begins: that is the start the clock is measured from.
+- Run `run_state.py limits` before each task and each phase. Exit 2 means `stop needs_person`: a ceiling is passed, or one that is set cannot be measured.
+- A person raises a ceiling. The run never edits `.adlc/settings` to give itself more.
+- If nothing can cap spend where the run executes, say so before starting. A run with no spend ceiling is not ready to be left alone.
+- A change far larger than the task implied is a signal in itself, whatever the tests say. Stop and show the diff summary.
 
 ## The stop record
 

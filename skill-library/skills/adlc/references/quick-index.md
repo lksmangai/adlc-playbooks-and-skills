@@ -15,7 +15,9 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | call sites, wiring coverage | adlc-wiring-audit |
 | grid code, `ADLC1-`, the cap | adlc-readiness-audit |
 | metric card, paired metric, spend leak | adlc-measure |
-| incident, model swap, T-60 / T-30 / T-7 | adlc-operate |
+| incident, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
+| waiver, override, `.adlc/no-waiver`, evidence digest | adlc-gate-record |
+| on the loop, sampled review, stop control | adlc-human-loop |
 | fine-tune, adapter, eval set, promotion | adlc-model-change |
 | implement, add a feature, refactor, test first | adlc-build-change |
 | trigger, inbox, review queue, approval screen | adlc-human-loop |

@@ -1,0 +1,40 @@
+# Where the person sits: before the action, beside it, or after it
+
+"Human in the loop" names three different arrangements. A design that does not say which one it means gets the weakest.
+
+| Mode | The person | Fits | The surface it needs |
+| --- | --- | --- | --- |
+| **In the loop** | Decides each case before the effect lands | Recommend; Act with approval (rungs A1-A3) | The approval surface, `references/approval-surface.md` |
+| **On the loop** | Watches a stream that acts by itself, can stop it, and reviews a sample and every exception | Act within guardrails (A4) | A queue of exceptions and samples, a stop control, a regular report |
+| **Out of the loop** | Sets the policy and audits outcomes afterwards | A5, rare | The audit and the policy change record |
+
+The mode is a consequence of the rung, and the rung is capped by the weakest rail. A surface cannot grant a mode the rung does not allow.
+
+## What on-the-loop owes
+
+Moving a person from approving each case to watching the stream removes a control. These replace it.
+
+| Owed | Rule |
+| --- | --- |
+| A sample, not only exceptions | A stated share of runs the system thought were fine is reviewed. Exceptions alone show what the system doubted, never what it got wrong with confidence |
+| The sample is drawn by a program | Fixed rate, stratified by risk class, chosen before the outcome is known. Never "a few that look interesting" |
+| A stop within reach | One action pauses the capability for that population; who may use it is named; it has been used in a drill |
+| An overturn rate | Share of sampled runs the reviewer would have decided differently. It is the number that says whether this mode is still safe |
+| A way back | A written threshold on the overturn rate or on exceptions returns the capability to in-the-loop without a meeting. Returning needs nobody's permission; going forward again is a rung decision |
+| Staffing | Reviews per person per hour at expected volume, and what happens to the sample when that person is away |
+
+## Routing a case to the right mode
+
+- By what the action can do, not by how confident the model is: irreversible, external or above a value limit goes in-the-loop at every rung.
+- A case the system abstains on, or that breaks a rule, is an exception. An abstention may go to a person; a violation is refused and recorded, never offered for approval.
+- First of a kind - a new counterparty, a new document type, the first run after a release - goes in-the-loop until a stated count has passed review.
+- A run paused for a person tells its caller so (**adlc-architecture-review**, exposure).
+
+## Checks
+
+1. Ask where a named run from yesterday was seen by a person. "It would have been flagged" is not an answer.
+2. Pull the sample for one day. Count it against the stated rate.
+3. Ask who can stop the capability at 02:00, and when they last did it in a drill.
+4. Read the overturn rate for the last four periods beside the threshold. No threshold written down is the finding.
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#oversightwords

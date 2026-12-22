@@ -4,7 +4,7 @@
 
 1. **Flow.** The gate is a step the pipeline reaches. No mode, flag or deadline setting goes round it.
 2. **Record.** A row a program can read: gate, `open` or `passed`, who, when, evidence, blocking findings.
-3. **Lock.** The next stage, the push and the deploy refuse while the row says `open`. One override, named and logged.
+3. **Lock.** The next stage, the push and the deploy refuse while the row says `open`. One override, named and logged: a waiver with a reason, a compensating measure and an end date (`references/waiver.md`).
 
 ## Audit from the receiving end
 
@@ -39,7 +39,7 @@ mv .adlc/gates.json.bak .adlc/gates.json
 #!/bin/sh
 # .git/hooks/pre-push - refuse while any recorded gate is open
 python3 "$(git rev-parse --show-toplevel)/.adlc/bin/gate.py" list --open-only --quiet || {
-  echo "gate open - see .adlc/gates.json (override once: git push --no-verify)"; exit 1; }
+  echo "gate open - see .adlc/gates.json (a named person may waive it: gate.py waive)"; exit 1; }
 ```
 
 Copy `scripts/gate.py` to `.adlc/bin/gate.py` when installing the hook. Offer the hook; install it only when the person says yes.

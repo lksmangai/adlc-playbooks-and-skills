@@ -18,6 +18,7 @@ State becomes Given, trigger becomes When, response - and every *shall not* - be
 
 - **No literal numbers.** Name the quantity and register it in the parameter register. A constant is how a document for any customer becomes a document for one.
 - **No identity in a rule.** Five things a requirement never names: the customer, the system of record, the document system, the queue, the channel. Only a capability may reach a decision; a name is a parameter value.
+- **A non-functional requirement names four things:** the measure, its threshold (a registered parameter), the window it is measured over, and where it is checked - a test, a gate or a production objective with an owner. One that names no check is a wish, and is marked not assessed.
 - **Absence is not failure.** Say what happens when a dependency is absent and, separately, when it fails.
 - **Name the three quiet failures:** completed without verification; partially succeeded; refused in observe mode.
 - **Fewer than two thirds of functional requirements are Must.**
