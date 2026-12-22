@@ -11,6 +11,7 @@ Find out what is true before deciding what to build.
 - **`adlc-control-test`**: how many cases stand behind a pass rate. 35 of 35 supports "at least about 91%"; report the count with the rate.
 - **Router**: discovery comes before framing, in the precedence list, the dependency order and the phrase index.
 - **Routing**: twelve new prompts. Measured again from the descriptions alone: 175 of 175 recorded prompts on three passes, with no existing description changed.
+- **Packaging**: the packager compares the test count written in this entry with the number the suite ran inside the built zip, and refuses when they differ. The repository check compares the library zip with the folder file by file.
 - 204 tests in this folder (169 in 1.8.0).
 
 ## v1.8.0

@@ -10,7 +10,9 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - One place for "Skills for this playbook" in every playbook: straight after the quick start.
 - The same five maturity levels in every playbook. Architecture and Overlay, modernise or replace gain a maturity model and a six-row self-check; Operations and Discovery gain the level table beside the self-check they had; Engineering, which defines the levels, links to each discipline's reading of them.
 - Skill library 1.9.0: a new skill, `adlc-discovery`, with a checker that refuses. Details in the skill library changelog.
-- 220 tests.
+- Every page: a tab icon, a scope on every table header, and readable text on the open chip. Discovery: the six commands of `discovery.py` with their exit codes, where each scorecard number is kept, and a shorter search description.
+- Checks: the library zip is compared with the folder file by file, and a playbook that states the number of skills must agree with the library.
+- 222 tests.
 
 ## 1.8.0 - 2026-12-22
 

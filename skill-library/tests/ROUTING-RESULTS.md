@@ -24,7 +24,7 @@ A must-select prompt passes only when its skill loaded on every run. One pass in
 | 2026-12-22 | 1.8.0 | The same | 163 / 163 | None. Against 1.7.0, two descriptions changed (`adlc-model-change`, `adlc-wiring-audit`) and five prompts were added |
 | 2026-12-22 | 1.9.0 | The same | 175 / 175 | None. Against 1.8.0, one skill was added (`adlc-discovery`), no existing description changed, and twelve prompts were added, three of them near misses on neighbouring skills |
 
-The raw results are kept in the repository, not in the installed copy: https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/tests/results - each file written by `record_routing.py` and kept beside the cases file it was recorded against. The installed copy carries only the stamp, `tests/results/measured.json`: the date, the score, and a hash of the descriptions and cases it was measured on. The commands below run in a checkout of the repository. The cases file grows, so score an old run with its own:
+The raw results are kept in the repository, which is public and is the source of truth, not in the installed copy: https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/tests/results - each file written by `record_routing.py` and kept beside the cases file it was recorded against. The installed copy carries only the stamp, `tests/results/measured.json`: the date, the score, and a hash of the descriptions and cases it was measured on. The commands below run in a checkout of the repository. The cases file grows, so score an old run with its own:
 
 ```
 python3 tests/routing_score.py tests/results/2026-12-22-run1.jsonl --cases tests/results/2026-12-22-run1-run2.cases.json   # 150/152
@@ -40,7 +40,7 @@ When you record a run, copy `routing-cases.json` beside the results file under t
 
 ### Method of these runs, and what it does not show
 
-- Each pass was a fresh agent given only the 26 names and descriptions, in a shuffled order, and all the prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run.
+- Each pass was a fresh agent given only the name and description of every skill in that version (26 up to 1.8.0, 27 in 1.9.0), in a shuffled order, and all the prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run.
 - This measures the descriptions: whether a model reading them picks the intended skill. It is the part of selection this library controls.
 - It is **not** a run in a real harness. There, each prompt arrives alone in its own session, other installed skills compete, and the harness's own loader decides. A prompt answered beside all the others may be judged more consistently than one answered alone.
 - One model was used. A different model may draw the boundaries differently.

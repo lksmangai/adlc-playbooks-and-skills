@@ -59,6 +59,13 @@ if DIST.is_dir():
     zips = sorted(p.name for p in DIST.glob("adlc-skills-*.zip"))
     if zips != [f"adlc-skills-{version}.zip"]:
         fails.append(f"skill-library/dist should hold exactly adlc-skills-{version}.zip, found {zips or 'none'}")
+    else:
+        with zipfile.ZipFile(DIST / zips[0]) as zf:
+            for i in zf.infolist():
+                rel = i.filename.split("/", 1)[-1]
+                src = ROOT / "skill-library" / rel
+                if not i.is_dir() and (not src.is_file() or src.read_bytes() != zf.read(i)):
+                    fails.append(f"skill-library/dist/{zips[0]} is out of date ({rel}): run skill-library/tools/package.py"); break
 else:
     fails.append("skill-library/dist/ is missing: the playbooks link to the files in it")
 
@@ -74,5 +81,11 @@ for block in ("RAILS", "STAGES"):
 
 for x in fails:
     print("FAIL ", x)
+WORDS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine".split())}
+for folder, page in books.items():
+    for tens, unit in re.findall(r"\b(twenty|thirty)-(\w+) skills\b", html.unescape(re.sub(r"<[^>]+>", " ", page)), re.I):
+        said = {"twenty": 20, "thirty": 30}[tens.lower()] + WORDS.get(unit.lower(), -99)
+        if said != len(skills):
+            fails.append(f"playbooks/{folder} says {tens}-{unit} skills; the library has {len(skills)}"); break
 print(f"{n1} playbook-to-repository links, {n2} links to playbook sections, {len(skills)} packaged skills checked: {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

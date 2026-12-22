@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://agentic-ai-dev-playbook.netlify.app/og-card.png">
 <meta name="twitter:image:alt" content="Share card reading: Your safety controls are probably just comments Report wiring coverage, not design coverage. Developer Playbook, part of the Agentic AI playbook set.">
 <meta name="theme-color" content="#0F1A24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1A24'/%3E%3Crect x='6' y='21' width='20' height='5' fill='%23D98A4C'/%3E%3Crect x='6' y='14.5' width='20' height='5' fill='%237FBDB7' opacity='.8'/%3E%3Crect x='6' y='8' width='20' height='5' fill='%237FBDB7' opacity='.5'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
 {
@@ -165,7 +166,7 @@ p{margin:0 0 15px}
 .chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:2.5px 7px;border:1.5px solid;display:inline-block;vertical-align:middle}
 .chip.wired{color:var(--verdigris);border-color:var(--verdigris);background:var(--verdigris-lo)}
 .chip.decl{color:var(--ink-3);border-color:var(--ink-3);background:transparent;border-style:dashed}
-.chip.open{color:var(--copper);border-color:var(--copper);background:var(--copper-lo)}
+.chip.open{color:var(--ink);border-color:var(--copper);background:var(--copper-lo)}
 .chip.closed{color:var(--signal);border-color:var(--signal);background:var(--signal-lo)}
 
 /* ── tables ── */
@@ -2209,7 +2210,7 @@ FAIL  5 errors, 0 warnings  (schema v3)</pre>
   <h3 class="sub-h" id="thirdparty">Someone else&rsquo;s skill is a dependency that can read</h3>
   <p>A skill, a plugin or a tool server is instructions an agent will follow and code it may run, with your files, your credentials and your network. Installing one adds a dependency that can talk its way into the session, so it gets what any dependency gets and one thing more: it is read as well as scanned.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Before it is installed</th><th>Why</th></tr></thead>
+    <thead><tr><th scope="col">Before it is installed</th><th scope="col">Why</th></tr></thead>
     <tbody>
       <tr><td><strong>Read every file without running any</strong></td><td>Look for text a reader cannot see, instructions to ignore instructions or not to tell the user, a secrets file named anywhere, downloaded content that is executed, and writes to hooks, start-up files or the agent&rsquo;s own settings</td></tr>
       <tr><td><strong>Read the description as the agent will</strong></td><td>It decides when the skill loads. One that claims every request takes over routing</td></tr>
@@ -4190,7 +4191,7 @@ CLASS_CAP = {C.MALFORMED: 2}   <span class="c"># per-class ceilings from the tab
   <h3 class="sub-h" id="otherassets">The models and indexes that are not the language model</h3>
   <p>A capability&rsquo;s behaviour is set by more than one model. An embedding model, a re-ranker, an OCR or layout parser, a small classifier, a retrieval index and a knowledge graph each change the answers when they change, and most have no evaluation of their own. When quality moves and no prompt or weight changed, these are where to look first. Each is treated as a model change: on the inventory, versioned, evaluated on its own set, promoted through the same gate.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Asset</th><th>The change that hides</th><th>Before it is promoted</th></tr></thead>
+    <thead><tr><th scope="col">Asset</th><th scope="col">The change that hides</th><th scope="col">Before it is promoted</th></tr></thead>
     <tbody>
       <tr><td><strong>Embedding model</strong></td><td>A new version under the same name. Old and new vectors are not comparable</td><td>The whole index is rebuilt with it. One model&rsquo;s vectors are never queried with another&rsquo;s</td></tr>
       <tr><td><strong>Retrieval index</strong></td><td>New chunking, a new source, a partial rebuild, stale entries left in</td><td>It carries the embedding model&rsquo;s digest and the corpus version; a mismatch fails at start-up</td></tr>

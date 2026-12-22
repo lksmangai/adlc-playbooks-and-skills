@@ -98,6 +98,14 @@ class Links(Copy):
         r = self.run_()
         self.assertIn("adlc-debug.skill is missing", r.stdout); self.assertIn("adlc-gone.skill has no skill folder", r.stdout)
 
+    def test_library_zip_that_no_longer_matches_the_folder(self):
+        self.edit("skill-library/CHANGELOG.md", "204 tests in this folder", "999 tests in this folder")
+        self.expect("is out of date (CHANGELOG.md)")
+
+    def test_a_playbook_that_states_the_wrong_number_of_skills(self):
+        self.edit("playbooks/opsplaybook/index.html", "TWENTY-SEVEN SKILLS", "TWENTY-SIX SKILLS")
+        self.expect("playbooks/opsplaybook says TWENTY-SIX skills; the library has 27")
+
     def test_library_zip_of_another_version(self):
         z = next((self.repo / "skill-library/dist").glob("adlc-skills-*.zip")); z.rename(z.with_name("adlc-skills-0.0.1.zip"))
         self.expect("should hold exactly adlc-skills-")

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find out what is true. Then decide what to build. - Agentic Discovery</title>
-<meta name="description" content="Discovery for agentic AI: five seats, twenty-eight questions, a grade on every answer, the work watched, and a signed verdict of go, fix gaps or stop. One number to quote: key-question coverage.">
+<meta name="description" content="Discovery for agentic AI: five seats, twenty-eight questions, a grade on every answer, and a signed verdict of go, fix gaps or stop.">
 <link rel="canonical" href="https://agentic-ai-discovery-playbook.netlify.app/">
 <!-- Social / Open Graph: og-card.png sits in the site root next to this file. -->
 <meta property="og:type" content="article">
@@ -23,13 +23,14 @@
 <meta name="twitter:image" content="https://agentic-ai-discovery-playbook.netlify.app/og-card.png">
 <meta name="twitter:image:alt" content="Share card reading: Find out what is true. Then decide what to build. The number to quote: key-question coverage. Discovery Playbook, part of the Agentic AI playbook set.">
 <meta name="theme-color" content="#0F1A24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1A24'/%3E%3Crect x='6' y='21' width='20' height='5' fill='%23D98A4C'/%3E%3Crect x='6' y='14.5' width='20' height='5' fill='%237FBDB7' opacity='.8'/%3E%3Crect x='6' y='8' width='20' height='5' fill='%237FBDB7' opacity='.5'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Find out what is true. Then decide what to build.",
   "alternativeHeadline": "The Agentic Discovery Playbook - whether to start, decided on evidence",
-  "description": "Discovery for agentic AI: five seats, twenty-eight questions, a grade on every answer, the work watched, and a signed verdict of go, fix gaps or stop. One number to quote: key-question coverage.",
+  "description": "Discovery for agentic AI: five seats, twenty-eight questions, a grade on every answer, and a signed verdict of go, fix gaps or stop.",
   "inLanguage": "en-GB",
   "dateModified": "2026-12-22",
   "url": "https://agentic-ai-discovery-playbook.netlify.app/",
@@ -164,7 +165,7 @@ p{margin:0 0 15px}
 .chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:2.5px 7px;border:1.5px solid;display:inline-block;vertical-align:middle}
 .chip.wired{color:var(--verdigris);border-color:var(--verdigris);background:var(--verdigris-lo)}
 .chip.decl{color:var(--ink-3);border-color:var(--ink-3);background:transparent;border-style:dashed}
-.chip.open{color:var(--copper);border-color:var(--copper);background:var(--copper-lo)}
+.chip.open{color:var(--ink);border-color:var(--copper);background:var(--copper-lo)}
 .chip.closed{color:var(--signal);border-color:var(--signal);background:var(--signal-lo)}
 
 /* ── tables ── */
@@ -568,7 +569,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
     <li><strong>Name the person who does the work today, and ask when you last watched them do it.</strong> If the answer is never, everything you know about the work is a description - <a href="#watching">lesson 07</a>.</li>
     <li><strong>Write what would make you stop.</strong> One sentence, with a number in it, agreed before any test is run. If nobody can write it, the project cannot fail, and so it cannot be shown to have succeeded - <a href="#assumptions">lesson 10</a>.</li>
   </ol></div>
-  <div class="deeper"><h5>Go deeper</h5><a href="https://agentic-ai-engineering-playbook.netlify.app/#beforebrief" target="_blank" rel="noopener"><b>Engineering</b> Before the brief &#8599;</a><a href="https://agentic-ai-measurement-playbook.netlify.app/#quickstart" target="_blank" rel="noopener"><b>Measurement</b> Quick start &#8599;</a><a href="https://agentic-ai-architecture-playbook.netlify.app/#summary" target="_blank" rel="noopener"><b>Architecture</b> Summary &#8599;</a></div>
+  <div class="deeper"><h5 role="heading" aria-level="4">Go deeper</h5><a href="https://agentic-ai-engineering-playbook.netlify.app/#beforebrief" target="_blank" rel="noopener"><b>Engineering</b> Before the brief &#8599;</a><a href="https://agentic-ai-measurement-playbook.netlify.app/#quickstart" target="_blank" rel="noopener"><b>Measurement</b> Quick start &#8599;</a><a href="https://agentic-ai-architecture-playbook.netlify.app/#summary" target="_blank" rel="noopener"><b>Architecture</b> Summary &#8599;</a></div>
 </div></section>
 
 <section class="sec" id="skills"><div class="wrap">
@@ -590,6 +591,15 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
       </tbody>
   </table></div>
   <p>The discovery skill keeps the whole record in one file, <code>.adlc/discovery.json</code>, and its checker reads that file. <code>discovery.py check</code> lists every gap. <code>discovery.py sign</code> refuses while a key question is blank, rests on an assumption or on one person’s word, or while the playback is out of date. <code>discovery.py render</code> writes the internal record and the client outcome, marked DRAFT until three signatures stand against the current fingerprint.</p>
+  <div class="tablewrap" id="commands"><table><thead><tr><th scope="col" style="width:330px">Command</th><th scope="col">What it does</th><th scope="col" style="width:300px">Exit code</th></tr></thead><tbody>
+<tr><td><code>discovery.py init</code></td><td>Writes an empty record with the 28 questions and the 6 screen questions</td><td>0 written. 1 refused: a record is never overwritten</td></tr>
+<tr><td><code>discovery.py check</code></td><td>Lists every gap. <code>--json</code> gives the same as data, with key-question coverage</td><td>0 nothing stands in the way of a go. 2 gaps. 3 no record. 4 record unreadable</td></tr>
+<tr><td><code>discovery.py playback</code></td><td>Records that the findings were read back to a named person, against the key answers as they stand</td><td>0 recorded. 1 refused</td></tr>
+<tr><td><code>discovery.py sign</code></td><td>Stores one signature, for one role and one verdict, against the current fingerprint</td><td>0 signed. 1 refused, and nothing was written</td></tr>
+<tr><td><code>discovery.py status</code></td><td>Says whether a go stands against the record as it is now</td><td>0 a go signed by all three. 2 anything else: not signed, withdrawn, fix gaps or stop. 3, 4 as for check</td></tr>
+<tr><td><code>discovery.py render</code></td><td>Writes the internal record and the client outcome, marked DRAFT unless the verdict is signed against the record as it is now</td><td>0 written</td></tr>
+</tbody></table></div>
+  <p>The exit code is the answer. Exit 1 is a refusal, or a command that could not be understood, and nothing was written. Any exit other than 0 means stop and report.</p>
   <div class="note" style="margin-top:16px"><strong>Getting them.</strong> The skills, their catalogue and a ten-minute set-up guide are in the public repository: <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>. <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip"><strong>Download everything as one ZIP</strong></a>, or take one skill with the download link under its name. Install all twenty-seven where you can - they hand work to each other - and start with <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Getting started</a>. You do not need the names: ask in plain words, or begin with <code>/adlc</code>, and the router picks. Every skill reads the repository&rsquo;s own profile first and uses its tools and its commit policy. MIT licence.</div>
 </div></section>
 
@@ -1249,6 +1259,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 <tr><td><strong>Stop rate</strong></td><td>Of the last ten discoveries, how many ended in stop</td><td>None in ten suggests the stage is a formality</td></tr>
 <tr><td><strong>Escapes to build</strong></td><td>Facts the build found that discovery should have: a missing system owner, an unknown exception path, a duty</td><td>Each one is a question to add to the set</td></tr>
 </tbody></table></div>
+  <p><strong>Where each number is kept.</strong> The first three come from the record: <code>discovery.py check --json</code> gives key-question coverage and the open items, and the seats are in the record. The other three are not in any one record. Cases watched belongs beside the baseline, in its method line. Stop rate and escapes to build are counted across discoveries, so keep a register with one row for each: the date, the verdict, key-question coverage, cases watched, and later the facts the build found that discovery should have. A number nobody recorded is reported as not recorded. It is never estimated.</p>
 </div></section>
 
 <section class="sec" id="selfcheck"><div class="wrap">

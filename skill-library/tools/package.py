@@ -59,6 +59,12 @@ with tempfile.TemporaryDirectory(prefix="adlc-artifact-") as tmp:
     r = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=inside, capture_output=True, text=True, env=env)
     if r.returncode != 0:
         sys.exit("verify failed - the tests fail when run from inside the built zip:\n" + r.stderr[-1500:])
+    import re as _re
+    ran = _re.search(r"Ran (\d+) tests?", r.stderr)
+    said = _re.search(r"^## v" + _re.escape(version) + r"\n(.*?)(?=^## v|\Z)", (inside / "CHANGELOG.md").read_text(encoding="utf-8"), _re.S | _re.M)
+    said = _re.search(r"(\d+) tests in this folder", said.group(1)) if said else None
+    if ran and said and ran.group(1) != said.group(1):
+        sys.exit(f"verify failed - the changelog entry for v{version} says {said.group(1)} tests in this folder; the suite inside the zip ran {ran.group(1)}. Correct the entry and package again")
 print(f"packaged and verified {len(list(dist.glob('*.skill')))} skills and adlc-skills-{version}.zip into dist/; its own tests pass from inside the zip")
 
 if "--seal" in sys.argv[1:]:                      # after the release is published: its changelog entry is now fixed

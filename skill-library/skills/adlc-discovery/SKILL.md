@@ -5,7 +5,7 @@ description: "Run or review the discovery that comes before a frame brief: find 
 
 # Discovery
 
-Covers the weeks before a capability has a brief: who to hear from, what to ask, how well each answer is known, and how the decision is signed. It does not write the brief (use **adlc-frame-brief** once the verdict is go), rank an organisation's whole capability map (also **adlc-frame-brief**), or write requirements (use **adlc-requirements**).
+Covers the weeks before a capability has a brief: who to hear from, what to ask, how well each answer is known, and how the decision is signed. It does not write the brief (use **adlc-frame-brief** once the verdict is go), rank an organisation's whole capability map (also **adlc-frame-brief**), or write requirements (use **adlc-requirements**). A change to something already baselined or live does not need a new discovery: use the change impact note in **adlc-frame-brief**, and reopen only the questions the change touches.
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 
