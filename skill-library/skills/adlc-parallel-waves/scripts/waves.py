@@ -70,8 +70,13 @@ def plan(doc, max_width=None):
     return {"waves": waves, "notes": [{"task": t, "why": w} for t, w in notes], "single_writer_files": shared}
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan"); p.add_argument("file"); p.add_argument("--json", action="store_true")
     p.add_argument("--max-width", type=int)

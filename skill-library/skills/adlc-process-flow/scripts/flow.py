@@ -22,8 +22,13 @@ STYLE = {"source": "fill:#FBEFD5,stroke:#9A6B1C", "agent": "fill:#FFFFFF,stroke:
          "exception": "fill:#F9E0DE,stroke:#B03A2E", "hub": "fill:#ECE8F8,stroke:#5B4BA8"}
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("flow"); ap.add_argument("-o", "--out", default="flow.mmd")
     a = ap.parse_args()
     f = json.load(open(a.flow, encoding="utf-8"))

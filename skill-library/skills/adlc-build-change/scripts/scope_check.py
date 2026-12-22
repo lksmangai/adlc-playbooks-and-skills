@@ -12,7 +12,7 @@ Reads `git diff <base>` (committed and uncommitted work) and untracked files. Fl
 It over-reports on purpose: a flag is a question the change description must answer. Renamed files are counted
 under their new path. Paths and --scope patterns are relative to the top of the repository, from whichever
 directory inside it the script is run. `--format report` prints the Diff row of the change report, ready to paste.
-Exit 0 no flags, 2 flags, 1 not a repository or an unknown base.
+Exit 0 no flags, 2 flags, 1 not a repository, an unknown base or a command that could not be understood.
 """
 import argparse, fnmatch, json, os, subprocess, sys
 
@@ -39,8 +39,13 @@ def match(path, patterns):
     return any(fnmatch.fnmatch(path, p) or fnmatch.fnmatch(name, p) or path.startswith(p.rstrip("*").rstrip("/") + "/") for p in patterns)
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", required=True); ap.add_argument("--scope", action="append", default=[])
     ap.add_argument("--max-lines", type=int); ap.add_argument("--json", action="store_true")
     ap.add_argument("--format", choices=["text", "report"], default="text")

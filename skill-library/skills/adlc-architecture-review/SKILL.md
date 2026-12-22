@@ -28,7 +28,13 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 2. Answer the eight ADR questions. Answer from the code where it exists, citing `path:line`; mark a design intention as intention.
 3. For every side effect, name: the tool, reversible or not, the approval policy, the idempotency key, what happens on timeout.
 4. List what you could not verify.
-5. Write to the decision-record location in the profile, following its naming rule; with none, `.adlc/adr/<nnnn>-<slug>.md`. Records are append-only: never edit a past decision, add a new one that supersedes it. Identifiers are unique across branches.
+5. Write to the decision-record location in the profile, following its naming rule; with none, `.adlc/adr/<nnnn>-<slug>.md`.
+
+## Rules
+
+- Records are append-only: never edit a past decision, add a new one that supersedes it. Identifiers are unique across branches.
+- A design intention is marked as intention. Only what the code does is cited with `path:line`.
+- The record is decided by one named person at gate 2. Prepare it; never fill in the name.
 
 ## The test
 

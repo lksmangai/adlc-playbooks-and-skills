@@ -29,7 +29,9 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 5. Check for a break event in the window: a model, prompt, retrieval, harness, golden-set or routing change. Annotate it.
 6. State the sample size and whether the movement is larger than noise.
 
-## Rules that are not negotiable
+## Rules
+
+None of these is negotiable.
 
 - Measure the system and teams, never individuals. Refuse any per-person cut.
 - Each team against its own history, never ranked - not on one number and not on several combined.

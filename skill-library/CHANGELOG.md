@@ -11,8 +11,17 @@ Practices the playbooks taught and no skill carried, now in the skills.
 - **Measuring the delivery system** (`adlc-measure`): `references/harness-metrics.md` - waivers and their age, gate reopens, overturned agent decisions, rework, time to containment, each read from a record the system already writes.
 - **Smaller additions**: a non-functional requirement names its measure, threshold, window and where it is checked; the decision record carries its boundary diagram as text; the review lenses flag an unpinned dependency, a secret in the diff and two kinds of change in one release; the router separates the three questions asked about a control.
 - **Name**: the playbook on existing systems is called "Overlay, modernise or replace" in the guide and in `adlc-modernise`; links are unchanged.
-- **Scripts**: `gate.py` gains `waive` and `verify`; `run_state.py` gains `limits`; a team, "pending" or "TBC" is no longer accepted as the person who decided a gate.
-- 139 tests in this folder (128 in 1.5.0). The new commands were also run against damaged state files until none crashed.
+- **Scripts**
+  - `gate.py` gains `waive`, `verify` and `list --json` (one row a gate, with waiver and reopen counts). A placeholder, a team or a role - "pending", "Team Lead", "QA" - is refused as the person who decided; a name with a role beside it is accepted.
+  - `run_state.py` gains `limits`.
+  - A mistyped option exits 1 in every script where 2 means a finding, so a typing error is never read as a result.
+  - `reach.py` marks a step through a class as one: using a class counts as reaching all of its methods.
+  - `routing_score.py` compares prompts without case or extra spaces. `tests/record_routing.py` writes the results file, so it is produced by a program and not typed.
+- **Checks**
+  - A released version's changelog entry cannot be rewritten: `releases.json` holds a hash of each, and `tools/package.py --seal` adds one after publishing.
+  - Every skill has a `## Rules` heading and at most two headings of its own. Three skills did not have that heading; they do now.
+  - A prompt cannot be a near miss for two skills.
+- 153 tests in this folder (128 in 1.5.0), each new one seen to fail against the code it corrects. The new commands were also run against damaged state files until none crashed.
 
 ## v1.5.0
 

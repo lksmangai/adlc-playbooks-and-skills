@@ -28,7 +28,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 ```
 python3 scripts/gate.py set <gate> --status open|passed --by "<person>" --evidence <path> [--blocking N]
 python3 scripts/gate.py check <gate>      # exit 0 passed; 2 open; 3 not reviewed; 4 unreadable; anything but 0 means stop
-python3 scripts/gate.py list
+python3 scripts/gate.py list [--json]     # --json: one row a gate, with waiver and reopen counts
 python3 scripts/gate.py waive <gate> --by "<person>" --reason R --measure M --until YYYY-MM-DD
 python3 scripts/gate.py verify            # exit 2 when an evidence file changed or is gone since its decision
 ```

@@ -1,0 +1,25 @@
+{
+  "about": "One row per released version. The checker fails if a released version's changelog entry no longer matches its hash. Add a row with tools/package.py --seal after a release is published; never edit one.",
+  "released": [
+    {
+      "version": "1.2.1",
+      "published": "2026-12-20",
+      "changelog_sha256": "7c8a203837ce520fbb997517e95fe8e3f6464a6020fa078a702b7f801f2701ed"
+    },
+    {
+      "version": "1.3.0",
+      "published": "2026-12-20",
+      "changelog_sha256": "6f081cdf270d17c0929de2935c09b432f01f3a8039f025b39e3eb98f60a882b1"
+    },
+    {
+      "version": "1.4.0",
+      "published": "2026-12-20",
+      "changelog_sha256": "b9e01bf04ffe12aad8f54da16786a19e3b3ebdb05d1c250131fef69e3577cbb1"
+    },
+    {
+      "version": "1.5.0",
+      "published": "2026-12-21",
+      "changelog_sha256": "68bac3646d23629d95ea676c307b721eb55d837a30eaa59552e22eaf443e61bf"
+    }
+  ]
+}

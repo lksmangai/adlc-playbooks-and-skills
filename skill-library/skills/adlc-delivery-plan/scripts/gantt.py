@@ -28,8 +28,13 @@ def span(a, b):
     return f"{a.day}-{b.day} {MON[b.month - 1]}" if a.month == b.month else f"{a.day} {MON[a.month - 1]} - {b.day} {MON[b.month - 1]}"
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plan"); ap.add_argument("-o", "--out", default="plan.svg")
     a = ap.parse_args()
     p = json.load(open(a.plan, encoding="utf-8"))

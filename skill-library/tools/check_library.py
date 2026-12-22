@@ -5,7 +5,7 @@
 
 Reads only: it compiles scripts in memory and writes nothing into the tree it checks.
 """
-import json, pathlib, re, sys
+import json, pathlib, re, sys, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SK = ROOT / "skills"
@@ -139,13 +139,39 @@ both_sides = {}
 for n in dirs:
     c = cases.get(n) or {}
     for prompt in c.get("must_select", []):
-        both_sides.setdefault(prompt.strip().lower(), set()).add("must_select")
+        both_sides.setdefault(" ".join(str(prompt).split()).lower(), []).append("must_select")
     for pair in c.get("near_miss", []):
         if isinstance(pair, list) and pair:
-            both_sides.setdefault(str(pair[0]).strip().lower(), set()).add("near_miss")
+            both_sides.setdefault(" ".join(str(pair[0]).split()).lower(), []).append("near_miss")
 for prompt, kinds in sorted(both_sides.items()):
-    if len(kinds) > 1:
+    if len(set(kinds)) > 1:
         fail(f"tests/routing-cases.json: the prompt {prompt!r} is both a must_select and a near_miss; reword one, or the scorer drops an expectation")
+    elif kinds.count("near_miss") > 1:
+        fail(f"tests/routing-cases.json: the prompt {prompt!r} is a near miss for two skills; the scorer can hold one expectation for a prompt")
+
+# a released version's changelog entry is never rewritten
+rel_path = ROOT / "releases.json"
+if rel_path.exists():
+    try:
+        sealed = json.loads(rel_path.read_text(encoding="utf-8"))["released"]
+        log = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        for row in sealed:
+            m = re.search(r"^## v%s[^\n]*\n(.*?)(?=^## v|\Z)" % re.escape(str(row["version"])), log, re.S | re.M)
+            if not m:
+                fail(f"CHANGELOG.md: no entry for v{row['version']}, which releases.json records as released")
+            elif hashlib.sha256(m.group(1).strip().encode("utf-8")).hexdigest() != row["changelog_sha256"]:
+                fail(f"CHANGELOG.md: the entry for v{row['version']} was changed after it was released; put the change under the current version")
+    except (ValueError, KeyError, TypeError) as e:
+        fail(f"releases.json: cannot be read ({type(e).__name__}: {e})")
+
+# every skill states its rules under a heading that starts "## Rules", and adds at most two headings of its own
+for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith("_")):
+    heads = re.findall(r"^## (.+)$", (d / "SKILL.md").read_text(encoding="utf-8"), re.M) if (d / "SKILL.md").exists() else []
+    if not any(re.match(r"Rules\b", h) for h in heads):
+        fail(f"skills/{d.name}/SKILL.md: no '## Rules' heading; what is a rule goes under it")
+    own = [h for h in heads if not re.match(r"(Routing|Procedure|Rules)\b", h)]
+    if d.name != "adlc" and len(own) > 2:
+        fail(f"skills/{d.name}/SKILL.md: {len(own)} headings beyond Routing, Procedure and Rules ({', '.join(own)}); two at most")
 
 # an option shown beside a script in a skill's documents must exist in that script
 for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith("_")):

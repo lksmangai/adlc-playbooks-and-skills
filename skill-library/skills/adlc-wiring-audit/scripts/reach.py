@@ -7,7 +7,7 @@ call_sites.py shows that a control is used somewhere. This shows whether any use
 point: the request handler, the worker loop, the command a person runs. Python sources only.
 
 It builds a graph by parsing, and links a name to every function in the tree with that name. So it
-over-connects on purpose: "NO PATH" is the strong answer, and a path it prints is a lead to open and read,
+over-connects on purpose (using a class counts as reaching all of its methods): "NO PATH" is the strong answer, and a path it prints is a lead to open and read,
 not proof. It cannot see a call made through a string, a registry filled at run time or a framework's own
 routing - name those handlers as entries. Tests are not searched.
 An --entry may be written relative to the current directory or to --root.
@@ -31,8 +31,13 @@ def names_used(nodes):
     return out
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("controls"); ap.add_argument("--root", required=True)
     ap.add_argument("--entry", action="append", required=True); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
@@ -138,7 +143,8 @@ def main():
         hit = next((n for n in sorted(public) if n in parent), None)
         chain = []
         while hit is not None:
-            chain.append(f"{hit[0]}:{hit[1]}"); hit = parent[hit]
+            chain.append(f"{hit[0]}:{hit[1]}" + ("  (a class: counted as reaching every method it defines)" if hit in methods else ""))
+            hit = parent[hit]
         missing += not chain
         results.append({"control": rel, "reachable": bool(chain), "path": list(reversed(chain)), "parsed": rel not in unparsed})
 

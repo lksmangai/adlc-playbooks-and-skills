@@ -6,7 +6,8 @@
 Reads requirement rows (an identifier alone in the first cell of a table row), user stories (a line starting
 USnn, with a "Traces to ..." line) and scenarios (a line starting Snn, with "Exercises USnn" and optionally
 "Class X"). Exit 1 when a join is missing; with --strict also when a writing rule is broken; 2 when the
-document cannot be read or the --csv file cannot be written (nothing is reported).
+document cannot be read, the --csv file cannot be written or the command could not be understood (nothing
+is reported).
 Never claim coverage without running this first.
 """
 import argparse, csv, re, sys, zipfile

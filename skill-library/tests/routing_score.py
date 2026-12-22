@@ -15,8 +15,13 @@ times, 1 unreadable input, a prompt that is not in the cases file, or a prompt t
 import argparse, collections, json, pathlib, sys
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("results")
     ap.add_argument("--cases", default=str(pathlib.Path(__file__).resolve().parent / "routing-cases.json"))
     ap.add_argument("--min-runs", type=int, default=3); ap.add_argument("--verbose", action="store_true")
@@ -24,28 +29,29 @@ def main():
     try:
         cases = json.loads(pathlib.Path(a.cases).read_text(encoding="utf-8"))["cases"]
         runs = [json.loads(l) for l in pathlib.Path(a.results).read_text(encoding="utf-8").splitlines() if l.strip()]
-        expected = {}  # prompt -> (owning skill, kind, skill that should load)
+        expected, shown = {}, {}  # prompt, compared without case or outer spaces -> (owning skill, kind, skill that should load)
+        norm = lambda p: " ".join(str(p).split()).lower()
         if not isinstance(cases, dict) or not all(isinstance(c, dict) for c in cases.values()):
             raise ValueError("'cases' must map each skill to its must_select and near_miss lists")
         for skill, c in cases.items():
             for p, kind, want in [(p, "must_select", skill) for p in c.get("must_select", [])] + \
                                  [(p, "near_miss", other) for p, other in c.get("near_miss", [])]:
-                if p in expected:
-                    print(f"error: the cases file lists the prompt {p!r} twice ({expected[p][0]} and {skill}); "
+                if norm(p) in expected:
+                    print(f"error: the cases file lists the prompt {p!r} twice ({expected[norm(p)][0]} and {skill}); "
                           "one expectation would be dropped", file=sys.stderr); return 1
-                expected[p] = (skill, kind, want)
+                expected[norm(p)] = (skill, kind, want); shown[norm(p)] = p
         got = collections.defaultdict(list)
         for r in runs:
-            if r["prompt"] not in expected:
+            if norm(r["prompt"]) not in expected:
                 print(f"error: not a prompt in the cases file: {r['prompt']!r}", file=sys.stderr); return 1
-            got[r["prompt"]].append(r.get("selected"))
+            got[norm(r["prompt"])].append(r.get("selected"))
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"error: cannot read the input ({type(e).__name__}: {e})", file=sys.stderr); return 1
 
     tally = collections.defaultdict(lambda: [0, 0])  # (skill, kind) -> [passed, total]
     bad, good = [], []
-    for prompt, (skill, kind, want) in expected.items():
-        sel = got.get(prompt, [])
+    for key, (skill, kind, want) in expected.items():
+        sel, prompt = got.get(key, []), shown[key]
         ok = len(sel) >= a.min_runs and all(s == want for s in sel)
         tally[(skill, kind)][1] += 1; tally[(skill, kind)][0] += ok
         if ok:

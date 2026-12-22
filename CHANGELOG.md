@@ -8,7 +8,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - Engineering, Developer and Operations playbooks: four short notes to match - the override is a waiver, run ceilings, in the loop or on the loop, and drift.
 - The playbook on existing systems is now named "Overlay, modernise or replace" wherever it is mentioned, so the name shows all three paths it covers. Its web address is unchanged.
 - Side menus: "Skills for this playbook" in the Engineering, Architecture and Operations playbooks, and "Cycle sheet and record" in the Developer playbook, now sit where their sections are on the page. The playbook check fails when any menu entry is out of page order.
-- 154 tests.
+- 168 tests.
 
 ## 1.5.0 - 2026-12-21
 

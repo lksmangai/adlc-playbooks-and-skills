@@ -25,7 +25,9 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 5. Add the acceptance arm: an authorised case still completes.
 6. Report the proof: the command, the red run, the green run.
 
-## Rules that are not negotiable
+## Rules
+
+None of these is negotiable.
 
 - Every control test is proved red once, by removing the control it names.
 - A safety gate never goes advisory - not for a date, a demo or one sprint. Quarantine carries an owner and an expiry, and a quarantined control is reported as uncovered.

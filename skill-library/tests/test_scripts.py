@@ -156,6 +156,21 @@ class Gate(Case):
         r = self.run_("verify", "G2"); self.assertEqual(r.returncode, 0); self.assertIn("nothing to compare", r.stdout)
         self.assertEqual(self.run_("verify", "G9").returncode, 3)
 
+    def test_a_role_or_a_group_is_not_the_person_who_decided(self):
+        for by in ("Team Lead", "QA", "the security team", "Product Owner", "Head of Engineering", "Risk and Compliance", "On-call"):
+            self.assertEqual(self.set(by=by).returncode, 1, by)
+            self.assertEqual(self.waive(by=by).returncode, 1, by)
+        self.assertFalse((self.tmp / ".adlc").exists())
+        for by in ("Dana Whitfield", "Agent Smith", "Priya Nair (risk owner)", "R. Iyer, QA lead"):
+            self.assertEqual(self.set(gate="G" + str(len(by)), by=by).returncode, 0, by)
+
+    def test_the_list_as_data_counts_waivers_and_reopens(self):
+        self.set(); self.set(status="open", blocking=1); self.waive(); self.waive(until="2099-06-01"); self.set(gate="G2")
+        rows = {r["gate"]: r for r in json.loads(self.run_("list", "--json").stdout)}
+        self.assertEqual((rows["G1"]["waivers"], rows["G1"]["reopened"], rows["G1"]["waiver_live"], rows["G1"]["open"], rows["G1"]["until"]), (2, 1, True, False, "2099-06-01"))
+        self.assertEqual((rows["G2"]["status"], rows["G2"]["waivers"], rows["G2"]["decisions"]), ("passed", 0, 1))
+        self.assertEqual(json.loads(self.run_("list", "--json", "--open-only").stdout), [])
+
     def test_unreadable_record_is_its_own_answer(self):
         self.write(".adlc/gates.json", "{not json")
         self.assertEqual(self.run_("check", "G1").returncode, 4)
@@ -671,6 +686,13 @@ class Reach(Case):
         r = self.reach(self.tmp / "src/app/bad.py")
         self.assertEqual(r.returncode, 1); self.assertIn("cannot be parsed", r.stderr)
 
+    def test_a_step_through_a_class_says_that_it_is_one(self):
+        root = self.repo()
+        self.write("src/controls/guard.py", "class Guard:\n    def run(self):\n        return 1\n    def other(self):\n        return 2\n")
+        self.write("src/app/use.py", "from controls.guard import Guard\n\ndef entry():\n    return Guard().run()\n")
+        r = self.run_(root / "controls", "--root", root, "--entry", root / "app/use.py:entry")
+        self.assertIn("controls/guard.py:Guard  (a class: counted as reaching every method it defines)", r.stdout)
+
     def test_unknown_entry(self):
         self.assertEqual(self.reach(self.tmp / "src/app/nowhere.py").returncode, 1)
         self.assertEqual(self.reach(self.tmp / "src/app/handler.py:nothing").returncode, 1)
@@ -848,6 +870,23 @@ class GuardScan(Case):
 
     def test_not_a_repository(self):
         self.assertEqual(self.run_("--base", "main").returncode, 1)
+
+
+class MistypedCommands(Case):
+    """Where exit 2 means a finding, a command that cannot be understood must not also exit 2."""
+
+    def test_a_mistyped_option_is_never_read_as_a_finding(self):
+        for script, args in (("adlc-build-change/scripts/scope_check.py", ["--base", "HEAD", "--format", "xml"]),
+                             ("adlc-harness-guard/scripts/guard_scan.py", ["--bass", "main"]),
+                             ("adlc-wiring-audit/scripts/call_sites.py", ["src", "--min", "many"]),
+                             ("adlc-wiring-audit/scripts/reach.py", ["src", "--root"]),
+                             ("adlc-process-flow/scripts/flow.py", ["--nope"]),
+                             ("adlc-delivery-plan/scripts/gantt.py", []),
+                             ("adlc-parallel-waves/scripts/waves.py", ["schedule", "t.json"])):
+            self.script = script
+            r = self.run_(*args)
+            self.assertEqual(r.returncode, 1, f"{script} {args}"); self.assertIn("error:", r.stderr)
+        self.assertEqual(list(self.tmp.iterdir()), [])
 
 
 class NothingWrittenToTheSourceTree(unittest.TestCase):

@@ -98,6 +98,26 @@ class Checker(unittest.TestCase):
         self.edit("skills/adlc-gate-record/SKILL.md", lambda t: t + "\nRun `python3 scripts/gate.py list --all-open`.\n")
         self.expect("shows gate.py --all-open, and the script has no such option")
 
+    def test_released_changelog_entry_rewritten(self):
+        self.edit("CHANGELOG.md", lambda t: t.replace("## v1.4.0\n", "## v1.4.0\n\n- Something claimed afterwards.\n", 1))
+        self.expect("the entry for v1.4.0 was changed after it was released")
+
+    def test_released_entry_removed_and_unreadable_release_list(self):
+        self.edit("CHANGELOG.md", lambda t: t.replace("## v1.3.0", "## v1.3.9", 1))
+        self.expect("no entry for v1.3.0")
+
+    def test_skill_without_a_rules_heading(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("\n## Rules\n", "\n## Things to remember\n", 1))
+        self.expect("no '## Rules' heading")
+
+    def test_skill_with_too_many_headings_of_its_own(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t + "\n## One\n\nx\n\n## Two\n\nx\n\n## Three\n\nx\n")
+        self.expect("headings beyond Routing, Procedure and Rules")
+
+    def test_near_miss_prompt_used_for_two_skills(self):
+        self.cases(lambda c: c["adlc-debug"]["near_miss"].append([c["adlc-measure"]["near_miss"][0][0].upper() + "  ", "adlc-operate"]))
+        self.expect("is a near miss for two skills")
+
     def test_script_without_a_test_class(self):
         (self.lib / "skills/adlc-debug/scripts").mkdir()
         (self.lib / "skills/adlc-debug/scripts/probe.py").write_text("print('x')\n")
@@ -174,6 +194,16 @@ class RoutingScore(unittest.TestCase):
             (self.tmp / "cases.json").write_text(json.dumps(bad))
             self.assertEqual(self.score(self.rows()).returncode, 1, bad)
 
+    def test_prompts_are_matched_without_case_or_extra_spaces(self):
+        rows = [dict(r, prompt="  " + r["prompt"].upper() + " ") for r in self.rows()]
+        self.assertEqual(self.score(rows).returncode, 0)
+        self.cases["cases"]["adlc-b"]["near_miss"].append(["P1 ", "adlc-a"])
+        (self.tmp / "cases.json").write_text(json.dumps(self.cases))
+        r = self.score(self.rows()); self.assertEqual(r.returncode, 1); self.assertIn("twice", r.stderr)
+
+    def test_a_mistyped_option_is_not_a_failing_score(self):
+        self.assertEqual(self.score(self.rows(), "--min-runs").returncode, 1)
+
     def test_verbose_lists_what_passed(self):
         r = self.score(self.rows(), "--verbose")
         self.assertEqual(r.stdout.count("  pass "), 3)
@@ -184,6 +214,46 @@ class RoutingScore(unittest.TestCase):
         (self.tmp / "r.jsonl").write_text("{nope")
         r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(self.tmp / "r.jsonl")], env=ENV, capture_output=True, text=True)
         self.assertEqual(r.returncode, 1); self.assertNotIn("Traceback", r.stderr)
+
+
+class RecordRouting(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-rr-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        (self.tmp / "cases.json").write_text(json.dumps({"cases": {"adlc-a": {"must_select": ["Map this repo"], "near_miss": [["Why did it stop?", "adlc-b"]]},
+                                                                   "adlc-b": {"must_select": ["Resume the run"], "near_miss": []}}}))
+
+    def rec(self, *args):
+        r = subprocess.run([sys.executable, str(ROOT / "tests" / "record_routing.py"), *map(str, args), "--cases", str(self.tmp / "cases.json")],
+                           env=ENV, capture_output=True, text=True, timeout=60, cwd=self.tmp)
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def test_what_it_writes_the_scorer_reads(self):
+        out = self.tmp / "r.jsonl"
+        (self.tmp / "pairs.tsv").write_text("Map this repo\tadlc-a\n\nwhy did it  stop?\tadlc-b\nResume the run\tnone\n")
+        for _ in range(3):
+            self.assertEqual(self.rec(out, "--from", "pairs.tsv").returncode, 0)
+        rows = [json.loads(l) for l in out.read_text().splitlines()]
+        self.assertEqual(len(rows), 9)
+        self.assertIn({"prompt": "Why did it stop?", "selected": "adlc-b"}, rows, "written as the cases file spells it")
+        self.assertIn({"prompt": "Resume the run", "selected": None}, rows)
+        r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(out), "--cases", str(self.tmp / "cases.json")],
+                           env=ENV, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2); self.assertIn("2/3 prompts passed", r.stdout)
+
+    def test_one_run_at_a_time_and_the_list(self):
+        self.assertEqual(self.rec("r.jsonl", "--prompt", "map this repo", "--selected", "adlc-a").returncode, 0)
+        r = self.rec("--list"); self.assertEqual(r.returncode, 0); self.assertEqual(len(r.stdout.splitlines()), 3)
+
+    def test_what_it_refuses_and_writes_nothing(self):
+        (self.tmp / "bad.tsv").write_text("Map this repo\tadlc-a\nNot a prompt\tadlc-a\n")
+        (self.tmp / "notab.tsv").write_text("Map this repo adlc-a\n")
+        for args in (["r.jsonl", "--prompt", "Not a prompt", "--selected", "adlc-a"], ["r.jsonl", "--prompt", "Map this repo", "--selected", "adlc-z"],
+                     ["r.jsonl", "--prompt", "Map this repo"], ["r.jsonl"], ["--prompt", "Map this repo", "--selected", "adlc-a"],
+                     ["r.jsonl", "--from", "bad.tsv"], ["r.jsonl", "--from", "notab.tsv"], ["r.jsonl", "--from", "missing.tsv"]):
+            self.assertEqual(self.rec(*args).returncode, 1, args)
+        self.assertFalse((self.tmp / "r.jsonl").exists())
 
 
 if __name__ == "__main__":

@@ -11,7 +11,8 @@ a glob (`*baseline*`), a file, or a directory (`evals/` or `evals`) meaning ever
 A text scan: it over-reports on purpose and every finding is read by a person.
 It also under-reports: a threshold lowered under a renamed variable, or on a line that was moved or
 rewritten, is not matched. A clean scan is not proof that nothing was weakened.
-Exit 0 no findings, 2 findings, 1 git error or an unreadable protected list. Prefer the repository's own
+Exit 0 no findings, 2 findings, 1 git error, an unreadable protected list or a command that could not be
+understood. Prefer the repository's own
 change guard where one exists.
 """
 import argparse, fnmatch, json, os, re, subprocess, sys
@@ -56,8 +57,13 @@ def protected(path, globs):
     return None
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", required=True); ap.add_argument("--protected", default=".adlc/protected-paths")
     ap.add_argument("--committed-only", action="store_true"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()

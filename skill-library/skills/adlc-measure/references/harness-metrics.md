@@ -4,9 +4,9 @@ The gates, guards and skills are a system too. These numbers say whether it is h
 
 | Metric | Source | Its pair | Reads as |
 | --- | --- | --- | --- |
-| Open waivers, and their age | `gate.py list`: rows marked `waived`, `until`, `date` | Gates passed first time | Rising count or age: gates are being routed round |
-| Waivers renewed | A gate's `history` with more than one `waived` entry | - | Any: the gate is wrong, or the work is not being done |
-| Gate reopen rate | `history` where `passed` is followed by `open` | Lead time through the gate | A gate that never reopens may never be re-checked |
+| Open waivers, and their age | `gate.py list --json`: `waiver_live`, `until`, `date` | Gates passed first time | Rising count or age: gates are being routed round |
+| Waivers renewed | `gate.py list --json`: `waivers` above 1 | - | Any: the gate is wrong, or the work is not being done |
+| Gate reopen rate | `gate.py list --json`: `reopened` over `decisions` | Lead time through the gate | A gate that never reopens may never be re-checked |
 | Evidence changed after a decision | `gate.py verify` | - | Any: ask what the decision was made on |
 | Fix-cycle exhaustion | Stop records with a check that used both cycles | Checks edited (must be zero) | Rising: tasks are too large, or the check is flaky |
 | Agent-approved decisions overturned | `approved_by: agent` rows a reviewer reversed at merge | Count of agent-approved rows | Rising: sign-off goes back to a person |

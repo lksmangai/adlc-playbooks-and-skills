@@ -14,7 +14,7 @@ python3 scripts/gate.py waive <gate> --by "<person>" --reason "<why now>" --meas
 | The reason | What makes waiting worse than proceeding |
 | A compensating measure | What stands in for the control until it closes: a manual review, a lower rung, a narrower population |
 | A close date | After it the gate reads as open again, with no further action by anyone |
-| The accountable owner's name | A person who can be asked. Never a team, a role or an agent |
+| The accountable owner's name | A person who can be asked. Never a team, a role or an agent. The script refuses placeholders and role words ("Team Lead", "QA"); it cannot tell a real name from a plausible one, so the name is checked by whoever reads the record |
 
 Rules:
 

@@ -5,7 +5,7 @@
   gate.py waive <gate> --by "<person>" --reason R --measure M --until YYYY-MM-DD
   gate.py check <gate>                 exit 0 passed (or waived and not expired), 2 open, 3 not reviewed,
                                        4 record unreadable
-  gate.py list [--open-only] [--quiet]
+  gate.py list [--open-only] [--quiet | --json]
   gate.py verify [<gate>]              exit 0 evidence files unchanged since each decision, 2 changed or missing
 
 A waiver is the one way round an open gate, and it is a record: who, why, the compensating measure and the
@@ -22,11 +22,19 @@ import argparse, datetime, json, os, re, sys, hashlib
 
 PATH = os.path.join(".adlc", "gates.json")
 NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "agent", "ai", "claude", "auto", "automatic", "bot", "system", "unknown",
-                "tbc", "pending", "the", "team", "nobody", "anyone", "someone", "everyone"}
+                "tbc", "pending", "the", "team", "nobody", "anyone", "someone", "everyone",
+                # a role or a group can be asked nothing: a decision names the person who holds the role
+                "lead", "leads", "manager", "management", "owner", "owners", "qa", "qe", "devops", "ops", "oncall", "on", "call",
+                "support", "admin", "engineering", "delivery", "product", "security", "risk", "compliance", "legal", "board",
+                "committee", "approver", "approvers", "reviewer", "reviewers", "squad", "guild", "chapter", "pod", "group",
+                "department", "dept", "office", "function", "lead/manager", "architect", "architecture", "head", "of", "and"}
 
 
 def names_a_person(by):
-    """False when every word of --by is a placeholder: 'TBD.', 'Agent (auto)', 'n/a'."""
+    """False when every word of --by is a placeholder or a role: 'TBD.', 'Agent (auto)', 'Team Lead', 'QA'.
+
+    'R. Iyer (risk owner)' and 'Agent Smith' pass: one word that is not on the list is taken as a name. This
+    refuses placeholders and roles; it cannot tell a real name from a plausible one, and does not try."""
     words = re.findall(r"[^\W\d_]+(?:/[^\W\d_]+)*", by.lower())   # letters in any script, so a name need not be Latin
     return bool(words) and not all(w in NOT_A_PERSON for w in words)
 
@@ -95,7 +103,7 @@ def main():
     s.add_argument("--by", required=True); s.add_argument("--evidence", required=True)
     s.add_argument("--blocking", type=int, default=0)
     c = sub.add_parser("check"); c.add_argument("gate")
-    l = sub.add_parser("list"); l.add_argument("--open-only", action="store_true"); l.add_argument("--quiet", action="store_true")
+    l = sub.add_parser("list"); l.add_argument("--open-only", action="store_true"); l.add_argument("--quiet", action="store_true"); l.add_argument("--json", action="store_true")
     w = sub.add_parser("waive"); w.add_argument("gate"); w.add_argument("--by", required=True); w.add_argument("--reason", required=True)
     w.add_argument("--measure", required=True); w.add_argument("--until", required=True)
     v = sub.add_parser("verify"); v.add_argument("gate", nargs="?")
@@ -211,7 +219,18 @@ def main():
         return 4
     gates = (data or {"gates": {}})["gates"]
     opened = [k for k, v in gates.items() if not is_passed(v) and not waiver_live(v)]
-    if not a.quiet:
+    if a.json:
+        rows = []
+        for k in sorted(gates):
+            v = gates[k]; hist = [h for h in v.get("history", []) if isinstance(h, dict)]
+            rows.append({"gate": k, "status": v.get("status"), "open": k in opened, "blocking": v.get("blocking"), "by": v.get("by"),
+                         "date": v.get("date"), "until": v.get("until"), "waiver_live": waiver_live(v),
+                         "waivers": sum(h.get("status") == "waived" for h in hist),
+                         "reopened": sum(a_.get("status") == "passed" and b_.get("status") == "open" for a_, b_ in zip(hist, hist[1:])),
+                         "decisions": len(hist)})
+        rows = [r for r in rows if r["open"]] if a.open_only else rows
+        print(json.dumps(rows, indent=2))
+    elif not a.quiet:
         for k in sorted(gates):
             v = gates[k]
             if a.open_only and k not in opened:

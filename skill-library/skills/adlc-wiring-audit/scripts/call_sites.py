@@ -24,8 +24,13 @@ def public_names(path):
             and not n.name.startswith("_")}
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message):                      # argparse would exit 2, which here means a finding
+        self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("controls"); ap.add_argument("--root", required=True); ap.add_argument("--min", type=int, default=1)
     a = ap.parse_args()
     cdir = pathlib.Path(a.controls).resolve(); root = pathlib.Path(a.root).resolve()
