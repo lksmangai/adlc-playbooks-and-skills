@@ -12,6 +12,15 @@ Report findings; do not edit. Review twice: as a domain expert and as a solution
 
 Cite section and identifier for each finding, and say what would fix it.
 
+### The cold read
+
+The author and anyone who sat in the conversations read what they meant, not what is written. Before gate 1, hand the document - and nothing else - to a reviewer with no part in producing it: a person, or a fresh agent session given only the file.
+
+- The reviewer writes down every question they had to ask and every term they had to guess. Each one is an unstated assumption, and goes into the document or onto the open-questions list.
+- The reviewer restates, in three sentences, what will be built and what will not. Compare it with the author's. A difference is a finding, whoever is right.
+- Do not answer the reviewer's questions in conversation. The answer goes into the document, and the read is repeated on the parts that changed.
+- A second cold read by the same reviewer is no longer cold. Use another.
+
 ## Build-readiness score
 
 | Dimension | Weight |

@@ -56,7 +56,9 @@
       "must_select": [
         "We want an agent to triage renewal submissions - write the frame brief",
         "Do we even need an agent for this, or would rules do?",
-        "Write the change impact note for this change request"
+        "Write the change impact note for this change request",
+        "We have twelve processes that could use AI - which one should we automate first?",
+        "Should we fix this process before we put an agent on it?"
       ],
       "near_miss": [
         [
@@ -155,6 +157,10 @@
         [
           "Which messages should start the intake agent, and what happens to the rest?",
           "adlc-human-loop"
+        ],
+        [
+          "The claims process is slow - is it worth automating as it is, or should we fix it first?",
+          "adlc-frame-brief"
         ]
       ]
     },
@@ -238,7 +244,8 @@
       "must_select": [
         "Can I edit the CI workflow to fix this?",
         "Check this branch for removed tests or added skips before I open the PR",
-        "Add a ratchet for broad exception handlers"
+        "Add a ratchet for broad exception handlers",
+        "I found a skill on GitHub that does code review - is it safe to install?"
       ],
       "near_miss": [
         [
@@ -350,6 +357,10 @@
         [
           "The reviewer wants to merge with the coverage gate red - record the exception",
           "adlc-gate-record"
+        ],
+        [
+          "Check this MCP server before we add it to the agent's tools",
+          "adlc-harness-guard"
         ]
       ]
     },
@@ -388,6 +399,10 @@
         [
           "Write a test for the allow-list",
           "adlc-control-test"
+        ],
+        [
+          "Scan this downloaded plugin folder for hidden instructions",
+          "adlc-harness-guard"
         ]
       ]
     },

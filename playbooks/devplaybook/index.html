@@ -2205,6 +2205,20 @@ FAIL  5 errors, 0 warnings  (schema v3)</pre>
 
   <div class="note warn"><strong>Why your existing scanners will not find any of this.</strong> SAST reads source and SCA reads dependency manifests. Neither reads a system prompt, a tool description, retrieved context, or a memory store - which is precisely where these attacks live. A clean scan tells you nothing about whether a poisoned document has rewritten your agent's goal, and a hijacked agent looks identical to a busy one until you have a behavioural baseline to compare it against.</div>
 
+  <h3 class="sub-h" id="thirdparty">Someone else&rsquo;s skill is a dependency that can read</h3>
+  <p>A skill, a plugin or a tool server is instructions an agent will follow and code it may run, with your files, your credentials and your network. Installing one adds a dependency that can talk its way into the session, so it gets what any dependency gets and one thing more: it is read as well as scanned.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Before it is installed</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Read every file without running any</strong></td><td>Look for text a reader cannot see, instructions to ignore instructions or not to tell the user, a secrets file named anywhere, downloaded content that is executed, and writes to hooks, start-up files or the agent&rsquo;s own settings</td></tr>
+      <tr><td><strong>Read the description as the agent will</strong></td><td>It decides when the skill loads. One that claims every request takes over routing</td></tr>
+      <tr><td><strong>Run its scripts once with no credentials and no network</strong></td><td>And look at what they wrote</td></tr>
+      <tr><td><strong>Install from the author&rsquo;s own source, pinned</strong></td><td>A version or a commit, never a copy with a similar name. An update is a new install</td></tr>
+      <tr><td><strong>Record it, and remove what is not used</strong></td><td>Name, source, version, who approved it, what it may touch. A skill nobody can list cannot be removed, and every installed description is read in every session</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>A clean scan is not a safe skill.</strong> A scan tells a person where to look first. It cannot follow obfuscated code or judge intent. A person approves the install; an agent that finds a useful skill proposes it with what it read, and never installs one on its own judgement. Tool descriptions are read as carefully as code - a description is an instruction to every agent that sees it.</div>
+
   <h3 class="sub-h" id="atlas">MITRE ATLAS - the vocabulary your red team and your SOC already use</h3>
   <p>OWASP&rsquo;s list tells a reviewer which risks you have thought about. <a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a> tells a red team and a security operations centre how the attack is actually carried out. It is an ATT&amp;CK-style matrix of adversary tactics and techniques against AI systems, each technique tied to documented case studies. Through 2025-26 it filled up with agent techniques: AI Agent Context Poisoning (memory and thread), Credentials from AI Agent Configuration, Exfiltration via AI Agent Tool Invocation, AI Agent Tool Poisoning, AI Supply Chain Rug Pull, Escape to Host, and Cost Harvesting by agentic resource consumption (technique names as in the release current in November 2026; they change between releases, so cite the release you used). Its case studies include a zero-click prompt injection against an enterprise copilot and data exfiltration through a poisoned MCP server. Every technique is now also tagged by platform, Agentic AI among them, so the agent subset can be filtered rather than hunted for - record the ATLAS data release you threat-modelled against, not a month (<a href="https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md" target="_blank" rel="noopener">ATLAS data changelog</a>).</p>
   <div class="grid g2">

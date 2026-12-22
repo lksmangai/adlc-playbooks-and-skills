@@ -29,6 +29,8 @@ Decided by         : [one name - left blank until gate 2]
 
 The diagram is text so that a change to the boundary shows up as a diff a reviewer reads. Keep it to what the decision moves: every arrow that crosses the perimeter, and the choke point each write passes. Draw a process with steps, owners and failure routes with **adlc-process-flow**, whose program checks it.
 
+Before gate 2, give the record alone to a reader who was not in the design conversations. Every question they must ask is an assumption the record does not state.
+
 ## Review findings to look for
 
 | Finding | Why it matters |

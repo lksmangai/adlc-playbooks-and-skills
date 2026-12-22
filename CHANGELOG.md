@@ -2,6 +2,14 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 1.7.0 - 2026-12-22
+
+- Skill library 1.7.0: which capability to automate first and whether the process is worth automating as it stands; vetting a third-party skill before installing it, with a read-only scanner; disproving a review finding before reporting it; the cold read of a document; the behaviour observed in the running system. Details in the skill library changelog.
+- Engineering playbook: a new section, "Before the brief: which capability, and is the process worth automating as it stands?"
+- Developer playbook: a new section, "Someone else's skill is a dependency that can read".
+- QA playbook: "A finding is a claim: try to disprove it", and the cold read.
+- 172 tests.
+
 ## 1.6.0 - 2026-12-22
 
 - Skill library 1.6.0. Skills gained practices the playbooks taught and no skill carried: named, expiring waivers and an evidence digest at gates; time and change-size ceilings for unattended runs; in-the-loop versus on-the-loop oversight; release lanes for prompt, rule and knowledge changes; drift; retiring a capability; measures of the delivery system itself.

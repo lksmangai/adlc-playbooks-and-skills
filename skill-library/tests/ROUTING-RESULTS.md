@@ -20,14 +20,15 @@ A must-select prompt passes only when its skill loaded on every run. One pass in
 | --- | --- | --- | --- | --- |
 | 2026-12-22 | 1.6.0, before the description edits | Descriptions only; Claude Fable 5.2 (see method) | 150 / 152 | "Does sending the renewal need an approval gate at all?" loaded `adlc-human-loop` on 3 of 3 passes, wanted `adlc-architecture-review`: the architecture description now names "which actions need a person's approval at all", and the human-loop one opens "once it is decided that a person is involved". "Does the platform enforce the budget in the manifest?" loaded `adlc-pod-manifest` on 3 of 3, wanted `adlc-wiring-audit`: the manifest description no longer says "that the platform enforces", and the wiring one names the question |
 | 2026-12-22 | 1.6.0, as released | The same | 152 / 152 | None |
+| 2026-12-22 | 1.7.0 | The same | 158 / 158 | None. Two descriptions changed (`adlc-frame-brief`, `adlc-harness-guard`) and six prompts were added |
 
-Results files: `tests/results/2026-12-22-run1.jsonl` and `-run2.jsonl`, written by `record_routing.py`.
+Results files: `tests/results/2026-12-22-run1.jsonl`, `-run2.jsonl` and `-run3.jsonl`, written by `record_routing.py`.
 
-### Method of these two runs, and what it does not show
+### Method of these runs, and what it does not show
 
-- Each pass was a fresh agent given only the 26 names and descriptions, in a shuffled order, and all 152 prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run.
+- Each pass was a fresh agent given only the 26 names and descriptions, in a shuffled order, and all the prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run.
 - This measures the descriptions: whether a model reading them picks the intended skill. It is the part of selection this library controls.
-- It is **not** a run in a real harness. There, each prompt arrives alone in its own session, other installed skills compete, and the harness's own loader decides. A prompt answered beside 151 others may be judged more consistently than one answered alone.
+- It is **not** a run in a real harness. There, each prompt arrives alone in its own session, other installed skills compete, and the harness's own loader decides. A prompt answered beside all the others may be judged more consistently than one answered alone.
 - One model was used. A different model may draw the boundaries differently.
 - The prompts are this library's own. They show that the boundaries it knows about hold, not that a phrasing nobody wrote down will route.
 

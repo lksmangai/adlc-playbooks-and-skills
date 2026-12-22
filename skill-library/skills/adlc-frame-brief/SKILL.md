@@ -1,6 +1,6 @@
 ---
 name: adlc-frame-brief
-description: "Write or review the one-page frame brief that starts an agentic capability, decide whether the task needs an agent at all, or write a change impact note for a change request. Covers frame brief, eligible population, stop criteria, 'is an agent the right shape', change impact note, gate 1, gate 4."
+description: "Write or review the one-page frame brief that starts an agentic capability, decide whether the task needs an agent at all, or write a change impact note for a change request. Covers frame brief, capability map, value stream, 'which process should we automate first', as-is process, bottleneck, 'fix the process before automating it', business outcome first, eligible population, stop criteria, 'is an agent the right shape', change impact note, gate 1, gate 4."
 ---
 
 # Frame brief
@@ -13,6 +13,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 1. **A new capability, an idea, "we want an agent that..."**
    - Load: `references/interview.md`, then `references/frame-brief.md`
+   - Where nobody has yet asked which capability comes first, or whether the process is worth automating as it stands: `references/before-the-brief.md` first
 2. **"Do we need an agent for this?"**
    - Load: `references/frame-brief.md` (section: three shapes)
 3. **A change to something already baselined or live**

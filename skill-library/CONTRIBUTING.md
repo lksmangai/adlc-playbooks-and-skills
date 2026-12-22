@@ -50,6 +50,8 @@ skills/adlc-<name>/
 
 Section headings in a `SKILL.md`: `## Routing`, `## Procedure` and `## Rules` are the standard three. A skill may add one more where it has something the three do not hold - a list of commands, a single closing test, a fixed order for every session - but what is a rule goes under `## Rules`. The check requires that heading and allows two others at most.
 
+Test a skill the way a control is tested: see it fail first. Before writing one, give the task to an agent without it and keep what the agent did wrong - the step it skipped, the excuse it gave for skipping it. The skill exists to change exactly that. Write those excuses into the skill as things that mean stop ("the tests are slow, so I will run them at the end"). Then run the task again with the skill, and keep both transcripts with the pull request. A skill nobody has seen change an agent's behaviour is a document.
+
 A description is loaded in every session, by every user. Aim for about 450 characters; go over only when a `Covers` literal is what makes a prompt route correctly, and say which prompt in the pull request.
 
 Once a version is published, its changelog entry is fixed. Run `python3 tools/package.py --seal` after publishing: it records the version in `releases.json`, and from then on the check fails if that entry changes. A correction to something already released goes under the current version.

@@ -38,9 +38,12 @@ Built:        <the behaviours, against the agreed scope>
 Reused:       <which rung of the ladder, and what>
 Tests:        <new tests, each seen to fail first: yes/no>
 Checks:       <each command: PASS | FAIL | NOT_RUN>
+Observed:     <the behaviour, exercised in the running system the way a user or caller would: pass | fail | cannot tell - and what was done>
 Diff:         <files, lines added and removed; anything outside the agreed scope>
 Least sure:   <the part a reviewer should read first>
 ```
+
+*Observed* is not *Checks*. Tests passing shows the code agrees with its tests. Start the thing, do the action, and look at what came back: the response, the stored row, the message that left. "Cannot tell" is an honest third answer - say what stood in the way - and it is never rounded up to "pass".
 
 `scripts/scope_check.py --format report` prints the *Diff* row ready to paste, so the numbers in the report are the script's and not retyped. It flags files outside the scope, a dependency file that changed, code that changed with no test added or edited, and a test file that was deleted (a deleted test never counts as the test for a change). It over-reports on purpose: a flag is a question for the description to answer, not a refusal.
 

@@ -1,6 +1,6 @@
 ---
 name: adlc-harness-guard
-description: "Set up, check or work within the guard rails on coding agents in a repository: protected paths, the pre-tool hook, the change guard on every pull request, ratchets and baselines, enforcement modes, and the practice register. Covers protected paths, guard hook, change guard, guard_scan.py, ratchet, baseline, floor, skip/xfail added, test removed, observe|enforce soak, PASS/FAIL/NOT_RUN, practice register ENFORCED/VERIFIED/PARTIAL/ASPIRATIONAL."
+description: "Set up, check or work within the guard rails on coding agents in a repository: protected paths, the pre-tool hook, the change guard on every pull request, ratchets and baselines, enforcement modes, and the practice register. Covers protected paths, third-party skill or plugin, 'is this skill safe to install', vetting an MCP or tool server, skill_scan.py, guard hook, change guard, guard_scan.py, ratchet, baseline, floor, skip/xfail added, test removed, observe|enforce soak, PASS/FAIL/NOT_RUN, practice register ENFORCED/VERIFIED/PARTIAL/ASPIRATIONAL."
 ---
 
 # Harness guard
@@ -19,6 +19,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/ratchets-and-modes.md`
 4. **"Is this practice real here?" / citing a rule in a review**
    - Load: `references/practice-register.md`
+5. **Installing someone else's skill, plugin, connector or tool server; "is this safe to add?"**
+   - Run `python3 scripts/skill_scan.py <folder>`; load `references/third-party.md`
 
 ## Procedure
 

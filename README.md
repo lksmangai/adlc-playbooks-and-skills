@@ -91,7 +91,7 @@ python3 -m unittest discover -s tools/tests           # the repository checkers
 
 All need Python 3.9 or later and no packages, and all run on every pull request. The checkers read only. Each checker is itself tested by planting one defect at a time in a copy and expecting it to be named.
 
-Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the 26 names and descriptions chose the intended skill for all 152 recorded prompts on three passes. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
+Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the 26 names and descriptions chose the intended skill for all 158 recorded prompts on three passes. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
 
 ## What is deliberately not here
 
@@ -111,7 +111,7 @@ Star the repository so other people can find it, and open an issue when a practi
 
 ## Acknowledgements
 
-Some practices here were sharpened by studying how other open agent-skill projects are organised, among them exasol-agent-skills, vibe-skill and antigravity-skill-engine. The build-a-change skill draws on ideas that several widely used skill collections share: interviewing before building (popularised by Matt Pocock's grill-me), test first (Superpowers and others), the smallest change and reuse before writing (the Karpathy-inspired guidelines and ponytail), short replies (caveman), tracing how code connects (graphify, Understand-Anything) and care over the surface a person decides from (impeccable). The text, figures and code in this repository are original.
+Some practices here were sharpened by studying how other open agent-skill projects are organised, among them exasol-agent-skills, vibe-skill and antigravity-skill-engine. The build-a-change skill draws on ideas that several widely used skill collections share: interviewing before building (popularised by Matt Pocock's grill-me), test first (Superpowers and others), the smallest change and reuse before writing (the Karpathy-inspired guidelines and ponytail), short replies (caveman), tracing how code connects (graphify, Understand-Anything) and care over the surface a person decides from (impeccable). The text, figures and code in this repository are original. Version 1.7.0 took further ideas from published skill projects, each rewritten for this standard: questioning a plan until its gaps show (Matt Pocock's skills), a development method with an explicit human decision before building (Superpowers), a lifecycle with a verification step at each stage (Addy Osmani's agent-skills), a fresh verifier that tries to disprove each finding (Cloudflare's security-audit-skill), reviewers who read only the document (Google's Elephant-Goldfish Model), checking a "done" claim against the running application (Reticle), and scanning a skill before installing it (NVIDIA's SkillSpector). No text or code from any of them is included.
 
 ## Licence
 

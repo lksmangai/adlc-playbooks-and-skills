@@ -500,7 +500,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
     <span class="navgrp">Start here</span>
     <a href="#summary">Summary</a><a href="#quickstart">Quick start</a><a href="#howto">How to use it</a><a href="#example">The running example</a><a href="#terms">Key terms</a><a href="#skills">Skills for this playbook</a>
     <span class="navgrp">The pipeline</span>
-    <a href="#principles"><span class="nn">00</span>Six principles</a><a href="#stages"><span class="nn">01</span>Fourteen stages</a><a href="#baseline3">&rsaquo; Three-part baseline</a><a href="#failable">&rsaquo; Failable requirements</a><a href="#readers">&rsaquo; One reader each</a><a href="#realornot">&rsaquo; Say what is real</a><a href="#assist">&rsaquo; AI at each stage</a><a href="#threelc">&rsaquo; Three lifecycles</a><a href="#pochard">&rsaquo; Hard proofs of concept</a><a href="#gates">&rsaquo; Nine gates</a><a href="#gatelayers">&rsaquo; A gate in three layers</a><a href="#archwork">&rsaquo; The architecture underneath</a>
+    <a href="#principles"><span class="nn">00</span>Six principles</a><a href="#stages"><span class="nn">01</span>Fourteen stages</a><a href="#beforebrief">&rsaquo; Before the brief</a><a href="#baseline3">&rsaquo; Three-part baseline</a><a href="#failable">&rsaquo; Failable requirements</a><a href="#readers">&rsaquo; One reader each</a><a href="#realornot">&rsaquo; Say what is real</a><a href="#assist">&rsaquo; AI at each stage</a><a href="#threelc">&rsaquo; Three lifecycles</a><a href="#pochard">&rsaquo; Hard proofs of concept</a><a href="#gates">&rsaquo; Nine gates</a><a href="#gatelayers">&rsaquo; A gate in three layers</a><a href="#archwork">&rsaquo; The architecture underneath</a>
     <span class="navgrp">The capability</span>
     <a href="#lifecycle"><span class="nn">02</span>Capability lifecycle</a><a href="#twodecisions">&rsaquo; Two decisions</a><a href="#baselines">&rsaquo; Two baselines</a><a href="#rhythm">&rsaquo; Rhythm and dependencies</a><a href="#datahandling">&rsaquo; Data handling</a><a href="#intake">&rsaquo; An intake that can say no</a><a href="#autonomy"><span class="nn">03</span>Autonomy</a><a href="#oversightwords">&rsaquo; Oversight in plain words</a><a href="#stepup">&rsaquo; The step-up rule</a><a href="#rails"><span class="nn">04</span>Seven rails</a>
     <span class="navgrp">Prove and measure</span>
@@ -843,6 +843,29 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
   <li><strong>07-10</strong> - the build agent writes the change - the test agent derives tests from REQ-41, not from the diff - security blocks a new dependency until it is allow-listed - the review agent flags that the referral report still reads the old field.</li>
   <li><strong>11-14</strong> - CI passes, the release is staged, observability watches the decline rate against its band, and a reviewer who can explain the change merges it.</li></ul>
   <p>Notice that the most useful finding came from stage 05, which a pipeline without repository analysis would not have.</p></div>
+
+  <h3 class="sub-h" id="beforebrief">Before the brief: which capability, and is the process worth automating as it stands?</h3>
+  <p>A frame brief describes one capability well. It cannot say whether this was the right capability to pick, or whether the process under it deserves automating in its present shape. Two questions come first, and both are answered by the business, not by the delivery team.</p>
+  <p><strong>Which capability, out of all of them?</strong> Start from the outcome a sponsor would sign - the result, the number that shows it, and by when. If that sentence names a model or &lsquo;an agent&rsquo;, it is a solution looking for a problem. Then list what the business unit does as capabilities, in verbs a customer or a regulator would recognise, and give each candidate one row.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Read the row for</th><th>What it tells you</th><th>What it does to the order</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Volume and value at stake</strong></td><td>Whether the gates will be repaid</td><td>Low volume rarely repays them. Say so and move on</td></tr>
+      <tr><td><strong>Rules: written, tacit or disputed</strong></td><td>Whether there is a right answer to check against</td><td>Disputed rules are a decision for people first. Automating a disagreement makes it faster, not smaller</td></tr>
+      <tr><td><strong>Data: where it lives, and how clean</strong></td><td>Whether the agent will be reading facts or guessing</td><td>A capability that waits on a data clean-up waits behind it</td></tr>
+      <tr><td><strong>Reversible or not</strong></td><td>What a mistake costs</td><td>Reversible first: it earns evidence fastest and fails cheaply</td></tr>
+      <tr><td><strong>What depends on it</strong></td><td>Whether another capability needs this one working</td><td>The dull dependency comes before the interesting dependant</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px">One row is a pick, not a map. If only one capability was ever considered, record that as the finding - it is the commonest reason a pilot succeeds and nothing follows it.</p>
+  <p><strong>Is the process worth automating as it stands?</strong> Walk the process as it is done today, from the people who do it and not from the procedure document, and ask four things before designing anything.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Where does the time go?</h3><p>Name the step where work waits longest. Automate anywhere else and the queue moves; the result does not.</p></div>
+    <div class="card"><h3>What would a non-AI fix do?</h3><p>Remove a hand-off, a duplicate entry, an approval nobody reads, a missing field at intake. State the gain. That is the baseline an agent has to beat.</p></div>
+    <div class="card"><h3>Is it done the same way twice?</h3><p>If three people do it three ways, standardise first. An agent learns one of the three, or an average that nobody does.</p></div>
+    <div class="card"><h3>What does it produce that nobody uses?</h3><p>Stop producing it. Never automate it.</p></div>
+  </div>
+  <div class="note"><strong>The scope that is left is usually smaller, and better.</strong> Only what survives those four questions belongs to the agent. Then have the plan defended, one question at a time, until an answer is &lsquo;I don&rsquo;t know&rsquo;: what happens to this work when nobody does it for a week, who loses something if it succeeds, which of these numbers was measured and which was said in a meeting. Each &lsquo;I don&rsquo;t know&rsquo; goes on the brief as an open question with an owner.</div>
 
   <h3 class="sub-h" id="baseline3">The requirement baseline has three parts</h3>
   <p>Stage 03 is where most rework is prevented or caused, so its artefact has a fixed shape. It cannot be signed until all three parts exist, because each is written for a different reader and each fails differently when it is missing.</p>

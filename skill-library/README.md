@@ -27,7 +27,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | --- | --- | --- | --- |
 | Start in an existing repo | "Map this repo" | `adlc-codebase-onboard` | Profile, code map, inventory |
 | Decide how agents meet a legacy system | "Should we wrap or rebuild the policy system?" | `adlc-modernise` | A path declaration (O, M or R), seam register, handover pack |
-| Start a capability | "Write a frame brief for renewal triage" | `adlc-frame-brief` | One page for gate 1; or a change impact note |
+| Start a capability | "Which process should we automate first?" / "Write a frame brief for renewal triage" | `adlc-frame-brief` | A ranked capability map and the as-is bottleneck; one page for gate 1; or a change impact note |
 | Write the requirements | "Write the BRD for this" | `adlc-requirements` | A requirements document whose every row can be failed, with stories, scenarios and a generated traceability matrix |
 | Design it | "Draft the ADR for this" | `adlc-architecture-review` | ADR answering the eight questions; fitness functions |
 | Design where people meet it | "How does work reach it?" / "Design the review queue" / "Who sees what?" | `adlc-human-loop` | A review of each door, queue, approval screen and role view, with checks run by a person |
@@ -36,7 +36,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Write it up for a customer | "Write the design document" | `adlc-design-document` | The technical exhibit to an agreement |
 | Declare an agent | "Write the manifest for this agent" | `adlc-pod-manifest` | The manifest in this repository's schema, and a review against the blocking list |
 | Change a model | "Plan the next fine-tuning cycle" / "Can we promote this?" | `adlc-model-change` | Cycle sheet, calculated estimate, promotion evidence |
-| Know what an agent may edit | "Can I change the workflow file?" / "Check this branch before the PR" | `adlc-harness-guard` | Protected-path verdict, change-guard findings |
+| Know what an agent may edit or install | "Can I change the workflow file?" / "Check this branch before the PR" / "Is this skill safe to install?" | `adlc-harness-guard` | Protected-path verdict, change-guard findings, a scan of a third-party skill |
 | Let it run on its own | "Run this unattended" / "Why did it stop?" | `adlc-unattended-run` | Settings resolved, ceilings checked, assumptions logged, a stop record |
 | Use several agents at once | "Split these tasks across agents" | `adlc-parallel-waves` | A computed wave plan and validated reports |
 | Prove a control | "Write a test for the approval gate" | `adlc-control-test` | A test seen red, then green, with the record |
@@ -124,6 +124,7 @@ python3 skills/adlc-wiring-audit/scripts/call_sites.py src/controls --root src
 python3 skills/adlc-wiring-audit/scripts/reach.py src/controls --root src --entry src/app/handler.py
 python3 skills/adlc-build-change/scripts/scope_check.py --base main --scope 'src/intake/*'
 python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
+python3 skills/adlc-harness-guard/scripts/skill_scan.py path/to/someone-elses-skill   # reads, runs nothing
 python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
 python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd
 python3 skills/adlc-delivery-plan/scripts/gantt.py plan.json -o plan.svg

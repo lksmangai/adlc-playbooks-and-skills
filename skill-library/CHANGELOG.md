@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.7.0
+
+Start with the business, and treat other people's skills as dependencies.
+
+- **`adlc-frame-brief`**: `references/before-the-brief.md` - the outcome before the agent, a capability map with a ranking, the process walked as it is (where the time goes, what a non-AI fix would do, whether it is done the same way twice, what it produces that nobody uses), and the plan defended until an answer is "I don't know".
+- **`adlc-harness-guard`**: `references/third-party.md` and `scripts/skill_scan.py` - reading someone else's skill, plugin or tool server before it is installed. The script reads every file and runs nothing; it reports hidden text, instructions to override or conceal, named secrets files, downloaded content that is executed, persistence, destructive commands and files it could not read. A clean scan is not a safe skill, and the reference says what a scan cannot check.
+- **`adlc-code-review`**: a finding is a claim. Each blocking finding goes to a verifier that did not raise it and is asked to disprove it: confirmed, needs validation or rejected, all three counted in the report.
+- **`adlc-requirements`** and **`adlc-architecture-review`**: the cold read - the document alone, given to a reader who was not in the conversations; every question they must ask is an unstated assumption.
+- **`adlc-build-change`**: the change report gains *Observed* - the behaviour exercised in the running system: pass, fail or cannot tell. Tests passing is not the same line.
+- **Contributing**: test a skill the way a control is tested. Give the task to an agent without it first and keep what went wrong; the skill exists to change exactly that.
+- **Routing**: six new prompts; measured again from the descriptions alone, 158 of 158 on three passes.
+- 157 tests in this folder (153 in 1.6.0).
+
 ## v1.6.0
 
 Practices the playbooks taught and no skill carried, now in the skills.

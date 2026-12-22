@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 1.6.0. Twenty-six skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
+Version 1.7.0. Twenty-six skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -16,7 +16,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
-| [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Frame brief and change impact | - | Engineering |
+| [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Which capability first, frame brief, change impact | - | Engineering |
 | [`adlc-requirements`](../skill-library/skills/adlc-requirements/SKILL.md) | Requirements document (BRD) with traceability | `trace.py` | Engineering |
 | [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure | - | Architecture |
 | [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role, in-the-loop or on-the-loop | - | Architecture |
@@ -30,7 +30,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
-| [`adlc-harness-guard`](../skill-library/skills/adlc-harness-guard/SKILL.md) | Guard rails on coding agents | `guard_scan.py` | Dev, QA |
+| [`adlc-harness-guard`](../skill-library/skills/adlc-harness-guard/SKILL.md) | Guard rails on coding agents; vetting a third-party skill | `guard_scan.py`, `skill_scan.py` | Dev, QA |
 | [`adlc-unattended-run`](../skill-library/skills/adlc-unattended-run/SKILL.md) | Run with nobody watching, inside ceilings | `run_state.py` | Dev |
 | [`adlc-parallel-waves`](../skill-library/skills/adlc-parallel-waves/SKILL.md) | Fan work out safely | `report_check.py`, `waves.py` | Dev |
 
