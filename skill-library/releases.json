@@ -20,6 +20,11 @@
       "version": "1.5.0",
       "published": "2026-12-21",
       "changelog_sha256": "68bac3646d23629d95ea676c307b721eb55d837a30eaa59552e22eaf443e61bf"
+    },
+    {
+      "version": "1.6.0",
+      "published": "2026-12-22",
+      "changelog_sha256": "77558f029bc8a1c5e535bffa98c3e439b6c908668f067f64300c087952cf7c35"
     }
   ]
 }
