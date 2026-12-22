@@ -8,10 +8,10 @@ The assets beside the language model, and wiring a code scan cannot see.
 - **`adlc-wiring-audit`**: wiring that lives in configuration - registry entries, tool lists, policy files, feature flags, environment variables. Reported as wired-by-configuration, and counted only when the production value is shown and a test fails with it switched off.
 - **Profile layers**: a profile may list further files - a client's or regulator's conditions, a runtime's limits. Each may tighten and never loosen; the stricter one holds. A rule one deployment needs goes in a layer, never as an "if" inside a skill.
 - **Routing, measured and stamped.** 163 of 163 recorded prompts on three passes, from the descriptions alone. `routing_score.py --stamp` records the score with a hash of the descriptions and the cases; the check prints a note when either has changed since, so a stale figure cannot be quoted for a new build.
-- **Checks**: a script's help text must state its exit codes; a skill named in the router or its index must exist.
-- **Packaging**: raw routing runs stay in the repository and are no longer copied into the library zip.
+- **Checks**: a script's help text must state its exit codes; a skill named in the router or its index must exist; a description may not pass 650 characters; a copy with no selection measurement says so.
+- **Packaging**: raw routing runs stay in the repository and are no longer copied into the library zip; the measurement stamp ships. After building, the packager unpacks the zip and runs its own check and tests from inside it, so what people receive is what was tested. A version recorded as published is never rebuilt.
 - **Contributing**: the contract every helper script keeps, in one paragraph.
-- 167 tests in this folder (164 in 1.7.0).
+- 169 tests in this folder (164 in 1.7.0).
 
 ## v1.7.0
 

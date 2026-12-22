@@ -1,0 +1,17 @@
+name: live sites
+# Run by hand after deploying the playbooks: Actions > live sites > Run workflow.
+# It compares the eight published sites with the copies in this repository and lists any linked section that is missing live.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Do the published playbooks match the repository?
+        run: python3 tools/check_live.py

@@ -3,11 +3,19 @@
 
   python3 tools/package.py        (runs tools/check_library.py and the tests first; refuses to package a failing library;
 then re-opens every package and compares it, file by file, with the folder it was built from;
---seal, run once a release is published, records the version so its changelog entry cannot be rewritten)
+--seal, run once a release is published, records the version so its changelog entry cannot be rewritten;
+the built zip is then unpacked and its own check and tests are run from inside it;
+a version already recorded as published is never rebuilt)
 """
-import pathlib, subprocess, sys, zipfile
+import json, pathlib, shutil, subprocess, sys, tempfile, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+try:                                               # a published version is never rebuilt: its file is on record
+    _published = [r["version"] for r in json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))["released"]]
+except (OSError, ValueError, KeyError):
+    _published = []
+if (ROOT / "VERSION").read_text().strip() in _published:
+    sys.exit(f"v{(ROOT / 'VERSION').read_text().strip()} is recorded as published. Its files are fixed: change VERSION before building again.")
 if subprocess.call([sys.executable, str(ROOT / "tools" / "check_library.py")]) != 0:
     sys.exit("check failed - nothing packaged")
 if subprocess.call([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"], cwd=ROOT) != 0:
@@ -25,7 +33,7 @@ for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir() and not p.n
                 z.write(f, f"{d.name}/{f.relative_to(d)}")
 with zipfile.ZipFile(dist / f"adlc-skills-{version}.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(ROOT.rglob("*")):
-        if f.is_file() and not (skip & set(f.relative_to(ROOT).parts)) and f.relative_to(ROOT).parts[:2] != ("tests", "results"):   # raw routing runs stay in the repository
+        if f.is_file() and not (skip & set(f.relative_to(ROOT).parts)) and not (f.relative_to(ROOT).parts[:2] == ("tests", "results") and f.name != "measured.json"):   # raw routing runs stay in the repository; the stamp ships
             z.write(f, f"adlc-skills/{f.relative_to(ROOT)}")
 # verify what was built against the source it was built from, file by file
 lib = zipfile.ZipFile(dist / f"adlc-skills-{version}.zip")
@@ -40,7 +48,18 @@ for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith(
     in_lib = {k[len(pre):]: v for k, v in lib_files.items() if k.startswith(pre + d.name + "/")}
     if got != src or in_lib != src:
         sys.exit(f"verify failed - {d.name}: the package, the library zip and the folder do not hold the same files")
-print(f"packaged and verified {len(list(dist.glob('*.skill')))} skills and adlc-skills-{version}.zip into dist/")
+# the artifact is what people receive: unpack it and run its own check and tests there, not only the repository's
+with tempfile.TemporaryDirectory(prefix="adlc-artifact-") as tmp:
+    with zipfile.ZipFile(dist / f"adlc-skills-{version}.zip") as z:
+        z.extractall(tmp)
+    inside = pathlib.Path(tmp) / "adlc-skills"
+    env = dict(__import__("os").environ, PYTHONDONTWRITEBYTECODE="1")
+    if subprocess.call([sys.executable, str(inside / "tools" / "check_library.py")], stdout=subprocess.DEVNULL, env=env) != 0:
+        sys.exit("verify failed - the library check fails when run from inside the built zip")
+    r = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=inside, capture_output=True, text=True, env=env)
+    if r.returncode != 0:
+        sys.exit("verify failed - the tests fail when run from inside the built zip:\n" + r.stderr[-1500:])
+print(f"packaged and verified {len(list(dist.glob('*.skill')))} skills and adlc-skills-{version}.zip into dist/; its own tests pass from inside the zip")
 
 if "--seal" in sys.argv[1:]:                      # after the release is published: its changelog entry is now fixed
     import datetime, hashlib, json, re

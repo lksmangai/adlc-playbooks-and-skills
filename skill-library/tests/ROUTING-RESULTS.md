@@ -23,7 +23,7 @@ A must-select prompt passes only when its skill loaded on every run. One pass in
 | 2026-12-22 | 1.7.0 | The same | 158 / 158 | None. Against the published 1.6.0, two descriptions changed (`adlc-frame-brief`, `adlc-harness-guard`) and six prompts were added |
 | 2026-12-22 | 1.8.0 | The same | 163 / 163 | None. Against 1.7.0, two descriptions changed (`adlc-model-change`, `adlc-wiring-audit`) and five prompts were added |
 
-Results files are in `tests/results/`, written by `record_routing.py`, each beside the cases file it was recorded against. The cases file grows, so score an old run with its own:
+The raw results are kept in the repository, not in the installed copy: https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/tests/results - each file written by `record_routing.py` and kept beside the cases file it was recorded against. The installed copy carries only the stamp, `tests/results/measured.json`: the date, the score, and a hash of the descriptions and cases it was measured on. The commands below run in a checkout of the repository. The cases file grows, so score an old run with its own:
 
 ```
 python3 tests/routing_score.py tests/results/2026-12-22-run1.jsonl --cases tests/results/2026-12-22-run1-run2.cases.json   # 150/152
@@ -34,7 +34,7 @@ python3 tests/routing_score.py tests/results/2026-12-22-run4.jsonl --cases tests
 
 Scored against today's cases file, the first two report six prompts with no runs: those prompts were added later. The scorer says so.
 
-When you record a run, copy `routing-cases.json` beside the results file under the same date, and score it with `--stamp`. The stamp holds a hash of the descriptions and the cases; `tools/check_library.py` then prints a note whenever either has changed since, so the last figure is never quoted for a build it does not describe. The raw runs are kept in the repository and left out of the library zip.
+When you record a run, copy `routing-cases.json` beside the results file under the same date, and score it with `--stamp`. The stamp holds a hash of the descriptions and the cases; `tools/check_library.py` then prints a note whenever either has changed since, so the last figure is never quoted for a build it does not describe. The raw runs are left out of the library zip; the stamp ships with it.
 
 ### Method of these runs, and what it does not show
 

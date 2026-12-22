@@ -96,6 +96,7 @@ Everything lives in `.adlc/` at the repository root.
 | Path | What | Written by |
 | --- | --- | --- |
 | `profile.md`, `code-map.md`, `inventory.md` | The map of the repository | onboard |
+| `profile.<layer>.md`, listed under the profile's *Layers* | What differs for one client, regulator or runtime. A layer may tighten the profile and never loosen it; the stricter rule holds | you |
 | `frame/`, `adr/` | Frame briefs and decision records | frame-brief, architecture-review |
 | `gates.json`, `gates/` | Gate state and decision records | gate-record |
 | `settings`, `run_state.json`, `progress.md` | Unattended-run settings, why it stopped, where it is | unattended-run |

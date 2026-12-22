@@ -6,7 +6,8 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 
 - Skill library 1.8.0: the models and indexes that are not the language model; wiring that lives in configuration; profile layers; a routing measurement that is stamped, so the check says when it has gone stale. Details in the skill library changelog.
 - Developer playbook: a new section, "The models and indexes that are not the language model", and a note, "Wiring that lives in configuration is still wiring".
-- 182 tests.
+- `tools/check_live.py`, and a workflow to run it by hand: are the eight published playbook sites serving the pages in this repository, and does every linked section exist on them?
+- 184 tests.
 
 ## 1.7.0 - 2026-12-22
 

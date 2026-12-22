@@ -75,6 +75,10 @@ A private repository can be made public later; a public one cannot be made un-se
 - Re-read the playbooks and `skill-library/` for anything internal. Repository profiles are already kept out.
 - Remember the git history becomes public too, not only the current files.
 
+## After deploying the playbooks
+
+Run the **live sites** workflow from the Actions tab (or `python3 tools/check_live.py` on a machine with network access). It says which of the eight sites still serve an older page than this repository holds, and lists any section a skill links to that the live page does not have.
+
 ## Showing the playbooks from GitHub
 
 The playbooks are already published on their own sites and link to each other there, so nothing more is needed. GitHub can also serve HTML through GitHub Pages, but for a private repository that depends on your plan and a Pages site is normally visible to anyone who has the address. Check both before turning it on.

@@ -185,6 +185,12 @@ for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith(
                     if f'"{opt}"' not in sources[m.group(1)]:
                         fail(f"{md.relative_to(ROOT)}: shows {m.group(1)} {opt}, and the script has no such option")
 
+# a description is read in every session by everyone: 450 characters is the aim, 650 the ceiling
+for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith("_")):
+    m = re.search(r'^description:\s*"?(.*?)"?\s*$', (d / "SKILL.md").read_text(encoding="utf-8"), re.M) if (d / "SKILL.md").exists() else None
+    if m and len(m.group(1)) > 650:
+        fail(f"skills/{d.name}/SKILL.md: the description is {len(m.group(1))} characters; 650 is the ceiling. Move a literal into the router's index")
+
 # a script says, in its own help text, what its exit codes mean
 for p in sorted(SK.glob("*/scripts/*.py")):
     doc = re.search(r'"""(.*?)"""', p.read_text(encoding="utf-8"), re.S)
@@ -255,6 +261,6 @@ try:                                               # was skill selection measure
         print(f"note: the {' and the '.join(changed)} changed since skill selection was last measured ({stamp.get('date')}: {stamp.get('passed')}/{stamp.get('total')}). "
               "That figure does not describe this build; record a new run (tests/ROUTING-RESULTS.md).")
 except (OSError, ValueError, TypeError):
-    pass
+    print("note: this copy holds no record of a skill-selection measurement (tests/results/measured.json), so none is claimed for it")
 print(f"{len(dirs)} skills checked, {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

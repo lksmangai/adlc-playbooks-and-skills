@@ -133,6 +133,15 @@ class Checker(unittest.TestCase):
         r = self.check()
         self.assertIn("note: the descriptions changed since skill selection was last measured", r.stdout)
 
+    def test_a_copy_with_no_measurement_says_so(self):
+        (self.lib / "tests" / "results" / "measured.json").unlink()
+        r = self.check()
+        self.assertEqual(r.returncode, 0); self.assertIn("holds no record of a skill-selection measurement", r.stdout)
+
+    def test_description_over_the_ceiling(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("Diagnose and fix", "Diagnose and fix " + "very " * 140, 1))
+        self.expect("650 is the ceiling")
+
     def test_script_without_a_test_class(self):
         (self.lib / "skills/adlc-debug/scripts").mkdir()
         (self.lib / "skills/adlc-debug/scripts/probe.py").write_text("print('x')\n")
