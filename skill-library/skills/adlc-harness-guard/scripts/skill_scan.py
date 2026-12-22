@@ -69,7 +69,7 @@ def main():
         for n, line in enumerate(raw.decode("utf-8", errors="replace").split("\n"), 1):
             m = HIDDEN.search(line)
             if m:
-                found.append(("hidden-text", rel, n, f"U+{ord(m.group(0)):04X} and {len(HIDDEN.findall(line)) - 1} more on this line"))
+                found.append(("hidden-text", rel, n, f"U+{ord(m.group(0)):04X}, {len(HIDDEN.findall(line))} hidden character(s) on this line"))
             for kind, rx in RULES:
                 m = rx.search(line)
                 if m and kind == "network":

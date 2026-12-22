@@ -68,6 +68,10 @@ def main():
     print(f"\n{tot[0]}/{tot[1]} prompts passed on every one of at least {a.min_runs} runs")
     for line in (good if a.verbose else []) + bad:
         print(line)
+    never = [k for k in expected if not got.get(k)]
+    if never and len(never) < len(expected):
+        print(f"\nnote: {len(never)} prompt(s) in the cases file have no run at all in these results. If every other prompt has its runs, "
+              "the results were probably recorded against an earlier cases file: score them with that file (--cases).")
     return 2 if bad else 0
 
 

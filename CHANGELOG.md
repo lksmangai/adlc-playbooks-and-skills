@@ -8,7 +8,8 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - Engineering playbook: a new section, "Before the brief: which capability, and is the process worth automating as it stands?"
 - Developer playbook: a new section, "Someone else's skill is a dependency that can read".
 - QA playbook: "A finding is a claim: try to disprove it", and the cold read.
-- 172 tests.
+- A published release can be told from a build made before it: `skill-library/tools/identify.py`.
+- 179 tests.
 
 ## 1.6.0 - 2026-12-22
 

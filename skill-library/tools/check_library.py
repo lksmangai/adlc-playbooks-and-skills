@@ -226,5 +226,10 @@ if not m or m.group(1) != version or index.get("version") != version:
 
 for x in fails:
     print("FAIL", x)
+try:
+    if rel_path.exists() and version not in [str(r["version"]) for r in json.loads(rel_path.read_text(encoding="utf-8"))["released"]]:
+        print(f"note: v{version} is not recorded as published. This is a build made before release; after publishing, run tools/package.py --seal")
+except (ValueError, KeyError, TypeError, NameError):
+    pass
 print(f"{len(dirs)} skills checked, {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

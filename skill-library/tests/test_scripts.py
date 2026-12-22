@@ -906,6 +906,22 @@ class SkillScan(Case):
             r, d, got = self.kinds()
             self.assertEqual(r.returncode, 2, kind); self.assertIn((kind, name), got, kind)
 
+    def test_the_count_of_hidden_characters_is_the_count(self):
+        self.clean()
+        with open(self.tmp / "skill/SKILL.md", "a", encoding="utf-8") as fh:
+            fh.write("one\u200b here\nthree\u200b\u200c\u200d here\n")
+        r = self.run_(self.tmp / "skill")
+        self.assertIn("U+200B, 1 hidden character(s) on this line", r.stdout); self.assertIn("U+200B, 3 hidden character(s) on this line", r.stdout)
+
+    def test_this_library_scans_to_a_known_short_list(self):
+        r = self.run_(SK, "--json"); d = json.loads(r.stdout)
+        where = {f["path"] for f in d["findings"]}
+        self.assertEqual(where, {"adlc-harness-guard/scripts/skill_scan.py", "adlc-harness-guard/references/third-party.md", "adlc-gate-record/references/three-layers.md",
+                                 "adlc-delivery-plan/scripts/gantt.py"},
+                         "a new finding in this library's own skills: read it, then fix it or add it here on purpose")
+        self.assertNotIn("hidden-text", {f["class"] for f in d["findings"]}); self.assertNotIn("instruction-override", {f["class"] for f in d["findings"] if "adlc-harness-guard/" not in f["path"]})
+        self.assertEqual({h for h in d["hosts"] if not h.endswith(".netlify.app")}, {"www.w3.org"})
+
     def test_what_cannot_be_read_is_said_not_passed(self):
         self.clean()
         (self.tmp / "skill/tool.bin").write_bytes(b"\x7fELF\x00\x00\x01")

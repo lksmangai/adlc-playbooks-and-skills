@@ -125,6 +125,7 @@ python3 skills/adlc-wiring-audit/scripts/reach.py src/controls --root src --entr
 python3 skills/adlc-build-change/scripts/scope_check.py --base main --scope 'src/intake/*'
 python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
 python3 skills/adlc-harness-guard/scripts/skill_scan.py path/to/someone-elses-skill   # reads, runs nothing
+python3 tools/identify.py path/to/adlc-skills-1.6.0.zip    # the published release, or a build made before it?
 python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
 python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd
 python3 skills/adlc-delivery-plan/scripts/gantt.py plan.json -o plan.svg

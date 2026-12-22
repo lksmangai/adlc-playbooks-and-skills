@@ -1,0 +1,514 @@
+{
+  "how_to_run": "Fresh session, library installed. Send each prompt alone, 3 times. Record which skill loaded. must_select should load the skill every time; near_miss should load the named other skill, never this one. Score a recorded run with tests/routing_score.py and keep the result in tests/ROUTING-RESULTS.md.",
+  "cases": {
+    "adlc": {
+      "must_select": [
+        "We need to do ADLC for the claims agent - where do we start?",
+        "What is the next step in the ADLC process for this capability?",
+        "Which ADLC skill should I be using for this?"
+      ],
+      "near_miss": [
+        [
+          "We have just cloned it and nobody has looked inside yet",
+          "adlc-codebase-onboard"
+        ],
+        [
+          "Record that gate 2 passed this morning",
+          "adlc-gate-record"
+        ]
+      ]
+    },
+    "adlc-codebase-onboard": {
+      "must_select": [
+        "Set up ADLC in this repository",
+        "Map this repo before we start",
+        "I've just cloned this - what is in here and where are the agents?"
+      ],
+      "near_miss": [
+        [
+          "Which of the controls in src/controls are actually called?",
+          "adlc-wiring-audit"
+        ],
+        [
+          "Review my change to the adapter layer",
+          "adlc-code-review"
+        ]
+      ]
+    },
+    "adlc-modernise": {
+      "must_select": [
+        "Should we put agents in front of the legacy policy system or rebuild it?",
+        "Declare the path for claims intake: O, M or R",
+        "Prepare the handover pack for the client's engineering team"
+      ],
+      "near_miss": [
+        [
+          "Write a frame brief for a brand new capability with nothing running today",
+          "adlc-frame-brief"
+        ],
+        [
+          "Plan the swap to the new model version",
+          "adlc-operate"
+        ]
+      ]
+    },
+    "adlc-frame-brief": {
+      "must_select": [
+        "We want an agent to triage renewal submissions - write the frame brief",
+        "Do we even need an agent for this, or would rules do?",
+        "Write the change impact note for this change request"
+      ],
+      "near_miss": [
+        [
+          "Record that gate 1 was approved by Priya today",
+          "adlc-gate-record"
+        ],
+        [
+          "Draft the ADR for the triage design",
+          "adlc-architecture-review"
+        ],
+        [
+          "We have a legacy claims system: should the agents wrap it or replace it?",
+          "adlc-modernise"
+        ]
+      ]
+    },
+    "adlc-requirements": {
+      "must_select": [
+        "Write the BRD for renewal triage",
+        "Review this requirements document and run the traceability check",
+        "Add a requirement to the issued BRD and keep the stories and scenarios in step"
+      ],
+      "near_miss": [
+        [
+          "Write a one-page frame brief",
+          "adlc-frame-brief"
+        ],
+        [
+          "Draft the ADR for the hosting choice",
+          "adlc-architecture-review"
+        ],
+        [
+          "Write the policy that governs how we approve requirements",
+          "adlc-controlled-document"
+        ]
+      ]
+    },
+    "adlc-architecture-review": {
+      "must_select": [
+        "Draft the ADR for the renewal check",
+        "Review this design before gate 2",
+        "Write the description for the tool we expose over MCP"
+      ],
+      "near_miss": [
+        [
+          "Write agent.yaml for the intake agent",
+          "adlc-pod-manifest"
+        ],
+        [
+          "Is the approval check actually on the filing path?",
+          "adlc-wiring-audit"
+        ],
+        [
+          "Lay out the screen the approver decides from",
+          "adlc-human-loop"
+        ],
+        [
+          "Sample five percent of auto-approved claims for a person to check - how should that work?",
+          "adlc-human-loop"
+        ]
+      ]
+    },
+    "adlc-human-loop": {
+      "must_select": [
+        "How should work reach the renewal agent - an inbox, or a task from the policy system?",
+        "Design the review queue for paused runs",
+        "The navigation is too technical for the service team - what should each role see?",
+        "Should reviewers approve every renewal, or only watch a sample and the exceptions?"
+      ],
+      "near_miss": [
+        [
+          "Does sending the renewal need an approval gate at all?",
+          "adlc-architecture-review"
+        ],
+        [
+          "Write a test proving the approval gate denies on timeout",
+          "adlc-control-test"
+        ]
+      ]
+    },
+    "adlc-process-flow": {
+      "must_select": [
+        "Draw the to-be process flow for intake",
+        "Turn these discovery notes into a workflow diagram",
+        "Check that every failure in this flow has an exception route"
+      ],
+      "near_miss": [
+        [
+          "Draw the delivery plan",
+          "adlc-delivery-plan"
+        ],
+        [
+          "Write the current versus proposed workflow section",
+          "adlc-design-document"
+        ],
+        [
+          "Which messages should start the intake agent, and what happens to the rest?",
+          "adlc-human-loop"
+        ]
+      ]
+    },
+    "adlc-delivery-plan": {
+      "must_select": [
+        "Build the Gantt chart from these phase dates",
+        "Write the bi-weekly build table",
+        "Update the delivery plan with the new go-live milestone"
+      ],
+      "near_miss": [
+        [
+          "How long will the fine-tuning run take? I need a figure for the plan",
+          "adlc-model-change"
+        ],
+        [
+          "Split these tasks across agents",
+          "adlc-parallel-waves"
+        ]
+      ]
+    },
+    "adlc-design-document": {
+      "must_select": [
+        "Write the platform design document for this customer",
+        "Check the PDD before it goes to the customer",
+        "Write the agent specifications section of the design document"
+      ],
+      "near_miss": [
+        [
+          "Write the functional requirements",
+          "adlc-requirements"
+        ],
+        [
+          "Draw the renewal process flow",
+          "adlc-process-flow"
+        ],
+        [
+          "Turn the design into slides for the gate review",
+          "adlc-walkthrough-deck"
+        ]
+      ]
+    },
+    "adlc-pod-manifest": {
+      "must_select": [
+        "Write agent.yaml for this agent",
+        "Review this pod.yaml",
+        "What should on_timeout be in the manifest?"
+      ],
+      "near_miss": [
+        [
+          "Does the platform enforce the budget in the manifest?",
+          "adlc-wiring-audit"
+        ],
+        [
+          "Can we raise this agent to A3?",
+          "adlc-readiness-audit"
+        ]
+      ]
+    },
+    "adlc-model-change": {
+      "must_select": [
+        "Plan the next fine-tuning cycle and estimate how long it takes",
+        "Can we promote the policy-v3 adapter?",
+        "Review this change to the frozen eval set"
+      ],
+      "near_miss": [
+        [
+          "The provider is retiring the hosted model - plan the swap",
+          "adlc-operate"
+        ],
+        [
+          "Write the eval block in pod.yaml",
+          "adlc-pod-manifest"
+        ],
+        [
+          "We reworded the system prompt - how do we release it safely?",
+          "adlc-operate"
+        ]
+      ]
+    },
+    "adlc-harness-guard": {
+      "must_select": [
+        "Can I edit the CI workflow to fix this?",
+        "Check this branch for removed tests or added skips before I open the PR",
+        "Add a ratchet for broad exception handlers"
+      ],
+      "near_miss": [
+        [
+          "Write a test that the approval gate refuses",
+          "adlc-control-test"
+        ],
+        [
+          "Which runtime controls have no call sites?",
+          "adlc-wiring-audit"
+        ]
+      ]
+    },
+    "adlc-unattended-run": {
+      "must_select": [
+        "Run the rest of this phase unattended",
+        "Why did last night's run stop?",
+        "Continue the build from where it left off",
+        "Cap the overnight run at two hours and 400 changed lines"
+      ],
+      "near_miss": [
+        [
+          "Split these eight tasks across sub-agents",
+          "adlc-parallel-waves"
+        ],
+        [
+          "The run is stuck in running and I don't know why",
+          "adlc-debug"
+        ]
+      ]
+    },
+    "adlc-parallel-waves": {
+      "must_select": [
+        "Split these tasks across several agents",
+        "Plan the fan-out for phase 2",
+        "Check this sub-agent's completion report"
+      ],
+      "near_miss": [
+        [
+          "Set the mode to unattended",
+          "adlc-unattended-run"
+        ],
+        [
+          "Review what the sub-agents changed",
+          "adlc-code-review"
+        ]
+      ]
+    },
+    "adlc-build-change": {
+      "must_select": [
+        "Implement the retry on the intake client",
+        "Add a field for the broker reference to the renewal form",
+        "Refactor the extraction step so the parser can be swapped"
+      ],
+      "near_miss": [
+        [
+          "The intake client retries forever on a 500 - why?",
+          "adlc-debug"
+        ],
+        [
+          "Read my change to the intake client before I merge",
+          "adlc-code-review"
+        ]
+      ]
+    },
+    "adlc-control-test": {
+      "must_select": [
+        "Write a test that proves the approval gate refuses",
+        "This control test has never failed - is that a problem?",
+        "Add tests for the budget ceiling"
+      ],
+      "near_miss": [
+        [
+          "Is the budget ceiling wired in at all?",
+          "adlc-wiring-audit"
+        ],
+        [
+          "The validator test is failing and I don't know why",
+          "adlc-debug"
+        ],
+        [
+          "May I edit the hook so this test passes?",
+          "adlc-harness-guard"
+        ]
+      ]
+    },
+    "adlc-code-review": {
+      "must_select": [
+        "Review this pull request",
+        "Review phase 2 before we move on",
+        "Is this change ready to merge?"
+      ],
+      "near_miss": [
+        [
+          "Something is broken after this change",
+          "adlc-debug"
+        ],
+        [
+          "Record the merge gate as passed by Arun",
+          "adlc-gate-record"
+        ],
+        [
+          "I have just cloned this repository; map it before I review anything",
+          "adlc-codebase-onboard"
+        ],
+        [
+          "Make the change the reviewer asked for in the intake client",
+          "adlc-build-change"
+        ],
+        [
+          "The reviewer wants to merge with the coverage gate red - record the exception",
+          "adlc-gate-record"
+        ]
+      ]
+    },
+    "adlc-debug": {
+      "must_select": [
+        "The agent returns an empty result for some documents",
+        "This run is stuck in running",
+        "There's a bug: the filing happened twice"
+      ],
+      "near_miss": [
+        [
+          "Review this fix before I merge it",
+          "adlc-code-review"
+        ],
+        [
+          "Write up the production incident from Tuesday",
+          "adlc-operate"
+        ],
+        [
+          "Now add the feature flag we discussed to the intake client",
+          "adlc-build-change"
+        ]
+      ]
+    },
+    "adlc-wiring-audit": {
+      "must_select": [
+        "Which controls actually run?",
+        "Run the pre-flight scans on this repo",
+        "Is the tool allow-list connected to anything?"
+      ],
+      "near_miss": [
+        [
+          "Grade us on the readiness grid",
+          "adlc-readiness-audit"
+        ],
+        [
+          "Write a test for the allow-list",
+          "adlc-control-test"
+        ]
+      ]
+    },
+    "adlc-gate-record": {
+      "must_select": [
+        "Record gate 2 as approved by Meera with two conditions",
+        "Can we push - are any gates open?",
+        "Is our merge gate actually enforced anywhere?",
+        "The security gate is still open but we must ship Friday - can we go ahead anyway?"
+      ],
+      "near_miss": [
+        [
+          "Review the change that is going to the merge gate",
+          "adlc-code-review"
+        ],
+        [
+          "Write the brief that goes to gate 1",
+          "adlc-frame-brief"
+        ],
+        [
+          "Which skill do I start with for this capability?",
+          "adlc"
+        ]
+      ]
+    },
+    "adlc-readiness-audit": {
+      "must_select": [
+        "What level are we at? ADLC1-3333323232331233333332332232333333333333333333333",
+        "Can we move this capability to A3?",
+        "Grade the security rail"
+      ],
+      "near_miss": [
+        [
+          "Find the controls with no call sites",
+          "adlc-wiring-audit"
+        ],
+        [
+          "Record the autonomy gate decision",
+          "adlc-gate-record"
+        ],
+        [
+          "Are waivers piling up on this team's gates?",
+          "adlc-measure"
+        ]
+      ]
+    },
+    "adlc-measure": {
+      "must_select": [
+        "Write a metric card for straight-through processing",
+        "Is cost per case safe to report on its own?",
+        "Where is our AI delivery spend going?",
+        "How often are our gates being waived or overridden?"
+      ],
+      "near_miss": [
+        [
+          "Write up the incident",
+          "adlc-operate"
+        ],
+        [
+          "What level are we on the cost rail?",
+          "adlc-readiness-audit"
+        ]
+      ]
+    },
+    "adlc-operate": {
+      "must_select": [
+        "The provider is retiring our model in 60 days - plan the swap",
+        "Write the incident record for the wrong filings",
+        "What should our run record contain?",
+        "We are changing the extraction prompt in production - what review does that need?",
+        "Completion rate fell and nothing was released - is this drift?",
+        "Decommission the old reconciliation agent"
+      ],
+      "near_miss": [
+        [
+          "Define the completion metric",
+          "adlc-measure"
+        ],
+        [
+          "The staging run fails on step 3",
+          "adlc-debug"
+        ],
+        [
+          "Retrain the adapter on last month's corrections",
+          "adlc-model-change"
+        ]
+      ]
+    },
+    "adlc-controlled-document": {
+      "must_select": [
+        "Put this draft policy into our format",
+        "Write an AI usage standard",
+        "Review the exception register against the access policy"
+      ],
+      "near_miss": [
+        [
+          "Write the BRD",
+          "adlc-requirements"
+        ],
+        [
+          "Record the architecture decision",
+          "adlc-architecture-review"
+        ]
+      ]
+    },
+    "adlc-walkthrough-deck": {
+      "must_select": [
+        "Build the gate review deck for this capability",
+        "Recolour this deck to our theme",
+        "Make the walkthrough slides for the steering group"
+      ],
+      "near_miss": [
+        [
+          "Write the design document",
+          "adlc-design-document"
+        ],
+        [
+          "Grade the readiness grid",
+          "adlc-readiness-audit"
+        ]
+      ]
+    }
+  }
+}

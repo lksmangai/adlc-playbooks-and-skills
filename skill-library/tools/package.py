@@ -54,6 +54,11 @@ if "--seal" in sys.argv[1:]:                      # after the release is publish
     if old and old[0]["changelog_sha256"] != digest:
         sys.exit(f"seal failed - v{version} is already recorded as released with a different changelog entry")
     if not old:
-        rel["released"].append({"version": version, "published": datetime.date.today().isoformat(), "changelog_sha256": digest})
+        tag = subprocess.run(["git", "rev-list", "-n1", f"v{version}"], cwd=ROOT, capture_output=True, text=True)
+        row = {"version": version, "published": datetime.date.today().isoformat(), "changelog_sha256": digest,
+               "library_zip_sha256": hashlib.sha256((dist / f"adlc-skills-{version}.zip").read_bytes()).hexdigest()}
+        if tag.returncode == 0 and tag.stdout.strip():
+            row["commit"] = tag.stdout.strip()
+        rel["released"].append(row)
         path.write_text(json.dumps(rel, indent=2) + "\n", encoding="utf-8")
     print(f"v{version} recorded as released; its changelog entry can no longer change without failing the check")

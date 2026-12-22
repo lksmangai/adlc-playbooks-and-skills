@@ -10,8 +10,9 @@ Start with the business, and treat other people's skills as dependencies.
 - **`adlc-requirements`** and **`adlc-architecture-review`**: the cold read - the document alone, given to a reader who was not in the conversations; every question they must ask is an unstated assumption.
 - **`adlc-build-change`**: the change report gains *Observed* - the behaviour exercised in the running system: pass, fail or cannot tell. Tests passing is not the same line.
 - **Contributing**: test a skill the way a control is tested. Give the task to an agent without it first and keep what went wrong; the skill exists to change exactly that.
-- **Routing**: six new prompts; measured again from the descriptions alone, 158 of 158 on three passes.
-- 157 tests in this folder (153 in 1.6.0).
+- **Routing**: six new prompts; measured again from the descriptions alone, 158 of 158 on three passes. Each recorded run now sits beside the cases file it was recorded against, and the scorer says when results come from an earlier cases file instead of reporting prompts as never run.
+- **Telling a release from a build made before it.** Several builds can carry one version number while a release is prepared. `releases.json` now records, for each published version, the commit its tag points at and the SHA-256 of the library zip attached to the release; `tools/identify.py` says whether a zip or folder is the published one. The check prints a note when the current version is not yet recorded as published.
+- 164 tests in this folder (153 in 1.6.0).
 
 ## v1.6.0
 

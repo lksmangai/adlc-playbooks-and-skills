@@ -204,6 +204,13 @@ class RoutingScore(unittest.TestCase):
     def test_a_mistyped_option_is_not_a_failing_score(self):
         self.assertEqual(self.score(self.rows(), "--min-runs").returncode, 1)
 
+    def test_results_from_an_earlier_cases_file_are_said_to_be_that(self):
+        self.cases["cases"]["adlc-b"]["must_select"].append("p9")
+        (self.tmp / "cases.json").write_text(json.dumps(self.cases))
+        r = self.score(self.rows())
+        self.assertEqual(r.returncode, 2); self.assertIn("recorded against an earlier cases file", r.stdout)
+        self.assertNotIn("earlier cases file", self.score(self.rows(p9="adlc-b")).stdout)
+
     def test_verbose_lists_what_passed(self):
         r = self.score(self.rows(), "--verbose")
         self.assertEqual(r.stdout.count("  pass "), 3)
@@ -254,6 +261,54 @@ class RecordRouting(unittest.TestCase):
                      ["r.jsonl", "--from", "bad.tsv"], ["r.jsonl", "--from", "notab.tsv"], ["r.jsonl", "--from", "missing.tsv"]):
             self.assertEqual(self.rec(*args).returncode, 1, args)
         self.assertFalse((self.tmp / "r.jsonl").exists())
+
+
+class Identify(unittest.TestCase):
+    """A copy of the library can be told from a build made before its release."""
+
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-id-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.lib = self.tmp / "lib"; (self.lib / "tools").mkdir(parents=True)
+        shutil.copy(ROOT / "tools" / "identify.py", self.lib / "tools" / "identify.py")
+        self.log = "# Changelog\n\n## v2.0.0\n\n- New.\n\n## v1.9.0\n\n- Old.\n"
+        self.zip = self.make("adlc-skills-1.9.0.zip", "1.9.0", self.log)
+        import hashlib
+        (self.lib / "releases.json").write_text(json.dumps({"released": [{"version": "1.9.0", "published": "2026-01-01", "commit": "abc1234def",
+            "changelog_sha256": hashlib.sha256(b"- Old.").hexdigest(), "library_zip_sha256": hashlib.sha256(self.zip.read_bytes()).hexdigest()}]}))
+
+    def make(self, name, version, log, extra=b""):
+        import zipfile
+        p = self.tmp / name
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("adlc-skills/VERSION", version + "\n"); z.writestr("adlc-skills/CHANGELOG.md", log); z.writestr("adlc-skills/x", extra)
+        return p
+
+    def run_(self, target):
+        r = subprocess.run([sys.executable, str(self.lib / "tools" / "identify.py"), str(target)], env=ENV, capture_output=True, text=True, timeout=60)
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def test_the_published_file_is_recognised(self):
+        r = self.run_(self.zip); self.assertEqual(r.returncode, 0); self.assertIn("the published 1.9.0 (commit abc1234", r.stdout)
+
+    def test_a_build_with_the_same_version_number_is_not_the_release(self):
+        other = self.tmp / "o"; other.mkdir()
+        shutil.move(self.make("tmp.zip", "1.9.0", self.log, b"one more byte"), other / "adlc-skills-1.9.0.zip")
+        r = self.run_(other / "adlc-skills-1.9.0.zip"); self.assertEqual(r.returncode, 2); self.assertIn("NOT the published 1.9.0", r.stdout); self.assertIn("not byte-identical", r.stdout)
+        early = self.make("early.zip", "1.9.0", self.log.replace("- Old.", "- Old, as first drafted."))
+        r = self.run_(early); self.assertEqual(r.returncode, 2); self.assertIn("changelog entry for that version differs", r.stdout)
+
+    def test_a_version_not_yet_published_and_a_file_that_is_not_the_library(self):
+        r = self.run_(self.make("next.zip", "2.0.0", self.log)); self.assertEqual(r.returncode, 2); self.assertIn("not recorded as published", r.stdout)
+        (self.tmp / "junk.zip").write_text("not a zip")
+        self.assertEqual(self.run_(self.tmp / "junk.zip").returncode, 1); self.assertEqual(self.run_(self.tmp / "nope.zip").returncode, 1)
+
+    def test_a_folder_is_identified_by_its_changelog_entry(self):
+        d = self.tmp / "folder"; d.mkdir(); (d / "VERSION").write_text("1.9.0\n"); (d / "CHANGELOG.md").write_text(self.log)
+        self.assertEqual(self.run_(d).returncode, 0)
+        (d / "CHANGELOG.md").write_text(self.log.replace("- Old.", "- Rewritten."))
+        self.assertEqual(self.run_(d).returncode, 2)
 
 
 if __name__ == "__main__":
