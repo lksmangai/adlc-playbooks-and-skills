@@ -1,5 +1,5 @@
 ## House style (documents and decks; leave blank where none)
-<!-- Paste into .adlc/profile.md and fill in. This is the only place an organisation's name, numbering, templates or colours appear. -->
+<!-- Paste into .adlc/profile.md and fill in. For several clients or regulators, keep the shared values here and put what differs in a layer file listed under the profile's "Layers" heading; a layer may tighten, never loosen. This is the only place an organisation's name, numbering, templates or colours appear. -->
 Organisation    : [name as written in documents]      Partners : [names as written]
 Numbering       : requirements documents [scheme]   design documents [scheme]   policies [scheme]   records [scheme]
 Templates       : requirements [path or skill]   design [path or skill]   policy [path or skill]   deck [path or skill]

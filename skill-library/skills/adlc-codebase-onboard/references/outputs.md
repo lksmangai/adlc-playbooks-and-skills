@@ -38,6 +38,9 @@ Domain          : [the regulatory domain requirements are reviewed against]
 Wording         : [spelling, date format, reference style, defined terms]
 Theme           : [palette, font, logo files, footer text]  Classification : [footer wording]
 
+## Layers (optional; read after this file, in this order)
+[path] - [what it adds: a client's or regulator's conditions, a runtime's limits]      e.g. .adlc/profile.compliance.md, .adlc/profile.runtime.md
+
 ## Hazards
 - [command] - [what it destroys or bills] - safe form: [command]
 
@@ -53,6 +56,8 @@ Instruction file : [path, chars, lines, longest line, measured on date]
 ```
 
 Keep it under 110 lines. It is paid for by every session. A rule that must not break and has no guarding test is a finding: list it.
+
+Layers keep one profile from filling with conditions that apply to one client, one regulator or one runtime. Each layer is a file of the same shape holding only what differs. A layer may tighten what the base says and may never loosen it; where two layers disagree the stricter one holds, and the report says which layer a rule came from. A rule that only one deployment needs goes in a layer, never as an "if" inside a skill.
 
 ## `.adlc/code-map.md` - by area; loaded a section at a time
 

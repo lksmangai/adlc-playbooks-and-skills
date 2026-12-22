@@ -118,6 +118,21 @@ class Checker(unittest.TestCase):
         self.cases(lambda c: c["adlc-debug"]["near_miss"].append([c["adlc-measure"]["near_miss"][0][0].upper() + "  ", "adlc-operate"]))
         self.expect("is a near miss for two skills")
 
+    def test_script_that_does_not_state_its_exit_codes(self):
+        self.edit("skills/adlc-readiness-audit/scripts/grid.py", lambda t: t.replace("Exit", "Ends with").replace("exit", "end"))
+        self.expect("does not say what the exit codes mean")
+
+    def test_router_naming_a_skill_that_does_not_exist(self):
+        self.edit("skills/adlc/references/quick-index.md", lambda t: t.replace("| adlc-operate |", "| adlc-diagnose |", 1))
+        self.expect("names adlc-diagnose, and there is no such skill")
+
+    def test_a_changed_description_is_said_to_be_unmeasured(self):
+        r = self.check()
+        self.assertNotIn("since skill selection was last measured", r.stdout)
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("Diagnose and fix", "Find and fix", 1))
+        r = self.check()
+        self.assertIn("note: the descriptions changed since skill selection was last measured", r.stdout)
+
     def test_script_without_a_test_class(self):
         (self.lib / "skills/adlc-debug/scripts").mkdir()
         (self.lib / "skills/adlc-debug/scripts/probe.py").write_text("print('x')\n")

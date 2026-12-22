@@ -4186,6 +4186,20 @@ CLASS_CAP = {C.MALFORMED: 2}   <span class="c"># per-class ceilings from the tab
     <tr><td>Cost</td><td>Track pricing assumptions and expose them to the budget policy in <a href="#cost">§09</a>.</td></tr>
     <tr><td>Lifecycle</td><td>Define approval, upgrade, rollback and retirement procedures before the first swap, not during it. The <a href="https://agentic-ai-operations-playbook.netlify.app/#modelops" target="_blank" rel="noopener">model calendar in Operations lesson 04</a> puts dates on them.</td></tr>
   </tbody></table></div>
+  <h3 class="sub-h" id="otherassets">The models and indexes that are not the language model</h3>
+  <p>A capability&rsquo;s behaviour is set by more than one model. An embedding model, a re-ranker, an OCR or layout parser, a small classifier, a retrieval index and a knowledge graph each change the answers when they change, and most have no evaluation of their own. When quality moves and no prompt or weight changed, these are where to look first. Each is treated as a model change: on the inventory, versioned, evaluated on its own set, promoted through the same gate.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Asset</th><th>The change that hides</th><th>Before it is promoted</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Embedding model</strong></td><td>A new version under the same name. Old and new vectors are not comparable</td><td>The whole index is rebuilt with it. One model&rsquo;s vectors are never queried with another&rsquo;s</td></tr>
+      <tr><td><strong>Retrieval index</strong></td><td>New chunking, a new source, a partial rebuild, stale entries left in</td><td>It carries the embedding model&rsquo;s digest and the corpus version; a mismatch fails at start-up</td></tr>
+      <tr><td><strong>Re-ranker or classifier</strong></td><td>A threshold moved with the model, or without it</td><td>The threshold is recorded with the model version it was set for</td></tr>
+      <tr><td><strong>OCR or layout parser</strong></td><td>A library upgrade that changes reading order, tables or a character class</td><td>Every downstream extractor is re-evaluated: its input just changed</td></tr>
+      <tr><td><strong>Knowledge graph</strong></td><td>A changed schema, merged entities, an edge type dropped</td><td>Its consumers are listed and each is re-run</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><strong>One evaluation per asset, and one for the whole.</strong> A retrieval evaluation that passes while the end-to-end one falls means the join is wrong, not either part. A rebuild is all or nothing - a half-rebuilt index answers from two versions at once - so build beside the old one, switch, and keep the old one loadable. And the evaluation set does not leak into the build: a document used to tune chunking or a query used to pick a threshold cannot also be a test case. Check that by identifier, not by eye.</div>
+
   <h3 class="sub-h" id="routing">One model per Pod is a default, not a requirement</h3>
   <p>Every row in the table above is written as though a Pod has a model. Increasingly it has a <strong>tier</strong> - deterministic code deciding everything a rule can prove, a small model doing the high-volume narrow work, and a larger one doing the part that needs reasoning - and the reason to care is not fashion. On document-heavy insurance work the split is unusually clean, and it changes the cost, latency and data-residency profile at the same time rather than trading one for another.</p>
   <div class="tablewrap"><table>
@@ -7548,6 +7562,8 @@ CLASS_CAP = {C.MALFORMED: 2}   <span class="c"># per-class ceilings from the tab
   <div class="learn"><h5 role="heading" aria-level="3">In this lesson<br>you will learn to</h5><ul><li>tell unit-test coverage, wiring coverage and refusal coverage apart</li><li>apply the thresholds by stage - prototype, staging, production and any change after launch</li><li>add the two-step CI job with a floor that only rises</li></ul></div>
 
     <div class="note"><strong>A call site is not a path.</strong> <em>Reached</em> is a stronger word than <em>called</em>. A control used only by a script nobody runs, an old handler or a test is wired on paper. Name the real entry points - the request handler, the worker loop, the command a person runs - and ask a program whether each control lies on a path from one of them. Build the graph so that it over-connects: then &lsquo;no path&rsquo; is a finding you can rely on, and a path it prints is a lead to open and read. Record one real request traced end to end in the code map; it is both the list of entry points and the cheapest thing a new session can read.</div>
+  <div class="note"><strong>Wiring that lives in configuration is still wiring.</strong> A control switched on by a registry entry, a tool list, a policy file, a feature flag or an environment variable is wired in a place a code scan does not look. For each one, ask where the value is in every environment, what happens when it is missing - a missing setting must fail closed, at start-up - who can change it and whether that change is reviewed, and whether any test fails with it switched off. Count it as covered only when the production value is shown and the switched-off test exists. A tool the manifest does not grant but a server or a default still offers is the same finding from the other side.</div>
+
   <h3 class="sub-h">Three numbers, and only one of them means anything</h3>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col" style="width:210px">Number</th><th scope="col" style="width:250px">How it is computed</th><th scope="col" style="width:170px">What it tells you</th><th scope="col">What it does not tell you</th></tr></thead>

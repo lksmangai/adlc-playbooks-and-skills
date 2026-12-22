@@ -185,6 +185,18 @@ for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith(
                     if f'"{opt}"' not in sources[m.group(1)]:
                         fail(f"{md.relative_to(ROOT)}: shows {m.group(1)} {opt}, and the script has no such option")
 
+# a script says, in its own help text, what its exit codes mean
+for p in sorted(SK.glob("*/scripts/*.py")):
+    doc = re.search(r'"""(.*?)"""', p.read_text(encoding="utf-8"), re.S)
+    if not doc or not re.search(r"\bexit\b", doc.group(1), re.I):
+        fail(f"{p.relative_to(ROOT)}: the docstring does not say what the exit codes mean; a caller reads them, so the script states them")
+
+# a skill named in the router or its index exists
+for md in [SK / "adlc" / "SKILL.md", *sorted((SK / "adlc" / "references").glob("*.md"))]:
+    for name in sorted(set(re.findall(r"\badlc-[a-z]+(?:-[a-z]+)*\b", md.read_text(encoding="utf-8")))):
+        if name not in dirs and name not in ("adlc-skills",):
+            fail(f"{md.relative_to(ROOT)}: names {name}, and there is no such skill")
+
 # every helper script has a test class
 tests_src = (ROOT / "tests" / "test_scripts.py").read_text(encoding="utf-8") if (ROOT / "tests" / "test_scripts.py").exists() else ""
 for p in sorted(SK.glob("*/scripts/*.py")):
@@ -230,6 +242,19 @@ try:
     if rel_path.exists() and version not in [str(r["version"]) for r in json.loads(rel_path.read_text(encoding="utf-8"))["released"]]:
         print(f"note: v{version} is not recorded as published. This is a build made before release; after publishing, run tools/package.py --seal")
 except (ValueError, KeyError, TypeError, NameError):
+    pass
+try:                                               # was skill selection measured for these descriptions and cases?
+    stamp = json.loads((ROOT / "tests" / "results" / "measured.json").read_text(encoding="utf-8"))
+    h = hashlib.sha256()
+    for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith("_")):
+        m_ = re.search(r'^description:\s*(.*)$', (d / "SKILL.md").read_text(encoding="utf-8"), re.M)
+        h.update((d.name + "\n" + (m_.group(1) if m_ else "") + "\n").encode("utf-8"))
+    now = {"descriptions_sha256": h.hexdigest(), "cases_sha256": hashlib.sha256((ROOT / "tests" / "routing-cases.json").read_bytes()).hexdigest()}
+    changed = [k.split("_")[0] for k in now if stamp.get(k) != now[k]]
+    if changed:
+        print(f"note: the {' and the '.join(changed)} changed since skill selection was last measured ({stamp.get('date')}: {stamp.get('passed')}/{stamp.get('total')}). "
+              "That figure does not describe this build; record a new run (tests/ROUTING-RESULTS.md).")
+except (OSError, ValueError, TypeError):
     pass
 print(f"{len(dirs)} skills checked, {len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

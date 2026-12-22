@@ -27,6 +27,21 @@ First three fixes, by blast radius: ...
 Could not determine: ...
 ```
 
+## Also look for: wiring that lives in configuration
+
+The scripts read source. A control that is switched on by a registry entry, a tool list, a policy file, a feature flag or an environment variable is wired in a place they do not look. For each control that depends on one:
+
+| Ask | Finding when |
+| --- | --- |
+| Where is the value, in each environment? | It is set in test and absent, or different, in production |
+| What happens when the value is missing or unreadable? | The control is skipped. A missing setting must fail closed, at start-up |
+| Who can change it, and does a change go through review? | It can be flipped in a console with no record, or by the agent's own credentials |
+| Is there a test with it switched off? | Nothing fails when the control is disabled |
+| Does the registry enforce what it registers? | A tool or agent can be added to the list without its contract being checked |
+| Do the tool bindings match the manifest? | A tool the manifest does not grant is reachable through a server, a plug-in or a default |
+
+Report each as wired-by-configuration, with the file and key, never as wired. Coverage counts it only when the production value is shown and the switched-off test exists.
+
 ## Also look for: knowledge that nothing reads
 
 A rule book, a knowledge base or a policy store can be filled, displayed and edited while the list handed to the model at run time is empty. It is the same defect as an unwired control, and it hides better, because the screen looks complete.

@@ -25,7 +25,7 @@ for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir() and not p.n
                 z.write(f, f"{d.name}/{f.relative_to(d)}")
 with zipfile.ZipFile(dist / f"adlc-skills-{version}.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(ROOT.rglob("*")):
-        if f.is_file() and not (skip & set(f.relative_to(ROOT).parts)):
+        if f.is_file() and not (skip & set(f.relative_to(ROOT).parts)) and f.relative_to(ROOT).parts[:2] != ("tests", "results"):   # raw routing runs stay in the repository
             z.write(f, f"adlc-skills/{f.relative_to(ROOT)}")
 # verify what was built against the source it was built from, file by file
 lib = zipfile.ZipFile(dist / f"adlc-skills-{version}.zip")

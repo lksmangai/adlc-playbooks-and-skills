@@ -2,6 +2,12 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 1.8.0 - 2026-12-22
+
+- Skill library 1.8.0: the models and indexes that are not the language model; wiring that lives in configuration; profile layers; a routing measurement that is stamped, so the check says when it has gone stale. Details in the skill library changelog.
+- Developer playbook: a new section, "The models and indexes that are not the language model", and a note, "Wiring that lives in configuration is still wiring".
+- 182 tests.
+
 ## 1.7.0 - 2026-12-22
 
 - Skill library 1.7.0: which capability to automate first and whether the process is worth automating as it stands; vetting a third-party skill before installing it, with a read-only scanner; disproving a review finding before reporting it; the cold read of a document; the behaviour observed in the running system. Details in the skill library changelog.

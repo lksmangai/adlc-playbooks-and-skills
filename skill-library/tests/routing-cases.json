@@ -216,6 +216,10 @@
         [
           "Can we raise this agent to A3?",
           "adlc-readiness-audit"
+        ],
+        [
+          "The tool is not in the manifest but the agent can still call it through the server",
+          "adlc-wiring-audit"
         ]
       ]
     },
@@ -223,7 +227,9 @@
       "must_select": [
         "Plan the next fine-tuning cycle and estimate how long it takes",
         "Can we promote the policy-v3 adapter?",
-        "Review this change to the frozen eval set"
+        "Review this change to the frozen eval set",
+        "We are switching the embedding model - what has to be rebuilt and re-evaluated?",
+        "The OCR library was upgraded and extraction got worse"
       ],
       "near_miss": [
         [
@@ -389,7 +395,8 @@
       "must_select": [
         "Which controls actually run?",
         "Run the pre-flight scans on this repo",
-        "Is the tool allow-list connected to anything?"
+        "Is the tool allow-list connected to anything?",
+        "The approval check is behind a feature flag - is it actually on in production?"
       ],
       "near_miss": [
         [
@@ -487,6 +494,10 @@
         ],
         [
           "Retrain the adapter on last month's corrections",
+          "adlc-model-change"
+        ],
+        [
+          "Rebuild the retrieval index with new chunking and tell me if recall held",
           "adlc-model-change"
         ]
       ]

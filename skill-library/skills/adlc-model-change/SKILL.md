@@ -1,6 +1,6 @@
 ---
 name: adlc-model-change
-description: "Plan, check or review a change to model weights or to the data and evaluation behind them: a training or fine-tuning cycle, an adapter, quantisation, a new serving engine, an eval or golden set, or promoting a release in the registry. Covers fine-tune, LoRA adapter, SFT, quantise, frozen eval set, golden set, checkpoint, promotion gate, model registry, digest, DVC, synthetic data, training estimate, 'can we promote this'."
+description: "Plan, check or review a change to model weights or to the data and evaluation behind them: a training or fine-tuning cycle, an adapter, quantisation, a new serving engine, an eval or golden set, an embedding model, re-ranker, OCR or layout parser, a retrieval index or knowledge graph build, or promoting a release in the registry. Covers embedding model, re-index, OCR, parser upgrade, vision or small model, knowledge graph, eval-set leakage, fine-tune, LoRA adapter, SFT, quantise, frozen eval set, golden set, checkpoint, promotion gate, model registry, digest, DVC, synthetic data, training estimate, 'can we promote this'."
 ---
 
 # Model change
@@ -19,6 +19,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/corrections.md`, then `references/promotion.md` for the gate
 4. **"Can we promote this?" / compare a candidate with its parent**
    - Load: `references/promotion.md`
+5. **An embedding model, re-ranker, OCR or layout parser, small or vision model, retrieval index or knowledge graph is being built or changed**
+   - Load: `references/other-assets.md`, then `references/promotion.md` for the gate
 
 ## Procedure
 

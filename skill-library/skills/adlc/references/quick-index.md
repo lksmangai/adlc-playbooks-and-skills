@@ -16,6 +16,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | grid code, `ADLC1-`, the cap | adlc-readiness-audit |
 | metric card, paired metric, spend leak | adlc-measure |
 | incident, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
+| embedding model, re-index, OCR or parser upgrade, knowledge graph build | adlc-model-change |
 | capability map, as-is process, "which one first" | adlc-frame-brief |
 | a skill, plugin or tool server from someone else, `skill_scan.py` | adlc-harness-guard |
 | waiver, override, `.adlc/no-waiver`, evidence digest | adlc-gate-record |

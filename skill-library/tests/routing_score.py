@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score a recorded routing run against tests/routing-cases.json. Makes no model calls.
 
-  routing_score.py results.jsonl [--cases tests/routing-cases.json] [--min-runs 3] [--verbose]
+  routing_score.py results.jsonl [--cases tests/routing-cases.json] [--min-runs 3] [--verbose] [--stamp]
 
 results.jsonl: one line per run of one prompt, written by whatever harness you used:
   {"prompt": "This run is stuck in running", "selected": "adlc-debug"}
@@ -11,6 +11,8 @@ A must-select prompt passes only when its skill loaded on every run. A near-miss
 named other skill loaded on every run. Exit 0 all pass, 2 any prompt failed or was run fewer than --min-runs
 times, 1 unreadable input, a prompt that is not in the cases file, or a prompt the cases file lists twice.
 --verbose also lists every prompt that passed, so a results row can be filled in from the output alone.
+--stamp writes tests/results/measured.json: the score with a hash of the cases file and of every skill
+description as they stand, so the library check can say when either has changed since.
 """
 import argparse, collections, json, pathlib, sys
 
@@ -24,7 +26,7 @@ def main():
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("results")
     ap.add_argument("--cases", default=str(pathlib.Path(__file__).resolve().parent / "routing-cases.json"))
-    ap.add_argument("--min-runs", type=int, default=3); ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--min-runs", type=int, default=3); ap.add_argument("--verbose", action="store_true"); ap.add_argument("--stamp", action="store_true")
     a = ap.parse_args()
     try:
         cases = json.loads(pathlib.Path(a.cases).read_text(encoding="utf-8"))["cases"]
@@ -68,6 +70,18 @@ def main():
     print(f"\n{tot[0]}/{tot[1]} prompts passed on every one of at least {a.min_runs} runs")
     for line in (good if a.verbose else []) + bad:
         print(line)
+    if a.stamp:
+        import datetime, hashlib, re
+        lib = pathlib.Path(__file__).resolve().parent.parent
+        h = hashlib.sha256()
+        for d in sorted(p for p in (lib / "skills").iterdir() if p.is_dir() and not p.name.startswith("_")):
+            m = re.search(r"^description:\s*(.*)$", (d / "SKILL.md").read_text(encoding="utf-8"), re.M)
+            h.update((d.name + "\n" + (m.group(1) if m else "") + "\n").encode("utf-8"))
+        out = lib / "tests" / "results" / "measured.json"; out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps({"date": datetime.date.today().isoformat(), "results": pathlib.Path(a.results).name, "passed": tot[0], "total": tot[1],
+                                   "runs_per_prompt": a.min_runs, "cases_sha256": hashlib.sha256(pathlib.Path(a.cases).read_bytes()).hexdigest(),
+                                   "descriptions_sha256": h.hexdigest()}, indent=2) + "\n", encoding="utf-8")
+        print(f"stamped {out.relative_to(lib)}")
     never = [k for k in expected if not got.get(k)]
     if never and len(never) < len(expected):
         print(f"\nnote: {len(never)} prompt(s) in the cases file have no run at all in these results. If every other prompt has its runs, "
