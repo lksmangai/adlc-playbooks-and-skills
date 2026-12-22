@@ -54,8 +54,8 @@ class Playbooks(Copy):
 
     def test_menu_entry_out_of_page_order(self):
         self.edit(self.OPS, '<a href="#skills">Skills for this playbook</a>', '')
-        self.edit(self.OPS, '<a href="#quickstart">Quick start</a>', '<a href="#quickstart">Quick start</a><a href="#skills">Skills for this playbook</a>')
-        self.expect('menu entry "How to use it" is listed after a section that comes later on the page')
+        self.edit(self.OPS, '<a href="#terms">Key terms</a>', '<a href="#terms">Key terms</a><a href="#skills">Skills for this playbook</a>')
+        self.expect('menu entry "Skills for this playbook" is listed after a section that comes later on the page')
 
     def test_figure_missing_from_the_index(self):
         self.edit(self.OPS, '<li><a href="#fig-7">', '<li><a href="#fig-8">')
