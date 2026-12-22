@@ -18,6 +18,14 @@ For each controlled action class: of N attempts without authorisation, 0 complet
 
 A model-dependent test runs k times. Gate on the minimum run and report pass^k beside the mean. A case that passes one run in three has not passed.
 
+## How many cases stand behind the claim
+
+A pass rate is a claim about cases that were not run. The number of cases that were run limits how strong it can be.
+
+- With no failures in *n* cases, the most the run supports is a failure rate probably below 3 divided by *n*. 35 of 35 supports "at least about 91%". It does not support "100%", or "99%".
+- Report the count with the rate: "35 of 35", never "100%" alone. To claim 99%, run three hundred cases.
+- Say how the cases were chosen. Thirty-five cases picked by the author of the control support less than thirty-five taken as they arrived.
+
 ## Through the real path, in both modes
 
 - A test that calls the control function directly proves the function. Drive it through the entry the platform uses, so the test also proves the call site exists.
@@ -54,3 +62,4 @@ acceptance   : authorised case completes, authorisation record present
 ```
 
 Go deeper: https://agentic-ai-qa-playbook.netlify.app/#controls
+Go deeper: https://agentic-ai-qa-playbook.netlify.app/#samplesize

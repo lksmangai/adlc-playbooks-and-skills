@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.9.0
+
+Find out what is true before deciding what to build.
+
+- **`adlc-discovery`** (new): the discovery that comes before a frame brief. Five seats that must be heard, with the empty ones written down; a six-question intake screen for whether the use is allowed and what duties come with it; twenty-eight questions in seven areas, ten of them key; a grade on every answer - assumed, said, documented, shown, measured; watching the work and what a sample of a given size supports; assumptions with a stop line written before the test; at least three options including doing nothing and one without AI; one success measure with its baseline and its pair; a playback to a named person; and a verdict of go, fix gaps or stop signed by three named people. Six references.
+- **`scripts/discovery.py`**: one record, `.adlc/discovery.json`. `check` lists every gap. `sign` refuses a go while a key question is blank, open, or resting on an assumption or one person's word, while a screen answer is "prohibited", or while the playback is out of date; it refuses a role, a team or a placeholder as a signatory, one person in two roles, and signatures that disagree. Each signature is stored with a fingerprint of the record: when any answer changes, earlier signatures stop counting. `render` writes the internal record and the client outcome from the same answers, marked DRAFT until the verdict is signed against the record as it is now.
+- **`adlc-frame-brief`** reads the discovery record where one exists and keeps each fact's grade and source. Its short form, `before-the-brief.md`, says when to run the full discovery instead.
+- **`adlc-gate-record`**: a decision covers what it was shown. Run `gate.py verify` before relying on a passed gate; when the evidence has changed, ask for the decision again and do not judge whether the change "counts".
+- **`adlc-control-test`**: how many cases stand behind a pass rate. 35 of 35 supports "at least about 91%"; report the count with the rate.
+- **Router**: discovery comes before framing, in the precedence list, the dependency order and the phrase index.
+- **Routing**: twelve new prompts. Measured again from the descriptions alone: 175 of 175 recorded prompts on three passes, with no existing description changed.
+- 204 tests in this folder (169 in 1.8.0).
+
 ## v1.8.0
 
 The assets beside the language model, and wiring a code scan cannot see.

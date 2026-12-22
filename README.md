@@ -8,8 +8,8 @@
 
 Most teams building AI agents can show you their safety controls in code. Fewer can show which of those controls is actually called when a real request runs. This repository is how to close that gap, in two forms:
 
-- **Eight playbooks** that explain the standard, lesson by lesson, for people.
-- **Twenty-six skills** that carry the same standard out inside a repository, for an AI coding agent to follow.
+- **Nine playbooks** that explain the standard, lesson by lesson, for people.
+- **Twenty-seven skills** that carry the same standard out inside a repository, for an AI coding agent to follow.
 
 A playbook explains a practice once and says why. A skill does it every time: what to read first, which template to fill, which command produces the number, and when to stop and ask a person. Each playbook names the skills that carry it out, and each skill links back to the section it implements.
 
@@ -41,6 +41,7 @@ Python 3.9 or later for the helper scripts; no packages, no service, no cost. Ot
 
 | Playbook | Read it online | Its one line |
 | --- | --- | --- |
+| Discovery | [open](https://agentic-ai-discovery-playbook.netlify.app/) | Whether to start at all: five seats, twenty-eight questions, a grade on every answer, and a signed go, fix gaps or stop |
 | Engineering | [open](https://agentic-ai-engineering-playbook.netlify.app/) | Fourteen stages, nine gates, two ladders and one cap. The front door to the set |
 | Architecture | [open](https://agentic-ai-architecture-playbook.netlify.app/) | Decide in code first; ask a model only when the code abstains |
 | Developer | [open](https://agentic-ai-dev-playbook.netlify.app/) | Report wiring coverage, not design coverage |
@@ -54,7 +55,7 @@ The same pages are in [`playbooks/`](playbooks/) as self-contained HTML; open an
 
 ## The skills
 
-Twenty-six, grouped by when you reach for them: start, frame and design, build, prove, decide and run, documents. You do not need the names - ask in plain words, or begin with `/adlc`, and the router picks. See the [skill catalogue](docs/skills.md) and [what to say for each](skill-library/README.md).
+Twenty-seven, grouped by when you reach for them: start, frame and design, build, prove, decide and run, documents. You do not need the names - ask in plain words, or begin with `/adlc`, and the router picks. See the [skill catalogue](docs/skills.md) and [what to say for each](skill-library/README.md).
 
 Every skill reads the repository's own profile first and uses its tools and its commit policy. At every gate a person decides; the skills prepare the evidence and record the outcome.
 
@@ -62,7 +63,7 @@ Every skill reads the repository's own profile first and uses its tools and its 
 
 | Folder | Contents |
 | --- | --- |
-| [`playbooks/`](playbooks/) | Eight self-contained HTML pages. Open any `index.html` in a browser; nothing to install |
+| [`playbooks/`](playbooks/) | Nine self-contained HTML pages. Open any `index.html` in a browser; nothing to install |
 | [`skill-library/`](skill-library/) | The skills, their index, routing test cases and two tools. Version in `skill-library/VERSION` |
 | [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes |
 | [`tools/`](tools/) | `check_playbooks.py` and `check_links.py`, with their own tests |

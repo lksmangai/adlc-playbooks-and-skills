@@ -8,8 +8,8 @@ Each playbook is one hand-edited HTML file. Four things break when one is edited
 | --- | --- |
 | Added or removed a figure | Renumber every later `id="fig-N"` and its caption; update in-text "Fig N" references; update the list and the count under "Figures in this playbook"; update any other playbook that cites the figure by number |
 | Added a section with an `id` | Add it to the sidebar navigation; if it introduces a term, add the term to that playbook's key terms |
-| Renamed or removed an `id` | Search all eight files for links to it, including links from other playbooks |
-| Changed a shared number or name (stages, gates, rails, grades, levels, rungs) | Change it in all eight |
+| Renamed or removed an `id` | Search all nine files for links to it, including links from other playbooks |
+| Changed a shared number or name (stages, gates, rails, grades, levels, rungs) | Change it in all nine |
 
 Then:
 

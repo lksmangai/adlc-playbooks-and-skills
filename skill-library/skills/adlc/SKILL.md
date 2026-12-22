@@ -22,6 +22,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **A fault before a review.** Unexpected behaviour, a failing run or "it stopped" is **adlc-debug**. Reading a change that works is **adlc-code-review**.
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
 - **Path before plan on a legacy system.** Any request to wrap, rebuild or replace an existing system starts at **adlc-modernise**.
+- **Finding out before framing.** A request that has no brief yet - "can we put an agent on this?", a new client, whether the use is allowed, how well a fact is known, go or stop - is **adlc-discovery**. Once the verdict is go, the page is **adlc-frame-brief**.
 - **Recording a decision** at a gate, or a waiver of one, is **adlc-gate-record**. The one page that starts a capability is **adlc-frame-brief**; the full requirements baseline for gate 1 - a BRD - is **adlc-requirements**. Writing what goes to gate 2 is **adlc-architecture-review**.
 - **Documents by their reader.** What must be true: **adlc-requirements**. How it is configured for one customer, as an exhibit to an agreement: **adlc-design-document**. A policy, standard, procedure or register an auditor reads: **adlc-controlled-document**. Slides for people who decide: **adlc-walkthrough-deck**.
 - **Figures.** A flow of steps, owners and failures is **adlc-process-flow**. Phases, dates and milestones are **adlc-delivery-plan**. A document skill that needs a figure loads the figure skill; it does not draw its own.
@@ -32,7 +33,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 
 1. adlc-codebase-onboard (the map exists)
 2. adlc-modernise (path declared, where a legacy executor is involved)
-3. adlc-frame-brief, then adlc-requirements
+3. adlc-discovery (where nobody has yet decided to start), then adlc-frame-brief, then adlc-requirements
 4. adlc-architecture-review, adlc-human-loop
    adlc-process-flow and adlc-delivery-plan, then adlc-design-document
 5. adlc-pod-manifest, adlc-model-change

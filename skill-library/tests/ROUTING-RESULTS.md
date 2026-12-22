@@ -22,6 +22,7 @@ A must-select prompt passes only when its skill loaded on every run. One pass in
 | 2026-12-22 | 1.6.0 as published (commit `f477ba3`, which includes those four edits) | The same | 152 / 152 | None |
 | 2026-12-22 | 1.7.0 | The same | 158 / 158 | None. Against the published 1.6.0, two descriptions changed (`adlc-frame-brief`, `adlc-harness-guard`) and six prompts were added |
 | 2026-12-22 | 1.8.0 | The same | 163 / 163 | None. Against 1.7.0, two descriptions changed (`adlc-model-change`, `adlc-wiring-audit`) and five prompts were added |
+| 2026-12-22 | 1.9.0 | The same | 175 / 175 | None. Against 1.8.0, one skill was added (`adlc-discovery`), no existing description changed, and twelve prompts were added, three of them near misses on neighbouring skills |
 
 The raw results are kept in the repository, not in the installed copy: https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/tests/results - each file written by `record_routing.py` and kept beside the cases file it was recorded against. The installed copy carries only the stamp, `tests/results/measured.json`: the date, the score, and a hash of the descriptions and cases it was measured on. The commands below run in a checkout of the repository. The cases file grows, so score an old run with its own:
 
@@ -30,6 +31,7 @@ python3 tests/routing_score.py tests/results/2026-12-22-run1.jsonl --cases tests
 python3 tests/routing_score.py tests/results/2026-12-22-run2.jsonl --cases tests/results/2026-12-22-run1-run2.cases.json   # 152/152
 python3 tests/routing_score.py tests/results/2026-12-22-run3.jsonl --cases tests/results/2026-12-22-run3.cases.json        # 158/158
 python3 tests/routing_score.py tests/results/2026-12-22-run4.jsonl --cases tests/results/2026-12-22-run4.cases.json        # 163/163
+python3 tests/routing_score.py tests/results/2026-12-22-run5.jsonl --cases tests/results/2026-12-22-run5.cases.json        # 175/175
 ```
 
 Scored against today's cases file, the first two report six prompts with no runs: those prompts were added later. The scorer says so.

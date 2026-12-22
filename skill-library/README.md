@@ -1,6 +1,6 @@
 # ADLC skill library - team guide
 
-Twenty-six skills that make an AI coding agent work the way our eight playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
+Twenty-seven skills that make an AI coding agent work the way our nine playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
 
 You do not need to know the skill names. Ask for what you want in plain words, or start with `/adlc`.
 
@@ -8,7 +8,7 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 
 ## Set-up (ten minutes, once per repository)
 
-1. **Install the whole library.** Skills hand work to each other, so install all twenty-six folders from `skills/` (not `_template`).
+1. **Install the whole library.** Skills hand work to each other, so install all twenty-seven folders from `skills/` (not `_template`).
    - Claude Code, for one repository: copy them into `.claude/skills/` and commit.
    - Claude Code, for yourself everywhere: copy them into `~/.claude/skills/`.
    - Another harness: copy them to wherever it loads `SKILL.md` folders from.
@@ -27,6 +27,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | --- | --- | --- | --- |
 | Start in an existing repo | "Map this repo" | `adlc-codebase-onboard` | Profile, code map, inventory |
 | Decide how agents meet a legacy system | "Should we wrap or rebuild the policy system?" | `adlc-modernise` | A path declaration (O, M or R), seam register, handover pack |
+| Decide whether to start | "A new client wants an agent on claims intake - run the discovery" / "Does the sign-off still stand?" | `adlc-discovery` | A graded record in `.adlc/discovery.json`, a checker that refuses, and a signed go, fix gaps or stop |
 | Start a capability | "Which process should we automate first?" / "Write a frame brief for renewal triage" | `adlc-frame-brief` | A ranked capability map and the as-is bottleneck; one page for gate 1; or a change impact note |
 | Write the requirements | "Write the BRD for this" | `adlc-requirements` | A requirements document whose every row can be failed, with stories, scenarios and a generated traceability matrix |
 | Design it | "Draft the ADR for this" | `adlc-architecture-review` | ADR answering the eight questions; fitness functions |

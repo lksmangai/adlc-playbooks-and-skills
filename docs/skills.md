@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 1.8.0. Twenty-six skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
+Version 1.9.0. Twenty-seven skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -16,6 +16,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
+| [`adlc-discovery`](../skill-library/skills/adlc-discovery/SKILL.md) | Discovery before the brief: seats, question set, graded evidence, signed verdict | `discovery.py` | Discovery |
 | [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Which capability first, frame brief, change impact | - | Engineering |
 | [`adlc-requirements`](../skill-library/skills/adlc-requirements/SKILL.md) | Requirements document (BRD) with traceability | `trace.py` | Engineering |
 | [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure | - | Architecture |

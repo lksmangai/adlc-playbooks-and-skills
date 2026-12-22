@@ -12,7 +12,7 @@ import bisect, html, re, sys, pathlib, collections
 
 HOSTS = {'engineering-playbook': 'engineeringplaybook', 'architecture-playbook': 'archplaybook',
          'dev-playbook': 'devplaybook', 'qa-playbook': 'qaplybook', 'measurement-playbook': 'measurementbook',
-         'operations-playbook': 'opsplaybook', 'modernise-or-overlay': 'modernize', 'adlc-audit': 'adlcchecklist'}
+         'operations-playbook': 'opsplaybook', 'modernise-or-overlay': 'modernize', 'adlc-audit': 'adlcchecklist', 'discovery-playbook': 'discoveryplaybook'}
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / 'playbooks')
 docs = {}
 for name in HOSTS.values():

@@ -49,4 +49,6 @@ Each "I don't know" becomes an open question on the brief with an owner. Do not 
 
 Half a page, kept with the brief in `.adlc/frame/`: the outcome sentence, the map with its ranking, the as-is flow's bottleneck, the non-AI baseline, and the open questions. The frame brief cites it.
 
+This is the short form, for work the team already knows. When the request comes from outside the team, or a wrong start would be expensive, run **adlc-discovery**: it keeps a graded record and ends in a signed verdict.
+
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#beforebrief

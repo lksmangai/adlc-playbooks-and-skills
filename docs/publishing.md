@@ -77,7 +77,7 @@ A private repository can be made public later; a public one cannot be made un-se
 
 ## After deploying the playbooks
 
-Run the **live sites** workflow from the Actions tab (or `python3 tools/check_live.py` on a machine with network access). It says which of the eight sites still serve an older page than this repository holds, and lists any section a skill links to that the live page does not have.
+Run the **live sites** workflow from the Actions tab (or `python3 tools/check_live.py` on a machine with network access). It says which of the nine sites still serve an older page than this repository holds, and lists any section a skill links to that the live page does not have.
 
 ## Showing the playbooks from GitHub
 

@@ -5,7 +5,7 @@ description: "Write or review the one-page frame brief that starts an agentic ca
 
 # Frame brief
 
-Covers what is written before stage 01 and what a change request owes. It does not design the solution (use **adlc-architecture-review**) or record the gate decision (use **adlc-gate-record**).
+Covers what is written before stage 01 and what a change request owes. It does not run the discovery that decides whether to start at all (use **adlc-discovery**), design the solution (use **adlc-architecture-review**) or record the gate decision (use **adlc-gate-record**).
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 
@@ -21,7 +21,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 ## Procedure
 
-1. Read `.adlc/code-map.md` if it exists, for the systems of record involved.
+1. Read `.adlc/code-map.md` if it exists, for the systems of record involved, and `.adlc/discovery.json` if it exists: its answers arrive with a grade and a source, and the brief keeps both.
 2. Interview first: one question at a time, each with the answer you would recommend, never asking what the code map or the documents already say. Then fill the template from what the person has said. Leave a field as `[unknown]` rather than inventing it, and list the unknowns at the end as questions.
 3. Refuse to fill *Outcome and target* without today's number and its source. A target with no baseline is the commonest defect in a brief.
 4. Write the result to `.adlc/frame/<capability>.md`.

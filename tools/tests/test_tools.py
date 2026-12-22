@@ -42,6 +42,10 @@ class Copy(unittest.TestCase):
 
 class Playbooks(Copy):
     tool = "check_playbooks.py"
+
+    def test_all_nine_documents_are_checked(self):
+        r = self.run_()
+        self.assertIn("9 playbooks checked", r.stdout); self.assertIn("discoveryplaybook", r.stdout)
     OPS = "playbooks/opsplaybook/index.html"
 
     def test_figure_out_of_sequence(self):

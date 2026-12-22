@@ -1,9 +1,10 @@
 # The playbooks
 
-Eight self-contained HTML pages. Each is one file with its styles, figures and scripts inside it, plus a preview image. Open `index.html` in any browser; no server is needed.
+Nine self-contained HTML pages. Each is one file with its styles, figures and scripts inside it, plus a preview image. Open `index.html` in any browser; no server is needed.
 
 | Playbook | Folder | Lessons | Figures | Published at |
 | --- | --- | --- | --- | --- |
+| Discovery | `discoveryplaybook` | 16 | 9 | https://agentic-ai-discovery-playbook.netlify.app/ |
 | Engineering | `engineeringplaybook` | 12 | 25 | https://agentic-ai-engineering-playbook.netlify.app/ |
 | Architecture | `archplaybook` | 12 | 26 | https://agentic-ai-architecture-playbook.netlify.app/ |
 | Developer | `devplaybook` | 39 | 82 | https://agentic-ai-dev-playbook.netlify.app/ |
@@ -19,6 +20,7 @@ The files in this repository may be ahead of the published sites. See [Maintaini
 
 | Your question | Playbook |
 | --- | --- |
+| Should this work be given to an agent at all, and how well do we know? | Discovery |
 | What are the stages and gates, and who signs what? | Engineering |
 | Where should a decision live - code, model or person? | Architecture |
 | How do I build an agent whose controls actually run? | Developer |
@@ -36,4 +38,4 @@ The files in this repository may be ahead of the published sites. See [Maintaini
 
 ## Using them in a course
 
-Each of the seven playbooks has a facilitator table with a time per lesson and a starred half-day path. Stated totals: Engineering about 3 hours, Architecture about 3, Operations about 3.5, Modernise about 4.5, QA about 5, Measurement about 7, Developer about 11.
+Each of the eight playbooks has a facilitator table with a time per lesson and a starred half-day path. Stated totals: Engineering about 3 hours, Architecture about 3, Operations about 3.5, Modernise about 4.5, QA about 5, Measurement about 7, Developer about 11.

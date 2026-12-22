@@ -2,6 +2,14 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 1.9.0 - 2026-12-22
+
+- A ninth playbook: **Discovery**. Sixteen lessons on the weeks before a capability has a brief - the mandate, five seats and the empty chair, the intake screen, twenty-eight questions with ten key ones, five grades of evidence, asking well, watching the work, the data and systems probe, whether the work is agent-shaped, assumptions and the stop line, options including none, one success measure, the playback, and a signed verdict of go, fix gaps or stop. Nine figures, eight artefacts to copy, a self-check, and a list of the sources its ideas come from. Address: https://agentic-ai-discovery-playbook.netlify.app/
+- The other eight documents point at it: the set figure in each playbook gains a Discovery box and its hand-off, the Engineering Playbook's front-door figure gains an eighth room, every footer lists it, and "the same topic in the other playbooks" names it. Engineering's "Before the brief" says when to use the long form.
+- QA playbook: "A pass rate has a sample size".
+- Skill library 1.9.0: a new skill, `adlc-discovery`, with a checker that refuses. Details in the skill library changelog.
+- 220 tests.
+
 ## 1.8.0 - 2026-12-22
 
 - Skill library 1.8.0: the models and indexes that are not the language model; wiring that lives in configuration; profile layers; a routing measurement that is stamped, so the check says when it has gone stale. Details in the skill library changelog.

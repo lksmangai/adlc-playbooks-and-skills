@@ -6,6 +6,7 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | --- | --- | --- | --- |
 | Meet an existing codebase | Developer: the repository profile; Engineering: say which parts are real | `adlc-codebase-onboard` | `.adlc/profile.md`, code map, inventory |
 | Meet an existing system | Modernise: path gates, inherited constraints, hazards | `adlc-modernise` | Path declaration, seam register, handover pack |
+| Decide whether to start | Discovery: all sixteen lessons | `adlc-discovery` | `.adlc/discovery.json`, the internal record and the client outcome, a signed verdict |
 | Frame | Engineering lesson 01 | `adlc-frame-brief` | One-page brief; change impact note |
 | Requirements | Engineering lesson 01: a requirement that can be failed | `adlc-requirements` | Requirements document, generated traceability, readiness score |
 | Architecture | Architecture lessons 02 and 05 to 11: composition, a run that pauses | `adlc-architecture-review` | Decision record, fitness functions, the additive-change checklist |

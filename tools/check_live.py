@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the eight published playbook sites with the copies in this repository.
+"""Compare the nine published playbook sites with the copies in this repository.
 
   check_live.py [--timeout 30]
 
@@ -14,7 +14,7 @@ import argparse, hashlib, pathlib, re, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITES = {"engineering-playbook": "engineeringplaybook", "architecture-playbook": "archplaybook", "dev-playbook": "devplaybook",
          "qa-playbook": "qaplybook", "operations-playbook": "opsplaybook", "measurement-playbook": "measurementbook",
-         "modernise-or-overlay": "modernize", "adlc-audit": "adlcchecklist"}
+         "modernise-or-overlay": "modernize", "adlc-audit": "adlcchecklist", "discovery-playbook": "discoveryplaybook"}
 
 
 def main():

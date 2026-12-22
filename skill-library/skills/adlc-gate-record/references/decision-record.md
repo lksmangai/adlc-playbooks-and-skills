@@ -25,4 +25,12 @@ For a review gate, `--blocking` is the count of findings at the top two severiti
 
 Fill the record from what the accountable person said. Do not draft their reasoning for them; ask.
 
+## A decision covers what it was shown
+
+A person approved the evidence as it stood on the day. If the evidence is edited afterwards, the record still says passed, and it no longer describes anything anyone approved.
+
+- `gate.py set` stores a digest of the evidence file. Before relying on a passed gate, run `gate.py verify <gate>`. Exit 2 means the evidence changed or is missing.
+- When it has changed, do not judge whether the change "counts". Tell the accountable person what changed and ask for the decision again. Record the new decision with `set`; the earlier one stays in the history.
+- Do not restore the old file to make `verify` pass.
+
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates

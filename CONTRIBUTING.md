@@ -29,7 +29,7 @@ All must pass. They need Python 3.9 or later and nothing else.
 
 ## What happens next
 
-A maintainer reviews it. Small corrections are usually merged as they are. Changes to a shared number or name - stages, gates, rails, grades, levels, rungs - touch all eight playbooks and the skills, so expect discussion first; opening an issue before the work saves time.
+A maintainer reviews it. Small corrections are usually merged as they are. Changes to a shared number or name - stages, gates, rails, grades, levels, rungs - touch all nine playbooks and the skills, so expect discussion first; opening an issue before the work saves time.
 
 By contributing you agree that your contribution is released under this repository's MIT licence.
 

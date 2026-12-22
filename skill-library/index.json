@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "skills": [
     {
       "name": "adlc",
@@ -15,6 +15,11 @@
       "name": "adlc-modernise",
       "purpose": "Overlay, modernise or replace",
       "playbook": "Modernise"
+    },
+    {
+      "name": "adlc-discovery",
+      "purpose": "Discovery before the brief: graded evidence and a signed go, fix gaps or stop",
+      "playbook": "Discovery"
     },
     {
       "name": "adlc-frame-brief",

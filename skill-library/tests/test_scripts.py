@@ -939,6 +939,286 @@ class SkillScan(Case):
         r = self.run_(self.tmp / "skill"); self.assertIn("A clean scan is not a safe skill", r.stdout)
 
 
+class Discovery(Case):
+    script = "adlc-discovery/scripts/discovery.py"
+    KEY = ("O1", "O2", "W1", "W2", "D1", "S1", "R1", "R2", "P1", "M1")
+
+    def full(self):
+        """A record that supports a go: every question closed, three options, a measure, and a playback still to record."""
+        self.assertEqual(self.run_("init", "--name", "Renewal check").returncode, 0)
+        d = self.read(".adlc/discovery.json")
+        d["mandate"] = {"decision": "Start a renewal-check capability?", "decider": "M. Okafor", "decide_on": "2099-03-21",
+                        "time_box": "15 days", "access": "6 interviews", "material": "deleted within 30 days of a stop"}
+        for s in d["seats"]:
+            s.update(who="A. Rao", heard=True)
+        d["seats"][3].update(who="", heard=False, why_not="no client interviewed; the account director spoke for them")
+        d["screen"].update(rule_set="EU AI Act as amended; insurance distribution rules", read_on="2099-03-04")
+        for i in d["screen"]["items"]:
+            i["answer"] = "no"
+        d["screen"]["items"][2].update(answer="duty", duty="the client email says how it was prepared", owner="P. Nair")
+        for q in d["questions"]:
+            q.update(status="answered", answer=f"finding for {q['id']}", grade="measured", sources=["30 cases watched, 3-7 March"])
+        d["options"].append({"name": "Build, narrow", "kind": "build", "gain": "2 in 200", "build": "10-16 weeks", "run": "model + review", "stop": "switch off"})
+        d["measure"] = {"measure": "missed differences in 200", "today": "7", "method": "second-person check", "target": "2",
+                        "date": "2099-09-01", "owner": "M. Okafor", "paired": "handler minutes per renewal"}
+        return d
+
+    def ready(self, change=None):
+        d = self.full()
+        if change:
+            change(d)
+        self.write(".adlc/discovery.json", d)
+        self.assertEqual(self.run_("playback", "--with", "M. Okafor").returncode, 0)
+        return d
+
+    def q(self, d, qid):
+        return next(x for x in d["questions"] if x["id"] == qid)
+
+    def sign_all(self, verdict="go"):
+        return [self.run_("sign", "--role", r, "--by", b, "--verdict", verdict)
+                for r, b in (("sponsor", "M. Okafor"), ("delivery", "S. Lin"), ("risk", "P. Nair"))]
+
+    def test_no_record_is_not_a_pass(self):
+        for cmd in ("check", "status", "render"):
+            self.assertEqual(self.run_(cmd).returncode, 3, cmd)
+        self.assertEqual(list(self.tmp.iterdir()), [])
+
+    def test_init_writes_28_questions_10_of_them_key_and_never_overwrites(self):
+        self.assertEqual(self.run_("init").returncode, 0)
+        d = self.read(".adlc/discovery.json")
+        self.assertEqual(len(d["questions"]), 28)
+        self.assertEqual(tuple(q["id"] for q in d["questions"] if q["key"]), self.KEY)
+        self.assertEqual(len(d["screen"]["items"]), 6)
+        r = self.run_("init"); self.assertEqual(r.returncode, 1); self.assertIn("never overwritten", r.stderr)
+
+    def test_an_empty_record_is_all_gaps(self):
+        self.run_("init")
+        r = self.run_("check"); self.assertEqual(r.returncode, 2)
+        self.assertIn("O1: blank", r.stdout); self.assertIn("0 of 10", r.stdout)
+
+    def test_a_complete_record_supports_a_go(self):
+        self.ready()
+        r = self.run_("check"); self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("10 of 10", r.stdout); self.assertIn("empty chair", r.stdout)
+
+    def test_three_signatures_make_a_go_and_status_reads_it(self):
+        self.ready()
+        self.assertEqual(self.run_("status").returncode, 2)
+        rs = self.sign_all()
+        self.assertEqual([r.returncode for r in rs], [0, 0, 0])
+        self.assertIn("2 of 3", rs[1].stdout); self.assertIn("verdict: go", rs[2].stdout)
+        r = self.run_("status"); self.assertEqual(r.returncode, 0); self.assertIn("M. Okafor (sponsor)", r.stdout)
+
+    def test_a_change_after_signing_withdraws_every_signature(self):
+        self.ready(); self.sign_all()
+        d = self.read(".adlc/discovery.json"); self.q(d, "W3")["answer"] = "corrected after signing"
+        self.write(".adlc/discovery.json", d)
+        r = self.run_("status"); self.assertEqual(r.returncode, 2)
+        self.assertEqual(r.stdout.count("withdrawn:"), 3); self.assertIn("DRAFT", r.stdout)
+
+    def test_changing_it_back_restores_them(self):
+        self.ready(); self.sign_all()
+        before = (self.tmp / ".adlc/discovery.json").read_text(encoding="utf-8")
+        d = self.read(".adlc/discovery.json"); self.q(d, "W3")["answer"] = "x"; self.write(".adlc/discovery.json", d)
+        self.assertEqual(self.run_("status").returncode, 2)
+        self.write(".adlc/discovery.json", before)
+        self.assertEqual(self.run_("status").returncode, 0)
+
+    def test_go_is_refused_with_a_blank_key_question_and_nothing_is_written(self):
+        self.ready(lambda d: self.q(d, "P1").update(status="", answer="", grade="", sources=[]))
+        before = (self.tmp / ".adlc/discovery.json").read_text(encoding="utf-8")
+        r = self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "go")
+        self.assertEqual(r.returncode, 1); self.assertIn("P1: blank", r.stderr); self.assertIn("refused", r.stderr)
+        self.assertEqual((self.tmp / ".adlc/discovery.json").read_text(encoding="utf-8"), before)
+
+    def test_a_key_question_cannot_rest_on_an_assumption(self):
+        self.ready(lambda d: self.q(d, "M1").update(grade="assumed"))
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("M1: a key question rests on an assumption", r.stdout)
+
+    def test_a_key_question_cannot_rest_on_one_persons_word(self):
+        self.ready(lambda d: self.q(d, "W2").update(grade="said", sources=["head of servicing"]))
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("W2: a key question rests on one person", r.stdout)
+
+    def test_two_sources_close_a_key_question_and_are_not_counted_as_strong(self):
+        self.ready(lambda d: self.q(d, "W2").update(grade="said", sources=["head of servicing", "handler, day 4"]))
+        r = self.run_("check"); self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("9 of 10", r.stdout); self.assertIn("neither learned it from the other", r.stdout)
+
+    def test_a_blank_source_is_not_a_source(self):
+        self.ready(lambda d: self.q(d, "W2").update(grade="documented", sources=["procedure v3", "  "]))
+        self.assertEqual(self.run_("check").returncode, 2)
+
+    def test_the_same_weakness_on_an_ordinary_question_is_a_note(self):
+        self.ready(lambda d: self.q(d, "W4").update(grade="assumed"))
+        r = self.run_("check"); self.assertEqual(r.returncode, 0); self.assertIn("W4: answered on an assumption", r.stdout)
+
+    def test_an_open_item_needs_a_person_a_date_and_a_way_to_close(self):
+        for owner, due, close in (("the client", "2099-01-01", "ask"), ("TBC", "2099-01-01", "ask"), ("A. Rao", "soon", "ask"), ("A. Rao", "2099-01-01", "")):
+            self.setUp()
+            self.ready(lambda d: self.q(d, "D3").update(status="open", answer="", owner=owner, due=due, to_close=close))
+            r = self.run_("check"); self.assertEqual(r.returncode, 2, (owner, due, close)); self.assertIn("D3: open, without", r.stdout)
+
+    def test_an_open_ordinary_question_does_not_block_a_go_but_an_overdue_one_does(self):
+        self.ready(lambda d: self.q(d, "D3").update(status="open", owner="A. Rao", due="2099-01-01", to_close="count the blanks"))
+        self.assertEqual(self.run_("check").returncode, 0)
+        self.setUp()
+        self.ready(lambda d: self.q(d, "D3").update(status="open", owner="A. Rao", due="2001-01-01", to_close="count the blanks"))
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("past its date", r.stdout)
+
+    def test_an_open_key_question_allows_fix_gaps_and_not_go(self):
+        def ch(d):
+            self.q(d, "D1").update(status="open", answer="", owner="A. Rao", due="2099-01-01", to_close="50 scanned schedules")
+            d["next_decision"] = "2099-01-10"
+        self.ready(ch)
+        self.assertEqual(self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "go").returncode, 1)
+        self.assertEqual([r.returncode for r in self.sign_all("fix")], [0, 0, 0])
+        r = self.run_("status"); self.assertEqual(r.returncode, 2); self.assertIn("verdict: fix gaps", r.stdout)
+
+    def test_fix_gaps_needs_a_next_decision_date_and_owned_gaps_and_a_gap(self):
+        def ch(d):
+            self.q(d, "D1").update(status="open", answer="", owner="A. Rao", due="2099-01-01", to_close="sample")
+        self.ready(ch)
+        r = self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "fix"); self.assertEqual(r.returncode, 1); self.assertIn("next_decision", r.stderr)
+        self.setUp()
+        def ch2(d):
+            ch(d); d["next_decision"] = "2099-01-10"; self.q(d, "S2").update(status="", answer="", grade="", sources=[])
+        self.ready(ch2)
+        r = self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "fix"); self.assertEqual(r.returncode, 1); self.assertIn("S2: blank", r.stderr)
+        self.setUp(); self.ready(lambda d: d.update(next_decision="2099-01-10"))
+        r = self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "fix"); self.assertEqual(r.returncode, 1); self.assertIn("no gap to fix", r.stderr)
+
+    def test_a_key_question_cannot_be_removed_or_marked_not_applicable(self):
+        self.ready(lambda d: d["questions"].remove(self.q(d, "R2")))
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("R2: a key question has been removed", r.stdout)
+        self.setUp(); self.ready(lambda d: self.q(d, "R2").update(status="not_applicable", answer="no risk"))
+        self.assertIn("R2: a key question cannot be marked not applicable", self.run_("check").stdout)
+        self.setUp(); self.ready(lambda d: self.q(d, "R3").update(status="not_applicable", answer="no rules apply: a new process"))
+        self.assertEqual(self.run_("check").returncode, 0)
+
+    def test_a_prohibited_use_leaves_only_stop(self):
+        def ch(d):
+            d["screen"]["items"][0]["answer"] = "prohibited"; d["next_decision"] = "2099-01-10"
+        self.ready(ch)
+        for v in ("go", "fix"):
+            r = self.run_("sign", "--role", "risk", "--by", "P. Nair", "--verdict", v); self.assertEqual(r.returncode, 1, v)
+        r = self.run_("sign", "--role", "risk", "--by", "P. Nair", "--verdict", "stop"); self.assertEqual(r.returncode, 1); self.assertIn("reason", r.stderr)
+
+    def test_a_stop_says_what_happens_to_the_material(self):
+        stop = {"reason": "the use is prohibited", "material": "deleted", "by": "A. Rao", "on": "2099-04-01", "reopen_if": "the rule changes"}
+        for k, bad in (("material", "kept somewhere"), ("by", "the team"), ("on", "next month"), ("reopen_if", "")):
+            self.setUp(); self.ready(lambda d: d.update(stop={**stop, k: bad}))
+            self.assertEqual(self.run_("sign", "--role", "risk", "--by", "P. Nair", "--verdict", "stop").returncode, 1, k)
+        self.setUp(); self.ready(lambda d: d.update(stop=stop))
+        self.assertEqual([r.returncode for r in self.sign_all("stop")], [0, 0, 0])
+        r = self.run_("status"); self.assertEqual(r.returncode, 2); self.assertIn("verdict: stop", r.stdout)
+        self.run_("render"); out = (self.tmp / ".adlc/discovery/client-outcome.md").read_text(encoding="utf-8")
+        self.assertIn("Deleted by A. Rao on 2099-04-01", out); self.assertNotIn("DRAFT", out)
+
+    def test_a_role_or_a_placeholder_cannot_sign_and_one_person_cannot_sign_twice(self):
+        self.ready()
+        for by in ("Risk team", "TBC", "the sponsor", "QA"):
+            r = self.run_("sign", "--role", "risk", "--by", by, "--verdict", "go"); self.assertEqual(r.returncode, 1, by)
+        self.assertEqual(self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "go").returncode, 0)
+        r = self.run_("sign", "--role", "risk", "--by", "m. okafor", "--verdict", "go"); self.assertEqual(r.returncode, 1); self.assertIn("three people", r.stderr)
+
+    def test_the_three_signatures_carry_one_verdict(self):
+        self.ready(lambda d: d.update(stop={"reason": "r", "material": "returned", "by": "A. Rao", "on": "2099-04-01", "reopen_if": "never"}))
+        self.assertEqual(self.run_("sign", "--role", "sponsor", "--by", "M. Okafor", "--verdict", "go").returncode, 0)
+        r = self.run_("sign", "--role", "risk", "--by", "P. Nair", "--verdict", "stop"); self.assertEqual(r.returncode, 1); self.assertIn("one verdict", r.stderr)
+
+    def test_a_key_answer_changed_after_the_playback_needs_reading_back(self):
+        self.ready()
+        d = self.read(".adlc/discovery.json"); self.q(d, "W2")["answer"] = "4,000 a month, not 3,000"; self.write(".adlc/discovery.json", d)
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("changed after the playback", r.stdout)
+        self.assertEqual(self.run_("playback", "--with", "M. Okafor", "--correction", "volume corrected").returncode, 0)
+        self.assertEqual(self.run_("check").returncode, 0)
+        self.assertEqual(self.read(".adlc/discovery.json")["playback"]["corrections"], ["volume corrected"])
+
+    def test_an_ordinary_answer_changed_after_the_playback_does_not(self):
+        self.ready()
+        d = self.read(".adlc/discovery.json"); self.q(d, "W4")["answer"] = "reworded"; self.write(".adlc/discovery.json", d)
+        self.assertEqual(self.run_("check").returncode, 0)
+
+    def test_the_playback_is_with_a_named_person(self):
+        self.write(".adlc/discovery.json", self.full())
+        r = self.run_("playback", "--with", "the client"); self.assertEqual(r.returncode, 1)
+        self.assertIn("playback: the findings have not been read back", self.run_("check").stdout)
+
+    def test_the_seat_that_does_the_work_cannot_be_an_empty_chair(self):
+        self.ready(lambda d: d["seats"][2].update(who="", heard=False, why_not="too busy"))
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("seat 'does_the_work'", r.stdout)
+
+    def test_options_need_three_with_do_nothing_and_one_without_ai(self):
+        self.ready(lambda d: d["options"].pop())
+        self.assertIn("A decision compares at least three", self.run_("check").stdout)
+        self.setUp(); self.ready(lambda d: d["options"][1].update(kind="build"))
+        self.assertIn("no option without AI", self.run_("check").stdout)
+
+    def test_the_measure_needs_a_baseline_a_method_a_pair_and_a_named_owner(self):
+        for k, v in (("today", ""), ("method", ""), ("paired", ""), ("owner", "the business")):
+            self.setUp(); self.ready(lambda d: d["measure"].update({k: v}))
+            r = self.run_("check"); self.assertEqual(r.returncode, 2, k); self.assertIn("success measure: missing", r.stdout)
+
+    def test_a_deciding_assumption_needs_a_test_that_passed_or_it_is_a_gap(self):
+        a = {"text": "scans can be read", "decides": True, "evidence": "said", "test": "50 scans", "passes_if": "45 of 50", "stop_line": "under 45"}
+        for res, word in (("", "has not been run"), ("not_run", "Not run is not a pass"), ("failed", "reached its stop line")):
+            self.setUp(); self.ready(lambda d: d["assumptions"].append({**a, "result": res}))
+            r = self.run_("check"); self.assertEqual(r.returncode, 2, res); self.assertIn(word, r.stdout)
+        self.setUp(); self.ready(lambda d: d["assumptions"].append({**a, "result": "passed"}))
+        self.assertEqual(self.run_("check").returncode, 0)
+        self.setUp(); self.ready(lambda d: d["assumptions"].append({"text": "someone will pay", "decides": True, "evidence": "assumed"}))
+        self.assertIn("no test and no owner", self.run_("check").stdout)
+        self.setUp(); self.ready(lambda d: d["assumptions"].append({"text": "nice to have", "decides": False, "evidence": "assumed"}))
+        self.assertEqual(self.run_("check").returncode, 0)
+
+    def test_outputs_are_draft_until_signed_and_again_after_a_change(self):
+        self.ready(); self.run_("render")
+        for fn in ("internal.md", "client-outcome.md"):
+            self.assertEqual((self.tmp / ".adlc/discovery" / fn).read_text(encoding="utf-8").count("**DRAFT**"), 2, fn)
+        self.sign_all(); self.assertIn("verdict: go", self.run_("render").stdout)
+        out = (self.tmp / ".adlc/discovery/internal.md").read_text(encoding="utf-8")
+        self.assertNotIn("DRAFT", out); self.assertIn("M. Okafor (sponsor", out)
+        d = self.read(".adlc/discovery.json"); d["measure"]["target"] = "3"; self.write(".adlc/discovery.json", d)
+        self.assertIn("DRAFT", self.run_("render").stdout)
+        self.assertIn("**DRAFT**", (self.tmp / ".adlc/discovery/client-outcome.md").read_text(encoding="utf-8"))
+
+    def test_the_client_outcome_holds_nothing_the_internal_record_lacks(self):
+        self.ready(); self.sign_all(); self.run_("render")
+        internal = (self.tmp / ".adlc/discovery/internal.md").read_text(encoding="utf-8")
+        for q in self.read(".adlc/discovery.json")["questions"]:
+            if q["key"]:
+                self.assertIn(q["answer"], internal)
+
+    def test_json_output_carries_the_gaps_and_the_fingerprint(self):
+        self.ready(lambda d: self.q(d, "M1").update(grade="assumed"))
+        r = self.run_("check", "--json"); self.assertEqual(r.returncode, 2)
+        j = json.loads(r.stdout); self.assertEqual(len(j["fingerprint"]), 64); self.assertEqual(j["key_on_shown_or_measured"], 9)
+        self.assertTrue(any("M1" in g for g in j["gaps"]))
+
+    def test_a_damaged_record_is_unreadable_and_never_a_traceback(self):
+        for bad in ("{not json", "[]", '{"questions": "none"}', '{"questions": [1]}', '{"questions": [{"id": 1}]}', '{"seats": [[]]}',
+                    '{"screen": {"items": [1]}}', '{"signoffs": {}}', '{"questions": [{"id": "O1"}, {"id": "O1"}]}', '{"questions": [{"id": "O1", "sources": "x"}]}'):
+            self.write(".adlc/discovery.json", bad)
+            for cmd in (["check"], ["status"], ["render"], ["sign", "--role", "risk", "--by", "P. Nair", "--verdict", "go"], ["playback", "--with", "P. Nair"]):
+                self.assertEqual(self.run_(*cmd).returncode, 4, (bad, cmd))
+
+    def test_odd_values_inside_a_readable_record_are_gaps_not_tracebacks(self):
+        d = self.full()
+        d["mandate"] = {"decision": 5, "decider": None, "decide_on": ["x"]}; d["measure"] = {"owner": 3}; d["playback"] = {"with": 1, "date": 2}
+        d["seats"][0] = {"seat": "decides", "heard": "yes", "who": 7}; d["questions"][0].update(grade=9, sources=[None, 4], status="answered")
+        d["assumptions"] = [{"decides": True, "evidence": None, "owner": 1, "due": 2}]; d["options"] = [{"name": 1}]
+        d["signoffs"] = [{"role": "risk"}, {"role": 5, "verdict": []}, {}]; d["stop"] = {"material": 1}; d["next_decision"] = 12
+        self.write(".adlc/discovery.json", d)
+        self.assertEqual(self.run_("check").returncode, 2); self.assertEqual(self.run_("status").returncode, 2); self.assertEqual(self.run_("render").returncode, 0)
+        for v in ("go", "fix", "stop"):
+            self.assertEqual(self.run_("sign", "--role", "risk", "--by", "P. Nair", "--verdict", v).returncode, 1, v)
+
+    def test_usage_errors_exit_1_and_write_nothing(self):
+        for args in (["sign", "--role", "boss", "--by", "P. Nair", "--verdict", "go"], ["sign", "--role", "risk", "--by", "P. Nair", "--verdict", "maybe"], ["check", "--nope"], []):
+            r = self.run_(*args); self.assertEqual(r.returncode, 1, args); self.assertIn("error:", r.stderr)
+        self.assertEqual(list(self.tmp.iterdir()), [])
+
+
 class MistypedCommands(Case):
     """Where exit 2 means a finding, a command that cannot be understood must not also exit 2."""
 
@@ -949,7 +1229,8 @@ class MistypedCommands(Case):
                              ("adlc-wiring-audit/scripts/reach.py", ["src", "--root"]),
                              ("adlc-process-flow/scripts/flow.py", ["--nope"]),
                              ("adlc-delivery-plan/scripts/gantt.py", []),
-                             ("adlc-parallel-waves/scripts/waves.py", ["schedule", "t.json"])):
+                             ("adlc-parallel-waves/scripts/waves.py", ["schedule", "t.json"]),
+                             ("adlc-discovery/scripts/discovery.py", ["verify"])):
             self.script = script
             r = self.run_(*args)
             self.assertEqual(r.returncode, 1, f"{script} {args}"); self.assertIn("error:", r.stderr)
