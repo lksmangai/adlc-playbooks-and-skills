@@ -2,6 +2,8 @@
 name: adlc-measure
 description: "Define, defend or review a number about agentic delivery: write a metric card, find the paired metric, send a measurement-break notice, set a baseline, or find where delivery spend leaks. Covers metric card, paired metric, harness metrics, waiver count, gate bypass, rework rate, overturn rate, time to containment, baseline, straight-through processing, cost per completed case, measurement break, re-baseline, spend leaks, cost by size class S/M/L, 'is this metric safe'."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Measure

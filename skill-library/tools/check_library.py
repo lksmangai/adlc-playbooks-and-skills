@@ -115,6 +115,10 @@ for n in dirs:
         fail(f"skills/adlc/references/quick-index.md has no row for {n}: a request that names its literal phrase finds nothing")
     if not re.search(r"`" + re.escape(n) + r"`", _journey):
         fail(f"skills/adlc/references/journey.md does not place {n}: give it a step, or a row under 'Skills that belong to no single step'")
+    _fm = re.match(r"---\n(.*?)\n---\n", (SK / n / "SKILL.md").read_text(encoding="utf-8"), re.S) if (SK / n / "SKILL.md").exists() else None
+    _v = re.search(r'^metadata:\n(?:  .*\n)*?  version: "([^"]+)"', _fm.group(1) + "\n", re.M) if _fm else None
+    if _fm and (not _v or _v.group(1) != (ROOT / "VERSION").read_text().strip()):
+        fail(f"skills/{n}/SKILL.md: the front matter must carry metadata.version \"{(ROOT / 'VERSION').read_text().strip()}\" (it says {_v.group(1) if _v else 'nothing'}); a loader reads the front matter, not the VERSION file")
     if (SK / n / "SKILL.md").exists() and (front(SK / n / "SKILL.md")[0] or {}).get("license") != "MIT":
         fail(f"skills/{n}/SKILL.md: add 'license: MIT' to the front matter; a skill installed alone must say what it is licensed under")
 if (SK / "_template" / "SKILL.md").exists():

@@ -2,6 +2,8 @@
 name: adlc-parallel-waves
 description: "Split a task list across several code agents safely: extract dependencies and file writes, compute waves with a program, brief each sub-agent, validate its completion report and apply shared-record changes once. Covers parallel, fan-out, sub-agents, waves, waves.py plan, tasks.json, report_check.py, write-write conflict, hub file, completion report done|partial|failed."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Parallel waves

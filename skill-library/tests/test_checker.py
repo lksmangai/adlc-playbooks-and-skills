@@ -51,6 +51,10 @@ class Checker(unittest.TestCase):
         self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("license: MIT\n", "", 1))
         self.expect("skills/adlc-debug/SKILL.md: add 'license: MIT'")
 
+    def test_a_skill_whose_front_matter_names_another_edition(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace('  version: "', '  version: "0.', 1))
+        self.expect("skills/adlc-debug/SKILL.md: the front matter must carry metadata.version")
+
     def test_name_must_equal_folder(self):
         self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("name: adlc-debug", "name: adlc-debugging", 1))
         self.expect("must equal the folder name")

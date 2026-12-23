@@ -13,7 +13,7 @@ A working standard for agentic AI you can trust with autonomy: nine playbooks fo
 **What is in it**
 
 - Nine playbooks: Discovery, Engineering, Architecture, Developer, QA, Operations, Measurement, Overlay, modernise or replace, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
-- Skill library 2.0.0: thirty skills, each a short instruction file, references loaded on demand and, for twelve of them, standard-library scripts for the checks.
+- Skill library 2.0.0: thirty skills, each a short instruction file, references loaded on demand and, for thirteen of them, standard-library scripts for the checks.
 - New in 2.0.0: the journey on one page in the Engineering playbook (thirty-five steps, and at each one what the AI does, what a tool verifies and what a person decides), and three skills: `adlc-eval-set` for the answer key, `adlc-security-review` for the threat model, `adlc-go-live` for the go or no-go.
 - A front door for the set: one page with the nine documents, where to start by role, a search across all nine, one glossary and a crosswalk from other frameworks.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
@@ -21,7 +21,7 @@ A working standard for agentic AI you can trust with autonomy: nine playbooks fo
 - A reference implementation you can run in two seconds (`reference/invoice-match/`): seven controls, the tests that prove each one refuses, and a walk through eighteen steps using the library's own scripts.
 - The readiness audit sheet keeps a history of readings and compares two of them cell by cell. All ten pages were checked for keyboard, screen reader and print.
 - The skills and the playbooks were checked against published practice in December 2026: evaluation graders and judges, the rule of two, tool-server threats, oversight that wears out, review of agent-written code, long unattended runs. `docs/sources.md` lists what was read.
-- Three checkers and 254 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
+- Three checkers and 276 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
 
 **Try it**
 

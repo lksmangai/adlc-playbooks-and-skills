@@ -2,6 +2,8 @@
 name: adlc-model-change
 description: "Plan, check or review a change to model weights or to the data and evaluation behind them: a training or fine-tuning cycle, an adapter, quantisation, a new serving engine, an eval or golden set, an embedding model, re-ranker, OCR or layout parser, a retrieval index or knowledge graph build, or promoting a release in the registry. Covers embedding model, re-index, OCR, parser upgrade, vision or small model, knowledge graph, eval-set leakage, fine-tune, LoRA adapter, SFT, quantise, frozen eval set, golden set, checkpoint, promotion gate, model registry, digest, DVC, synthetic data, training estimate, 'can we promote this'."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Model change

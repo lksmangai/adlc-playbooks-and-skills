@@ -86,6 +86,19 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 | Release | Shadow and canary compared with the baseline | The stop control rehearsed. Go or no-go by name |
 | Operate | Drift checks on live work. Every incident becomes a case | Monitors for injection and for behaviour that widens. Access reviewed |
 
+## Four common routes
+
+Most work is one of these. Each is a path through the steps above, not a separate method.
+
+| Situation | Skills, in order | What exists at the end |
+|---|---|---|
+| A new capability, nothing built | `adlc-discovery`, `adlc-frame-brief`, `adlc-requirements`, `adlc-eval-set`, `adlc-architecture-review`, `adlc-security-review`, `adlc-pod-manifest`, `adlc-build-change`, `adlc-control-test`, `adlc-wiring-audit`, `adlc-readiness-audit`, `adlc-go-live` | A signed go, a baseline, an approved answer key, a manifest, controls seen to refuse, a grid code and a go or no-go by name |
+| A change to a capability that is live | `adlc-frame-brief` (change impact note), `adlc-build-change`, `adlc-code-review`, `adlc-eval-set` (regression), `adlc-operate` (release lane) | An impact note, a reviewed change, the regression result, a release record |
+| An incident, and the fix | `adlc-operate` (incident record), `adlc-debug`, `adlc-control-test`, `adlc-eval-set` (the incident becomes a case), `adlc-gate-record` (the severity call, and the rung) | An incident record, a regression test seen red first, a new permanent case, a decision on the rung |
+| An existing system an agent will meet | `adlc-codebase-onboard`, `adlc-modernise`, then the first route from `adlc-frame-brief` | A code map with every fact marked, a declared path, a seam register and a parity set |
+
+A regulated change adds `adlc-controlled-document` for the policy or record it touches and `adlc-design-document` where a customer's exhibit changes. Neither replaces a step.
+
 ## Skills that belong to no single step
 
 | Skill | When it is used |

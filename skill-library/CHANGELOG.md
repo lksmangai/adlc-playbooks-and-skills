@@ -35,7 +35,10 @@ The whole journey, and the three skills it was missing.
   - `adlc-discovery`: who is affected, as the start of an impact assessment.
   - `adlc-model-change`: a model used as a judge is an asset with its own check. `adlc-pod-manifest`: the rule of two as a review finding.
   - Router: the crosswalk maps eight published frameworks onto this set.
-- 230 tests in this folder (204 in 1.9.0).
+- **`adlc`, `scripts/state.py check`** (new): reads across the records in `.adlc/`. It finds a gate recorded as passed while the record it rests on says otherwise: gate 7 with no answer key or one that changed after approval, go or no-go passed before the evaluation set was approved or with nothing locked, the baseline passed while discovery is not a signed go, and evidence edited after a decision. It runs the other skills' own scripts, so each file has one reading. Exit 0 agree, 2 disagree, 3 nothing recorded, 4 unreadable.
+- **The edition in every skill**: each `SKILL.md` carries `metadata.version` in its front matter, and the check fails when it differs from `VERSION`. A release also carries `SHA256SUMS` for its files.
+- **Router**: four common routes through the journey - a new capability, a change to a live one, an incident and its fix, an existing system.
+- 243 tests in this folder (204 in 1.9.0).
 
 ## v1.9.0
 

@@ -70,6 +70,8 @@ with tempfile.TemporaryDirectory(prefix="adlc-artifact-") as tmp:
     said = _re.search(r"(\d+) tests in this folder", said.group(1)) if said else None
     if ran and said and ran.group(1) != said.group(1):
         sys.exit(f"verify failed - the changelog entry for v{version} says {said.group(1)} tests in this folder; the suite inside the zip ran {ran.group(1)}. Correct the entry and package again")
+import hashlib as _h
+(dist / "SHA256SUMS").write_text("".join(f"{_h.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(dist.iterdir()) if p.name != "SHA256SUMS"), encoding="utf-8")
 print(f"packaged and verified {len(list(dist.glob('*.skill')))} skills and adlc-skills-{version}.zip into dist/; its own tests pass from inside the zip")
 
 if "--seal" in sys.argv[1:]:                      # after the release is published: its changelog entry is now fixed

@@ -1219,6 +1219,95 @@ class Discovery(Case):
         self.assertEqual(list(self.tmp.iterdir()), [])
 
 
+class State(Case):
+    """The cross-check runs the real sibling scripts, so each state here is built with them."""
+    script = "adlc/scripts/state.py"
+    KEY = {"name": "k", "retired": [], "locked": [], "approval": {}, "cases": [
+        {"id": "C-01", "kind": "outcome", "input": "pair 17", "expected": "2 differences", "source": "FR-012", "sets": ["smoke", "full", "regression"]},
+        {"id": "C-02", "kind": "must_not", "input": "no schedule", "expected": "files a result", "source": "FR-031", "sets": ["smoke", "regression"]}]}
+
+    def tool(self, script, *args):
+        r = subprocess.run([sys.executable, str(SK / script), *map(str, args)], cwd=self.tmp, env=ENV, capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, f"{script} {args}: {r.stdout}{r.stderr}")
+
+    def gate(self, g, evidence="run 41"):
+        self.tool("adlc-gate-record/scripts/gate.py", "set", g, "--status", "passed", "--by", "R. Iyer", "--evidence", evidence)
+
+    def key(self, approve=True, lock=True):
+        self.write(".adlc/evalset.json", self.KEY)
+        if approve:
+            self.tool("adlc-eval-set/scripts/evalset.py", "approve", "--by", "R. Iyer")
+        if lock:
+            self.tool("adlc-eval-set/scripts/evalset.py", "lock")
+
+    def test_nothing_recorded_is_not_agreement(self):
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 3); self.assertFalse((self.tmp / ".adlc").exists(), "the check wrote something")
+
+    def test_records_that_agree(self):
+        self.key(); self.gate("7", ".adlc/evalset.json"); self.gate("G5")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("the records agree", r.stdout)
+
+    def test_gate_7_passed_with_no_answer_key(self):
+        self.gate("7")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("gate 7 is recorded as passed, and there is no answer key", r.stdout)
+
+    def test_gate_7_passed_and_the_key_changed_after_approval(self):
+        self.key(); self.gate("7")
+        d = self.read(".adlc/evalset.json"); d["cases"][0]["expected"] = "3 differences"; self.write(".adlc/evalset.json", d)
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("changed after it was approved", r.stdout)
+
+    def test_go_live_passed_before_the_evaluation_set_was_approved(self):
+        self.key(); self.gate("5")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("gate 7 (evaluation set approval) is neither passed nor under a live waiver", r.stdout)
+
+    def test_go_live_passed_with_nothing_locked(self):
+        self.key(lock=False); self.gate("gate-7"); self.gate("5")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("no regression case is locked", r.stdout)
+        self.assertNotIn("neither passed", r.stdout)
+
+    def test_a_waived_gate_7_is_cleared_and_asks_nothing_of_the_key(self):
+        self.tool("adlc-gate-record/scripts/gate.py", "set", "7", "--status", "open", "--by", "R. Iyer", "--evidence", "review 3", "--blocking", "1")
+        self.tool("adlc-gate-record/scripts/gate.py", "waive", "7", "--by", "R. Iyer", "--reason", "pilot", "--measure", "manual review of every case", "--until", "2999-01-01")
+        self.gate("5")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_baseline_passed_while_discovery_is_not_a_signed_go(self):
+        self.tool("adlc-discovery/scripts/discovery.py", "init", "--name", "desk")
+        self.gate("1")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("the discovery record is not a go signed", r.stdout)
+
+    def test_baseline_passed_with_no_discovery_record_is_not_a_finding(self):
+        self.gate("1")
+        self.assertEqual(self.run_("check").returncode, 0)
+
+    def test_evidence_edited_after_the_decision(self):
+        self.write("report.txt", "11 of 11"); self.gate("3", "report.txt"); self.write("report.txt", "12 of 11")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("evidence behind a passed gate", r.stdout); self.assertIn("report.txt", r.stdout)
+
+    def test_a_damaged_record_is_unreadable_not_agreement(self):
+        self.key(); self.gate("7"); self.write(".adlc/evalset.json", "{")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 4); self.assertIn("UNREADABLE  .adlc/evalset.json", r.stdout)
+        self.write(".adlc/gates.json", "[")
+        self.assertEqual(self.run_("check").returncode, 4)
+
+    def test_json_and_misuse(self):
+        self.gate("7")
+        d = json.loads(self.run_("check", "--json").stdout)
+        self.assertEqual((d["agree"], d["gates_recorded"]), (False, [7])); self.assertEqual(len(d["findings"]), 1)
+        for args in (["chek"], [], ["check", "--jsn"]):
+            self.assertEqual(self.run_(*args).returncode, 1, args)
+
+
 class EvalSet(Case):
     script = "adlc-eval-set/scripts/evalset.py"
 

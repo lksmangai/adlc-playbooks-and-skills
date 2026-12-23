@@ -120,6 +120,7 @@ The agent runs these; you can too. Where a repository has its own gate, coverage
 
 ```
 python3 skills/adlc-gate-record/scripts/gate.py list
+python3 skills/adlc/scripts/state.py check                                # do the gate record, the answer key and the discovery record agree?
 python3 skills/adlc-gate-record/scripts/gate.py check g3-merge          # exit 0 only when passed, or waived by a named person until a date
 python3 skills/adlc-unattended-run/scripts/run_state.py mode
 python3 skills/adlc-unattended-run/scripts/run_state.py status
@@ -176,6 +177,16 @@ Each reference file ends with a link to the section it is drawn from. When a ski
 | A script path is not found | Skills installed separately | Install the whole library |
 | It stopped and you do not know why | - | `run_state.py status` |
 
+## Checking this copy
+
+```
+python3 tools/check_library.py                  # structure, links, routing cases, versions
+python3 -m unittest discover -s tests           # every helper script and the checker itself
+python3 tools/identify.py                       # which published edition this copy is, if any
+```
+
+All three read only. In the repository they run on every push. Each `.skill` file in a release is built from the same folders these tests ran against, and the release carries a `SHA256SUMS` file to check a download with. Whether an agent picks the right skill is measured separately: `tests/ROUTING-RESULTS.md` gives the figure, the date and the method.
+
 ## Changing the library
 
-See `CONTRIBUTING.md`. In short: copy `skills/_template/`, write the description first, run `python3 tools/check_library.py`, add routing cases to `tests/routing-cases.json`, bump the version, then `python3 tools/package.py`.
+See `CONTRIBUTING.md`. In short: copy `skills/_template/`, write the description first, run `python3 tools/check_library.py`, add routing cases to `tests/routing-cases.json`, bump the version in `VERSION`, the changelog, `index.json` and each skill's `metadata.version` (the check names any that differ), then `python3 tools/package.py`.

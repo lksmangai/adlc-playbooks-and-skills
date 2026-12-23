@@ -76,7 +76,7 @@ Our scale starts one step earlier, at L1 Ad hoc. Meeting the standard and being 
 
 ## Published frameworks
 
-Where a person works from one of these, use the row to find the part of this set that answers it. The descriptions are summaries. Read the framework's own current text before relying on one.
+Where a person works from one of these, use the row to find the part of this set that answers it. The descriptions are summaries, last checked against each framework's published text in December 2026. Read the framework's own current text before relying on one.
 
 | Framework | What it asks for | Here |
 |---|---|---|

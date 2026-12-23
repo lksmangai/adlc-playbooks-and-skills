@@ -112,6 +112,20 @@ class Playbooks(Copy):
 class Links(Copy):
     tool = "check_links.py"
 
+    def test_an_artefact_listed_in_the_playbook_and_not_in_the_skill(self):
+        self.edit("skill-library/skills/adlc/references/artefacts.md", "AR-07", "AR-77")
+        self.expect("the artefact register differs between the Engineering playbook and skills/adlc/references/artefacts.md")
+
+    def test_a_framework_mapped_on_the_front_door_and_not_in_the_skill(self):
+        p = self.repo / "skill-library/skills/adlc/references/crosswalk.md"; t = p.read_text(encoding="utf-8")
+        row = next(l for l in t.splitlines() if l.startswith("| The DORA AI capabilities model"))
+        p.write_text(t.replace(row + "\n", ""), encoding="utf-8")
+        self.expect("the published-frameworks table differs between the front door and skills/adlc/references/crosswalk.md")
+
+    def test_checksums_that_do_not_match_the_files(self):
+        p = self.repo / "skill-library/dist/SHA256SUMS"; p.write_text(p.read_text().replace("a", "b", 1))
+        self.expect("SHA256SUMS is missing or does not match")
+
     def test_playbook_link_to_a_file_that_is_not_here(self):
         shutil.rmtree(self.repo / "skill-library/skills/adlc-debug")
         self.expect("links to skill-library/skills/adlc-debug, which is not in the repository")

@@ -2,6 +2,8 @@
 name: adlc-debug
 description: "Diagnose and fix a fault in an agentic system or its build the disciplined way: triage, reproduce, one written hypothesis at a time, the smallest fix, a regression test seen red first. Covers bug, broken run, 'not working', stuck in running, wrong output, silent tool failure, hypothesis ledger, correlation id, root cause, .adlc/bugs/."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Debug

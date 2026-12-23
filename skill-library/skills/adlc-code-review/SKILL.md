@@ -2,6 +2,8 @@
 name: adlc-code-review
 description: "Review a change, a pull request or a phase of work through five separate lenses and report evidence-backed findings with a severity that decides the gate. Covers code review, PR review, phase review, review lenses, silent failure, severity S1-S4, findings with file:line, 'is this ready to merge', review report in .adlc/reviews/."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Code review

@@ -2,6 +2,8 @@
 name: adlc
 description: "Top-level router for agentic AI delivery work under the team's ADLC playbooks. Use for any request about framing, designing, building, testing, reviewing, auditing, measuring, operating or modernising an agentic capability, then route to the narrowest adlc-* skill. Covers Pod, agent.yaml, gate, rail, readiness grid, ADLC1- grid code, autonomy rung A1-A5, level L1-L5."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # ADLC router
@@ -32,6 +34,10 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Figures.** A flow of steps, owners and failures is **adlc-process-flow**. Phases, dates and milestones are **adlc-delivery-plan**. A document skill that needs a figure loads the figure skill; it does not draw its own.
 - **Running without a person, or in parallel**: settings, waits and the stop record are **adlc-unattended-run**. Splitting tasks across agents is **adlc-parallel-waves**. Parallel work under an unattended run needs both, unattended first.
 - **Production** signals, swaps, incidents and cost of a live capability are **adlc-operate**. Defining or defending a number is **adlc-measure**.
+
+## Do the records agree?
+
+Each record in `.adlc/` has its own checker. To read across them - a gate recorded as passed while the answer key changed, go-live passed before the evaluation set was approved, evidence edited after a decision - run `python3 scripts/state.py check`. Exit 0 they agree, 2 they disagree, 3 no gate is recorded, 4 a record cannot be read. It needs the whole library installed.
 
 ## Dependency order
 

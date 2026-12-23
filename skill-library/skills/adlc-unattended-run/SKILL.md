@@ -2,6 +2,8 @@
 name: adlc-unattended-run
 description: "Run a build pipeline with nobody watching, or resume one: resolve the three settings, apply the rule for every wait, record agent-accepted assumptions and write the stop record. Covers unattended, headless, autonomous mode, CI or scheduled run, run_state.py mode/stop/status/decide/fix-cycle/limits, run ceilings, time limit, diff-size limit, spend cap, circuit breaker, needs_person, approved_by: agent, .adlc/run_state.json, 'continue the build', 'why did it stop'."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Unattended run

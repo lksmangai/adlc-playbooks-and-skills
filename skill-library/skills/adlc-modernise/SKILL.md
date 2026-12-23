@@ -2,6 +2,8 @@
 name: adlc-modernise
 description: "Decide and declare how agents meet an existing system - overlay it, modernise it or replace it - and prepare what each path owes: the seam, parity, migration scope, recovered knowledge and the handover. Covers legacy, brownfield, Path O / Path M / Path R, overlay, strangler, seam register, parity set, deliberately-dropped list, extracted|inferred|ambiguous marks, handover pack, exit test."
 license: MIT
+metadata:
+  version: "2.0.0"
 ---
 
 # Overlay, modernise or replace
