@@ -14,7 +14,7 @@ import argparse, hashlib, pathlib, re, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITES = {"engineering-playbook": "engineeringplaybook", "architecture-playbook": "archplaybook", "dev-playbook": "devplaybook",
          "qa-playbook": "qaplybook", "operations-playbook": "opsplaybook", "measurement-playbook": "measurementbook",
-         "modernise-or-overlay": "modernize", "adlc-audit": "adlcchecklist", "discovery-playbook": "discoveryplaybook"}
+         "modernise-or-overlay": "modernize", "adlc-audit": "adlcchecklist", "discovery-playbook": "discoveryplaybook", "playbook-set": "playbookset"}
 
 
 def main():

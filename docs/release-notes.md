@@ -15,6 +15,7 @@ A working standard for agentic AI you can trust with autonomy: nine playbooks fo
 - Nine playbooks: Discovery, Engineering, Architecture, Developer, QA, Operations, Measurement, Overlay, modernise or replace, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
 - Skill library 2.0.0: thirty skills, each a short instruction file, references loaded on demand and, for twelve of them, standard-library scripts for the checks.
 - New in 2.0.0: the journey on one page in the Engineering playbook (thirty-five steps, and at each one what the AI does, what a tool verifies and what a person decides), and three skills: `adlc-eval-set` for the answer key, `adlc-security-review` for the threat model, `adlc-go-live` for the go or no-go.
+- A front door for the set: one page with the nine documents, where to start by role, a search across all nine, one glossary and a crosswalk from other frameworks.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
 - Three checkers and 245 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.

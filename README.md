@@ -41,6 +41,7 @@ Python 3.9 or later for the helper scripts; no packages, no service, no cost. Ot
 
 | Playbook | Read it online | Its one line |
 | --- | --- | --- |
+| **Start here** | [open](https://agentic-ai-playbook-set.netlify.app/) | The front door: what each document answers, where to start by role, one search, one glossary, a crosswalk from other frameworks |
 | Discovery | [open](https://agentic-ai-discovery-playbook.netlify.app/) | Whether to start at all: five seats, twenty-eight questions, a grade on every answer, and a signed go, fix gaps or stop |
 | Engineering | [open](https://agentic-ai-engineering-playbook.netlify.app/) | Fourteen stages, nine gates, two ladders and one cap. The front door to the set |
 | Architecture | [open](https://agentic-ai-architecture-playbook.netlify.app/) | Decide in code first; ask a model only when the code abstains |

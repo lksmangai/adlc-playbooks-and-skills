@@ -4,6 +4,7 @@ Nine self-contained HTML pages. Each is one file with its styles, figures and sc
 
 | Playbook | Folder | Lessons | Figures | Published at |
 | --- | --- | --- | --- | --- |
+| Start here (the front door) | `playbookset` | - | 1 | https://agentic-ai-playbook-set.netlify.app/ |
 | Discovery | `discoveryplaybook` | 16 | 9 | https://agentic-ai-discovery-playbook.netlify.app/ |
 | Engineering | `engineeringplaybook` | 12 | 25 | https://agentic-ai-engineering-playbook.netlify.app/ |
 | Architecture | `archplaybook` | 12 | 26 | https://agentic-ai-architecture-playbook.netlify.app/ |

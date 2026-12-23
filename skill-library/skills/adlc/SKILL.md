@@ -51,7 +51,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 
 ## When the request is ambiguous
 
-If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, what the AI does, what a tool verifies, what a person decides. If it names an artefact, `references/artefacts.md` gives its one name, its owner and the skill that writes it.
+If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, what the AI does, what a tool verifies, what a person decides. If it names an artefact, `references/artefacts.md` gives its one name, its owner and the skill that writes it. If the person uses another framework's words - a governance domain, their own gate names, adoption levels - translate with `references/crosswalk.md` and then work in this set's terms.
 
 Ask one concrete question about the outcome the person wants. Never ask which skill.
 
