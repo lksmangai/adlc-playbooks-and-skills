@@ -45,8 +45,12 @@ class Playbooks(Copy):
 
     def test_all_nine_documents_are_checked(self):
         r = self.run_()
-        self.assertIn("10 playbooks checked", r.stdout); self.assertIn("discoveryplaybook", r.stdout)
-    OPS = "playbooks/opsplaybook/index.html"
+        self.assertIn("10 playbooks checked", r.stdout); self.assertIn("discovery-playbook", r.stdout)
+    OPS = "playbooks/operations-playbook/index.html"
+
+    def test_a_folder_named_differently_from_its_site(self):
+        self.edit(self.OPS, 'rel="canonical" href="https://agentic-ai-operations-playbook.netlify.app/"', 'rel="canonical" href="https://agentic-ai-ops.netlify.app/"')
+        self.expect('a folder carries the name of the site it is published to')
 
     def test_a_page_without_a_main_landmark(self):
         self.edit(self.OPS, '<main', '<div', count=1)
@@ -65,7 +69,7 @@ class Playbooks(Copy):
         self.expect("rounded up to the half hour")
 
     def test_a_licence_named_and_not_shipped(self):
-        (self.repo / "playbooks" / "opsplaybook" / "LICENSE.txt").unlink()
+        (self.repo / "playbooks" / "operations-playbook" / "LICENSE.txt").unlink()
         self.expect("the page links to LICENSE.txt and the folder does not hold it")
 
     def test_a_page_with_no_edition_line(self):
@@ -97,7 +101,7 @@ class Playbooks(Copy):
         self.expect("index says")
 
     def test_link_to_a_section_another_playbook_does_not_have(self):
-        self.edit("playbooks/qaplybook/index.html", "engineering-playbook.netlify.app/#failable", "engineering-playbook.netlify.app/#nosuch")
+        self.edit("playbooks/qa-playbook/index.html", "engineering-playbook.netlify.app/#failable", "engineering-playbook.netlify.app/#nosuch")
         self.expect("no such section")
 
     def test_link_that_names_the_wrong_lesson(self):
@@ -131,7 +135,7 @@ class Links(Copy):
         self.expect("links to skill-library/skills/adlc-debug, which is not in the repository")
 
     def test_skill_link_to_a_section_the_playbook_lost(self):
-        self.edit("playbooks/devplaybook/index.html", 'id="profile"', 'id="profile-renamed"')
+        self.edit("playbooks/dev-playbook/index.html", 'id="profile"', 'id="profile-renamed"')
         self.expect("links to #profile, which the dev-playbook page does not have")
 
     def test_stale_package(self):
@@ -148,8 +152,8 @@ class Links(Copy):
         self.expect("is out of date (CHANGELOG.md)")
 
     def test_a_playbook_that_states_the_wrong_number_of_skills(self):
-        self.edit("playbooks/opsplaybook/index.html", "THIRTY SKILLS", "TWENTY-SIX SKILLS")
-        self.expect("playbooks/opsplaybook says TWENTY-SIX skills; the library has 30")
+        self.edit("playbooks/operations-playbook/index.html", "THIRTY SKILLS", "TWENTY-SIX SKILLS")
+        self.expect("playbooks/operations-playbook says TWENTY-SIX skills; the library has 30")
 
     def test_library_zip_of_another_version(self):
         z = next((self.repo / "skill-library/dist").glob("adlc-skills-*.zip")); z.rename(z.with_name("adlc-skills-0.0.1.zip"))

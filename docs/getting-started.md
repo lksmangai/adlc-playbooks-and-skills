@@ -4,7 +4,7 @@ Three steps: read enough to share the vocabulary, put the skills in one reposito
 
 ## 1. Read the minimum
 
-Open `playbooks/engineeringplaybook/index.html` in a browser. Read the summary and lessons 00 to 03. That gives you the fourteen stages, the nine gates, the two ladders (readiness level L1 to L5, autonomy rung A1 to A5) and the cap that ties them: autonomy never above the weakest rail.
+Open `playbooks/engineering-playbook/index.html` in a browser. Read the summary and lessons 00 to 03. That gives you the fourteen stages, the nine gates, the two ladders (readiness level L1 to L5, autonomy rung A1 to A5) and the cap that ties them: autonomy never above the weakest rail.
 
 Each playbook has a "Quick start" and a half-day course marked with stars in its facilitator table. The full set is long; nobody is expected to read it in one sitting. Use [the playbook guide](playbooks.md) to find the part your role needs.
 

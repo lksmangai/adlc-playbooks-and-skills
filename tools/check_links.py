@@ -12,9 +12,9 @@ import html, pathlib, re, sys, zipfile
 
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 REPO = "github.com/lksmangai/adlc-playbooks-and-skills"
-HOSTS = {'engineering-playbook': 'engineeringplaybook', 'architecture-playbook': 'archplaybook',
-         'dev-playbook': 'devplaybook', 'qa-playbook': 'qaplybook', 'measurement-playbook': 'measurementbook',
-         'operations-playbook': 'opsplaybook', 'modernise-or-overlay': 'modernize', 'adlc-audit': 'adlcchecklist', 'discovery-playbook': 'discoveryplaybook', 'playbook-set': 'playbookset'}
+HOSTS = {'engineering-playbook': 'engineering-playbook', 'architecture-playbook': 'architecture-playbook',
+         'dev-playbook': 'dev-playbook', 'qa-playbook': 'qa-playbook', 'measurement-playbook': 'measurement-playbook',
+         'operations-playbook': 'operations-playbook', 'modernise-or-overlay': 'modernise-or-overlay', 'adlc-audit': 'adlc-audit', 'discovery-playbook': 'discovery-playbook', 'playbook-set': 'playbook-set'}
 fails = []
 books = {v: (ROOT / "playbooks" / v / "index.html").read_text(encoding="utf-8") for v in HOSTS.values()}
 
@@ -82,7 +82,7 @@ else:
 
 # 4. one vocabulary: the grid script and the audit sheet
 grid = (SK / "adlc-readiness-audit" / "scripts" / "grid.py").read_text(encoding="utf-8")
-sheet = html.unescape(re.sub(r"<[^>]+>", " ", books["adlcchecklist"]))
+sheet = html.unescape(re.sub(r"<[^>]+>", " ", books["adlc-audit"]))
 sheet = re.sub(r"\s+", " ", sheet).lower()
 for block in ("RAILS", "STAGES"):
     m = re.search(block + r"\s*=\s*\[(.*?)\]", grid, re.S)
@@ -92,14 +92,14 @@ for block in ("RAILS", "STAGES"):
 
 # 5. the same list in a playbook and in a skill
 _art = set(re.findall(r"\bAR-\d\d\b", (SK / "adlc" / "references" / "artefacts.md").read_text(encoding="utf-8")))
-_art_book = set(re.findall(r"\bAR-\d\d\b", books["engineeringplaybook"]))
+_art_book = set(re.findall(r"\bAR-\d\d\b", books["engineering-playbook"]))
 if _art != _art_book:
     fails.append(f"the artefact register differs between the Engineering playbook and skills/adlc/references/artefacts.md: {sorted(_art ^ _art_book)}")
 _cw = (SK / "adlc" / "references" / "crosswalk.md").read_text(encoding="utf-8")
 _m = re.search(r"## Published frameworks(.*?)(?=\n## |\nGo deeper)", _cw, re.S)
 _key = lambda t: re.sub(r"[^a-z0-9]+", " ", html.unescape(re.sub(r"<[^>]+>", "", t)).lower()).split()[:3]
 _skill_rows = [_key(r) for r in re.findall(r"^\| ([^|]+) \|", _m.group(1) if _m else "", re.M) if not set(r) <= set("- ") and r.strip() != "Framework"]
-_h = re.search(r'id="cw-frameworks".*?<tbody>(.*?)</tbody>', books.get("playbookset", ""), re.S)
+_h = re.search(r'id="cw-frameworks".*?<tbody>(.*?)</tbody>', books.get("playbook-set", ""), re.S)
 _hub_rows = [_key(r) for r in re.findall(r"<tr><td>(.*?)</td>", _h.group(1) if _h else "", re.S)]
 if sorted(_skill_rows) != sorted(_hub_rows):
     fails.append(f"the published-frameworks table differs between the front door and skills/adlc/references/crosswalk.md: {[r for r in _skill_rows + _hub_rows if (r in _skill_rows) != (r in _hub_rows)]}")

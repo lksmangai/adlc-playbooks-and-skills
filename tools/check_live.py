@@ -12,9 +12,9 @@ Exit 0 every site serves the repository's page, 2 a site is behind or a linked s
 import argparse, hashlib, pathlib, re, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITES = {"engineering-playbook": "engineeringplaybook", "architecture-playbook": "archplaybook", "dev-playbook": "devplaybook",
-         "qa-playbook": "qaplybook", "operations-playbook": "opsplaybook", "measurement-playbook": "measurementbook",
-         "modernise-or-overlay": "modernize", "adlc-audit": "adlcchecklist", "discovery-playbook": "discoveryplaybook", "playbook-set": "playbookset"}
+SITES = {"engineering-playbook": "engineering-playbook", "architecture-playbook": "architecture-playbook", "dev-playbook": "dev-playbook",
+         "qa-playbook": "qa-playbook", "operations-playbook": "operations-playbook", "measurement-playbook": "measurement-playbook",
+         "modernise-or-overlay": "modernise-or-overlay", "adlc-audit": "adlc-audit", "discovery-playbook": "discovery-playbook", "playbook-set": "playbook-set"}
 
 
 def main():

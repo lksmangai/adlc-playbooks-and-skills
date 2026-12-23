@@ -77,9 +77,11 @@ A private repository can be made public later; a public one cannot be made un-se
 
 ## After deploying the playbooks
 
+Each folder carries the name of its site: the folder `qa-playbook` is published to `agentic-ai-qa-playbook`, and so on for all ten. The check fails if a folder and its page disagree.
+
 Each folder holds `index.html`, `og-card.png`, `LICENSE.txt`, `robots.txt` and `sitemap.xml`. Deploy the folder as it is.
 
-There are ten sites: the nine documents and the front door, `playbookset`, which goes to `agentic-ai-playbook-set`. Deploy the front door last, because its search and glossary are built from the other nine.
+There are ten sites: the nine documents and the front door, `playbook-set`, which goes to `agentic-ai-playbook-set`. Deploy the front door last, because its search and glossary are built from the other nine.
 
 Deploy the Discovery playbook first, or together with the others: the other eight pages and six skill references link to it, and until it is live those links open an error page.
 

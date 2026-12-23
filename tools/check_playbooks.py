@@ -13,9 +13,9 @@ Standard library only. Usage: python3 tools/check_playbooks.py [playbooks-dir]
 """
 import bisect, html, math, re, sys, pathlib, collections
 
-HOSTS = {'engineering-playbook': 'engineeringplaybook', 'architecture-playbook': 'archplaybook',
-         'dev-playbook': 'devplaybook', 'qa-playbook': 'qaplybook', 'measurement-playbook': 'measurementbook',
-         'operations-playbook': 'opsplaybook', 'modernise-or-overlay': 'modernize', 'adlc-audit': 'adlcchecklist', 'discovery-playbook': 'discoveryplaybook', 'playbook-set': 'playbookset'}
+HOSTS = {'engineering-playbook': 'engineering-playbook', 'architecture-playbook': 'architecture-playbook',
+         'dev-playbook': 'dev-playbook', 'qa-playbook': 'qa-playbook', 'measurement-playbook': 'measurement-playbook',
+         'operations-playbook': 'operations-playbook', 'modernise-or-overlay': 'modernise-or-overlay', 'adlc-audit': 'adlc-audit', 'discovery-playbook': 'discovery-playbook', 'playbook-set': 'playbook-set'}
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / 'playbooks')
 docs = {}
 for name in HOSTS.values():
@@ -113,6 +113,9 @@ for b, s in docs.items():
         f.append('the page links to LICENSE.txt and the folder does not hold it')
     elif 'href="LICENSE.txt"' not in s:
         f.append('the page does not link to its licence')
+    can = re.search(r'<link rel="canonical" href="https://agentic-ai-([a-z-]+)\.netlify\.app/"', s)
+    if not can or can.group(1) != b:
+        f.append(f'the folder is "{b}" and the page says its site is "{can.group(1) if can else "nothing"}": a folder carries the name of the site it is published to')
     for tag in ('section', 'figure', 'table', 'svg'):
         o, c = len(re.findall(rf'<{tag}[\s>]', s)), len(re.findall(rf'</{tag}>', s))
         if o != c: f.append(f'<{tag}> opened {o} times, closed {c}')

@@ -2,7 +2,7 @@
 
 [![check](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml/badge.svg)](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-[![Build agents that run, not agents that exist](playbooks/engineeringplaybook/og-card.png)](https://agentic-ai-engineering-playbook.netlify.app/)
+[![Build agents that run, not agents that exist](playbooks/engineering-playbook/og-card.png)](https://agentic-ai-engineering-playbook.netlify.app/)
 
 **A working standard for agentic AI you can trust with autonomy - free to download, use and change.**
 

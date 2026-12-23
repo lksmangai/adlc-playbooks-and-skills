@@ -4,16 +4,16 @@ Nine self-contained HTML pages. Each is one file with its styles, figures and sc
 
 | Playbook | Folder | Lessons | Figures | Published at |
 | --- | --- | --- | --- | --- |
-| Start here (the front door) | `playbookset` | - | 1 | https://agentic-ai-playbook-set.netlify.app/ |
-| Discovery | `discoveryplaybook` | 16 | 9 | https://agentic-ai-discovery-playbook.netlify.app/ |
-| Engineering | `engineeringplaybook` | 12 | 25 | https://agentic-ai-engineering-playbook.netlify.app/ |
-| Architecture | `archplaybook` | 12 | 26 | https://agentic-ai-architecture-playbook.netlify.app/ |
-| Developer | `devplaybook` | 39 | 82 | https://agentic-ai-dev-playbook.netlify.app/ |
-| QA | `qaplybook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
-| Operations | `opsplaybook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
-| Measurement | `measurementbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |
-| Overlay, modernise or replace | `modernize` | 21 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
-| Readiness audit sheet | `adlcchecklist` | - | 9 diagrams | https://agentic-ai-adlc-audit.netlify.app/ |
+| Start here (the front door) | `playbook-set` | - | 1 | https://agentic-ai-playbook-set.netlify.app/ |
+| Discovery | `discovery-playbook` | 16 | 9 | https://agentic-ai-discovery-playbook.netlify.app/ |
+| Engineering | `engineering-playbook` | 12 | 25 | https://agentic-ai-engineering-playbook.netlify.app/ |
+| Architecture | `architecture-playbook` | 12 | 26 | https://agentic-ai-architecture-playbook.netlify.app/ |
+| Developer | `dev-playbook` | 39 | 82 | https://agentic-ai-dev-playbook.netlify.app/ |
+| QA | `qa-playbook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
+| Operations | `operations-playbook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
+| Measurement | `measurement-playbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |
+| Overlay, modernise or replace | `modernise-or-overlay` | 21 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
+| Readiness audit sheet | `adlc-audit` | - | 9 diagrams | https://agentic-ai-adlc-audit.netlify.app/ |
 
 The files in this repository may be ahead of the published sites. See [Maintaining](maintaining.md#publishing-a-playbook-change).
 
