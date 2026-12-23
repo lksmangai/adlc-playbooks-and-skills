@@ -2,6 +2,18 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 2.1.0 - 2026-12-23
+
+A second reading of the playbooks and the skills against published practice. Most of what was looked for was already in the set under other words: recovery objectives for each store, the control plane being down, deployment modes, tenancy, cache scoping and the fault drills. These were not, and are new:
+
+- **Operations: Restored is not yet safe to resume.** A checkpoint brings back what a run was allowed as well as what it knew. Approvals, credentials and stops are read fresh before a restored run takes a step, and decisions are never rolled back with state.
+- **Operations: Twelve failures, and the one behaviour each requires.** One index of what must happen when each dependency fails, with where the set argues it.
+- **Developer: A cache can also be written by an attacker.** Who may write to a shared cache, what is never cached, and the release-blocking test.
+- **Overlay, modernise or replace: When the screen is the only door.** Six questions before an agent drives a user interface, and two design rules.
+- **Measurement: The break-even rate.** A failed attempt is paid for twice; the share of cases an agent must finish before it saves anything.
+- Skill library 2.1.0 carries the same four ideas. Playbook edition 2.1.0.
+- Sources read are listed in `docs/sources.md`.
+
 ## 2.0.2 - 2026-12-23
 
 - **A new line for the set: "Declared. Wired. Evidenced. Only then, autonomous."** It is built from the framework's own readiness grades and its cap on autonomy. It replaces the earlier three-part line on the front door, in the Engineering playbook's journey figure, on the share image and in the skill library.

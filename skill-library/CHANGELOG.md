@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.1.0
+
+A second reading against published practice. Most of what was looked for was already there under other words; four things were not.
+
+- `adlc-operate`: a new reference, `recovery.md`, and a route to it. What a restored run must check before it takes a step (approvals, credentials, stops and the outside world, each read fresh), why decisions are never rolled back with state, what can only be substituted and not restored, and one table of twelve failures with the one behaviour each requires.
+- `adlc-modernise/references/path.md`: **When the screen is the only door** - six questions, in order, before an agent may drive a user interface, and two design rules for when it does.
+- `adlc-measure/references/metric-card.md`: **The break-even rate** - a failed attempt is paid for twice, so there is a share of cases below which an agent adds cost.
+- `adlc-security-review/references/data-and-memory.md`: **A cache can be written as well as read** - who may write to a shared cache, what is never cached, and the test that blocks a release.
+- No skill's description changed, so routing is as measured for 2.0.0. No script changed.
+- 243 tests in this folder.
+
 ## v2.0.2
 
 New words for the journey table.

@@ -3,7 +3,7 @@ name: adlc-build-change
 description: "Make a change to code the disciplined way: settle what is being built by asking, reuse before writing, a failing test first, the smallest diff that passes it, then read your own diff and run the repository's checks. Covers implement, add a feature, build this, refactor, 'make the change', test first, TDD, smallest change, minimal diff, reuse, standard library first, new dependency, scope creep, scope_check.py, 'before I start coding'."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.1.0"
 ---
 
 # Build a change

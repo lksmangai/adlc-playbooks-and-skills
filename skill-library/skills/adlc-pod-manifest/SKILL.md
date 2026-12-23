@@ -3,7 +3,7 @@ name: adlc-pod-manifest
 description: "Write, review or migrate a Pod manifest - the file that declares what an agent may do. Whether the platform really enforces a declared value is a wiring question, not this skill. Covers agent.yaml, pod.yaml, manifest blocks budget/actions/trust/io/gates/eval, side_effects, idempotency_key, on_timeout: deny, failure_classes, autonomy tier suggest|approve|act_reversible|act_bounded|autonomous."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.1.0"
 ---
 
 # Pod manifest

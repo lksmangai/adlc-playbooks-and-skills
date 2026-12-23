@@ -57,6 +57,16 @@ A source being listed here does not mean the skill follows it in every detail, o
 | Reports on review of AI-written code during 2026, several of them sponsored by vendors | `adlc-code-review`, `adlc-measure`: whether a change can be reviewed, where the queue forms. No figure from them is quoted |
 | Thoughtworks, [Legacy modernization meets GenAI](https://martinfowler.com/articles/legacy-modernization-gen-ai.html) and [From black box to blueprint](https://martinfowler.com/articles/black-box-to-blueprint.html) | `adlc-modernise`: more than one source for a rule |
 
+## Second reading, late December 2026
+
+| Source | Informed |
+| --- | --- |
+| Wu and others, [When cache poisoning meets LLM systems](https://www.ndss-symposium.org/wp-content/uploads/2026-f200-paper.pdf) (NDSS 2026), and Zhang and others, [From similarity to vulnerability: key collision attack on LLM semantic caching](https://arxiv.org/abs/2601.23088) | `adlc-security-review`: a cache can be written as well as read |
+| Cloud Security Alliance, [Computer-use agent safety blind spots](https://labs.cloudsecurityalliance.org/research/csa-research-note-computer-use-agent-safety-blindspots-20260/) (a research note, April 2026), and Foerster and others, [CaMeLs can use computers too](https://arxiv.org/abs/2601.09923) | `adlc-modernise`: when the screen is the only door |
+| [Safe to resume? Breaking execution continuity of agent execution via rollback](https://arxiv.org/abs/2608.29381) | `adlc-operate`: restored is not yet safe to resume |
+| Writing on unit economics for agents during 2026, much of it from vendors | `adlc-measure`: the break-even rate. The formula is arithmetic and is ours; the figures in the playbook are made up and say so |
+| IETF, [AI agent authentication and authorization](https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth) (an Internet-Draft, work in progress) | Checked against the Architecture playbook's identity section, which already uses token exchange that only narrows. Nothing changed |
+
 ## Reviewed, and left as they were
 
 These skills were not changed in this review: `adlc-requirements`, `adlc-design-document`, `adlc-controlled-document`, `adlc-process-flow`, `adlc-delivery-plan`, `adlc-walkthrough-deck`, `adlc-frame-brief`, `adlc-build-change`, `adlc-gate-record`, `adlc-readiness-audit`, `adlc-wiring-audit`, `adlc-control-test`, `adlc-parallel-waves`.

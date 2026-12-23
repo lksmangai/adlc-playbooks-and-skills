@@ -41,6 +41,21 @@ Hard rails            : [the rails that decide this path]
 
 List every entry point to the executor: interactive screens, APIs, batch jobs, file drops, direct database access. For each: covered by the governed layer or not, and the evidence. The seam is a choke point only if it is exclusive - report coverage as n of m.
 
+## When the screen is the only door
+
+An agent that drives a screen takes everything on it as possible instruction: a page, a preview, a pop-up, hidden text. Telling the model to ignore these has not held up in tests. Treat the screen as untrusted input and ask, in order; stop at the first no.
+
+| # | Ask | If no |
+| --- | --- | --- |
+| 1 | Is this the only way in? No API, queue, file exchange or vendor integration does the job, and none can be obtained | Use the other way |
+| 2 | Does the contract for that system allow automated access? | Stop |
+| 3 | Can the session be confined: its own low-privilege account, one application, allowed addresses only, no saved credentials for anything else? | Not acceptable |
+| 4 | Is every action reversible, or held for a person who approves it somewhere other than the automated screen? | Reads only |
+| 5 | Can the end state be read back another way after each action? | Reads only |
+| 6 | Is there an owner and an exit date in the seam register? | Not yet |
+
+Six times yes allows it at a low rung and no higher. Fix the steps from the task before the screen is read, and have the part that reads the screen return values in a fixed shape, never free text that becomes the next instruction. Screenshots kept as evidence follow the retention rule of the run record.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/#chooser
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/#hazards

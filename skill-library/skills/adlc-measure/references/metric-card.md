@@ -40,6 +40,16 @@ Outcome, Flow, Autonomy, Quality and Safety, Economics.
 
 Break events: a model swap, a prompt edit, a harness or framework version, a tool-definition change, a change to sub-agent structure, a retrieval-corpus or context-strategy change, a golden-set version, a routing-policy change.
 
+## The break-even rate
+
+When the agent cannot finish a case, the attempt is still paid for, then the person, then the hand-over between them.
+
+`cost per case = attempt + (1 - r) x (person + hand-over)` and `break-even r = (attempt + hand-over) / (person + hand-over)`
+
+- `r` is the share of cases finished and later verified right, not the share closed. Its pair is the reopen rate.
+- Measure the hand-over: time a sample of escalated cases against cases that came to a person first.
+- Put cost per escalated case on its own line, and the break-even rate beside the actual rate.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#cards
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#estimates

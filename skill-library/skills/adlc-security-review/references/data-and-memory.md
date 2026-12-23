@@ -27,4 +27,13 @@ For each kind of data the capability reads or produces, record: what it is, its 
 
 State a period for each copy and what removes it. "Kept for debugging" with no end date is not a period.
 
+## A cache can be written as well as read
+
+A shared semantic or response cache serves one caller an answer another caller caused to be stored. Entries can be planted, and a crafted question can land on someone else's entry.
+
+- Only a run whose every input was trusted writes to a cache other callers read. A run that read untrusted content writes to its own scope or not at all.
+- Never cache a decision: a tool choice, a routing verdict or an approval is worked out again each time.
+- Every entry records the run, the source versions and the time, so a planted one can be found and the runs it served listed.
+- Flushing one scope is rehearsed. The test that one scope never receives another's entry blocks a release.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#dataops

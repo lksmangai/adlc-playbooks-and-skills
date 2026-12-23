@@ -3,7 +3,7 @@ name: adlc-control-test
 description: "Write or review tests that prove a control refuses - gates, ceilings, allow-lists, validators, approvals, hooks and the harness around coding agents - and prove each test red once. Covers control test, proof of failure, 'seen to fail', two-arm test, NOT_RUN, pass^k, spec-gaming, invariant assertion, tests for unattended and parallel runs, far-end gate test."
 license: MIT
 metadata:
-  version: "2.0.2"
+  version: "2.1.0"
 ---
 
 # Control test
