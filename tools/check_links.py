@@ -104,6 +104,30 @@ _hub_rows = [_key(r) for r in re.findall(r"<tr><td>(.*?)</td>", _h.group(1) if _
 if sorted(_skill_rows) != sorted(_hub_rows):
     fails.append(f"the published-frameworks table differs between the front door and skills/adlc/references/crosswalk.md: {[r for r in _skill_rows + _hub_rows if (r in _skill_rows) != (r in _hub_rows)]}")
 
+# the catalogue and the playbook guide state counts; they must be the counts
+_cat = (ROOT / "docs" / "skills.md").read_text(encoding="utf-8")
+_scripts = sorted((ROOT / "skill-library" / "skills").glob("*/scripts/*.py"))
+_with = {p.parent.parent.name for p in _scripts}
+_m = re.search(r"Version (\S+?)\. .*?in (\d+) cases helper scripts \((\d+) in all\)", _cat, re.S)
+_ver = (ROOT / "skill-library" / "VERSION").read_text().strip()
+if not _m or (_m.group(1), int(_m.group(2)), int(_m.group(3))) != (_ver, len(_with), len(_scripts)):
+    fails.append(f"docs/skills.md should open with version {_ver}, {len(_with)} skills with helper scripts and {len(_scripts)} scripts; it says {_m.groups() if _m else 'something else'}")
+for _s in _scripts:
+    if _s.name not in _cat:
+        fails.append(f"docs/skills.md does not name {_s.parent.parent.name}/scripts/{_s.name}")
+_guide = (ROOT / "docs" / "playbooks.md").read_text(encoding="utf-8")
+for _folder, _figs in re.findall(r"^\| [^|]+ \| `([\w-]+)` \| [^|]+ \| (\d+)(?: diagrams)? \|", _guide, re.M):
+    _page = ROOT / "playbooks" / _folder / "index.html"
+    if not _page.exists():
+        fails.append(f"docs/playbooks.md lists the folder {_folder}, which is not under playbooks/"); continue
+    _n = re.search(r"Figures in this playbook \((\d+)\)", _page.read_text(encoding="utf-8"))
+    if _n and _n.group(1) != _figs:
+        fails.append(f"docs/playbooks.md says {_folder} has {_figs} figures; the page lists {_n.group(1)}")
+_listed = set(re.findall(r"^\| [^|]+ \| `([\w-]+)` \|", _guide, re.M))
+for _d in sorted(p.name for p in (ROOT / "playbooks").iterdir() if p.is_dir()):
+    if _d not in _listed:
+        fails.append(f"docs/playbooks.md does not list the folder {_d}")
+
 WORDS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine".split())}
 for folder, page in books.items():
     for tens, unit in re.findall(r"\b(twenty|thirty)(?:-(\w+))? skills\b", html.unescape(re.sub(r"<[^>]+>", " ", page)), re.I):

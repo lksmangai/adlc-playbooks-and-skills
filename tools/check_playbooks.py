@@ -7,8 +7,7 @@ to a section of another that does not exist, a link whose text says "lesson 04" 
 in a different numbered section, an unbalanced <section>/<figure>/<table>, a page without one <main>, a heading
 that is announced more than one level below the one before it, a figure marked as one image that has links in it,
 a reading time that the words on the page do not support, a missing edition line, and a licence that is named on
-the page but not shipped beside it.
-Warns (exit 0) on: duplicate ids and same-page links with no target.
+the page but not shipped beside it, a duplicate id, and a same-page link with no target.
 Standard library only. Usage: python3 tools/check_playbooks.py [playbooks-dir]
 """
 import bisect, html, math, re, sys, pathlib, collections
@@ -120,9 +119,9 @@ for b, s in docs.items():
         o, c = len(re.findall(rf'<{tag}[\s>]', s)), len(re.findall(rf'</{tag}>', s))
         if o != c: f.append(f'<{tag}> opened {o} times, closed {c}')
     dup = sorted(k for k, v in ids[b].items() if v > 1)
-    if dup: w.append(f'{len(dup)} duplicate id(s): {", ".join(dup[:6])}')
+    if dup: f.append(f'{len(dup)} duplicate id(s): {", ".join(dup[:6])}')
     dead = sorted({h for h in re.findall(r'href="#([\w-]+)"', s) if h not in ids[b]})
-    if dead: w.append(f'{len(dead)} same-page link(s) with no target: {", ".join(dead[:6])}')
+    if dead: f.append(f'{len(dead)} same-page link(s) with no target: {", ".join(dead[:6])}')
     fails += len(f); warns += len(w)
     print(f'{"FAIL" if f else "ok  "}  {b:20} {len(figs):3} figures')
     for x in sorted(set(f)): print(f'        FAIL  {x}')

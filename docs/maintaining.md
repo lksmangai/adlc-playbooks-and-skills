@@ -17,7 +17,7 @@ Then:
 python3 tools/check_playbooks.py
 ```
 
-It fails on figure numbers out of sequence, a caption that disagrees with its id, a figure missing from the index, a wrong index count, a cross-playbook link with no target, a link that says "lesson 04" but lands in another lesson, and unbalanced structure. It warns on duplicate ids and dead same-page links.
+It fails on figure numbers out of sequence, a caption that disagrees with its id, a figure missing from the index, a wrong index count, a cross-playbook link with no target, a link that says "lesson 04" but lands in another lesson, unbalanced structure, a duplicate id and a same-page link with no target.
 
 House style, so a change does not stand out:
 
@@ -29,7 +29,7 @@ House style, so a change does not stand out:
 
 ### Publishing a playbook change
 
-The published sites are separate from this repository. After a change is merged, deploy each changed folder to its site the way you do today. Because the playbooks link to each other's sections, publish all the changed ones together.
+The pages are published from this repository. A push to `main` that touches `playbooks/` runs the `pages` workflow, which runs the checks and then publishes all ten pages together, so links between playbooks never point at a page that is a version behind. The `live sites` workflow then compares what is published with the files here. To take a bad publication back, revert the commit and push: the same workflow publishes the previous pages. See [Publishing](publishing.md).
 
 ## Changing a skill
 
