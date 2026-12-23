@@ -351,6 +351,29 @@
     ]
    ]
   },
+  "adlc-eval-set": {
+   "must_select": [
+    "Turn the acceptance criteria into cases with expected results and get them approved before we build",
+    "Which of our eval cases should run on every pull request and which only before release?",
+    "All 40 cases passed. What pass rate can we actually claim from that?",
+    "Last week's incident is closed. Add it to the regression set so it cannot come back",
+    "The agent got the right answer but called the refund tool twice. How do we test for that?"
+   ],
+   "near_miss": [
+    [
+     "Prove the spending ceiling actually refuses when it is exceeded",
+     "adlc-control-test"
+    ],
+    [
+     "Freeze the golden set before we fine-tune the adapter",
+     "adlc-model-change"
+    ],
+    [
+     "Write the metric card for false-pass rate",
+     "adlc-measure"
+    ]
+   ]
+  },
   "adlc-control-test": {
    "must_select": [
     "Write a test that proves the approval gate refuses",
@@ -369,6 +392,10 @@
     [
      "May I edit the hook so this test passes?",
      "adlc-harness-guard"
+    ],
+    [
+     "Cut the answer key into a smoke set and a full set",
+     "adlc-eval-set"
     ]
    ]
   },
@@ -426,6 +453,28 @@
     ]
    ]
   },
+  "adlc-security-review": {
+   "must_select": [
+    "Write the threat model for the renewal agent against the OWASP agentic top 10",
+    "Could a poisoned document in the index make the agent change its goal? Review the design for that",
+    "Plan a red-team exercise before we raise this capability's autonomy",
+    "A customer asked us to delete their data. Does that reach the agent's memory and the traces?"
+   ],
+   "near_miss": [
+    [
+     "Is the egress allow-list actually on the request path, or just declared?",
+     "adlc-wiring-audit"
+    ],
+    [
+     "Is this MCP server from a vendor safe to install?",
+     "adlc-harness-guard"
+    ],
+    [
+     "Review this pull request for security problems",
+     "adlc-code-review"
+    ]
+   ]
+  },
   "adlc-wiring-audit": {
    "must_select": [
     "Which controls actually run?",
@@ -445,6 +494,10 @@
     [
      "Scan this downloaded plugin folder for hidden instructions",
      "adlc-harness-guard"
+    ],
+    [
+     "Which of the ten agentic risks apply to this design, and what answers each?",
+     "adlc-security-review"
     ]
    ]
   },
@@ -513,6 +566,28 @@
     ]
    ]
   },
+  "adlc-go-live": {
+   "must_select": [
+    "We passed the release gate. Put together the go/no-go checklist for Monday's launch",
+    "Plan a load test for month-end peak and tell me what each case will cost",
+    "Have the reviewers been trained, and how does a customer tell us a result is wrong?",
+    "Write the system card for this capability and the list of models, prompts and tools it is made of"
+   ],
+   "near_miss": [
+    [
+     "Widen the canary from 5% to 25% and tell me the rollback trigger",
+     "adlc-operate"
+    ],
+    [
+     "Record that the go/no-go gate was passed by the release owner today",
+     "adlc-gate-record"
+    ],
+    [
+     "Design the screen the reviewers approve from",
+     "adlc-human-loop"
+    ]
+   ]
+  },
   "adlc-operate": {
    "must_select": [
     "The provider is retiring our model in 60 days - plan the swap",
@@ -538,6 +613,10 @@
     [
      "Rebuild the retrieval index with new chunking and tell me if recall held",
      "adlc-model-change"
+    ],
+    [
+     "Are we ready for the first live case? Check the reviewers, the card and the load test",
+     "adlc-go-live"
     ]
    ]
   },

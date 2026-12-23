@@ -1,0 +1,89 @@
+# The journey: every step, and who acts
+
+Thirty-five steps in seven phases, from the first question to retirement. At each one the AI does the work, a tool verifies, and a person decides. Use it to find where a request sits and which skill carries it out. A small change does not visit every step: it enters at Build and leaves at the release gate.
+
+"None" is deliberate. It says what kind of step it is. Never fill a "person decides" cell yourself.
+
+## Decide: before there is a brief
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Discovery | Keeps the record and drafts the questions | The checker refuses a go while a key question is open | Sponsor, delivery lead and risk owner sign go, fix gaps or stop | `adlc-discovery` |
+| Intake screen | Lists the rule sets that may apply | Records which rules were read, and when | The risk owner answers each question | `adlc-discovery` |
+| Frame brief | Drafts the one page | None. The page is short enough to read | The sponsor accepts the outcome and the stop criteria | `adlc-frame-brief` |
+
+## Specify: what it must do, and how we will know
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Requirement capture | Extracts candidates, each with its source | Every requirement has an id and a source | The product owner decides what counts | `adlc-requirements` |
+| Prototype and reactions | Builds something to react to, on sample data | None | The people who will use it react, and scope is set | `adlc-requirements` |
+| Process flow | Draws the work as it is and as it will be | Every step that can fail has a route | The process owner confirms the flow | `adlc-process-flow` |
+| Answer key | Proposes cases from the requirements and the watched work | Every case has an expected result and a source | The domain owner approves the key before any build | `adlc-eval-set` |
+| Baseline sign-off | Assembles the document | Every requirement traces to a test | A named approver signs gate 1 | `adlc-gate-record` |
+
+## Design: data, security and shape
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Plan | Splits the work into tasks traced to requirements | A task with no requirement is flagged | The delivery lead accepts the plan | `adlc-delivery-plan` |
+| Repository analysis | Maps code, interfaces and data | Scans find what is reachable and what calls what | None. It is input to the decision | `adlc-codebase-onboard` |
+| Data readiness | Profiles a real sample and lists the gaps | Seven checks, each with evidence | The data owner confirms the use | `adlc-architecture-review` |
+| Security model | Drafts the threat model against the ten agentic risks | None yet. The tests come later | The security owner accepts what is left | `adlc-security-review` |
+| Architecture decision | Drafts the record, with the rejected option | Fitness functions state what must stay true | Architect and platform owner sign gate 2 | `adlc-architecture-review` |
+| Manifest and contracts | Writes what the agent may do, and each tool contract | Schemas validate. Declared limits are enforced | The platform owner signs the access | `adlc-pod-manifest` |
+| The human loop | Designs the queue and the approval screen | None | Reviewers confirm they can decide from the screen | `adlc-human-loop` |
+
+## Build: small changes, checked as they land
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Build | Writes a failing test, then the smallest change | Scope check, change guard, dependency allow-list | None at this step | `adlc-build-change` |
+| Smoke set | Runs the short set on every change | The pipeline blocks on any failure | None. A person is not asked to wave it through | `adlc-eval-set` |
+| Review | Reads the change through five lenses | None. A review agent advises and never approves | A reviewer who can explain the change approves it | `adlc-code-review` |
+
+## Prove: evidence before the gate
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Control tests | Writes a test for each control | Each test has been seen to fail once | The QA lead accepts the proof | `adlc-control-test` |
+| Full answer key | Runs every case several times | A scorer grades the path and the outcome | The QA lead reads the failures, not only the rate | `adlc-eval-set` |
+| Security tests | Runs the adversarial set and the red-team plan | Scanner verdicts bind. The agent only triages | The security owner decides on each finding | `adlc-security-review` |
+| Wiring audit | Counts where each control is called | Scans show what is on the request path | None. The count is the finding | `adlc-wiring-audit` |
+| Load and cost | Drives realistic conversations at peak volume | Measures latency, failures and cost for each case | The budget owner accepts the cost at peak | `adlc-go-live` |
+| Readiness audit | Grades the forty-nine cells | A program computes the cap | The accountable owner sets the autonomy rung | `adlc-readiness-audit` |
+| Release gate | Assembles the evidence | The gate reads as open until it is passed | The gate owner passes it or waives it, by name | `adlc-gate-record` |
+
+## Release: to people, in steps
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Go-live readiness | Fills the checklist from the evidence | None. Each line points at its evidence | A named owner says go or no-go | `adlc-go-live` |
+| People ready | Drafts the training and the capability's card | None | The reviewers' manager confirms they are trained | `adlc-go-live` |
+| Shadow, then canary | None. The capability runs | Compared with the baseline. Rollback is automatic past the line | The release owner widens the share | `adlc-operate` |
+
+## Operate: and learn
+
+| Step | The AI does | A tool verifies | A person decides | Skill |
+|---|---|---|---|---|
+| Observe | None | Detectors on a stable baseline. A record for every run | Whoever is on call decides the response | `adlc-operate` |
+| Incident and fix | Reproduces, tests one hypothesis at a time, fixes | A regression test seen red first. Three attempts at most | The incident owner sets the severity | `adlc-debug` |
+| Incident becomes a case | Drafts a case from the incident | The set's checker accepts it | The domain owner approves the expected result | `adlc-eval-set` |
+| Outcome measured | Computes the number by its recorded method | The method is the same as the baseline's | The sponsor reads it with its paired number | `adlc-measure` |
+| Model or asset change | Plans the swap and rehearses it | A frozen set and a promotion gate | The owner promotes or holds | `adlc-model-change` |
+| Review and renew | Prepares the five agreements | Each agreement carries a date | The owner renews, or steps autonomy down | `adlc-operate` |
+| Retire | Lists what must be removed | A scan shows nothing still calls it | The owner signs the retirement | `adlc-operate` |
+
+## Two strips under every phase
+
+| Phase | Evals: how we will know | Security: what must not happen |
+|---|---|---|
+| Decide | The success measure and its baseline. What a wrong result costs | The intake screen. What data is touched, and whose it is |
+| Specify | Acceptance criteria written as cases. The answer key approved by a person | Rules for personal data. Who may see what |
+| Design | What "right" means for each kind of behaviour. Checks on the data and on retrieval | A threat model on the ten agentic risks. Least privilege. The stop control designed |
+| Build | A smoke set on every change | Secret scan, dependency allow-list, guard on protected paths |
+| Prove | The full key, run several times. The path graded as well as the outcome. Load and cost | Security tests, a red-team plan, the wiring audit |
+| Release | Shadow and canary compared with the baseline | The stop control rehearsed. Go or no-go by name |
+| Operate | Drift checks on live work. Every incident becomes a case | Monitors for injection and for behaviour that widens. Access reviewed |
+
+Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#journey

@@ -64,6 +64,8 @@ if DIST.is_dir():
             for i in zf.infolist():
                 rel = i.filename.split("/", 1)[-1]
                 src = ROOT / "skill-library" / rel
+                if rel == "releases.json":           # the row for a release is written after its zip is built
+                    continue
                 if not i.is_dir() and (not src.is_file() or src.read_bytes() != zf.read(i)):
                     fails.append(f"skill-library/dist/{zips[0]} is out of date ({rel}): run skill-library/tools/package.py"); break
 else:
@@ -81,10 +83,10 @@ for block in ("RAILS", "STAGES"):
 
 WORDS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine".split())}
 for folder, page in books.items():
-    for tens, unit in re.findall(r"\b(twenty|thirty)-(\w+) skills\b", html.unescape(re.sub(r"<[^>]+>", " ", page)), re.I):
-        said = {"twenty": 20, "thirty": 30}[tens.lower()] + WORDS.get(unit.lower(), -99)
+    for tens, unit in re.findall(r"\b(twenty|thirty)(?:-(\w+))? skills\b", html.unescape(re.sub(r"<[^>]+>", " ", page)), re.I):
+        said = {"twenty": 20, "thirty": 30}[tens.lower()] + (WORDS.get(unit.lower(), -99) if unit else 0)
         if said != len(skills):
-            fails.append(f"playbooks/{folder} says {tens}-{unit} skills; the library has {len(skills)}"); break
+            fails.append(f"playbooks/{folder} says {tens}{'-' + unit if unit else ''} skills; the library has {len(skills)}"); break
 for x in fails:
     print("FAIL ", x)
 print(f"{n1} playbook-to-repository links, {n2} links to playbook sections, {len(skills)} packaged skills checked: {len(fails)} failure(s)")

@@ -9,6 +9,8 @@ A test that has never failed is not a test. Use for any test whose subject is a 
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 
+The answer key that judges the capability's own behaviour - its cases, sets and pass rate - is **adlc-eval-set**. This skill proves that a control refuses.
+
 ## Routing
 
 1. **Write or review a test for a control**

@@ -1,22 +1,23 @@
 # Release notes
 
-Text to paste into **Releases > Create a new release** on GitHub. Tag `v1.9.0`, target `main`.
+Text to paste into **Releases > Create a new release** on GitHub. Tag `v2.0.0`, target `main`.
 
 ## Title
 
-1.9.0 - discovery: find out what is true, then decide what to build
+2.0.0 - the whole journey: who acts at every step, and three new skills
 
 ## Notes
 
-A working standard for agentic AI you can trust with autonomy: nine playbooks for people and twenty-seven skills for AI coding agents. MIT licence - free to download, use and change.
+A working standard for agentic AI you can trust with autonomy: nine playbooks for people and thirty skills for AI coding agents. MIT licence - free to download, use and change.
 
 **What is in it**
 
-- Nine playbooks: Discovery (new), Engineering, Architecture, Developer, QA, Operations, Measurement, Overlay, modernise or replace, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
-- Skill library 1.9.0: twenty-seven skills, each a short instruction file, references loaded on demand and, for eleven of them, standard-library scripts for the checks.
+- Nine playbooks: Discovery, Engineering, Architecture, Developer, QA, Operations, Measurement, Overlay, modernise or replace, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
+- Skill library 2.0.0: thirty skills, each a short instruction file, references loaded on demand and, for twelve of them, standard-library scripts for the checks.
+- New in 2.0.0: the journey on one page in the Engineering playbook (thirty-five steps, and at each one what the AI does, what a tool verifies and what a person decides), and three skills: `adlc-eval-set` for the answer key, `adlc-security-review` for the threat model, `adlc-go-live` for the go or no-go.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
-- Three checkers and 222 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
+- Three checkers and 245 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
 
 **Try it**
 
@@ -30,7 +31,8 @@ Then, in a new session of your coding agent: "Set up ADLC here and map this repo
 
 **Known limits**
 
-- Links to the Discovery playbook work once its site is deployed. Deploy it before, or with, this release.
+- Links from a skill to a playbook section work once that playbook's site has been deployed from this release.
+- Skill selection was measured from the descriptions alone, not in a real coding tool.
 
 - The helper scripts are covered by tests for every documented exit code and refusal, and were stress-run on malformed input until none produced a stack trace. `guard_scan.py` is a text scan: it over-reports, and it can miss a threshold lowered under a new name. Skill selection was measured from the descriptions alone: a model shown only the 26 names and descriptions chose the intended skill for all 163 recorded prompts on three passes. That is not a run in a real harness; `skill-library/tests/ROUTING-RESULTS.md` says what it does and does not show.
 - Dated external facts in the playbooks say when they were checked. Confirm them before relying on one.

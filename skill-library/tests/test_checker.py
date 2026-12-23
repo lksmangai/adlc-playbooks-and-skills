@@ -149,7 +149,7 @@ class Checker(unittest.TestCase):
         self.expect("add a test class for it in tests/test_scripts.py")
 
     def test_readme_count_that_no_longer_matches(self):
-        self.edit("README.md", lambda t: t.replace("Twenty-seven skills", "Twenty-five skills", 1))
+        self.edit("README.md", lambda t: t.replace("Thirty skills", "Twenty-five skills", 1))
         self.expect("README.md says 'Twenty-five' skills or folders")
 
     def test_document_pointing_at_a_missing_file(self):

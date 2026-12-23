@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "2.0.0",
   "skills": [
     {
       "name": "adlc",
@@ -87,6 +87,11 @@
       "playbook": "Dev"
     },
     {
+      "name": "adlc-eval-set",
+      "purpose": "The answer key: approved cases, four sets, path and outcome, what a result supports",
+      "playbook": "QA"
+    },
+    {
       "name": "adlc-control-test",
       "purpose": "Prove a control refuses",
       "playbook": "QA"
@@ -100,6 +105,11 @@
       "name": "adlc-debug",
       "purpose": "Hypothesis-led debugging",
       "playbook": "Dev"
+    },
+    {
+      "name": "adlc-security-review",
+      "purpose": "Threat model on the ten agentic risks, data rules, red-team plan",
+      "playbook": "QA"
     },
     {
       "name": "adlc-wiring-audit",
@@ -120,6 +130,11 @@
       "name": "adlc-measure",
       "purpose": "Metric cards, pairs, spend leaks",
       "playbook": "Measurement"
+    },
+    {
+      "name": "adlc-go-live",
+      "purpose": "Go or no-go: readiness checklist, load and cost, people, card, inventory",
+      "playbook": "Operations"
     },
     {
       "name": "adlc-operate",

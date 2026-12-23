@@ -1,6 +1,6 @@
 # ADLC skill library - team guide
 
-Twenty-seven skills that make an AI coding agent work the way our nine playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
+Thirty skills that make an AI coding agent work the way our nine playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
 
 You do not need to know the skill names. Ask for what you want in plain words, or start with `/adlc`.
 
@@ -8,7 +8,7 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 
 ## Set-up (ten minutes, once per repository)
 
-1. **Install the whole library.** Skills hand work to each other, so install all twenty-seven folders from `skills/` (not `_template`).
+1. **Install the whole library.** Skills hand work to each other, so install all thirty folders from `skills/` (not `_template`).
    - Claude Code, for one repository: copy them into `.claude/skills/` and commit.
    - Claude Code, for yourself everywhere: copy them into `~/.claude/skills/`.
    - Another harness: copy them to wherever it loads `SKILL.md` folders from.
@@ -40,6 +40,8 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Know what an agent may edit or install | "Can I change the workflow file?" / "Check this branch before the PR" / "Is this skill safe to install?" | `adlc-harness-guard` | Protected-path verdict, change-guard findings, a scan of a third-party skill |
 | Let it run on its own | "Run this unattended" / "Why did it stop?" | `adlc-unattended-run` | Settings resolved, ceilings checked, assumptions logged, a stop record |
 | Use several agents at once | "Split these tasks across agents" | `adlc-parallel-waves` | A computed wave plan and validated reports |
+| Build the answer key | "Turn the acceptance criteria into cases" / "What does 40 of 40 let us claim?" | `adlc-eval-set` | A checked, approved key in `.adlc/evalset.json`, cut into four sets, and a statement of what a result supports |
+| Review security | "Write the threat model against the agentic top 10" / "Plan a red-team exercise" | `adlc-security-review` | A threat model, attack cases for the adversarial set, a red-team plan |
 | Prove a control | "Write a test for the approval gate" | `adlc-control-test` | A test seen red, then green, with the record |
 | Review a change | "Review this PR" / "Review phase 2" | `adlc-code-review` | Findings with `file:line` and severity |
 | Make a change | "Implement this" / "Add the field" / "Refactor that" | `adlc-build-change` | Questions before code, a reuse check, a test seen to fail, the smallest diff, a scope report |
@@ -48,6 +50,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Record a gate | "Record gate 2 as approved by ..." / "Can we go ahead anyway?" | `adlc-gate-record` | A decision record, machine-readable state, a named waiver with an end date |
 | Know where you stand | "What level are we? Can we go to A3?" | `adlc-readiness-audit` | Rail levels, the capping rail, the ceiling |
 | Defend a number | "Is this metric safe to report?" | `adlc-measure` | A metric card, its pair, the break events |
+| Get ready for the first live case | "Put together the go/no-go checklist" / "Plan a load test for month-end" | `adlc-go-live` | A checklist where every line points at evidence, a load and cost result, the capability's card and the list of what it is made of |
 | Run it in production | "Plan the model swap" / "We are changing the prompt" / "Is this drift?" / "Write up the incident" | `adlc-operate` | Release lane and record, watch card, drift signals, incident record, retirement list |
 | Write a policy or register | "Put this policy in our format" | `adlc-controlled-document` | A controlled document, checked as an auditor would |
 | Present it | "Build the gate review deck" | `adlc-walkthrough-deck` | Slides with one claim each, in the house theme |

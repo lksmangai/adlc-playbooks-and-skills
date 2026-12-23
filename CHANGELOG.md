@@ -2,6 +2,15 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 2.0.0 - 2026-12-23
+
+- Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names what the AI does, what a tool verifies and what a person decides, and the skill that carries it out. Two strips run under every phase: what evals owe and what security owes. Data readiness becomes seven checks before the design is signed.
+- QA playbook: **Four sets, four moments** (smoke, regression, full key, adversarial) and **Load and cost: test conversations, not requests**.
+- Operations playbook: **Ready for people** - trained reviewers, a route for saying a result is wrong, the capability's card, and the list of what it is made of.
+- Skill library 2.0.0: three new skills, `adlc-eval-set`, `adlc-security-review` and `adlc-go-live`, and the journey in the router. Details in the skill library changelog.
+- The link check no longer compares `releases.json` inside the library zip, because a release's row is written after its zip is built.
+- 245 tests.
+
 ## 1.9.0 - 2026-12-22
 
 - A ninth playbook: **Discovery**. Sixteen lessons on the weeks before a capability has a brief - the mandate, five seats and the empty chair, the intake screen, twenty-eight questions with ten key ones, five grades of evidence, asking well, watching the work, the data and systems probe, whether the work is agent-shaped, assumptions and the stop line, options including none, one success measure, the playback, and a signed verdict of go, fix gaps or stop. Nine figures, eight artefacts to copy, a self-check, and a list of the sources its ideas come from. Address: https://agentic-ai-discovery-playbook.netlify.app/

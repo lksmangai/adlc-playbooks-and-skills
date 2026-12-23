@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 1.9.0. Twenty-seven skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
+Version 2.0.0. Thirty skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 10 cases helper scripts (12 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -40,6 +40,8 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
 | [`adlc-build-change`](../skill-library/skills/adlc-build-change/SKILL.md) | Make a change: ask, reuse, test first, smallest diff | `scope_check.py` | Dev |
+| [`adlc-eval-set`](../skill-library/skills/adlc-eval-set/SKILL.md) | The answer key: approved cases, four sets, path and outcome | `evalset.py` | QA |
+| [`adlc-security-review`](../skill-library/skills/adlc-security-review/SKILL.md) | Threat model on the ten agentic risks, data rules, red-team plan | - | QA |
 | [`adlc-control-test`](../skill-library/skills/adlc-control-test/SKILL.md) | Prove a control refuses | - | QA |
 | [`adlc-code-review`](../skill-library/skills/adlc-code-review/SKILL.md) | Five-lens review | - | QA, Dev |
 | [`adlc-debug`](../skill-library/skills/adlc-debug/SKILL.md) | Hypothesis-led debugging | - | Dev |
@@ -52,6 +54,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-gate-record`](../skill-library/skills/adlc-gate-record/SKILL.md) | Make a gate hold; named waivers; evidence digest | `gate.py` | Engineering |
 | [`adlc-readiness-audit`](../skill-library/skills/adlc-readiness-audit/SKILL.md) | Grade the 7x7 grid | `grid.py` | Audit sheet |
 | [`adlc-measure`](../skill-library/skills/adlc-measure/SKILL.md) | Metric cards, pairs, spend leaks, measures of the delivery system | - | Measurement |
+| [`adlc-go-live`](../skill-library/skills/adlc-go-live/SKILL.md) | Go or no-go: readiness, load and cost, people, card, inventory | - | Operations |
 | [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Release lanes, swaps, drift, incidents, run record, retirement | - | Operations |
 
 ## Documents

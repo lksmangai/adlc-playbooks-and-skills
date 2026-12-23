@@ -15,6 +15,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Guard rails before autonomy.** Protected paths, hooks, ratchets, baselines, a change guard or "may the agent edit this" is **adlc-harness-guard**.
 - **Weights before swaps.** Training, fine-tuning, an adapter, quantisation, an eval set or promoting a model is **adlc-model-change**. Moving a live capability onto a released model is **adlc-operate**, and so is releasing a prompt, threshold, rule or knowledge change: behaviour moved, no weights did.
 - **Wiring before review.** "Is this control real / connected / enforced" is **adlc-wiring-audit**, not **adlc-code-review**, even when a diff is attached.
+- **The answer key is its own skill.** Cases with an approved result, the smoke, regression, full and adversarial sets, grading the path, and what a pass rate supports are **adlc-eval-set**. The frozen set for a change to weights stays with **adlc-model-change**.
 - **Control tests before general tests.** A test whose subject is a control, gate, ceiling, allow-list or approval is **adlc-control-test**.
 - **Three questions about a control, three skills.** Does it run on the request path: **adlc-wiring-audit**. Does it refuse when it should: **adlc-control-test**. How far has the whole capability got, and what caps it: **adlc-readiness-audit**.
 - **People meeting the capability** - how work arrives, the review queue, the approval screen, what each role sees - is **adlc-human-loop**.
@@ -23,6 +24,8 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
 - **Path before plan on a legacy system.** Any request to wrap, rebuild or replace an existing system starts at **adlc-modernise**.
 - **Finding out before framing.** A request that has no brief yet - "can we put an agent on this?", a new client, whether the use is allowed, how well a fact is known, go or stop - is **adlc-discovery**. Once the verdict is go, the page is **adlc-frame-brief**.
+- **The threat model** - the ten agentic risks, data rules that reach memory and traces, a red-team plan - is **adlc-security-review**. Vetting a third-party skill or tool stays with **adlc-harness-guard**.
+- **Ready for the first live case** - the go or no-go checklist, load and cost at peak, trained reviewers, the capability's card, the list of what it is made of - is **adlc-go-live**. Shadow, canary and everything after are **adlc-operate**.
 - **Recording a decision** at a gate, or a waiver of one, is **adlc-gate-record**. The one page that starts a capability is **adlc-frame-brief**; the full requirements baseline for gate 1 - a BRD - is **adlc-requirements**. Writing what goes to gate 2 is **adlc-architecture-review**.
 - **Documents by their reader.** What must be true: **adlc-requirements**. How it is configured for one customer, as an exhibit to an agreement: **adlc-design-document**. A policy, standard, procedure or register an auditor reads: **adlc-controlled-document**. Slides for people who decide: **adlc-walkthrough-deck**.
 - **Figures.** A flow of steps, owners and failures is **adlc-process-flow**. Phases, dates and milestones are **adlc-delivery-plan**. A document skill that needs a figure loads the figure skill; it does not draw its own.
@@ -34,7 +37,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 1. adlc-codebase-onboard (the map exists)
 2. adlc-modernise (path declared, where a legacy executor is involved)
 3. adlc-discovery (where nobody has yet decided to start), then adlc-frame-brief, then adlc-requirements
-4. adlc-architecture-review, adlc-human-loop
+4. adlc-eval-set (the key approved before build), adlc-architecture-review, adlc-security-review, adlc-human-loop
    adlc-process-flow and adlc-delivery-plan, then adlc-design-document
 5. adlc-pod-manifest, adlc-model-change
 6. adlc-harness-guard
@@ -42,13 +45,13 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 8. adlc-build-change, then adlc-control-test, adlc-code-review, adlc-debug
 9. adlc-wiring-audit
 10. adlc-gate-record
-11. adlc-readiness-audit
+11. adlc-readiness-audit, then adlc-go-live
 12. adlc-measure, adlc-operate
 13. adlc-controlled-document and adlc-walkthrough-deck, whenever asked
 
 ## When the request is ambiguous
 
-If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking.
+If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, what the AI does, what a tool verifies, what a person decides.
 
 Ask one concrete question about the outcome the person wants. Never ask which skill.
 
