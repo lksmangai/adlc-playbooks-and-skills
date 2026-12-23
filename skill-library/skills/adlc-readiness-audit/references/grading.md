@@ -39,6 +39,15 @@ Level = grade + 1.
 
 `ADLC1-` then 49 characters, rail-major: the seven stages of rail one, then rail two, in the order of the tables above. Each character is `0`-`4`, or `-` for ungraded.
 
+## Evidence has an age
+
+A grade of 3 or 4 rests on an artefact, and an artefact describes the system as it was on a date. Record that date beside it. The cell keeps its 3 or 4 only while both hold:
+
+- The artefact is newer than the last change behind that cell: a model or provider swap, or a change to the prompt, retrieval, tool set or permissions.
+- The artefact is newer than the last audit but one.
+
+Where either fails, grade the cell 2 until the evidence is produced again, and say in the record that it lapsed, not that it failed.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#skills

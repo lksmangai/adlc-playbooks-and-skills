@@ -50,6 +50,19 @@ When the agent cannot finish a case, the attempt is still paid for, then the per
 - Measure the hand-over: time a sample of escalated cases against cases that came to a person first.
 - Put cost per escalated case on its own line, and the break-even rate beside the actual rate.
 
+## Four words for a saving
+
+Label every benefit figure with the step it has reached, and never add figures from different steps.
+
+| Step | What shows it | Who can say it is true |
+| --- | --- | --- |
+| 1 Time saved | Timed cases before and after, built the same way | The team lead |
+| 2 Capacity released | The same people and volume, fewer hours booked to that work | The line manager |
+| 3 Capacity redeployed | A named destination and what it produced | The manager who received it |
+| 4 Realised | A budget line that changed, or an outcome the business owner signs | The budget holder |
+
+A figure with no evidence for its step moves down to the last step it can show.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#cards
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#estimates

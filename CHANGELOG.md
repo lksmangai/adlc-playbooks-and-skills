@@ -11,7 +11,9 @@ A second reading of the playbooks and the skills against published practice. Mos
 - **Developer: A cache can also be written by an attacker.** Who may write to a shared cache, what is never cached, and the release-blocking test.
 - **Overlay, modernise or replace: When the screen is the only door.** Six questions before an agent drives a user interface, and two design rules.
 - **Measurement: The break-even rate.** A failed attempt is paid for twice; the share of cases an agent must finish before it saves anything.
-- Skill library 2.1.0 carries the same four ideas. Playbook edition 2.1.0.
+- **Measurement: Four words for a saving, and only the last is money.** Time saved, capacity released, capacity redeployed and realised, each with the evidence that shows it and the person who can say it is true.
+- **Audit sheet: Evidence has an age.** A grade of 3 or 4 lapses to 2 when its artefact is older than the last change behind the cell, or than the last audit but one.
+- Skill library 2.1.0 carries the same ideas. Playbook edition 2.1.0.
 - Each publication now writes `release.json` at the site root (edition, skill-library version, source commit, time), and the link check fails if a page's edition differs from the skill library's version.
 - Sources read are listed in `docs/sources.md`.
 

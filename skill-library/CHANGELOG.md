@@ -8,6 +8,8 @@ A second reading against published practice. Most of what was looked for was alr
 - `adlc-modernise/references/path.md`: **When the screen is the only door** - six questions, in order, before an agent may drive a user interface, and two design rules for when it does.
 - `adlc-measure/references/metric-card.md`: **The break-even rate** - a failed attempt is paid for twice, so there is a share of cases below which an agent adds cost.
 - `adlc-security-review/references/data-and-memory.md`: **A cache can be written as well as read** - who may write to a shared cache, what is never cached, and the test that blocks a release.
+- `adlc-readiness-audit/references/grading.md`: **Evidence has an age** - a 3 or 4 lapses to 2 when its artefact is older than the last change behind the cell, or than the last audit but one.
+- `adlc-measure/references/metric-card.md`: **Four words for a saving** - time saved, capacity released, capacity redeployed, realised; each with its own evidence and owner.
 - No skill's description changed, so routing is as measured for 2.0.0. No script changed.
 - 243 tests in this folder.
 
