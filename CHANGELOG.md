@@ -4,6 +4,8 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 
 ## 2.0.1 - 2026-12-23
 
+- A New Year greeting for 2027 is published beside the playbooks, from `greetings/new-year-2027/`. It is not part of the standard and keeps its authors' rights.
+
 - **The playbooks are published from this repository**, on GitHub Pages, at https://lksmangai.github.io/adlc-playbooks-and-skills/. A push to `main` that changes `playbooks/` publishes them; nothing is uploaded by hand. All ten pages are under one address, each at the path of its folder.
 - Every address in the pages, the skills, the documents and the checks follows. The earlier addresses, one site for each page, are no longer the published ones.
 - The folder and path of the Overlay, modernise or replace playbook is `modernise-or-overlay-or-replace`.
