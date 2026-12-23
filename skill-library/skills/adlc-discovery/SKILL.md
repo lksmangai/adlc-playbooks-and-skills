@@ -1,6 +1,7 @@
 ---
 name: adlc-discovery
 description: "Run or review the discovery that comes before a frame brief: find out, from the people who own and do the work, whether it should be given to an agent at all, and end in a signed go, fix gaps or stop. Covers discovery, client discovery, discovery workshop, intake screen, 'are we allowed to use AI for this', stakeholder seats, question set, key questions, evidence grade assumed/said/documented/shown/measured, case walk, 'watch the work', data probe, assumption map, stop line, kill threshold, options including do nothing, playback, discovery.py check/sign/status/render, .adlc/discovery.json, 'sign-off withdrawn'."
+license: MIT
 ---
 
 # Discovery

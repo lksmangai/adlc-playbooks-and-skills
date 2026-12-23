@@ -32,7 +32,7 @@
   "alternativeHeadline": "The agentic AI playbook set - the front door",
   "description": "The front door to the agentic AI playbook set: what each of the nine documents answers, where to start by role, one search, one glossary and a crosswalk.",
   "inLanguage": "en-GB",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "url": "https://agentic-ai-playbook-set.netlify.app/",
   "mainEntityOfPage": "https://agentic-ai-playbook-set.netlify.app/",
   "image": "https://agentic-ai-playbook-set.netlify.app/og-card.png",
@@ -500,6 +500,29 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 .oc-out button:hover{background:var(--paper);color:var(--ink)}
 @media print{details.check,details.ck-reveal,details.teachbox{display:block}details.check>*,details.ck-reveal>*,details.teachbox>*{display:block!important}.oc-opts,.oc-out button{display:none}}
 </style>
+<style id="a11y">
+/* text contrast: copper on a tint read below 4.5 to 1; on the dark band it needs the light copper */
+:root{--copper:#96521E;--ink-3:#51646D}
+.nn{opacity:1}
+.hero a:not(.btn):not(.chip),.band a,.takeaway a,.hero p a,p.lede a{color:#E0A777}
+.band .from{color:#9FB0B8;border-color:#9FB0B8}
+/* a card inside the dark takeaway was pale text on a pale card */
+.takeaway .card{background:transparent;border-color:rgba(255,255,255,.24)}
+.takeaway .card h4,.takeaway .card h3{color:var(--paper)}
+
+[tabindex="0"].a11y-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{
+  @page{margin:14mm 12mm}
+  details{break-inside:auto!important;page-break-inside:auto!important}
+  details>summary{break-after:avoid}
+  main td a[href^="http"]::after,main th a[href^="http"]::after{content:""!important}
+  .totop,#ra-top,.navtoggle,.setq,.gbtn,input[type=search],.ra-filter{display:none!important}
+  table{max-width:100%}
+  pre{white-space:pre-wrap;overflow:visible}
+  .tablewrap{overflow:visible!important}
+  footer.setfoot .sf-set{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -520,7 +543,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
   </div>
   <nav class="navlinks" aria-label="Contents">
     <span class="navgrp">Start here</span>
-    <a href="#books">Nine documents</a><a href="#byrole">Start by role</a><a href="#journey">One journey</a>
+    <a href="#books">Nine documents</a><a href="#ascode">See it run</a><a href="#byrole">Start by role</a><a href="#journey">One journey</a>
     <span class="navgrp">Find</span>
     <a href="#search">Search all nine</a><a href="#glossary">One glossary</a>
     <span class="navgrp">Map</span>
@@ -558,7 +581,15 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 <tr><td><strong><a href="https://agentic-ai-modernise-or-overlay.netlify.app/" target="_blank" rel="noopener">Overlay, modernise or replace</a></strong></td><td>Agents are meeting a system that already exists. Which path?</td><td>Overlay, modernise or replace</td><td>Share of actions that pass the seam</td></tr>
 <tr><td><strong><a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">Readiness audit</a></strong></td><td>How far has this capability got, and how much autonomy has it earned?</td><td>The autonomy rung</td><td>The grid code</td></tr>
 </tbody></table></div>
-  <p>The skills that carry these out inside a repository are on <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">GitHub</a>, with a set-up guide. They are free to use under the MIT licence.</p>
+  <p>The skills that carry these out inside a repository are on <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">GitHub</a>, with a set-up guide. They are free to use under the <a href="LICENSE.txt">MIT licence</a>.</p>
+</div></section>
+
+<section class="sec" id="ascode"><div class="wrap">
+  <div class="secnum">See it run</div>
+  <h2 class="sech">The same ideas as code you can run</h2>
+  <p class="sub">A small reference capability sits beside the playbooks in the repository: an agent that matches a supplier invoice to its purchase order and proposes to post, hold or reject. It is not the renewal check the playbooks use as their example, so that the method is seen to carry over to a second case.</p>
+  <p>It holds a manifest, one choke point, seven controls, control tests with two arms, a proof that each test fails when its control is removed, and an answer key in four sets. One command walks it through eighteen steps using the skill library’s own scripts, and stops where a person’s approval is owed. The last step is the instructive one: every test passes and two gates are recorded, and the level is still L1, because nothing in a repository can show deployment or operation.</p>
+  <p><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/reference/invoice-match" target="_blank" rel="noopener">Open the reference implementation on GitHub</a>. Python 3.9 or later, nothing to install. The model in it is a stand-in and the ledger is held in memory; the controls, the tests and the checks are real.</p>
 </div></section>
 
 <section class="sec" id="byrole"><div class="wrap">
@@ -855,6 +886,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
   <h3 class="sub-h">Earlier readings</h3>
   <div id="ghist"></div>
   <p style="font-size:.9rem;color:var(--ink-2)">Nothing is averaged: a rail’s level is its lowest stage, and the system’s level is its lowest rail. Readings are kept in this browser only and are not sent anywhere. This page does not grade. The audit sheet does, and a person signs the result.</p>
+  <p style="font-size:.9rem;color:var(--ink-2)">To grade all forty-nine cells, go to <a href="https://agentic-ai-adlc-audit.netlify.app/#grade" target="_blank" rel="noopener">the grid on the audit sheet</a>. It keeps each reading with its date and the grader’s name, lists the cells that moved between two readings, and exports the history as a file: see <a href="https://agentic-ai-adlc-audit.netlify.app/#histpanel" target="_blank" rel="noopener">keep this reading</a>.</p>
 </div></section>
 
 <section class="takeaway" id="takeaway"><div class="wrap">
@@ -866,7 +898,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 
 <footer class="setfoot"><div class="wrap">
 <div class="sf-id"><b>Agentic AI &middot; The playbook set</b><span>Nine documents, one standard.</span></div>
-<div class="sf-meta"><time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
+<div class="sf-meta">Edition 2.0.0 &middot; <time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
 <nav class="sf-set" aria-label="The playbook set"><span class="sf-lab">The set</span><span aria-current="page">Start here</span><a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-engineering-playbook.netlify.app/" target="_blank" rel="noopener">Engineering<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-architecture-playbook.netlify.app/" target="_blank" rel="noopener">Architecture<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-dev-playbook.netlify.app/" target="_blank" rel="noopener">Developer<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-qa-playbook.netlify.app/" target="_blank" rel="noopener">QA<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-operations-playbook.netlify.app/" target="_blank" rel="noopener">Operations<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-measurement-playbook.netlify.app/" target="_blank" rel="noopener">Measurement<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-modernise-or-overlay.netlify.app/" target="_blank" rel="noopener">Overlay, modernise or replace<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">Readiness audit<span class="vh"> (opens in a new tab)</span></a></nav>
 </div></footer>
 </main>
@@ -1191,7 +1223,26 @@ h2:hover>.ra-anchor,h3:hover>.ra-anchor,.ra-anchor:focus{opacity:1;color:var(--r
 .setq{width:100%;max-width:640px;padding:12px 14px;font:inherit;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
 #setres ul{padding-left:18px;margin:8px 0}#setres li{margin:5px 0}
 .gbtn{font:inherit;padding:8px 14px;margin:8px 8px 0 0;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
-@media print{.sidebar,.navtoggle,.totop,.setq,.gbtn,#search,#byrole,#books,#glossary,#crosswalk{display:none!important}.content{margin:0!important}}
+@media print{.sidebar,.navtoggle,.totop,.setq,.gbtn,#search,#glq{display:none!important}.content{margin:0!important}}
 </style>
+<script id="a11y-js">
+(function(){
+  // a region that scrolls sideways must be reachable by keyboard; only those that do scroll get a tab stop
+  function mark(){
+    Array.prototype.forEach.call(document.querySelectorAll('pre,.tablewrap,.railwrap'),function(e){
+      if(e.scrollWidth>e.clientWidth+2){ if(!e.hasAttribute('tabindex')){e.setAttribute('tabindex','0');e.classList.add('a11y-scroll');
+        if(!e.getAttribute('aria-label')&&e.tagName!=='PRE'){e.setAttribute('role','group');e.setAttribute('aria-label','Table, scrolls sideways');}} }
+      else if(e.classList.contains('a11y-scroll')){e.removeAttribute('tabindex');e.classList.remove('a11y-scroll');
+        if(e.getAttribute('aria-label')==='Table, scrolls sideways'){e.removeAttribute('role');e.removeAttribute('aria-label');}}
+    });
+  }
+  if(document.readyState!=='loading') mark(); else document.addEventListener('DOMContentLoaded',mark);
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mark,200);});
+  // paper cannot open a folded section: open them for the print and put them back after
+  var opened=[];
+  window.addEventListener('beforeprint',function(){opened=[];Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'),function(d){d.open=true;opened.push(d);});});
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
+})();
+</script>
 </body>
 </html>

@@ -25,9 +25,17 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | a skill, plugin or tool server from someone else, `skill_scan.py` | adlc-harness-guard |
 | waiver, override, `.adlc/no-waiver`, evidence digest | adlc-gate-record |
 | on the loop, sampled review, stop control | adlc-human-loop |
-| fine-tune, adapter, eval set, promotion | adlc-model-change |
+| fine-tune, adapter, quantise, checkpoint, promotion in the registry | adlc-model-change |
 | implement, add a feature, refactor, test first | adlc-build-change |
 | trigger, inbox, review queue, approval screen | adlc-human-loop |
+| code review, PR review, "is this ready to merge", finding with file:line | adlc-code-review |
+| bug, broken run, "not working", stuck in running, root cause | adlc-debug |
+| control test, "seen to fail", proof of failure, two-arm test, NOT_RUN | adlc-control-test |
+| unattended, headless, run ceilings, "why did it stop", `run_state.py` | adlc-unattended-run |
+| fan-out, waves, sub-agent report, write-write conflict, `waves.py` | adlc-parallel-waves |
+| legacy, brownfield, overlay, strangler, Path O / M / R, parity set, handover pack | adlc-modernise |
+| onboard, retrofit, "map this repo", `.adlc/profile.md`, `.adlc/code-map.md` | adlc-codebase-onboard |
+| solution design document, technical exhibit, system landscape | adlc-design-document |
 
 A phrase that appears here and still seems to fit two skills is not a literal match. Go back to Precedence.
 

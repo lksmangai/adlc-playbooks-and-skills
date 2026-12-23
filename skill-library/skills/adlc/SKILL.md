@@ -1,6 +1,7 @@
 ---
 name: adlc
 description: "Top-level router for agentic AI delivery work under the team's ADLC playbooks. Use for any request about framing, designing, building, testing, reviewing, auditing, measuring, operating or modernising an agentic capability, then route to the narrowest adlc-* skill. Covers Pod, agent.yaml, gate, rail, readiness grid, ADLC1- grid code, autonomy rung A1-A5, level L1-L5."
+license: MIT
 ---
 
 # ADLC router

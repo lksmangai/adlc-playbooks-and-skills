@@ -67,6 +67,7 @@ Every skill reads the repository's own profile first and uses its tools and its 
 | [`playbooks/`](playbooks/) | Nine self-contained HTML pages. Open any `index.html` in a browser; nothing to install |
 | [`skill-library/`](skill-library/) | The skills, their index, routing test cases and two tools. Version in `skill-library/VERSION` |
 | [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes |
+| [`reference/`](reference/) | A small capability you can run: manifest, one choke point, seven controls, control tests, proof of failure and an answer key. `python3 walk.py` takes it through eighteen steps with the skill library's own scripts |
 | [`tools/`](tools/) | `check_playbooks.py` and `check_links.py`, with their own tests |
 | `.github/` | The automated check, and templates for issues and pull requests |
 
@@ -76,6 +77,7 @@ Every skill reads the repository's own profile first and uses its tools and its 
 | --- | --- | --- |
 | New to the standard | [Getting started](docs/getting-started.md) | The Engineering playbook, lessons 00 to 03 |
 | A developer setting up a repository | [Getting started, part 2](docs/getting-started.md#2-put-the-skills-in-a-repository) | [`skill-library/README.md`](skill-library/README.md) |
+| Wanting to see it as code | [`reference/`](reference/) | `python3 reference/invoice-match/walk.py` |
 | Looking for a particular skill | [Skill catalogue](docs/skills.md) | - |
 | Looking for a particular topic | [The playbooks](docs/playbooks.md) | [How playbooks and skills fit](docs/how-they-fit.md) |
 | Changing a playbook or a skill | [Maintaining](docs/maintaining.md) | [`skill-library/CONTRIBUTING.md`](skill-library/CONTRIBUTING.md) |
@@ -84,16 +86,16 @@ Every skill reads the repository's own profile first and uses its tools and its 
 ## Checks
 
 ```
-python3 tools/check_playbooks.py                      # figures, indexes, links, lesson numbers
+python3 tools/check_playbooks.py                      # figures, indexes, links, lesson numbers, headings, reading time, licence
 python3 skill-library/tools/check_library.py          # skill structure, routing cases, links
 python3 tools/check_links.py                          # playbooks, skills and downloads agree
 python3 -m unittest discover -s skill-library/tests   # the helper scripts and the checker
-python3 -m unittest discover -s tools/tests           # the repository checkers
+python3 -m unittest discover -s tools/tests           # the repository checkers and the reference implementation
 ```
 
 All need Python 3.9 or later and no packages, and all run on every pull request. The checkers read only. Each checker is itself tested by planting one defect at a time in a copy and expecting it to be named.
 
-Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the 26 names and descriptions chose the intended skill for all 163 recorded prompts on three passes. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
+Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the thirty names and descriptions chose the intended skill for 199 of 200 recorded prompts on three passes; the one that did not hold is named in the results. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
 
 ## What is deliberately not here
 

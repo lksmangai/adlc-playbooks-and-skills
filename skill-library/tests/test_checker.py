@@ -39,6 +39,18 @@ class Checker(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-800:])
         self.assertEqual(before, sorted(str(p.relative_to(self.lib)) for p in self.lib.rglob("*")), "the checker wrote into the tree it checked")
 
+    def test_a_skill_missing_from_the_literal_index_is_named(self):
+        self.edit("skills/adlc/references/quick-index.md", lambda t: "\n".join(l for l in t.splitlines() if "adlc-code-review" not in l) + "\n")
+        self.expect("quick-index.md has no row for adlc-code-review")
+
+    def test_a_skill_the_journey_does_not_place_is_named(self):
+        self.edit("skills/adlc/references/journey.md", lambda t: t.replace("`adlc-parallel-waves`", "`the waves skill`"))
+        self.expect("journey.md does not place adlc-parallel-waves")
+
+    def test_a_skill_without_a_licence_line_is_named(self):
+        self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("license: MIT\n", "", 1))
+        self.expect("skills/adlc-debug/SKILL.md: add 'license: MIT'")
+
     def test_name_must_equal_folder(self):
         self.edit("skills/adlc-debug/SKILL.md", lambda t: t.replace("name: adlc-debug", "name: adlc-debugging", 1))
         self.expect("must equal the folder name")

@@ -48,6 +48,37 @@ class Playbooks(Copy):
         self.assertIn("10 playbooks checked", r.stdout); self.assertIn("discoveryplaybook", r.stdout)
     OPS = "playbooks/opsplaybook/index.html"
 
+    def test_a_page_without_a_main_landmark(self):
+        self.edit(self.OPS, '<main', '<div', count=1)
+        self.expect("<main> landmarks; it needs exactly one")
+
+    def test_a_heading_that_skips_a_level(self):
+        p = self.repo / self.OPS; t = p.read_text(encoding="utf-8")
+        p.write_text(t.replace("</h1>", "</h1><h4>Dropped in</h4>", 1), encoding="utf-8")
+        self.expect('heading "Dropped in" is level 4 after level 1')
+
+    def test_a_reading_time_the_words_do_not_support(self):
+        import re
+        p = self.repo / self.OPS; t = p.read_text(encoding="utf-8")
+        new, n = re.subn(r"About [^<]{1,12}? hours? to read in full", "About 1 hour to read in full", t, count=1)
+        self.assertEqual(n, 1); p.write_text(new, encoding="utf-8")
+        self.expect("rounded up to the half hour")
+
+    def test_a_licence_named_and_not_shipped(self):
+        (self.repo / "playbooks" / "opsplaybook" / "LICENSE.txt").unlink()
+        self.expect("the page links to LICENSE.txt and the folder does not hold it")
+
+    def test_a_page_with_no_edition_line(self):
+        self.edit(self.OPS, "Edition ", "Printing ")
+        self.expect("no edition line")
+
+    def test_a_linked_figure_marked_as_one_image(self):
+        import re
+        p = self.repo / self.OPS; t = p.read_text(encoding="utf-8")
+        m = re.search(r'<svg\b[^>]*role="group"[^>]*>', t); self.assertTrue(m, "fixture drifted: no linked figure")
+        p.write_text(t[:m.start()] + m.group(0).replace('role="group"', 'role="img"') + t[m.end():], encoding="utf-8")
+        self.expect('a figure marked role="img" has links in it')
+
     def test_figure_out_of_sequence(self):
         self.edit(self.OPS, 'id="fig-5"', 'id="fig-55"')
         self.expect("figure ids are not 1..")

@@ -1,6 +1,7 @@
 ---
 name: adlc-gate-record
 description: "Record, check or audit a delivery gate so that it holds: write the gate decision record, set or read the machine-readable gate state, and verify the next stage actually reads it. Covers nine gates, gate decision record, .adlc/gates.json, gate.py set/check/list/waive/verify, open|passed|waived, waiver, override, exception with an expiry, evidence digest, pre-push lock, 'audit the receiving end'."
+license: MIT
 ---
 
 # Gate record
@@ -13,7 +14,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 1. **A gate was just decided, or a review just finished**
    - Load: `references/decision-record.md`
-   - Then run `scripts/gate.py set ...`
+   - Then run `python3 scripts/gate.py set <gate> --status passed --by "<person>" --evidence <path or link>`
 2. **"Can we start the next stage / push / deploy?"**
    - Run `python3 scripts/gate.py check <gate>`; exit 0 means cleared.
 3. **"Is this gate real?" / gate audit**

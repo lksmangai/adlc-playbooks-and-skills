@@ -28,7 +28,7 @@ for b, s in books.items():
 
 # 2. skill library and guides -> playbook sections
 n2 = 0
-docs = list((ROOT / "skill-library").rglob("*.md")) + list((ROOT / "docs").glob("*.md")) + list(ROOT.glob("*.md"))
+docs = list((ROOT / "skill-library").rglob("*.md")) + list((ROOT / "docs").glob("*.md")) + list(ROOT.glob("*.md")) + list((ROOT / "reference").rglob("*.md"))
 for p in sorted(d for d in docs if "dist" not in d.parts):
     for host, frag in re.findall(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', p.read_text(encoding="utf-8")):
         if host not in HOSTS:
@@ -49,6 +49,10 @@ if DIST.is_dir():
                if f.is_file() and "__pycache__" not in f.parts}
         with zipfile.ZipFile(z) as zf:
             got = {i.filename: zf.read(i) for i in zf.infolist() if not i.is_dir()}
+        # the packager adds two files to each skill so that one installed alone carries its licence and its edition
+        lic, ver = got.pop(f"{name}/LICENSE.txt", None), got.pop(f"{name}/VERSION", None)
+        if lic != (ROOT / "skill-library" / "LICENSE").read_bytes() or (ver or b"").decode().strip() != (ROOT / "skill-library" / "VERSION").read_text().strip():
+            fails.append(f"skill-library/dist/{name}.skill does not carry the licence and the current version: run skill-library/tools/package.py")
         if got != src:
             diff = sorted(set(got) ^ set(src)) or sorted(k for k in src if got.get(k) != src[k])
             fails.append(f"skill-library/dist/{name}.skill is out of date ({diff[0]}): run skill-library/tools/package.py")

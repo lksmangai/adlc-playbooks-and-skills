@@ -4,11 +4,14 @@
 Fails (exit 1) on: figure numbers out of sequence, a caption whose number differs from its id,
 a figure missing from the figure index, an index count that is wrong, a link from one playbook
 to a section of another that does not exist, a link whose text says "lesson 04" or "section 12" but lands
-in a different numbered section, an unbalanced <section>/<figure>/<table>.
+in a different numbered section, an unbalanced <section>/<figure>/<table>, a page without one <main>, a heading
+that is announced more than one level below the one before it, a figure marked as one image that has links in it,
+a reading time that the words on the page do not support, a missing edition line, and a licence that is named on
+the page but not shipped beside it.
 Warns (exit 0) on: duplicate ids and same-page links with no target.
 Standard library only. Usage: python3 tools/check_playbooks.py [playbooks-dir]
 """
-import bisect, html, re, sys, pathlib, collections
+import bisect, html, math, re, sys, pathlib, collections
 
 HOSTS = {'engineering-playbook': 'engineeringplaybook', 'architecture-playbook': 'archplaybook',
          'dev-playbook': 'devplaybook', 'qa-playbook': 'qaplybook', 'measurement-playbook': 'measurementbook',
@@ -83,6 +86,33 @@ for b, s in docs.items():
         said = re.search(r'(?:§|[Ll]esson|[Ss]ection)\s*(\d{1,2})\b', text)
         if said and frag in sections[tb] and sections[tb][frag] != int(said.group(1)):
             f.append(f'link "{text.strip()[:40]}" says {said.group(1)} but #{frag} is in section {sections[tb][frag]} of {tb}')
+    # what a screen reader, a keyboard and a printer meet
+    if len(re.findall(r'<main\b', s)) != 1:
+        f.append(f'the page has {len(re.findall("<main", s))} <main> landmarks; it needs exactly one')
+    plain = re.sub(r'<(script|svg|template)\b.*?</\1>', ' ', s, flags=re.S)
+    prev = 0
+    for m in re.finditer(r'<h([1-6])\b([^>]*)>(.*?)</h\1>', plain, re.S):
+        a = re.search(r'aria-level="(\d)"', m.group(2)); lvl = int(a.group(1)) if a else int(m.group(1))
+        if prev and lvl > prev + 1:
+            f.append(f'heading "{html.unescape(re.sub("<[^>]+>", "", m.group(3))).strip()[:40]}" is level {lvl} after level {prev}: set aria-level or change the tag')
+        prev = lvl
+    for m in re.finditer(r'<svg\b[^>]*role="img"[^>]*>.*?</svg>', s, re.S):
+        if '<a ' in m.group(0):
+            f.append('a figure marked role="img" has links in it; a reader cannot reach them. Use role="group"'); break
+    m = re.search(r'About ([^<]{1,12}?) hours? to read in full', s)
+    if m:
+        body = re.sub(r'<(script|style|svg)\b.*?</\1>', ' ', s[s.index('<body'):], flags=re.S)
+        words = len(html.unescape(re.sub(r'<[^>]+>', ' ', body)).split())
+        need = math.ceil(words / 220 / 60 * 2) / 2
+        said = html.unescape(m.group(1)).replace('\u00bd', '.5').strip(); said = float('0' + said if said.startswith('.') else said) if re.fullmatch(r'\d*\.?\d+', said) else None
+        if said != need:
+            f.append(f'says "{html.unescape(m.group(0))}"; {words:,} words at 220 a minute, rounded up to the half hour, is {need:g}')
+    if not re.search(r'Edition \d+\.\d+\.\d+', s):
+        f.append('no edition line: a reader of this page alone cannot tell which edition it is')
+    if 'href="LICENSE.txt"' in s and not (root / b / 'LICENSE.txt').exists():
+        f.append('the page links to LICENSE.txt and the folder does not hold it')
+    elif 'href="LICENSE.txt"' not in s:
+        f.append('the page does not link to its licence')
     for tag in ('section', 'figure', 'table', 'svg'):
         o, c = len(re.findall(rf'<{tag}[\s>]', s)), len(re.findall(rf'</{tag}>', s))
         if o != c: f.append(f'<{tag}> opened {o} times, closed {c}')

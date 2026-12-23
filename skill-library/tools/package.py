@@ -31,6 +31,9 @@ for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir() and not p.n
         for f in sorted(d.rglob("*")):
             if f.is_file() and not (skip & set(f.relative_to(d).parts)):
                 z.write(f, f"{d.name}/{f.relative_to(d)}")
+        # a skill installed alone still carries the licence and says which edition it is
+        z.writestr(f"{d.name}/LICENSE.txt", (ROOT / "LICENSE").read_text(encoding="utf-8"))
+        z.writestr(f"{d.name}/VERSION", version + "\n")
 with zipfile.ZipFile(dist / f"adlc-skills-{version}.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(ROOT.rglob("*")):
         if f.is_file() and not (skip & set(f.relative_to(ROOT).parts)) and not (f.relative_to(ROOT).parts[:2] == ("tests", "results") and f.name != "measured.json"):   # raw routing runs stay in the repository; the stamp ships
@@ -44,6 +47,8 @@ for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith(
         sys.exit(f"verify failed - {d.name} packaged no files")
     with zipfile.ZipFile(dist / f"{d.name}.skill") as z:
         got = {i.filename: z.read(i) for i in z.infolist() if not i.is_dir()}
+    if got.pop(f"{d.name}/VERSION", b"").decode().strip() != version or b"MIT License" not in got.pop(f"{d.name}/LICENSE.txt", b""):
+        sys.exit(f"verify failed - {d.name}.skill does not carry the licence and the version")
     pre = "adlc-skills/skills/"
     in_lib = {k[len(pre):]: v for k, v in lib_files.items() if k.startswith(pre + d.name + "/")}
     if got != src or in_lib != src:

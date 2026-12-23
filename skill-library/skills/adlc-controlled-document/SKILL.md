@@ -1,6 +1,7 @@
 ---
 name: adlc-controlled-document
 description: "Write, reformat or review a controlled document - a policy, standard, procedure, register or record - so that it fits the organisation's approved set and can be audited. Covers policy, standard, SOP, procedure, exception register, document control, revision history, 'shall' statements, ISO 27001, ISO 42001, SOC 2, document number, draft versus approved, 'put this in our format'."
+license: MIT
 ---
 
 # Controlled document

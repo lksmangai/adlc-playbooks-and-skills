@@ -32,7 +32,7 @@
   "alternativeHeadline": "ADLC readiness audit - 7 stages × 7 rails",
   "description": "Seven stages × seven rails, 49 cells graded 0-4, with path gates for overlay, modernise and replace. Autonomy never above the weakest rail.",
   "inLanguage": "en-GB",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "url": "https://agentic-ai-adlc-audit.netlify.app/",
   "mainEntityOfPage": "https://agentic-ai-adlc-audit.netlify.app/",
   "image": "https://agentic-ai-adlc-audit.netlify.app/og-card.png",
@@ -282,9 +282,40 @@ footer.setfoot .sf-set a:hover{opacity:.72;background:transparent}
 footer.setfoot [aria-current]{color:var(--ink);font-weight:600}
 footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<style id="a11y">
+:root{--amber:#8F5B00;--green:#0E7334;--muted:#5F626B}
+.lvl.l0 .bdg{color:#566170}.lvl.l1 .bdg{color:#4F6B85}.lvl.l3 .bdg{color:#2E7D4F}
+.skiplink{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:8px 12px;z-index:99}
+.skiplink:focus{left:8px;top:8px}
+#histpanel{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);background:var(--paper)}
+#histpanel label{display:block;font-size:12px;font-weight:600;margin:0 0 3px}
+#histpanel input[type=text]{width:100%;padding:6px 8px;border:1px solid var(--line);font:inherit;font-size:13px;background:#fff;color:inherit}
+#histpanel .hrow{display:grid;grid-template-columns:2fr 1.3fr auto;gap:10px;align-items:end;margin:10px 0}
+#histpanel table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+#histpanel th,#histpanel td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#histpanel td button{font:inherit;font-size:12px;padding:2px 7px;margin:0 4px 2px 0;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer}
+#histdiff{font-size:12.5px;margin-top:8px}
+#hlist{overflow-x:auto}
+@media (max-width:700px){#histpanel .hrow{grid-template-columns:1fr}}
+@media print{#histpanel .hrow,#histpanel td button,#histpanel .hbtns,.skiplink{display:none!important}}
+
+[tabindex="0"].a11y-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{
+  @page{margin:14mm 12mm}
+  details{break-inside:auto!important;page-break-inside:auto!important}
+  details>summary{break-after:avoid}
+  main td a[href^="http"]::after,main th a[href^="http"]::after{content:""!important}
+  .totop,#ra-top,.navtoggle,.setq,.gbtn,input[type=search],.ra-filter{display:none!important}
+  table{max-width:100%}
+  pre{white-space:pre-wrap;overflow:visible}
+  .tablewrap{overflow:visible!important}
+  footer.setfoot .sf-set{display:none}
+}
+</style>
 </head>
 <body>
-<div class="sheet">
+<a class="skiplink" href="#content">Skip to the audit</a>
+<main id="content" class="sheet">
 
   <div class="top">
     <div>
@@ -607,7 +638,7 @@ footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
       </div>
     </div>
 
-    <div class="legend7" aria-label="Rail codes"><span><code style="background:#159A47">EV</code> Evaluation &amp; observability</span><span><code style="background:#B23A3E">SG</code> Security &amp; guardrails</span><span><code style="background:#445A72">GO</code> Governance &amp; oversight</span><span><code style="background:#D98B07">CT</code> Cost &amp; token economics</span><span><code style="background:#5B4B8A">CM</code> Context &amp; memory</span><span><code style="background:#0F766E">VA</code> Value &amp; outcome</span><span><code style="background:#7A4E2D">RE</code> Reliability &amp; recovery</span></div>
+    <div class="legend7" aria-label="Rail codes"><span><code style="background:#0E7334">EV</code> Evaluation &amp; observability</span><span><code style="background:#B23A3E">SG</code> Security &amp; guardrails</span><span><code style="background:#445A72">GO</code> Governance &amp; oversight</span><span><code style="background:#8F5B00">CT</code> Cost &amp; token economics</span><span><code style="background:#5B4B8A">CM</code> Context &amp; memory</span><span><code style="background:#0F766E">VA</code> Value &amp; outcome</span><span><code style="background:#7A4E2D">RE</code> Reliability &amp; recovery</span></div>
     <p class="muted" style="margin:6px 0 0;font-size:.72rem">Read <code>SG&ge;1</code> as "every Security &amp; guardrails cell up to this stage is graded at least 1". Each code names a rail whose cells the exit artefact is evidence for - the entry-point inventory, for instance, is the evidence for the Frame threat model (SG), for the per-action fail direction (RE) and for the scope the outcome is claimed over (VA).</p>
     <div class="scroll"><table class="gtab">
       <caption>What has to be true to leave each stage <span> - the minimum cell grades on this sheet, and the one artefact that proves you are through.</span></caption>
@@ -863,7 +894,7 @@ footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
       <li><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/skills/adlc-gate-record" target="_blank" rel="noopener"><code>adlc-gate-record</code></a> writes the gate decision and checks that the next stage reads it (<a href="#farend">the far end of a gate</a>).</li>
     </ul>
     <p style="margin:0 0 8px">Whether a capability should be started at all is decided earlier, in the <a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery Playbook</a>.</p>
-    <p style="margin:0">All thirty skills, with a set-up guide, are at <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>, or <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip">download everything as one ZIP</a>. MIT licence.</p>
+    <p style="margin:0">All thirty skills, with a set-up guide, are at <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>, or <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip">download everything as one ZIP</a>. <a href="LICENSE.txt">MIT licence</a>.</p>
   </div>
   <div class="callout" id="aftergrade">
     <h3>From grade to first move</h3>
@@ -921,6 +952,94 @@ footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
       <div id="gapsbody" style="margin-top:8px;font-size:13px"><p class="muted" style="margin:0">No cells graded yet.</p></div>
       <div id="gapsrule" style="margin-top:8px;font-size:12px" class="muted"></div>
     </div>
+<div id="histpanel">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font-family:var(--disp);font-size:14px">Keep this reading, and compare it with the last one</b><span class="muted" style="font-size:12px">Kept in this browser only. Export the file to keep it anywhere else.</span></div>
+<div class="hrow"><div><label for="hname">Capability</label><input type="text" id="hname" maxlength="80" autocomplete="off"></div><div><label for="hby">Graded by</label><input type="text" id="hby" maxlength="60" autocomplete="off"></div><div><button class="printbtn" type="button" id="hsave" style="margin:0">Keep this reading</button></div></div>
+<div id="hmsg" role="status" aria-live="polite" class="muted" style="font-size:12px;min-height:1em"></div>
+<div id="hlist"><p class="muted" style="margin:6px 0 0;font-size:12.5px">No readings kept yet.</p></div>
+<div id="histdiff" aria-live="polite"></div>
+<div class="hbtns" style="margin-top:10px"><button class="printbtn" type="button" id="hexport" style="margin:0 8px 0 0">Export the history</button><button class="printbtn" type="button" id="himport" style="margin:0">Import a history file</button><input type="file" id="hfile" accept="application/json,.json" hidden></div>
+<p class="muted" style="margin:10px 0 0;font-size:12px">A reading is the grid code, the date, and the two names you typed. A level that rises between two readings is a claim: the cells that moved are listed so that each one can be asked for its evidence.</p>
+</div>
+<script id="hist-js">
+(function(){
+  var grid=document.querySelector(".railgrid"), list=document.getElementById("hlist"); if(!grid||!list) return;
+  var KEY="agentic-adlc-history-v1";
+  var RAILS=[["ev","Evaluation"],["sg","Security"],["go","Governance"],["ct","Cost"],["cm","Context"],["va","Value"],["re","Reliability"]];
+  var ST=[["01","Frame"],["02","Ground"],["03","Design"],["04","Build"],["05","Evaluate"],["06","Deploy"],["07","Operate"]];
+  var msg=document.getElementById("hmsg"), diff=document.getElementById("histdiff");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function code(){var o="";RAILS.forEach(function(r){ST.forEach(function(s){var el=grid.querySelector('input[name="'+r[0]+s[0]+'"]:checked');o+=el?el.value:"-";});});return "ADLC1-"+o;}
+  function ok(c){return /^ADLC1-[0-4-]{49}$/.test(c);}
+  function load(c){var b=c.slice(6),i=0;RAILS.forEach(function(r){ST.forEach(function(s){var ch=b.charAt(i++);
+    Array.prototype.forEach.call(grid.querySelectorAll('input[name="'+r[0]+s[0]+'"]'),function(el){el.checked=(ch!=="-"&&el.value===ch);});});});
+    grid.dispatchEvent(new Event("change",{bubbles:true}));}
+  function level(c){var b=c.slice(6),worst=4,graded=0,low=[];RAILS.forEach(function(r,i){var m=4;for(var j=0;j<7;j++){var ch=b.charAt(i*7+j);if(ch==="-"){m=0;}else{graded++;m=Math.min(m,+ch);}}
+    if(m<worst){worst=m;low=[r[1]];}else if(m===worst){low.push(r[1]);}});
+    return {l:worst+1,graded:graded,low:low};}
+  function get(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a.filter(function(r){return r&&ok(r.code);}):[];}catch(e){return [];}}
+  function put(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true;}catch(e){return false;}}
+  function say(t){msg.textContent=t;}
+  function render(){
+    var a=get(); if(!a.length){list.innerHTML='<p class="muted" style="margin:6px 0 0;font-size:12.5px">No readings kept yet.</p>';return;}
+    var h='<table><thead><tr><th scope="col">Date</th><th scope="col">Capability</th><th scope="col">Graded by</th><th scope="col">Level and cap</th><th scope="col">Lowest rail</th><th scope="col">Grid code</th><th scope="col"><span class="vh">Actions</span></th></tr></thead><tbody>';
+    a.forEach(function(r,i){var v=level(r.code);
+      h+='<tr><td>'+esc(r.date||"")+'</td><td>'+esc(r.name||"")+'</td><td>'+esc(r.by||"")+'</td><td><b>L'+v.l+'</b>, up to A'+v.l+(v.graded<49?' <span class="muted">('+v.graded+' of 49 graded)</span>':'')+'</td><td>'+esc(v.low.length===7?"All seven":v.low.join(", "))+'</td><td><code style="font-size:10.5px;word-break:break-all">'+esc(r.code)+'</code></td><td><button type="button" data-a="cmp" data-i="'+i+'">Compare with the grid</button><button type="button" data-a="load" data-i="'+i+'">Load into the grid</button><button type="button" data-a="del" data-i="'+i+'">Remove</button></td></tr>';});
+    list.innerHTML=h+'</tbody></table>';
+  }
+  function compare(old,now,label){
+    var a=old.slice(6),b=now.slice(6),up=[],down=[];
+    RAILS.forEach(function(r,i){ST.forEach(function(s,j){var x=a.charAt(i*7+j),y=b.charAt(i*7+j);if(x===y)return;
+      var t=r[1]+" at "+s[1]+": "+(x==="-"?"not graded":x)+" to "+(y==="-"?"not graded":y);
+      ((y!=="-"&&(x==="-"||+y>+x))?up:down).push(t);});});
+    var lo=level(old),ln=level(now);
+    var h='<p style="margin:0 0 4px"><b>The grid now, against '+esc(label)+':</b> level L'+lo.l+' then, L'+ln.l+' now.</p>';
+    if(!up.length&&!down.length) h+='<p style="margin:0">No cell has changed.</p>';
+    if(up.length) h+='<p style="margin:0 0 2px">Raised ('+up.length+') - each one needs its evidence:</p><ul style="margin:0 0 6px 18px">'+up.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul>';
+    if(down.length) h+='<p style="margin:0 0 2px">Lowered or cleared ('+down.length+'):</p><ul style="margin:0 0 0 18px">'+down.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul>';
+    diff.innerHTML=h;
+  }
+  document.getElementById("hsave").addEventListener("click",function(){
+    var c=code(), name=document.getElementById("hname").value.trim(), by=document.getElementById("hby").value.trim();
+    if(c==="ADLC1-"+new Array(50).join("-")){say("Nothing is graded yet, so there is nothing to keep.");return;}
+    if(!name){say("Name the capability first. A reading with no name cannot be compared later.");document.getElementById("hname").focus();return;}
+    var a=get(), d=new Date(), date=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    a.unshift({date:date,name:name,by:by,code:c}); if(a.length>60)a.length=60;
+    say(put(a)?"Kept. "+a.length+" reading"+(a.length===1?"":"s")+" in this browser.":"This browser would not store it. Copy the grid code instead.");
+    render();
+  });
+  list.addEventListener("click",function(e){
+    var t=e.target; if(!t||!t.getAttribute||!t.getAttribute("data-a")) return;
+    var a=get(), i=+t.getAttribute("data-i"), r=a[i]; if(!r) return;
+    var act=t.getAttribute("data-a");
+    if(act==="cmp"){compare(r.code,code(),(r.name||"the reading")+" on "+r.date);}
+    if(act==="load"){load(r.code);document.getElementById("hname").value=r.name||"";say("Loaded the reading of "+r.date+" into the grid.");diff.innerHTML="";}
+    if(act==="del"){a.splice(i,1);put(a);render();diff.innerHTML="";say("Removed.");}
+  });
+  document.getElementById("hexport").addEventListener("click",function(){
+    var a=get(); if(!a.length){say("There is no history to export.");return;}
+    var blob=new Blob([JSON.stringify({format:"adlc-readiness-history-1",readings:a},null,2)],{type:"application/json"});
+    var u=URL.createObjectURL(blob), l=document.createElement("a"); l.href=u; l.download="adlc-readiness-history.json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){URL.revokeObjectURL(u);},1000);
+  });
+  var file=document.getElementById("hfile");
+  document.getElementById("himport").addEventListener("click",function(){file.click();});
+  file.addEventListener("change",function(){
+    var f=file.files&&file.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{var o=JSON.parse(rd.result), inx=(o&&o.readings)||[], a=get(), seen={}, n=0;
+        a.forEach(function(r){seen[r.date+"|"+r.name+"|"+r.code]=1;});
+        inx.forEach(function(r){if(!r||!ok(r.code))return;var k=String(r.date||"")+"|"+String(r.name||"")+"|"+r.code;if(seen[k])return;seen[k]=1;
+          a.push({date:String(r.date||"").slice(0,10),name:String(r.name||"").slice(0,80),by:String(r.by||"").slice(0,60),code:r.code});n++;});
+        a.sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:0;});put(a);render();say(n+" reading"+(n===1?"":"s")+" added from the file.");
+      }catch(e){say("That file is not a history exported from this sheet.");}
+      file.value="";
+    };
+    rd.readAsText(f);
+  });
+  render();
+})();
+</script>
   </div>
 
 
@@ -983,10 +1102,10 @@ footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
 
 <footer class="setfoot">
 <div class="sf-id"><b>Agentic AI &middot; ADLC readiness audit</b><span>Seven stages against seven rails, graded 0 to 4 - grade here, gate in the playbooks.</span></div>
-<div class="sf-meta"><time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
+<div class="sf-meta">Edition 2.0.0 &middot; <time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
 <nav class="sf-set" aria-label="The playbook set"><span class="sf-lab">The set</span><a href="https://agentic-ai-playbook-set.netlify.app/" target="_blank" rel="noopener">Start here: all nine<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-engineering-playbook.netlify.app/" target="_blank" rel="noopener">Engineering Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-architecture-playbook.netlify.app/" target="_blank" rel="noopener">Architecture Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-dev-playbook.netlify.app/" target="_blank" rel="noopener">Dev Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-qa-playbook.netlify.app/" target="_blank" rel="noopener">QA Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-operations-playbook.netlify.app/" target="_blank" rel="noopener">Operations Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-measurement-playbook.netlify.app/" target="_blank" rel="noopener">Measurement Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-modernise-or-overlay.netlify.app/" target="_blank" rel="noopener">Overlay, modernise or replace<span class="vh"> (opens in a new tab)</span></a><span aria-current="page">ADLC audit sheet</span><a href="#pathgates">Path gates</a></nav>
 </footer>
-</div>
+</main>
 
 <script>
 (function(){
@@ -1347,6 +1466,25 @@ h2:hover>.ra-anchor,h3:hover>.ra-anchor,.ra-anchor:focus{opacity:1;color:var(--r
   grid.addEventListener("change",render); grid.addEventListener("input",render);
   document.addEventListener("click",function(e){ if(e.target&&(e.target.id==="adlc-reset"||e.target.getAttribute&&e.target.getAttribute("data-gridcode"))) setTimeout(render,0); });
   render();
+})();
+</script>
+<script id="a11y-js">
+(function(){
+  // a region that scrolls sideways must be reachable by keyboard; only those that do scroll get a tab stop
+  function mark(){
+    Array.prototype.forEach.call(document.querySelectorAll('pre,.tablewrap,.railwrap'),function(e){
+      if(e.scrollWidth>e.clientWidth+2){ if(!e.hasAttribute('tabindex')){e.setAttribute('tabindex','0');e.classList.add('a11y-scroll');
+        if(!e.getAttribute('aria-label')&&e.tagName!=='PRE'){e.setAttribute('role','group');e.setAttribute('aria-label','Table, scrolls sideways');}} }
+      else if(e.classList.contains('a11y-scroll')){e.removeAttribute('tabindex');e.classList.remove('a11y-scroll');
+        if(e.getAttribute('aria-label')==='Table, scrolls sideways'){e.removeAttribute('role');e.removeAttribute('aria-label');}}
+    });
+  }
+  if(document.readyState!=='loading') mark(); else document.addEventListener('DOMContentLoaded',mark);
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mark,200);});
+  // paper cannot open a folded section: open them for the print and put them back after
+  var opened=[];
+  window.addEventListener('beforeprint',function(){opened=[];Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'),function(d){d.open=true;opened.push(d);});});
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
 })();
 </script>
 </body>

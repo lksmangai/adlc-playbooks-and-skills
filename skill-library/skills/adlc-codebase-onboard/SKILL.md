@@ -1,6 +1,7 @@
 ---
 name: adlc-codebase-onboard
 description: "Bring an existing repository under the ADLC skills: map the codebase, find the agents, controls, systems of record and hub files, mark every recovered fact, and write the files the other skills read. Covers onboard, retrofit, 'map this repo', 'set up adlc here', .adlc/code-map.md, .adlc/profile.md, instruction file AGENTS.md / CLAUDE.md, first session in a repository."
+license: MIT
 ---
 
 # Codebase onboard

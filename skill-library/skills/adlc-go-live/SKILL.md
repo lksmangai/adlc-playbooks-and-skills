@@ -1,6 +1,7 @@
 ---
 name: adlc-go-live
 description: "Prepare or review the go or no-go for a capability's first live use: a readiness checklist where every line points at evidence, a load and cost test at peak, the people who will review it trained, a route for saying a result is wrong, the capability's card, and the list of what it is made of. Covers go-live, go/no-go, launch readiness, production readiness review, load test, cost at peak, latency under load, rate limits, reviewer training, user feedback route, contest a result, system card, model card, AI bill of materials, component inventory."
+license: MIT
 ---
 
 # Go-live

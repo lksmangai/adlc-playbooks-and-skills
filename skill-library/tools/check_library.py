@@ -106,6 +106,17 @@ for n in dirs:
     if n != "adlc" and router and n not in router:
         fail(f"skills/adlc/SKILL.md: the dependency order does not place {n}")
 
+_quick = (SK / "adlc" / "references" / "quick-index.md").read_text(encoding="utf-8") if (SK / "adlc" / "references" / "quick-index.md").exists() else ""
+_journey = (SK / "adlc" / "references" / "journey.md").read_text(encoding="utf-8") if (SK / "adlc" / "references" / "journey.md").exists() else ""
+for n in dirs:
+    if n == "adlc":
+        continue
+    if not re.search(r"\b" + re.escape(n) + r"\b(?!-)", _quick):
+        fail(f"skills/adlc/references/quick-index.md has no row for {n}: a request that names its literal phrase finds nothing")
+    if not re.search(r"`" + re.escape(n) + r"`", _journey):
+        fail(f"skills/adlc/references/journey.md does not place {n}: give it a step, or a row under 'Skills that belong to no single step'")
+    if (SK / n / "SKILL.md").exists() and (front(SK / n / "SKILL.md")[0] or {}).get("license") != "MIT":
+        fail(f"skills/{n}/SKILL.md: add 'license: MIT' to the front matter; a skill installed alone must say what it is licensed under")
 if (SK / "_template" / "SKILL.md").exists():
     fail("skills/_template must ship SKILL.md.template, not SKILL.md - otherwise it is loaded as a skill")
 for other in set(re.findall(r"adlc-[a-z-]+[a-z]", router)):

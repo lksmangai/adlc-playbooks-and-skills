@@ -32,7 +32,7 @@
   "alternativeHeadline": "Agentic AI Architecture Playbook - deterministic first, governed always",
   "description": "Five layers, one governed boundary. Decide in code first, ask a model only when the code abstains, and verify its answer in code before it acts.",
   "inLanguage": "en-GB",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "url": "https://agentic-ai-architecture-playbook.netlify.app/",
   "mainEntityOfPage": "https://agentic-ai-architecture-playbook.netlify.app/",
   "image": "https://agentic-ai-architecture-playbook.netlify.app/og-card.png",
@@ -479,6 +479,29 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 @media (max-width:760px){.learn{grid-template-columns:1fr}.g3x{grid-template-columns:1fr}}
 @media print{details.check{border-style:solid} details.check:not([open]) .ck-body{display:block}}
 </style>
+<style id="a11y">
+/* text contrast: copper on a tint read below 4.5 to 1; on the dark band it needs the light copper */
+:root{--copper:#96521E;--ink-3:#51646D}
+.nn{opacity:1}
+.hero a:not(.btn):not(.chip),.band a,.takeaway a,.hero p a,p.lede a{color:#E0A777}
+.band .from{color:#9FB0B8;border-color:#9FB0B8}
+/* a card inside the dark takeaway was pale text on a pale card */
+.takeaway .card{background:transparent;border-color:rgba(255,255,255,.24)}
+.takeaway .card h4,.takeaway .card h3{color:var(--paper)}
+
+[tabindex="0"].a11y-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{
+  @page{margin:14mm 12mm}
+  details{break-inside:auto!important;page-break-inside:auto!important}
+  details>summary{break-after:avoid}
+  main td a[href^="http"]::after,main th a[href^="http"]::after{content:""!important}
+  .totop,#ra-top,.navtoggle,.setq,.gbtn,input[type=search],.ra-filter{display:none!important}
+  table{max-width:100%}
+  pre{white-space:pre-wrap;overflow:visible}
+  .tablewrap{overflow:visible!important}
+  footer.setfoot .sf-set{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -515,7 +538,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
   <div class="eyebrow">Architecture Playbook &middot; the structure behind the <a href="https://agentic-ai-engineering-playbook.netlify.app/" target="_blank" rel="noopener">Engineering</a> and <a href="https://agentic-ai-dev-playbook.netlify.app/" target="_blank" rel="noopener">Dev</a> playbooks</div>
   <h1>Put the <em>decision</em> where code can check it</h1>
   <p class="lede">This playbook says <strong>where each control in an agentic system lives, how the parts talk, which boundary owns which decision, and how any part can be replaced without a control going with it</strong>. It is a reference architecture, not a mandate to deploy every box as its own service. The Engineering Playbook says what must be designed, built, tested and evidenced, and this one says where.</p>
-  <p class="readtime" style="margin:-12px 0 30px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85">About 2 hours to read in full &middot; <a href="#quickstart" style="color:inherit">30 minutes if you start here</a></p>
+  <p class="readtime" style="margin:-12px 0 30px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85">About 2&frac12; hours to read in full &middot; <a href="#quickstart" style="color:inherit">30 minutes if you start here</a></p>
   <div class="thesis"><p><strong>The governing statement - </strong> the agent proposes. A governed layer decides. Deterministic systems execute. Evidence is retained. People remain accountable. And before any of it: <strong>decide in code first, and ask a model only when the code abstains.</strong></p></div>
   <figure class="board" style="margin:34px 0 0;" id="fig-1">
 <svg viewBox="0 0 900 340" role="img" aria-labelledby="ar1t ar1d"><title id="ar1t">The reference architecture in five layers</title><desc id="ar1d">Five stacked layers from top to bottom: experience and channels - application and workflow - agent intelligence - the governed decision and execution boundary, drawn dark - and deterministic capabilities and systems of record. Each layer states what it owns and what it must never become. A dashed column on the right lists the cross-cutting concerns: governance and risk, audit and evidence, evaluation, telemetry, secrets and data protection, cost and quotas, resilience and recovery, release and versioning.</desc><defs><marker id="ar1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0F1A24"/></marker><marker id="ar1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A25B24"/></marker><marker id="ar1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A32C22"/></marker></defs><g font-family="IBM Plex Mono,monospace"><text x="0" y="14" fill="#A25B24" font-size="11" letter-spacing="1.6" font-weight="600">FIVE LAYERS, AND THE ONE BOUNDARY EVERY CONSEQUENTIAL ACTION CROSSES</text><rect x="0" y="32" width="640" height="50" fill="#F7FAFA" stroke="#0F1A24" stroke-width="1.5"/><text x="14" y="52" text-anchor="start" fill="#0F1A24" font-size="11" font-weight="600">EXPERIENCE AND CHANNELS</text><text x="14" y="69" text-anchor="start" fill="#42565F" font-size="9.5">user, API, event, batch, operator console</text><text x="390" y="52" text-anchor="start" fill="#42565F" font-size="9.5">owns: entry, request shaping, status</text><text x="390" y="69" text-anchor="start" fill="#A32C22" font-size="9.5">never: a policy bypass for convenience</text><path d="M320 82 L320 92" stroke="#0F1A24" stroke-width="1.6" fill="none" marker-end="url(#ar1a)"/><rect x="0" y="94" width="640" height="50" fill="#F7FAFA" stroke="#0F1A24" stroke-width="1.5"/><text x="14" y="114" text-anchor="start" fill="#0F1A24" font-size="11" font-weight="600">APPLICATION AND WORKFLOW</text><text x="14" y="131" text-anchor="start" fill="#42565F" font-size="9.5">durable run, routing, deadlines, pause and resume</text><text x="390" y="114" text-anchor="start" fill="#42565F" font-size="9.5">owns: process state and sequence</text><text x="390" y="131" text-anchor="start" fill="#A32C22" font-size="9.5">never: an unbounded autonomous loop</text><path d="M320 144 L320 154" stroke="#0F1A24" stroke-width="1.6" fill="none" marker-end="url(#ar1a)"/><rect x="0" y="156" width="640" height="50" fill="#F2E0D2" stroke="#A25B24" stroke-width="1.5"/><text x="14" y="176" text-anchor="start" fill="#A25B24" font-size="11" font-weight="600">AGENT INTELLIGENCE</text><text x="14" y="193" text-anchor="start" fill="#42565F" font-size="9.5">planning, extraction, classification, proposals</text><text x="390" y="176" text-anchor="start" fill="#42565F" font-size="9.5">owns: reasoning and proposed actions</text><text x="390" y="193" text-anchor="start" fill="#A32C22" font-size="9.5">never: the source of permissions</text><path d="M320 206 L320 216" stroke="#0F1A24" stroke-width="1.6" fill="none" marker-end="url(#ar1a)"/><rect x="0" y="218" width="640" height="50" fill="#0F1A24" stroke="#0F1A24" stroke-width="2.4"/><text x="14" y="238" text-anchor="start" fill="#F7FAFA" font-size="11" font-weight="600">GOVERNED DECISION AND EXECUTION</text><text x="14" y="255" text-anchor="start" fill="#B9C7CB" font-size="9.5">identity, policy, approvals, schema, idempotency</text><text x="390" y="238" text-anchor="start" fill="#B9C7CB" font-size="9.5">owns: authority and tool dispatch</text><text x="390" y="255" text-anchor="start" fill="#F0A08F" font-size="9.5">never: a pass-through for model arguments</text><path d="M320 268 L320 278" stroke="#0F1A24" stroke-width="1.6" fill="none" marker-end="url(#ar1a)"/><rect x="0" y="280" width="640" height="50" fill="#DDEBE9" stroke="#1F6F6A" stroke-width="1.5"/><text x="14" y="300" text-anchor="start" fill="#1F6F6A" font-size="11" font-weight="600">DETERMINISTIC CAPABILITIES</text><text x="14" y="317" text-anchor="start" fill="#42565F" font-size="9.5">business services, connectors, systems of record</text><text x="390" y="300" text-anchor="start" fill="#42565F" font-size="9.5">owns: rules, calculations, state</text><text x="390" y="317" text-anchor="start" fill="#A32C22" font-size="9.5">never: unreviewed generated logic</text><rect x="664" y="32" width="236" height="298" fill="#FFFFFF" stroke="#5A6E77" stroke-width="1.3" stroke-dasharray="4 3"/><text x="678" y="52" text-anchor="start" fill="#5A6E77" font-size="10" font-weight="600" letter-spacing="1.2">CROSS-CUTTING</text><text x="678" y="78" text-anchor="start" fill="#42565F" font-size="10"> - governance and risk</text><text x="678" y="108" text-anchor="start" fill="#42565F" font-size="10"> - audit and evidence</text><text x="678" y="138" text-anchor="start" fill="#42565F" font-size="10"> - evaluation</text><text x="678" y="168" text-anchor="start" fill="#42565F" font-size="10"> - telemetry and tracing</text><text x="678" y="198" text-anchor="start" fill="#42565F" font-size="10"> - secrets and data protection</text><text x="678" y="228" text-anchor="start" fill="#42565F" font-size="10"> - cost and quotas</text><text x="678" y="258" text-anchor="start" fill="#42565F" font-size="10"> - resilience and recovery</text><text x="678" y="288" text-anchor="start" fill="#42565F" font-size="10"> - release and versioning</text></g></svg>
@@ -570,7 +593,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
       <tr><td><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/skills/adlc-design-document" target="_blank" rel="noopener"><code>adlc-design-document</code></a><br><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/raw/main/skill-library/dist/adlc-design-document.skill" style="font-size:.82em" title="Download adlc-design-document as one .skill file">download .skill</a></td><td>The design is written up for one deployment</td><td><a href="#adr">Appendix A The decision record</a></td><td>The technical exhibit, pointing at the decisions</td></tr>
       </tbody>
   </table></div>
-  <div class="note" style="margin-top:16px"><strong>Getting them.</strong> The skills, their catalogue and a ten-minute set-up guide are in the public repository: <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>. <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip"><strong>Download everything as one ZIP</strong></a>, or take one skill with the download link under its name. Install all thirty where you can - they hand work to each other - and start with <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Getting started</a>. You do not need the names: ask in plain words, or begin with <code>/adlc</code>, and the router picks. Every skill reads the repository&rsquo;s own profile first and uses its tools and its commit policy. MIT licence.</div>
+  <div class="note" style="margin-top:16px"><strong>Getting them.</strong> The skills, their catalogue and a ten-minute set-up guide are in the public repository: <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>. <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip"><strong>Download everything as one ZIP</strong></a>, or take one skill with the download link under its name. Install all thirty where you can - they hand work to each other - and start with <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Getting started</a>. You do not need the names: ask in plain words, or begin with <code>/adlc</code>, and the router picks. Every skill reads the repository&rsquo;s own profile first and uses its tools and its commit policy. <a href="LICENSE.txt">MIT licence</a>.</div>
 </div></section>
 
 <section class="sec" id="howto"><div class="wrap">
@@ -595,7 +618,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 <p>The stage before all of these has its own playbook. The <a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery Playbook</a> decides whether a capability should be started at all, and hands the others its facts with a source on each.</p>
   <p>This page is one of eight playbooks, graded by a ninth document - the readiness audit sheet - and Fig 3 shows what passes between them. The eight playbooks share one vocabulary, and most topics are argued in more than one of them from a different seat. The Engineering Playbook is the front door and states the standard - the other six each carry the full argument from one seat, and the <a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">ADLC audit sheet</a> grades all of them on one grid. The row tells you where to go next - the column for this document is shaded. Cross-document links open in a new tab and land on the section itself, so the numbers in this table are the numbers you will see when you arrive.</p>
 <figure class="board handoff" id="fig-3">
-<svg viewBox="0 0 900 424" role="img" aria-labelledby="hoTarch hoDarch">
+<svg viewBox="0 0 900 424" role="group" aria-labelledby="hoTarch hoDarch">
 <title id="hoTarch">How the eight playbooks hand work to each other</title>
 <desc id="hoDarch">The Discovery Playbook sits at the top left. It decides whether a capability is worth starting and hands a go, with its evidence, to the Engineering Playbook. The Engineering Playbook sits on top and sets the standard for the four playbooks below it. In a row beneath: Architecture decides where each part lives and hands the shape to Dev - Dev hands wired controls to QA - QA hands test evidence to Measurement. A dashed arrow returns from Measurement to Engineering: realised value decides what gets built next. Underneath, Overlay, modernise or replace feeds Architecture when the estate already exists, the ADLC audit sheet grades the system on one seven by seven grid, and the Operations Playbook takes the handoff from QA, keeps the capability running, and passes its run records to Measurement.</desc>
 <defs><marker id="hoAarch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A25B24"/></marker></defs>
@@ -1976,7 +1999,7 @@ act_reversible at A2) - approve-leave stays with the line manager, always.</pre>
 
 <footer class="setfoot"><div class="wrap">
 <div class="sf-id"><b>Agentic AI &middot; Architecture Playbook</b><span>Deterministic first, governed always - the structure behind the standard.</span></div>
-<div class="sf-meta"><time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
+<div class="sf-meta">Edition 2.0.0 &middot; <time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
 <nav class="sf-set" aria-label="The playbook set"><span class="sf-lab">The set</span><a href="https://agentic-ai-playbook-set.netlify.app/" target="_blank" rel="noopener">Start here: all nine<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-engineering-playbook.netlify.app/" target="_blank" rel="noopener">Engineering Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery Playbook<span class="vh"> (opens in a new tab)</span></a><span aria-current="page">Architecture Playbook</span><a href="https://agentic-ai-dev-playbook.netlify.app/" target="_blank" rel="noopener">Dev Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-qa-playbook.netlify.app/" target="_blank" rel="noopener">QA Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-operations-playbook.netlify.app/" target="_blank" rel="noopener">Operations Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-measurement-playbook.netlify.app/" target="_blank" rel="noopener">Measurement Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-modernise-or-overlay.netlify.app/" target="_blank" rel="noopener">Overlay, modernise or replace<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">ADLC audit sheet<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-adlc-audit.netlify.app/#pathgates" target="_blank" rel="noopener">Path gates<span class="vh"> (opens in a new tab)</span></a></nav>
 </div></footer>
 
@@ -2290,6 +2313,25 @@ h2:hover>.ra-anchor,h3:hover>.ra-anchor,.ra-anchor:focus{opacity:1;color:var(--r
     });
   }
   grid.addEventListener("change",render);
+})();
+</script>
+<script id="a11y-js">
+(function(){
+  // a region that scrolls sideways must be reachable by keyboard; only those that do scroll get a tab stop
+  function mark(){
+    Array.prototype.forEach.call(document.querySelectorAll('pre,.tablewrap,.railwrap'),function(e){
+      if(e.scrollWidth>e.clientWidth+2){ if(!e.hasAttribute('tabindex')){e.setAttribute('tabindex','0');e.classList.add('a11y-scroll');
+        if(!e.getAttribute('aria-label')&&e.tagName!=='PRE'){e.setAttribute('role','group');e.setAttribute('aria-label','Table, scrolls sideways');}} }
+      else if(e.classList.contains('a11y-scroll')){e.removeAttribute('tabindex');e.classList.remove('a11y-scroll');
+        if(e.getAttribute('aria-label')==='Table, scrolls sideways'){e.removeAttribute('role');e.removeAttribute('aria-label');}}
+    });
+  }
+  if(document.readyState!=='loading') mark(); else document.addEventListener('DOMContentLoaded',mark);
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mark,200);});
+  // paper cannot open a folded section: open them for the print and put them back after
+  var opened=[];
+  window.addEventListener('beforeprint',function(){opened=[];Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'),function(d){d.open=true;opened.push(d);});});
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
 })();
 </script>
 </body>

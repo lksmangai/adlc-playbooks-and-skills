@@ -86,4 +86,16 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 | Release | Shadow and canary compared with the baseline | The stop control rehearsed. Go or no-go by name |
 | Operate | Drift checks on live work. Every incident becomes a case | Monitors for injection and for behaviour that widens. Access reviewed |
 
+## Skills that belong to no single step
+
+| Skill | When it is used |
+|---|---|
+| `adlc-modernise` | Before Decide ends, when an existing system does this work today: overlay, modernise or replace |
+| `adlc-design-document` | In Design, when one customer or deployment needs its own technical exhibit |
+| `adlc-controlled-document` | At any step that produces a policy, standard, procedure or register |
+| `adlc-walkthrough-deck` | Before any gate review that is presented |
+| `adlc-harness-guard` | From the first commit: what a coding agent may edit, and what it may install |
+| `adlc-parallel-waves` | In Build, when a task list is split across several coding agents |
+| `adlc-unattended-run` | In Build and Prove, when a pipeline runs with nobody watching |
+
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#journey

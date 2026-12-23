@@ -18,7 +18,9 @@ A working standard for agentic AI you can trust with autonomy: nine playbooks fo
 - A front door for the set: one page with the nine documents, where to start by role, a search across all nine, one glossary and a crosswalk from other frameworks.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
-- Three checkers and 245 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
+- A reference implementation you can run in two seconds (`reference/invoice-match/`): seven controls, the tests that prove each one refuses, and a walk through eighteen steps using the library's own scripts.
+- The readiness audit sheet keeps a history of readings and compares two of them cell by cell. All ten pages were checked for keyboard, screen reader and print.
+- Three checkers and 254 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
 
 **Try it**
 

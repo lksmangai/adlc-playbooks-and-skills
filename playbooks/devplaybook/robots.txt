@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agentic-ai-dev-playbook.netlify.app/sitemap.xml

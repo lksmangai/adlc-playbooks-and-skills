@@ -32,7 +32,7 @@
   "alternativeHeadline": "The Agentic Operations Playbook - the fleet, taught",
   "description": "Agentic AI after go-live: DevOps, MLOps and AIOps over one control plane, five agreements renewed each quarter, and one number to quote: time to first signal.",
   "inLanguage": "en-GB",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "url": "https://agentic-ai-operations-playbook.netlify.app/",
   "mainEntityOfPage": "https://agentic-ai-operations-playbook.netlify.app/",
   "image": "https://agentic-ai-operations-playbook.netlify.app/og-card.png",
@@ -500,6 +500,29 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 .oc-out button:hover{background:var(--paper);color:var(--ink)}
 @media print{details.check,details.ck-reveal,details.teachbox{display:block}details.check>*,details.ck-reveal>*,details.teachbox>*{display:block!important}.oc-opts,.oc-out button{display:none}}
 </style>
+<style id="a11y">
+/* text contrast: copper on a tint read below 4.5 to 1; on the dark band it needs the light copper */
+:root{--copper:#96521E;--ink-3:#51646D}
+.nn{opacity:1}
+.hero a:not(.btn):not(.chip),.band a,.takeaway a,.hero p a,p.lede a{color:#E0A777}
+.band .from{color:#9FB0B8;border-color:#9FB0B8}
+/* a card inside the dark takeaway was pale text on a pale card */
+.takeaway .card{background:transparent;border-color:rgba(255,255,255,.24)}
+.takeaway .card h4,.takeaway .card h3{color:var(--paper)}
+
+[tabindex="0"].a11y-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{
+  @page{margin:14mm 12mm}
+  details{break-inside:auto!important;page-break-inside:auto!important}
+  details>summary{break-after:avoid}
+  main td a[href^="http"]::after,main th a[href^="http"]::after{content:""!important}
+  .totop,#ra-top,.navtoggle,.setq,.gbtn,input[type=search],.ra-filter{display:none!important}
+  table{max-width:100%}
+  pre{white-space:pre-wrap;overflow:visible}
+  .tablewrap{overflow:visible!important}
+  footer.setfoot .sf-set{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -541,7 +564,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
   <div class="eyebrow">Operations Playbook &middot; what happens after the gate, for the <a href="https://agentic-ai-engineering-playbook.netlify.app/" target="_blank" rel="noopener">Engineering</a>, <a href="https://agentic-ai-dev-playbook.netlify.app/" target="_blank" rel="noopener">Dev</a>, <a href="https://agentic-ai-qa-playbook.netlify.app/" target="_blank" rel="noopener">QA</a> and <a href="https://agentic-ai-measurement-playbook.netlify.app/" target="_blank" rel="noopener">Measurement</a> playbooks</div>
   <h1>Agents are not boring. <em>Operating them must be.</em></h1>
   <p class="lede">This playbook covers every day after an agentic capability goes live: each run, each model change, each invoice and each 2 a.m. page, for a fleet whose parts learn, drift and cost money. <strong>It teaches DevOps, MLOps and AIOps as one discipline over one control plane.</strong> The other playbooks decide, build, test and measure a capability up to that day, and this one uses the example they already grade.</p>
-  <p class="readtime" style="margin:-12px 0 30px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85">About 2 hours to read in full &middot; <a href="#quickstart" style="color:inherit">30 minutes if you start here</a></p>
+  <p class="readtime" style="margin:-12px 0 30px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85">About 2&frac12; hours to read in full &middot; <a href="#quickstart" style="color:inherit">30 minutes if you start here</a></p>
   <div class="eqs">
     <div><b>Up &ne; Right</b><span>A capability can finish every run and be wrong in some of them.</span></div>
     <div><b>Written &ne; Rehearsed &ne; Current</b><span>A runbook nobody has run is a document with a date on it.</span></div>
@@ -600,7 +623,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
       <tr><td><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/skills/adlc-gate-record" target="_blank" rel="noopener"><code>adlc-gate-record</code></a><br><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/raw/main/skill-library/dist/adlc-gate-record.skill" style="font-size:.82em" title="Download adlc-gate-record as one .skill file">download .skill</a></td><td>The steady-state agreements are renewed</td><td><a href="#gate">Lesson 13 The steady-state gate</a></td><td>A dated decision record per agreement</td></tr>
       </tbody>
   </table></div>
-  <div class="note" style="margin-top:16px"><strong>Getting them.</strong> The skills, their catalogue and a ten-minute set-up guide are in the public repository: <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>. <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip"><strong>Download everything as one ZIP</strong></a>, or take one skill with the download link under its name. Install all thirty where you can - they hand work to each other - and start with <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Getting started</a>. You do not need the names: ask in plain words, or begin with <code>/adlc</code>, and the router picks. Every skill reads the repository&rsquo;s own profile first and uses its tools and its commit policy. MIT licence.</div>
+  <div class="note" style="margin-top:16px"><strong>Getting them.</strong> The skills, their catalogue and a ten-minute set-up guide are in the public repository: <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">github.com/lksmangai/adlc-playbooks-and-skills</a>. <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/archive/refs/heads/main.zip"><strong>Download everything as one ZIP</strong></a>, or take one skill with the download link under its name. Install all thirty where you can - they hand work to each other - and start with <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/docs/getting-started.md" target="_blank" rel="noopener">Getting started</a>. You do not need the names: ask in plain words, or begin with <code>/adlc</code>, and the router picks. Every skill reads the repository&rsquo;s own profile first and uses its tools and its commit policy. <a href="LICENSE.txt">MIT licence</a>.</div>
 </div></section>
 
 <section class="sec" id="howto"><div class="wrap">
@@ -634,7 +657,7 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 <p>The stage before all of these has its own playbook. The <a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery Playbook</a> decides whether a capability should be started at all, and hands the others its facts with a source on each.</p>
   <p>This page is one of eight playbooks, graded by a ninth document - the readiness audit sheet - and Fig 3 shows what passes between them. The seven share one vocabulary, and most topics are argued in more than one of them from a different seat. The Engineering Playbook is the front door and states the standard. The other six each carry the full argument from one seat, and the <a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">ADLC audit sheet</a> grades all of them on one grid. The row tells you where to go next, and the column for this document is shaded. Cross-document links open in a new tab and land on the section itself.</p>
 <figure class="board handoff" id="fig-3">
-<svg viewBox="0 0 900 424" role="img" aria-labelledby="hoTops hoDops">
+<svg viewBox="0 0 900 424" role="group" aria-labelledby="hoTops hoDops">
 <title id="hoTops">How the eight playbooks hand work to each other</title>
 <desc id="hoDops">The Discovery Playbook sits at the top left. It decides whether a capability is worth starting and hands a go, with its evidence, to the Engineering Playbook. The Engineering Playbook sits on top and sets the standard for the four playbooks below it. In a row beneath: Architecture decides where each part lives and hands the shape to Dev - Dev hands wired controls to QA - QA hands test evidence to Measurement. A dashed arrow returns from Measurement to Engineering: realised value decides what gets built next. Underneath, Overlay, modernise or replace feeds Architecture when the estate already exists, the ADLC audit sheet grades the system on one seven by seven grid, and the Operations Playbook takes the handoff from QA, keeps the capability running, and passes its run records to Measurement.</desc>
 <defs><marker id="hoAops" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A25B24"/></marker></defs>
@@ -1845,7 +1868,7 @@ AR-05  release regression confirmed      roll back to pinned previous   runbook 
 
 <footer class="setfoot"><div class="wrap">
 <div class="sf-id"><b>Agentic AI &middot; Operations Playbook</b><span>The fleet, taught - what happens after the gate.</span></div>
-<div class="sf-meta"><time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>. Prices and volumes in the worked example are illustrative.</div>
+<div class="sf-meta">Edition 2.0.0 &middot; <time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>. Prices and volumes in the worked example are illustrative.</div>
 <nav class="sf-set" aria-label="The playbook set"><span class="sf-lab">The set</span><a href="https://agentic-ai-playbook-set.netlify.app/" target="_blank" rel="noopener">Start here: all nine<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-engineering-playbook.netlify.app/" target="_blank" rel="noopener">Engineering Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-discovery-playbook.netlify.app/" target="_blank" rel="noopener">Discovery Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-architecture-playbook.netlify.app/" target="_blank" rel="noopener">Architecture Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-dev-playbook.netlify.app/" target="_blank" rel="noopener">Dev Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-qa-playbook.netlify.app/" target="_blank" rel="noopener">QA Playbook<span class="vh"> (opens in a new tab)</span></a><span aria-current="page">Operations Playbook</span><a href="https://agentic-ai-measurement-playbook.netlify.app/" target="_blank" rel="noopener">Measurement Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-modernise-or-overlay.netlify.app/" target="_blank" rel="noopener">Overlay, modernise or replace<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-adlc-audit.netlify.app/" target="_blank" rel="noopener">ADLC audit sheet<span class="vh"> (opens in a new tab)</span></a><a href="https://agentic-ai-adlc-audit.netlify.app/#pathgates" target="_blank" rel="noopener">Path gates<span class="vh"> (opens in a new tab)</span></a></nav>
 </div></footer>
 </main>
@@ -2178,6 +2201,25 @@ h2:hover>.ra-anchor,h3:hover>.ra-anchor,.ra-anchor:focus{opacity:1;color:var(--r
   ids.forEach(function(i){ document.getElementById("ci-"+i).addEventListener("input",run); });
   document.getElementById("calc-reset").addEventListener("click",function(){ ids.forEach(function(i){ document.getElementById("ci-"+i).value=defs[i]; }); run(); });
   run();
+})();
+</script>
+<script id="a11y-js">
+(function(){
+  // a region that scrolls sideways must be reachable by keyboard; only those that do scroll get a tab stop
+  function mark(){
+    Array.prototype.forEach.call(document.querySelectorAll('pre,.tablewrap,.railwrap'),function(e){
+      if(e.scrollWidth>e.clientWidth+2){ if(!e.hasAttribute('tabindex')){e.setAttribute('tabindex','0');e.classList.add('a11y-scroll');
+        if(!e.getAttribute('aria-label')&&e.tagName!=='PRE'){e.setAttribute('role','group');e.setAttribute('aria-label','Table, scrolls sideways');}} }
+      else if(e.classList.contains('a11y-scroll')){e.removeAttribute('tabindex');e.classList.remove('a11y-scroll');
+        if(e.getAttribute('aria-label')==='Table, scrolls sideways'){e.removeAttribute('role');e.removeAttribute('aria-label');}}
+    });
+  }
+  if(document.readyState!=='loading') mark(); else document.addEventListener('DOMContentLoaded',mark);
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mark,200);});
+  // paper cannot open a folded section: open them for the print and put them back after
+  var opened=[];
+  window.addEventListener('beforeprint',function(){opened=[];Array.prototype.forEach.call(document.querySelectorAll('details:not([open])'),function(d){d.open=true;opened.push(d);});});
+  window.addEventListener('afterprint',function(){opened.forEach(function(d){d.open=false;});opened=[];});
 })();
 </script>
 </body>

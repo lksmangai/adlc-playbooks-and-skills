@@ -1,6 +1,7 @@
 ---
 name: adlc-design-document
 description: "Write or review the solution design document for one customer or deployment - how the platform is configured and behaves there - as the technical exhibit to an agreement. Covers solution design document, platform design document, PDD, technical exhibit, system landscape, current versus proposed workflow, agent specifications, operational behaviour, acceptance criteria, signatures, '[TBC - owner]'."
+license: MIT
 ---
 
 # Design document

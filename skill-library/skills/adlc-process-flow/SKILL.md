@@ -1,6 +1,7 @@
 ---
 name: adlc-process-flow
 description: "Draw or check a process flow for a capability: intake tracks, the steps and who owns each (an AI agent, a system, a person), decisions, the steps that can fail and where each failure routes. Covers process flow, workflow diagram, swim lanes, as-is / to-be flow, exception queue, document handoff, flow.py, flow.json, Mermaid flowchart, 'draw the flow'."
+license: MIT
 ---
 
 # Process flow

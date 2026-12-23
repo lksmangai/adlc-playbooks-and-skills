@@ -1,6 +1,7 @@
 ---
 name: adlc-frame-brief
 description: "Write or review the one-page frame brief that starts an agentic capability, decide whether the task needs an agent at all, or write a change impact note for a change request. Covers frame brief, capability map, value stream, 'which process should we automate first', as-is process, bottleneck, 'fix the process before automating it', business outcome first, eligible population, stop criteria, 'is an agent the right shape', change impact note, gate 1, gate 4."
+license: MIT
 ---
 
 # Frame brief

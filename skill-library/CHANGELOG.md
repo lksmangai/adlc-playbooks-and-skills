@@ -15,7 +15,10 @@ The whole journey, and the three skills it was missing.
 - **Router**: `references/crosswalk.md` translates another framework's governance domains, gate names, adoption levels and lifecycle into this set's rails, gates and levels.
 - **Why 2.0.0**: the library now covers every step of the journey with a skill, and three requests that used to land on a neighbouring skill now have their own. Nothing was removed, and no file a skill writes changed shape.
 - **Routing**: twenty-five new prompts. Measured again from the descriptions alone: 199 of 200 recorded prompts on three passes. The one that did not hold is an older near miss, "Review what the sub-agents changed": two passes chose `adlc-code-review` as intended and one chose `adlc-parallel-waves`. No existing description was changed, so it is left as measured.
-- 227 tests in this folder (204 in 1.9.0).
+- **Router indexes**: `references/quick-index.md` had no row for eight skills, so a request naming "code review" or "bug" found nothing there; it now has a row for every skill, and "eval set" no longer appears under two. `references/journey.md` places the seven skills that belong to no single step. The check fails when a skill is missing from either.
+- **Licence and edition in every package**: each `SKILL.md` carries `license: MIT`, and each `.skill` file carries `LICENSE.txt` and `VERSION`, so a skill installed alone says what it is licensed under and which edition it is.
+- **`adlc-parallel-waves`**: a worked example with two conflicts and a hub file, and the plan the scheduler prints for it.
+- 230 tests in this folder (204 in 1.9.0).
 
 ## v1.9.0
 

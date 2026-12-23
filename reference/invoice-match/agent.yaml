@@ -1,0 +1,30 @@
+{
+  "schema_version": 3,
+  "id": "invoice_match",
+  "version": "0.1.0",
+  "owner": "<named person: set this before any real use>",
+  "team": "finance-operations",
+  "autonomy": {"system_a_level": "A2", "tier": "approve"},
+  "prompt_version": "p-2026-12-01",
+  "knowledge_version": "k-2026-12-01",
+  "identity": {"tenant_scope": "required"},
+  "model": {"provider": "stub", "model_id": "rule-following-stub", "version": "pinned", "data_retention": "prohibited"},
+  "io": {"output_actions": ["post", "hold", "reject"]},
+  "trust": {"untrusted_inputs": ["invoice.note", "invoice.supplier_name"], "accepts_tainted": false},
+  "actions": {
+    "tools": ["ledger.read_order", "ledger.post_payment", "queue.hold"],
+    "side_effects": [
+      {"name": "ledger.post_payment", "reversible": false, "tier": "approve", "approval": "required",
+       "idempotency_key": "{tenant_id}:ledger.post_payment:{invoice_id}:{occurrence}:v1"},
+      {"name": "queue.hold", "reversible": true, "tier": "act_reversible", "approval": "none",
+       "idempotency_key": "{tenant_id}:queue.hold:{invoice_id}:{occurrence}:v1"}
+    ]
+  },
+  "budget": {"max_tokens_per_run": 2000, "max_iterations": 4, "max_spend_usd": 0.05},
+  "gates": {"on_timeout": "deny"},
+  "observability": {"trace": "required", "audit": "required", "metrics": "required"},
+  "eval": {"golden_set": ".adlc/evalset.json", "golden_set_version": "2026-12-23", "min_accuracy": 1.0, "runs": 3},
+  "failure_classes": {"transient": "retry_same", "malformed_output": "retry_same", "bad_plan": "replan_tighter",
+                      "stale_premise": "reread_then_replan", "dependency_down": "declared_fallback",
+                      "policy_refusal": "escalate", "provider_refusal": "escalate", "unclassified": "escalate"}
+}
