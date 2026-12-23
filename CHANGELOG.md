@@ -13,6 +13,8 @@ A second reading of the playbooks and the skills against published practice. Mos
 - **Measurement: The break-even rate.** A failed attempt is paid for twice; the share of cases an agent must finish before it saves anything.
 - **Measurement: Four words for a saving, and only the last is money.** Time saved, capacity released, capacity redeployed and realised, each with the evidence that shows it and the person who can say it is true.
 - **Audit sheet: Evidence has an age.** A grade of 3 or 4 lapses to 2 when its artefact is older than the last change behind the cell, or than the last audit but one.
+- **Front door: one owner for each shared term.** Fourteen terms are defined in more than one playbook, in different words. The glossary now shows the definition from the playbook that teaches the term, lists that playbook first, and says so where a word has a second sense (verdict, blast radius, manifest). The build stops if a term becomes shared without an owner being named.
+- **Operations: two more drills.** Contain one agent from outside it (grants disabled, credential revoked, the next call refused), and a restore with one dependency missing.
 - Skill library 2.1.0 carries the same ideas. Playbook edition 2.1.0.
 - Each publication now writes `release.json` at the site root (edition, skill-library version, source commit, time), and the link check fails if a page's edition differs from the skill library's version.
 - Sources read are listed in `docs/sources.md`.
