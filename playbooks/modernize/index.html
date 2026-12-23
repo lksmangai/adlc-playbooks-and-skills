@@ -2902,7 +2902,21 @@ FAILED  : vendor sandbox 2026-11-04 - duplicate invoice_no returned 201, not 409
 
   <div class="note"><p><b>What this section is not.</b> It is not a staffing model, a commercial construct or a rate card. Those are proposal questions and they are answered with references and names rather than with architecture. What is here is the part that is structural: the artefacts that make knowledge transferable, the rule that decides who may change what, and the test that tells you whether either of them is real yet.</p></div>
 
-  <h3 id="widerorg">What changes for the wider organisation</h3>
+  <h3 id="sources">More than one source for a rule</h3>
+<p>A model reads old code quickly and explains it fluently, and it is confident whether or not it is right. Treat its explanation as <code>inferred</code> until something else agrees.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Source</th><th scope="col">What it gives</th><th scope="col">Its blind spot</th></tr></thead><tbody>
+<tr><td><b>The code</b></td><td>What the system can do</td><td>Paths that never run, and rules that live in data or in configuration</td></tr>
+<tr><td><b>The data, and how it changes</b></td><td>What the system does: which fields change together, and in what order</td><td>Why</td></tr>
+<tr><td><b>The screens and reports</b></td><td>What the users were shown and asked</td><td>Batch work nobody sees</td></tr>
+<tr><td><b>Logs and traces from production</b></td><td>Which paths run, how often, with what input</td><td>Rare paths, such as year end</td></tr>
+<tr><td><b>The people</b></td><td>Why, and the exceptions done by hand</td><td>Memory, and what was never written down</td></tr>
+</tbody></table></div>
+<ul>
+<li>A rule is <code>extracted</code> when it is read directly from one of these. It is confirmed when a second, different source agrees. Record both.</li>
+<li>Where the code and the observed behaviour differ, the behaviour is what the business runs on. Record the difference and ask which is wanted. Do not pick.</li>
+<li>Where there is no usable source code, the other four still work: the screens, the data as it changes, the logs and the people have been enough to rebuild a specification.</li>
+</ul>
+<h3 id="widerorg">What changes for the wider organisation</h3>
   <p>Works councils and training are the start. Four other changes decide whether the path holds after go-live.</p>
   <div class="tablewrap"><table><thead><tr><th scope="col">Who</th><th scope="col">What changes</th><th scope="col">Decide before go-live</th></tr></thead><tbody>
 <tr><td>Handlers</td><td>The work moves from doing the case to judging the agent&rsquo;s result. Reviewing is a different skill, and careful review is slower than a glance</td><td>The new role description, and how review quality is measured: a blind sample, not cases an hour</td></tr>

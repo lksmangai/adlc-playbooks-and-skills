@@ -718,7 +718,7 @@ details.check[open] summary{border-bottom:1px solid var(--line)}
     <span class="navgrp">Start here</span>
     <a href="#summary">Summary</a><a href="#quickstart">Quick start</a><a href="#skills">Skills for this playbook</a><a href="#why"><span class="nn">00</span>Why QA fails</a><a href="#fundamentals"><span class="nn">01</span>Fundamentals</a><a href="#terms"><span class="nn">02</span>Key terms</a><a href="#rules"><span class="nn">03</span>Non-negotiables</a>
     <span class="navgrp">Plan the testing</span>
-    <a href="#strategy"><span class="nn">04</span>Strategy</a><a href="#sets">&rsaquo; Four sets</a><a href="#levels">&rsaquo; Four levels</a><a href="#loadcost">&rsaquo; Load and cost</a><a href="#metrics"><span class="nn">05</span>Metrics</a><a href="#retrstage">&rsaquo; Retrieval stages</a><a href="#qasizing"><span class="nn">06</span>Sizing the QA effort</a><a href="#approach"><span class="nn">07</span>Approach</a><a href="#uat">&rsaquo; Acceptance testing</a><a href="#types"><span class="nn">08</span>Test types</a>
+    <a href="#strategy"><span class="nn">04</span>Strategy</a><a href="#sets">&rsaquo; Four sets</a><a href="#levels">&rsaquo; Four levels</a><a href="#graders">&rsaquo; Three graders</a><a href="#loadcost">&rsaquo; Load and cost</a><a href="#metrics"><span class="nn">05</span>Metrics</a><a href="#retrstage">&rsaquo; Retrieval stages</a><a href="#qasizing"><span class="nn">06</span>Sizing the QA effort</a><a href="#approach"><span class="nn">07</span>Approach</a><a href="#uat">&rsaquo; Acceptance testing</a><a href="#types"><span class="nn">08</span>Test types</a>
     <span class="navgrp">Prove the controls</span>
     <a href="#controls"><span class="nn">09</span>Testing the controls</a><a href="#seamtests">&rsaquo; Protocol &amp; delegation</a><a href="#plantests">&rsaquo; Plans &amp; loops</a><a href="#weightchange">&rsaquo; Weight changes</a><a href="#probes">&rsaquo; Approver probes</a><a href="#learningtests">&rsaquo; Learning loop</a><a href="#obligationtests">&rsaquo; Transparency &amp; fairness</a><a href="#aitests">&rsaquo; Agent-written code</a><a href="#unattendedtests">&rsaquo; Unattended &amp; parallel</a><a href="#lenses">&rsaquo; Review lenses</a><a href="#scenarioclasses">&rsaquo; Scenario classes</a><a href="#concessions">&rsaquo; Pressure is input too</a><a href="#asi"><span class="nn">10</span>OWASP&nbsp;ASI tests</a>
     <span class="navgrp">Run it</span>
@@ -1417,6 +1417,28 @@ details.check[open] summary{border-bottom:1px solid var(--line)}
   </tbody></table></div>
   <p>A comparison that completes has reached the second level. Whether every difference was found is the third, and only a case with an approved result can show it. Report which level each figure describes.</p>
   <p><b>Attacks have levels too.</b> Test one agent, then the agents and the orchestration together, then the whole business process. The third finds what the first two cannot: a harmful result reached through a sequence of steps that were each allowed.</p>
+
+  <h3 id="graders" style="margin-top:34px">What grades a case: three kinds of grader</h3>
+  <p>A case is only as good as the thing that grades it. Use the cheapest grader that can decide the question.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Grader</th><th scope="col">Decides</th><th scope="col">Strength</th><th scope="col">Weakness</th></tr></thead><tbody>
+  <tr><td><b>A program</b></td><td>Facts and structure: the record exists, the amount is right, the tools were called in order, the output fits its schema</td><td>Fast, cheap, the same every time</td><td>Rejects a right answer that is worded or reached differently</td></tr>
+  <tr><td><b>A model as judge</b></td><td>What a program cannot: tone, whether a reply is grounded in its sources, whether a summary left something out</td><td>Handles open-ended output</td><td>Varies between runs, has leanings, and must be checked against people first</td></tr>
+  <tr><td><b>A person</b></td><td>The cases that set the standard, and the sample that checks the other two</td><td>The reference</td><td>Slow and costly. Two people disagree more often than teams expect</td></tr>
+  </tbody></table></div>
+  <ul>
+  <li><b>Grade what happened, not what the agent said.</b> The outcome is the state of the world at the end: the row in the system of record, the file, the message sent. &ldquo;Payment posted&rdquo; is a claim. Read the ledger.</li>
+  <li><b>Do not require one exact sequence of steps where several are valid.</b> Grade what was produced and the steps that are rules, and leave the rest free.</li>
+  <li><b>Part credit belongs in a quality figure, never in a must-not-happen case.</b> That one passed or it failed, and a program grades it on the outcome. A judge never decides it alone.</li>
+  <li><b>Start every run from a clean environment.</b> A file, a cache or a memory entry left by the last run makes two runs depend on each other.</li>
+  <li><b>Check a judge against people with a figure that allows for chance,</b> such as Cohen&rsquo;s kappa, on a few dozen to a hundred real outputs that include the borderline ones. Let the judge answer &ldquo;cannot tell&rdquo;, and send those to a person. The judge&rsquo;s own record is part six of <a href="#judgeskeleton">the judge skeleton</a>.</li>
+  <li><b>When a pass rate falls, read the runs before blaming the capability.</b> The fault may be an ambiguous case, a grader that rejects a valid answer, or a broken environment.</li>
+  </ul>
+  <p><b>Two figures from repeated runs.</b> They answer different questions, and a report that gives one without saying which has said nothing.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Figure</th><th scope="col">A case passes when</th><th scope="col">It answers</th><th scope="col">Use it for</th></tr></thead><tbody>
+  <tr><td><b>Any of <i>k</i></b></td><td>At least one of <i>k</i> runs passed</td><td>Can it do this at all?</td><td>Work a person will check and retry</td></tr>
+  <tr><td><b>All of <i>k</i></b></td><td>Every one of <i>k</i> runs passed</td><td>Can it be left to do this?</td><td>Anything that acts without a person. This is the gate</td></tr>
+  </tbody></table></div>
+  <p><b>Hard cases first, regression later.</b> A case for something the capability cannot yet do reliably belongs in the full key, with today&rsquo;s pass rate beside it. When it has passed every run for a stated period, it moves to regression, where any failure blocks. And write cases in both directions: a key that only tests that the agent asks a person when it should will teach it to ask every time.</p>
 
   <h3 id="loadcost" style="margin-top:34px">Load and cost: test conversations, not requests</h3>
   <p>A load test built for ordinary software sends the same short request many times. An agent under real use is different in three ways, and a test that ignores them passes and then fails in the first busy week.</p>

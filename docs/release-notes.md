@@ -20,7 +20,7 @@ A working standard for agentic AI you can trust with autonomy: nine playbooks fo
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
 - A reference implementation you can run in two seconds (`reference/invoice-match/`): seven controls, the tests that prove each one refuses, and a walk through eighteen steps using the library's own scripts.
 - The readiness audit sheet keeps a history of readings and compares two of them cell by cell. All ten pages were checked for keyboard, screen reader and print.
-- The skills were checked against published practice in December 2026: evaluation graders and judges, the rule of two, tool-server threats, oversight that wears out, review of agent-written code, long unattended runs. `docs/sources.md` lists what was read.
+- The skills and the playbooks were checked against published practice in December 2026: evaluation graders and judges, the rule of two, tool-server threats, oversight that wears out, review of agent-written code, long unattended runs. `docs/sources.md` lists what was read.
 - Three checkers and 254 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
 
 **Try it**

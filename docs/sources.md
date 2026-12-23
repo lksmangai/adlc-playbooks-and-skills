@@ -1,6 +1,6 @@
-# Sources read for the skills
+# Sources read for the skills and the playbooks
 
-What was read when the skills were last reviewed against published practice, in December 2026. Each line says which skill it informed. These are pointers for a reader who wants the original: the skills state the practice in their own words and do not reproduce these texts.
+What was read when the skills and the playbooks were last reviewed against published practice, in December 2026. Each line says which skill it informed; the same point is in the playbook that skill links to. These are pointers for a reader who wants the original: the skills state the practice in their own words and do not reproduce these texts.
 
 A source being listed here does not mean the skill follows it in every detail, or that the source endorses this library.
 
