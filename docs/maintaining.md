@@ -29,7 +29,7 @@ House style, so a change does not stand out:
 
 ### Publishing a playbook change
 
-The pages are published from this repository. A push to `main` that touches `playbooks/` runs the `pages` workflow, which runs the checks and then publishes all ten pages together, so links between playbooks never point at a page that is a version behind. The `live sites` workflow then compares what is published with the files here. To take a bad publication back, revert the commit and push: the same workflow publishes the previous pages. See [Publishing](publishing.md).
+The pages are published from this repository. A push to `main` that touches `playbooks/` runs the `pages` workflow, which runs the checks and then publishes all ten pages together, so links between playbooks never point at a page that is a version behind. The `live sites` workflow then compares what is published with the files here. Each publication writes `release.json` at the root of the site: the edition, the skill-library version, the commit it was built from and when. To take a bad publication back, revert the commit and push: the same workflow publishes the previous pages. See [Publishing](publishing.md).
 
 ## Changing a skill
 

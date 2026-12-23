@@ -12,6 +12,7 @@ A second reading of the playbooks and the skills against published practice. Mos
 - **Overlay, modernise or replace: When the screen is the only door.** Six questions before an agent drives a user interface, and two design rules.
 - **Measurement: The break-even rate.** A failed attempt is paid for twice; the share of cases an agent must finish before it saves anything.
 - Skill library 2.1.0 carries the same four ideas. Playbook edition 2.1.0.
+- Each publication now writes `release.json` at the site root (edition, skill-library version, source commit, time), and the link check fails if a page's edition differs from the skill library's version.
 - Sources read are listed in `docs/sources.md`.
 
 ## 2.0.2 - 2026-12-23

@@ -128,6 +128,12 @@ for _d in sorted(p.name for p in (ROOT / "playbooks").iterdir() if p.is_dir()):
     if _d not in _listed:
         fails.append(f"docs/playbooks.md does not list the folder {_d}")
 
+# every page carries the edition of the skill library it was published with
+for _folder, _page in books.items():
+    _e = re.search(r"Edition (\d+\.\d+\.\d+)", _page)
+    if not _e or _e.group(1) != _ver:
+        fails.append(f"playbooks/{_folder} says edition {_e.group(1) if _e else 'nothing'}; the skill library is {_ver}")
+
 WORDS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine".split())}
 for folder, page in books.items():
     for tens, unit in re.findall(r"\b(twenty|thirty)(?:-(\w+))? skills\b", html.unescape(re.sub(r"<[^>]+>", " ", page)), re.I):

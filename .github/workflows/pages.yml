@@ -35,6 +35,19 @@ jobs:
           rm -f _site/poems/README.md
           # the New Year page was first published one level up: send that address on
           printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Happy New Year 2027</title><link rel="canonical" href="https://lksmangai.github.io/adlc-playbooks-and-skills/poems/new-year-2027/"><meta http-equiv="refresh" content="0; url=../poems/new-year-2027/"></head><body><p><a href="../poems/new-year-2027/">Happy New Year 2027</a></p></body></html>' > _site/new-year-2027/index.html
+      - name: Say which source this publication was built from
+        run: |
+          python3 - <<'PY'
+          import json, os, re, pathlib, datetime
+          version = pathlib.Path('skill-library/VERSION').read_text().strip()
+          pages = sorted(p.name for p in pathlib.Path('playbooks').iterdir() if p.is_dir())
+          editions = {p: re.search(r'Edition (\d+\.\d+\.\d+)', (pathlib.Path('playbooks') / p / 'index.html').read_text(encoding='utf-8')).group(1) for p in pages}
+          assert set(editions.values()) == {version}, f'pages and skill library disagree: {editions} against {version}'
+          json.dump({'edition': version, 'skill_library': version, 'commit': os.environ['GITHUB_SHA'],
+                     'published': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
+                     'repository': 'https://github.com/lksmangai/adlc-playbooks-and-skills', 'pages': pages},
+                    open('_site/release.json', 'w'), indent=2)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
