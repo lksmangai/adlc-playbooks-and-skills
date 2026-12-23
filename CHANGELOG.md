@@ -2,6 +2,10 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## Poems - 2026-12-23
+
+- Thirteen poem pages gained a moving picture drawn from the poem: the pot boiling over for Pongal, the flag being hoisted for Independence Day, the letter உ and the offerings for Vinayaka Chaturthi, and so on. Each has a pause button and a text description, and stays still for readers who ask for no motion. The playbooks and the skills are untouched.
+
 ## 2.1.0 - 2026-12-23
 
 A second reading of the playbooks and the skills against published practice. Most of what was looked for was already in the set under other words: recovery objectives for each store, the control plane being down, deployment modes, tenancy, cache scoping and the fault drills. These were not, and are new:

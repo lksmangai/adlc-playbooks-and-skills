@@ -23,7 +23,7 @@ Published at https://lksmangai.github.io/adlc-playbooks-and-skills/poems/. The p
 | `new-year-2026/` | New Year 2026: a magic square |
 | `birthday-thanks/` | Thank you for the birthday wishes |
 
-Each folder holds its page and the pictures that page uses. `index.html` in this folder is the list of all sixteen.
+Each folder holds its page and the pictures that page uses. Thirteen of the pages also carry a moving picture drawn from what the poem says (the New Year 2027 page has its own). Each can be paused, and none moves for a reader who has asked for no motion. `index.html` in this folder is the list of all sixteen.
 
 ## Rights
 
