@@ -6,6 +6,7 @@ New words for the journey table.
 
 - `adlc/references/journey.md`: the three columns that say who acts at each step are now named **The agent's part**, **The automated check** and **The human decision**, and the opening sentence follows. The router's pointer to the table uses the same words. The steps, their order and the skills they name are unchanged.
 - The line the playbooks carry is now "Declared. Wired. Evidenced. Only then, autonomous." - three of the five grades of the readiness grid, and the cap. The earlier three-part line is no longer used anywhere.
+- `adlc/references/journey.md`: the section on what evals and security are owed is headed **Two debts in every phase**.
 - No skill's description or script changed. Routing is as measured for 2.0.0.
 - 243 tests in this folder.
 

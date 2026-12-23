@@ -74,7 +74,7 @@ Thirty-five steps in seven phases, from the first question to retirement. Each o
 | Review and renew | Prepares the five agreements | Each agreement carries a date | The owner renews, or steps autonomy down | `adlc-operate` |
 | Retire | Lists what must be removed | A scan shows nothing still calls it | The owner signs the retirement | `adlc-operate` |
 
-## Two strips under every phase
+## Two debts in every phase
 
 | Phase | Evals: how we will know | Security: what must not happen |
 |---|---|---|

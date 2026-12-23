@@ -7,6 +7,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - **A new line for the set: "Declared. Wired. Evidenced. Only then, autonomous."** It is built from the framework's own readiness grades and its cap on autonomy. It replaces the earlier three-part line on the front door, in the Engineering playbook's journey figure, on the share image and in the skill library.
 - The journey table's three columns are named **The agent's part**, **The automated check** and **The human decision**, in the Engineering playbook and in the router skill.
 - The front door's share image shows the nine playbooks as a grid: Engineering in the middle, the other eight clockwise from Discovery to Audit.
+- The journey figure is redrawn: each phase card now carries what that phase owes to evals and to security, in place of two bars under the row.
 - Skill library 2.0.2 and playbook edition 2.0.2. No rule, step, gate or grade changed.
 
 ## 2.0.1 - 2026-12-23
@@ -21,7 +22,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 
 ## 2.0.0 - 2026-12-23
 
-- Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names the agent's part, the automated check and the human decision, and the skill that carries it out. Two strips run under every phase: what evals owe and what security owes. Data readiness becomes seven checks before the design is signed.
+- Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names the agent's part, the automated check and the human decision, and the skill that carries it out. Every phase carries two debts: what it owes to evals and what it owes to security. Data readiness becomes seven checks before the design is signed.
 - QA playbook: **Four sets, four moments** (smoke, regression, full key, adversarial) and **Load and cost: test conversations, not requests**.
 - Operations playbook: **Ready for people** - trained reviewers, a route for saying a result is wrong, the capability's card, and the list of what it is made of.
 - Engineering playbook: two appendices. **The control register** follows sixteen controls across all nine documents, grouped by the seven rails, and says why meeting the standard is not the same as being mature. **The artefact register** gives nineteen artefacts one name and one identifier each, with a table of where to start by role.
