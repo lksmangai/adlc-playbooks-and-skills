@@ -18,6 +18,23 @@ The whole journey, and the three skills it was missing.
 - **Router indexes**: `references/quick-index.md` had no row for eight skills, so a request naming "code review" or "bug" found nothing there; it now has a row for every skill, and "eval set" no longer appears under two. `references/journey.md` places the seven skills that belong to no single step. The check fails when a skill is missing from either.
 - **Licence and edition in every package**: each `SKILL.md` carries `license: MIT`, and each `.skill` file carries `LICENSE.txt` and `VERSION`, so a skill installed alone says what it is licensed under and which edition it is.
 - **`adlc-parallel-waves`**: a worked example with two conflicts and a hub file, and the plan the scheduler prints for it.
+- **Checked against published practice, December 2026.** Seventeen skills gained what they lacked; `docs/sources.md` in the repository lists what was read. No description changed, so routing is as measured.
+  - `adlc-eval-set`: a new reference, `graders.md` - three kinds of grader, grading what happened and not what the agent said, and how to check a model that judges against people before trusting it. "Any of k" and "all of k" as two different figures. Hard cases start in the full key and move to regression when they hold.
+  - `adlc-security-review`: least agency, and the rule of two - at most two of untrusted input, sensitive reach and the power to act in one run. Three more threats from tool servers: a tool that changes after approval, one server steering another's tool, borrowed authority.
+  - `adlc-harness-guard`: compare what a skill says with what its code does; four more checks for a tool server.
+  - `adlc-architecture-review`: what the protocols now assume - no state in the connection, input as a result, a signed agent card shows integrity and not identity.
+  - `adlc-human-loop`: oversight wears out - approval rate is not quality, planted cases and a catch rate, a floor on time per decision, practice for reviewers.
+  - `adlc-operate`: the run record as standard telemetry; knowing the notification clocks before the incident.
+  - `adlc-measure`: a new reference, `delivery-with-agents.md` - seven conditions that decide whether AI helps, where the queue forms, and cost per accepted outcome.
+  - `adlc-code-review`: whether a change can be reviewed at all - size, intent first, an author that is an agent.
+  - `adlc-debug`: failures when several agents are involved, in three groups.
+  - `adlc-unattended-run`: state lives in files - the start and end of every session.
+  - `adlc-codebase-onboard`: what to put in an instruction file, and what to leave out.
+  - `adlc-go-live`: the inventory against the open formats and the G7 minimum elements.
+  - `adlc-modernise`: more than one source for a recovered rule; parity by reconciliation.
+  - `adlc-discovery`: who is affected, as the start of an impact assessment.
+  - `adlc-model-change`: a model used as a judge is an asset with its own check. `adlc-pod-manifest`: the rule of two as a review finding.
+  - Router: the crosswalk maps eight published frameworks onto this set.
 - 230 tests in this folder (204 in 1.9.0).
 
 ## v1.9.0

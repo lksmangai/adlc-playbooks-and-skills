@@ -12,4 +12,27 @@
 
 `.adlc/progress.md` holds: current phase, tasks done, the task in hand, what was verified and how, what is next. It is written by the coordinating session only.
 
+## State lives in files, not in the conversation
+
+A long run passes through many sessions, and each one starts knowing nothing. What makes that workable is the same every time.
+
+**Start of every session, in this order:**
+
+1. Confirm where you are: the directory and the branch.
+2. Read `.adlc/progress.md` and the task list.
+3. Read the last commits or, where commits are not allowed, the changed files listed in the progress file.
+4. Run the checks. If they fail before you have changed anything, that is the first task.
+5. Only then take the next unfinished task.
+
+**During:**
+
+- One task per session. A session that tries to finish everything leaves several things half done.
+- The task list says what "done" means for each task. You may mark a task as passing or failing. You may not delete a task, reword its criteria or mark it passing without its check having run: that is a change to the specification, and it needs a person.
+
+**End of every session:**
+
+- Leave the tree in a state another session could continue from: the task complete or cleanly reverted, checks run, nothing half written.
+- Write the hand-over note in `.adlc/progress.md`: what was done, what was verified and how, what is next, what is blocking.
+- A fresh session reading a good note usually does better than a long session that has summarised itself several times. Prefer the hand-over to carrying on.
+
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#unattendedrun

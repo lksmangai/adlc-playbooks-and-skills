@@ -13,6 +13,16 @@ Six questions, answered in the first week. The screen does not replace a lawyer.
 | `SC5` | Is the work in a regulated sector, or does a regulator expect to be told? | `duty`: the named rule and who knows it |
 | `SC6` | Does a customer contract, a supplier's terms or your own policy restrict AI, or where data may be processed? | `duty`: a condition on the design, or a contract to change first |
 
+## Who is affected
+
+The six questions ask what the rules require. Ask also who the work touches, because that list is longer than the list of users.
+
+- Name the people affected who will never use it: the person the decision is about, the staff whose work changes, the people in the data.
+- For each group, write the benefit and the harm that can reasonably be foreseen, including from misuse and from a wrong result that looks right.
+- Record what would make the harm worse: scale, a result that cannot be reversed, people with no way to object.
+- This is the start of an impact assessment. Where the organisation follows a standard for one, such as ISO/IEC 42005, this is its input. Where a `duty` in the screen calls for a formal assessment, its owner is the owner of that duty.
+- Revisit it when the use, the people, the data or the level of autonomy changes. An assessment done once describes the system that was planned.
+
 ## Recording it
 
 - `screen.rule_set`: which rules were read, by name.

@@ -16,4 +16,18 @@
 - Debug from a summary of the run. Use the trace.
 - Change the prompt to fix what is a missing code gate.
 
+## When several agents are involved
+
+A study of failed runs across several multi-agent frameworks (the MAST taxonomy) found fourteen ways they fail, in three groups. Use the groups to decide where to look first.
+
+| Group | The run shows | Look at |
+| --- | --- | --- |
+| The design let it happen | An agent ignores its task or its role. A step repeats. Earlier conversation is lost. Nothing knows when to stop | The brief each agent was given, the stop condition, what was carried between steps |
+| The agents did not line up | One agent starts again from nothing. One does not ask when it should. The work drifts off the task. One holds back what another needed, or ignores what it was told. What an agent said it would do and what it did differ | The hand-offs: what was sent, what was received, what the receiver did next |
+| Nothing checked the result | The run ended early. The result was not verified, or only in part. The check itself was wrong | The verifier: what it read, and whether it could have failed (**adlc-control-test**) |
+
+- Find the first step that went wrong, not the step that reported the failure. In a chain they are rarely the same.
+- Most of these are not fixed by a better prompt for one agent. They are fixed in the structure: who hands what to whom, and who checks.
+- Before adding an agent to fix a failure, ask whether one agent with a check would do. More agents add more hand-offs.
+
 Go deeper: https://agentic-ai-dev-playbook.netlify.app/#hypothesis

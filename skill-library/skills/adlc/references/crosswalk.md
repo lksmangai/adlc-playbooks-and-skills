@@ -74,4 +74,22 @@ Our scale starts one step earlier, at L1 Ad hoc. Meeting the standard and being 
 - When you report, give our term first and theirs in brackets once: "gate 5, go or no-go (their 'controlled release')".
 - If a term of theirs has no row here, say so. Do not guess a mapping.
 
+## Published frameworks
+
+Where a person works from one of these, use the row to find the part of this set that answers it. The descriptions are summaries. Read the framework's own current text before relying on one.
+
+| Framework | What it asks for | Here |
+|---|---|---|
+| NIST AI Risk Management Framework: Govern, Map, Measure, Manage | A named structure for risk; the context understood; risk measured; risk acted on | Govern: the nine gates and their accountable names. Map: discovery and the frame brief. Measure: the answer key and the readiness grid. Manage: the control register, release lanes and incidents |
+| ISO/IEC 42001, an AI management system | Policy, roles, risk and impact assessment, lifecycle controls, review | **adlc-controlled-document** for the documents; the gate records and registers as the evidence |
+| ISO/IEC 42005, AI system impact assessment | Who is affected, the benefits and harms, when to assess again | **adlc-discovery** (intake screen, who is affected) and **adlc-frame-brief** |
+| OWASP Top 10 for Agentic Applications | Ten risks, each with mitigations; least agency | **adlc-security-review** uses its identifiers |
+| Singapore's Model AI Governance Framework for Agentic AI (2026), four dimensions | Assess and bound the risk first; make people accountable; technical controls and processes; help end users act responsibly | The intake screen and the manifest; the gates and **adlc-human-loop**; the seven rails; **adlc-go-live** (the card, and ready for people) |
+| EU AI Act | Duties that depend on the use. Transparency to people; for high-risk uses, oversight, logging, documentation and incident reporting | The intake screen names the duty. **adlc-human-loop**, the run record, **adlc-design-document** and **adlc-operate** (incident) carry it out |
+| The G7 minimum elements for an AI bill of materials (2026) | What an inventory of an AI system should list | **adlc-go-live** (the list of what it is made of) |
+| The DORA AI capabilities model | Seven conditions under which AI improves software delivery | **adlc-measure** (delivery with agents) |
+
+- A framework's word for a control is not evidence that the control runs. Map the word, then ask for the row in the control register.
+- Dates in regulation move. The intake screen records which text was read and when.
+
 Go deeper: https://agentic-ai-playbook-set.netlify.app/#crosswalk

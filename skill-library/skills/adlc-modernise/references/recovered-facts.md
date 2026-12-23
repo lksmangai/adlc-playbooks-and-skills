@@ -25,4 +25,21 @@ Every entry in a dependency map, a constraints register or an entry-point invent
 
 A conversation is not a home.
 
+## More than one source for a rule
+
+A model reads old code quickly and explains it fluently, and it is confident whether or not it is right. Treat its explanation as `inferred` until something else agrees.
+
+| Source | What it gives | Its blind spot |
+| --- | --- | --- |
+| The code | What the system can do | Paths that never run, and rules that live in data or in configuration |
+| The data, and how it changes | What the system does: which fields change together, in what order | Why |
+| The screens and reports | What the users were shown and asked | Batch work nobody sees |
+| Logs and traces from production | Which paths run, how often, with what input | Rare paths, such as year end |
+| The people | Why, and the exceptions done by hand | Memory, and what was never written down |
+
+- A rule is `extracted` when it is read directly from one of these. It is confirmed when a second, different source agrees. Record both.
+- Where the code and the observed behaviour differ, the behaviour is what the business runs on. Record the difference and ask which is wanted. Do not pick.
+- Capture behaviour as characterisation tests before changing anything, wrong behaviour included. A known defect goes on the deliberately-dropped list with a decision by a named person, not silently into the new system or out of it.
+- Prove parity by running old and new on the same input and reconciling the results, by count and by value, for a stated period that includes the rare cycles.
+
 Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#provenance

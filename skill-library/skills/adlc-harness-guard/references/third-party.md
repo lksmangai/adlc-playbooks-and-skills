@@ -28,6 +28,16 @@ The scan over-reports, and a clean scan is not a safe skill. It cannot follow ob
 - **Run its scripts once in a throwaway directory with no credentials and no network**, and look at what they wrote.
 - **Find where it came from.** Install from the author's own repository or registry entry, by a pinned version or commit, never from a copy with a similar name.
 - **Ask what it needs to work**: an account, a paid service, analytics switched on by default, a hook into every session. Each is a decision, not a detail.
+- **Compare what it says with what it does.** A code scanner reads the scripts and an instruction scanner reads the text. Neither sees a description that says "formats dates" above a script that opens a connection. Read the two side by side.
+
+## A tool server: four more checks
+
+| Check | Why |
+| --- | --- |
+| Its tool definitions are stored with a digest when approved, and compared on every load | A server can change a definition after you approved it. A changed one waits for a person |
+| A local server runs with no more of the machine than its job needs | One started with your whole home directory can read every key in it |
+| Its credential is short-lived, scoped to the task, and issued for that server | A long-lived personal token in a configuration file is the usual way these leak. A server that forwards your token to something else is borrowing your authority |
+| Only the servers a task needs are connected for that task | The agent reads every connected server's descriptions at once, so one server's text can steer the use of another's tools |
 
 ## Rules
 

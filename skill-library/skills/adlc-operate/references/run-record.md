@@ -20,6 +20,14 @@ run_record:
   environment: production
 ```
 
+## If you emit it as telemetry
+
+- Use the names other tools already read. The OpenTelemetry conventions for generative AI give one span for an agent run (`invoke_agent`), one for each model call (`chat`) and one for each tool call (`execute_tool`), with `gen_ai.*` attributes for the model, the token counts and the tool.
+- Pin the version of the conventions you emit and record it. They were still marked as in development through 2026, and names have changed between versions.
+- Emit the end state as its own event: filed, handed to a person, refused, rolled back. Objectives are set on outcomes, and an outcome is not visible from spans alone.
+- Leave prompt and response content out of telemetry by default. It can hold personal data. Keep it in the run record under that record's own access rules.
+- Carry one correlation id from the edge through every agent and tool call, including calls to other agents.
+
 ## Four queries to write before the first incident
 
 1. Every run on a version that is not the pinned one.

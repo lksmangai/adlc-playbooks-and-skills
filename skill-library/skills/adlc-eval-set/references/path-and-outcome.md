@@ -29,6 +29,15 @@ A run that finishes is not a result that is right. Say which level each figure d
 
 The same input can produce different runs. Run each case of the full key several times, and report the share of cases where **every** run passed. One clean run says little.
 
+Two figures come out of repeated runs, and they answer different questions.
+
+| Figure | Counts a case as passed when | It answers | Use it for |
+|---|---|---|---|
+| Any of *k* | At least one of *k* runs passed | Can it do this at all? | Work a person will check and retry |
+| All of *k* | Every one of *k* runs passed | Can it be left to do this? | Anything that acts without a person. This is the gate |
+
+The first rises as you add runs and the second falls. A report that gives one without saying which has not said anything. For a capability that acts, gate on all of *k*.
+
 ## What a result supports
 
 Run `python3 scripts/evalset.py claim --passed N --of M` and report its sentence.

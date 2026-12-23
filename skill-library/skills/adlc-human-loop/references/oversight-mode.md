@@ -23,6 +23,22 @@ Moving a person from approving each case to watching the stream removes a contro
 | A way back | A written threshold on the overturn rate or on exceptions returns the capability to in-the-loop without a meeting. Returning needs nobody's permission; going forward again is a rung decision |
 | Staffing | Reviews per person per hour at expected volume, and what happens to the sample when that person is away |
 
+## Oversight wears out
+
+A person who approves a hundred correct proposals approves the hundred-and-first without reading it. A person who no longer does the work loses the skill to judge it. Both happen to careful people, and a richer screen does not prevent either: more to read usually means faster approval. Design for it.
+
+| Measure | Rule |
+| --- | --- |
+| A high approval rate is not evidence of quality | Read it beside the overturn rate from an independent sample. Never use it alone to argue for a higher rung |
+| Known-wrong cases in the queue | On a calendar, cases with a planted fault are put through the normal queue. The share that reviewers catch is reported. The reviewers know the practice exists, not which cases |
+| A floor on time per decision | A decision made faster than the case can be read is counted. A rising count is a finding about the load, not about the person |
+| Fewer, better questions | Low-risk cases are settled by a written policy, not by a prompt each time. A person is asked only where their answer can change the outcome |
+| The one thing to check | The screen shows the real operands and names the check this decision needs. It does not show everything the system knows |
+| Practice | Reviewers still do a share of the work by hand, so that they can tell a wrong result when they see one |
+| Limits on a shift | Reviews per person per hour and per shift are set from what was measured, and the queue respects them |
+
+The people who receive the result share in the oversight. Tell them what the capability can and cannot do and how to say a result is wrong (`references/disclosure.md`, and **adlc-go-live** for the route).
+
 ## Routing a case to the right mode
 
 - By what the action can do, not by how confident the model is: irreversible, external or above a value limit goes in-the-loop at every rung.
@@ -36,5 +52,6 @@ Moving a person from approving each case to watching the stream removes a contro
 2. Pull the sample for one day. Count it against the stated rate.
 3. Ask who can stop the capability at 02:00, and when they last did it in a drill.
 4. Read the overturn rate for the last four periods beside the threshold. No threshold written down is the finding.
+5. Ask for the catch rate on planted cases, and the date of the last batch. "We trust our reviewers" is not a rate.
 
 Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#oversightwords

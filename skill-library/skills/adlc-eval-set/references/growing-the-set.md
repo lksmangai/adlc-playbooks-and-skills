@@ -39,4 +39,10 @@ The checker refuses a retirement with no reason or no named person. "It keeps fa
 - Do not delete a case because it is flaky. Find out why it varies.
 - Do not let whoever builds the capability add or remove held-out cases.
 
+## Hard cases first, regression later
+
+- A case for something the capability cannot yet do reliably belongs in `full`, with today's pass rate recorded beside it. It is there to be climbed. Do not put it in `regression`, where any failure blocks.
+- When it has passed every run for a stated period, move it to `regression`. From then on its job is to catch a step backwards.
+- Write cases in both directions. If the key only tests that the agent asks a person when it should, it will learn to ask every time. Add the cases where it should not.
+
 Go deeper: https://agentic-ai-operations-playbook.netlify.app/#incident

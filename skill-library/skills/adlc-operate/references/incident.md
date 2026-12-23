@@ -25,6 +25,22 @@ permanent_case      : [the regression case added, and when]
 4. Separate what the controls did from what the declaration said.
 5. Every incident adds a permanent regression case. Track the time from incident to case.
 
+## Know the clocks before the incident
+
+The `notification` line cannot be filled in for the first time during an incident. For each capability, write down beforehand which duties to report apply, who decides, and how long each allows.
+
+| Kind of duty | The clock usually starts | What to have ready |
+|---|---|---|
+| Personal data exposed | When you become aware | What data, whose, how many people, what has been done |
+| A serious incident involving a high-risk AI system | When a link to the system is established or likely | What happened, the version, the effect, the steps taken |
+| A contract with a customer or supplier | As the contract says, often hours | The named contact and the agreed form |
+| A sector regulator | As its rules say | The rule, and the person who knows it |
+
+- As one example of how short these are: under the EU AI Act a provider reports a serious incident within 15 days of becoming aware, within 10 days where a death may have been caused, and within 2 days for a widespread infringement or a serious disruption of critical infrastructure. A deployer tells the provider at once. These duties arrive with the high-risk obligations, which were moved to December 2027 for most uses. Read the current text and take advice: this is a pointer, not a legal reading.
+- The clock runs from awareness, not from the end of the investigation. An early report that is incomplete can be followed by a full one.
+- Do not change the system, its logs, its memory or its indexes in a way that would prevent a later examination. Freeze first (step 2 above).
+- Rehearse one notification a year, to the point of a draft that the named person would send.
+
 Go deeper: https://agentic-ai-operations-playbook.netlify.app/#incident
 
 Go deeper: https://agentic-ai-operations-playbook.netlify.app/#scaffoldreview

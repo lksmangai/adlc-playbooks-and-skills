@@ -28,6 +28,7 @@ Report each finding as `file:line - finding - severity` (severity per **adlc-cod
 - `untrusted_inputs` empty on a Pod that reads documents, email, OCR or retrieval results.
 - `eval.runs` of 1.
 - No `tenant_scope`.
+- A Pod that reads untrusted input, reaches sensitive data and has a write side effect, with no approval on the write. All three in one run means it does not act alone (**adlc-security-review**, the rule of two).
 
 ## Then ask
 

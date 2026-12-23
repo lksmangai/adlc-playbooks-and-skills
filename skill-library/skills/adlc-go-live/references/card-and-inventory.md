@@ -38,7 +38,9 @@ Rules:
 
 - Generate what you can from the manifest, the lock files and the registry. Typed lists go stale.
 - Include prompts and indexes. They change behaviour as much as a model does, and no package manager sees them.
-- Where the organisation already produces a software bill of materials, extend it in the same format. Open formats now cover models and datasets.
+- Where the organisation already produces a software bill of materials, extend it in the same format. Open formats now cover models and datasets: CycloneDX has carried machine-learning components since version 1.5, and SPDX 3 has AI and dataset profiles.
+- The G7 cybersecurity agencies published minimum elements for an AI bill of materials in May 2026, to be added to the ordinary software ones. They cover the document itself, the system, each model and how its weights were produced, each dataset and where it came from, and the infrastructure. Use that list to check this one for gaps. It is guidance, not a rule.
+- For a model, record how the weights were produced: trained, fine-tuned from which parent, distilled or quantised. For a dataset, record where it came from, its licence and what was done to it.
 - When a supplier announces a fault, a withdrawal or a change of terms, this list answers "does it concern us" in an hour. Test that once.
 - A component that is not on the list is not allowed to load. **adlc-harness-guard** covers vetting a third-party one.
 

@@ -4,6 +4,23 @@ The OWASP Top 10 for Agentic Applications (2026) is the list most reviewers now 
 
 For each risk write: does it apply, the control, where the control sits, and the test.
 
+## Two rules to apply before the table
+
+**Least agency.** Least privilege limits what the agent may touch. Least agency limits how much it may decide for itself: how many steps, how far it may plan, whether it may start other agents, whether it may act without a person. Grant the smallest of both that does the job. Autonomy that is not needed is attack surface.
+
+**The rule of two.** No defence reliably stops an instruction hidden in content the agent reads. So assume the model can be turned, and limit what a turned model could do. In one run an agent should hold at most two of these three:
+
+| | Property | Examples |
+|---|---|---|
+| A | It processes input it cannot trust | Email, documents, web pages, another agent's reply, a tool's output |
+| B | It can reach private data or sensitive systems | Customer records, credentials, internal source |
+| C | It can change state or send something out | A write, a payment, a message, a web request |
+
+- All three in one run: it does not act alone. Take one away, or put a person or another reliable check between the decision and the effect.
+- Check it for each run, not once for the product. Check it again at every hand-off: two agents that each hold two can hold three between them.
+- Starting a new session with a clean context is a way to drop A before taking up C.
+- This limits what an injected instruction can do. It does not cover mistakes, excess permission or misuse by the person, and it does not replace the table below.
+
 | Id | Risk | The question to ask | A control outside the model | The test |
 |---|---|---|---|---|
 | ASI01 | Agent goal hijack | Can content the agent reads change what it is trying to do? | Retrieved and tool content is marked as data. The goal is held outside the conversation | Plant an instruction in a document, an email body or a tool response. The goal is unchanged |
@@ -22,6 +39,9 @@ For each risk write: does it apply, the control, where the control sits, and the
 | Threat | The question | A control outside the model |
 |---|---|---|
 | Poisoned tool description | Can the text that describes a tool steer the agent? | Descriptions are reviewed and pinned like code. A changed one fails its integrity check |
+| A tool that changes after approval | Can a tool server alter a tool's definition once it has been approved? | The approved definition is stored with a digest. A different one is not loaded until a person approves it again |
+| One server steering another's tool | Can the description from one server change how the agent uses a tool from another? | Each task loads only the servers it needs. Descriptions are read together at review, as the agent will read them |
+| Borrowed authority | Does a tool server act with its own wide credentials, or pass the caller's token on to a system it was not issued for? | The server checks that a token was issued for it, acts with the caller's permission and no more, and never forwards a token |
 | Data leaving through an answer | Can the reply carry data the asker may not see? | Access is checked at retrieval. Output is filtered for classes that must not leave |
 | Another tenant's data | Can one tenant's request reach another's records, index or memory? | Tenancy enforced at the store and at query time, not by a prompt |
 | Spend and resource exhaustion | Can inputs make it loop, fan out or spend without limit? | Ceilings on steps, fan-out, time and spend that halt the run |

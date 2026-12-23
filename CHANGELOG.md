@@ -19,6 +19,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - Reading times are computed from the words on each page, at 220 words a minute and rounded up to the half hour. Five were too low and two too high.
 - Each page states its edition, links to the licence, and ships `LICENSE.txt`, `robots.txt` and `sitemap.xml` beside it.
 - `check_playbooks.py` now fails on a page without one main landmark, a heading announced more than one level below the last, a linked figure marked as one image, a reading time the words do not support, a missing edition line and a licence that is named but not shipped.
+- The skills were checked against published practice in December 2026 and seventeen of them extended; the list of what was read is in [`docs/sources.md`](docs/sources.md). The playbooks were not changed in that pass, so a few of the new points are in a skill and not yet in the playbook it links to.
 - 254 tests: 230 for the skill library and 24 for the repository's checkers and the reference implementation. The reference implementation has 21 control tests of its own.
 
 ## 1.9.0 - 2026-12-22

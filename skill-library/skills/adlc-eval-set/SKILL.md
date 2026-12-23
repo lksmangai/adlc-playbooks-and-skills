@@ -20,6 +20,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 3. **Grade a run, or say what a result supports**
    - Run: `python3 scripts/evalset.py claim --passed N --of M`
    - Load: `references/path-and-outcome.md`
+   - A model is doing the grading, or "can we trust this judge?": load `references/graders.md`
 4. **The key changed, an incident closed, or the set is going stale**
    - Run: `python3 scripts/evalset.py check`
    - Load: `references/growing-the-set.md`

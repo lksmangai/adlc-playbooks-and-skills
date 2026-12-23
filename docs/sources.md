@@ -1,0 +1,64 @@
+# Sources read for the skills
+
+What was read when the skills were last reviewed against published practice, in December 2026. Each line says which skill it informed. These are pointers for a reader who wants the original: the skills state the practice in their own words and do not reproduce these texts.
+
+A source being listed here does not mean the skill follows it in every detail, or that the source endorses this library.
+
+## Evaluation
+
+| Source | Informed |
+| --- | --- |
+| Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | `adlc-eval-set`: kinds of grader, grading the outcome, repeated runs, clean environments, capability and regression cases |
+| Jung, Brahman and Choi, [Trust or Escalate: LLM judges with provable guarantees for human agreement](https://arxiv.org/abs/2407.18370) | `adlc-eval-set`: a judge that may answer "cannot tell" |
+| MLflow, [Can you trust LLM-as-a-judge evaluations?](https://mlflow.org/articles/tags/llm-judge-calibration/) and Microsoft, [Techniques to reduce variance and boost alignment for LLM judges](https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/evaluating-ai-agents-techniques-to-reduce-variance-and-boost/ba-p/4498571) | `adlc-eval-set`, `adlc-model-change`: checking a judge against people, pinning it, known leanings |
+
+## Security
+
+| Source | Informed |
+| --- | --- |
+| OWASP GenAI Security Project, [Top 10 for Agentic Applications 2026](https://genai.owasp.org/2025-12-09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) | `adlc-security-review`: the ten identifiers, least agency |
+| Meta, [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/), and Simon Willison's [notes on it and the lethal trifecta](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/) | `adlc-security-review`, `adlc-pod-manifest`, `adlc-architecture-review`: the rule of two |
+| OWASP, [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) and the Model Context Protocol's [security best practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices) | `adlc-security-review`, `adlc-harness-guard`: a tool that changes after approval, one server steering another, borrowed authority |
+| Liu and others, [Malicious agent skills in the wild](https://arxiv.org/abs/2602.06547), and [MalSkillBench](https://arxiv.org/abs/2606.07131) | `adlc-harness-guard`: comparing what a skill says with what its code does |
+| NIST, the AI Agent Standards Initiative and the NCCoE concept paper on agent identity and authorisation (February 2026) | Checked against `adlc-security-review` (the agent's own identity). No change was needed |
+
+## Protocols
+
+| Source | Informed |
+| --- | --- |
+| Model Context Protocol, [the 2026-07-28 specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) and its [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | `adlc-architecture-review`: no state in the connection, input as a result, tasks, issuer checks |
+| The Agent2Agent protocol, version 1.0, on signed agent cards | `adlc-architecture-review`: a signed card shows integrity, not identity |
+| OpenTelemetry, [semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/) | `adlc-operate`: span names, pinning the version, outcome events |
+
+## People and oversight
+
+| Source | Informed |
+| --- | --- |
+| [AI agents push humans out of the loop](https://arxiv.org/abs/2608.23642), and Bainbridge, Ironies of automation (1983) | `adlc-human-loop`: oversight wears out |
+| Singapore IMDA, [Model AI Governance Framework for Agentic AI](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf) | `adlc`: the crosswalk. `adlc-human-loop`: the people who receive the result |
+| ISO/IEC 42005:2025, AI system impact assessment | `adlc-discovery`: who is affected |
+
+## Operating and regulation
+
+| Source | Informed |
+| --- | --- |
+| EU AI Act, [Article 73](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73), and Regulation (EU) 2026/1744, which moved the high-risk dates | `adlc-operate`: knowing the clocks before the incident |
+| G7 Cybersecurity Working Group and CISA, Software bill of materials for AI: minimum elements (May 2026); CycloneDX and SPDX 3 | `adlc-go-live`: the list of what a capability is made of |
+
+## Building and measuring
+
+| Source | Informed |
+| --- | --- |
+| Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) and [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | `adlc-unattended-run`: state in files, the start and end of a session |
+| Gloaguen and others, [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988) | `adlc-codebase-onboard`: what to put in an instruction file |
+| Cemri and others, [Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657) | `adlc-debug`: failures when several agents are involved |
+| DORA, [the AI capabilities model](https://dora.dev/ai/capabilities-model) | `adlc-measure`: seven conditions |
+| FinOps Foundation, [FinOps for AI](https://www.finops.org/wg/finops-for-ai-overview) | `adlc-measure`: cost per accepted outcome |
+| Reports on review of AI-written code during 2026, several of them sponsored by vendors | `adlc-code-review`, `adlc-measure`: whether a change can be reviewed, where the queue forms. No figure from them is quoted |
+| Thoughtworks, [Legacy modernization meets GenAI](https://martinfowler.com/articles/legacy-modernization-gen-ai.html) and [From black box to blueprint](https://martinfowler.com/articles/black-box-to-blueprint.html) | `adlc-modernise`: more than one source for a rule |
+
+## Reviewed, and left as they were
+
+These skills were not changed in this review: `adlc-requirements`, `adlc-design-document`, `adlc-controlled-document`, `adlc-process-flow`, `adlc-delivery-plan`, `adlc-walkthrough-deck`, `adlc-frame-brief`, `adlc-build-change`, `adlc-gate-record`, `adlc-readiness-audit`, `adlc-wiring-audit`, `adlc-control-test`, `adlc-parallel-waves`.
+
+`adlc-frame-brief`, `adlc-build-change`, `adlc-controlled-document`, `adlc-delivery-plan`, `adlc-control-test` and `adlc-parallel-waves` were read in full beside the sources above, and nothing was found that they lacked. The others were compared by their section headings only, because the practice they rest on (requirements, design documents, process flows, decks, the gate record, the grid, the wiring scans) changed little in 2026. That is a judgement from one review, not a proof.

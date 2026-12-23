@@ -36,4 +36,15 @@ Keep routing cases: requests that must select the capability, and near misses th
 - **Do not claim what the server does not do.** If it does not stream, it does not advertise streaming.
 - **Every call lands in the same audit trail** as a run started any other way.
 
+## What the protocols now assume
+
+Read the current specification before a design is signed: these change. As of the second half of 2026:
+
+- **Hold no state in the connection.** The Model Context Protocol's July 2026 revision removed protocol-level sessions. Every request carries what the server needs. Anything that must survive between calls lives in your own task store, keyed by an id the client holds.
+- **Asking the caller for input is a result, not a push.** The server replies that input is required, the client supplies it and sends the request again. Design a question to the person as a paused run (above), never as a message that arrives from nowhere.
+- **Long work is a task the client polls**, and a task can be given input while it runs.
+- **Check who issued a credential, and keep it bound to that issuer.** A credential obtained from one authorisation server is never offered to another.
+- **A signed agent card shows the card was not altered. It does not show the agent is who it says.** Decide which peers you trust from your own list, and treat every reply from a peer as untrusted input.
+- **Count the three properties** in **adlc-security-review** (untrusted input, sensitive reach, the power to act) for each exposed capability and for each chain of agents that can be formed through it.
+
 Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#toolrouting

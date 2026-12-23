@@ -18,6 +18,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/spend-leaks.md`
 3. **"Is the process holding?" / waivers, overrides, rework, overturned decisions, time to containment**
    - Load: `references/harness-metrics.md`
+   - "Are we faster with AI?", review queues, or cost per accepted outcome: load `references/delivery-with-agents.md`
 4. **A series changed because the model, prompt, harness or instrumentation changed**
    - Load: `references/metric-card.md` (section: notices)
 

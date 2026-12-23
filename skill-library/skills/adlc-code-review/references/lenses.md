@@ -1,5 +1,12 @@
 # Five lenses
 
+## Before the lenses: can this be reviewed at all?
+
+- **Size.** If the change cannot be read in one sitting, return it to be split. Do not skim it and sign. The size limit belongs where the change is planned (**adlc-build-change**), and review is the last place it is enforced.
+- **Intent first.** Read what the change is meant to do before the diff: the requirement, the plan, the impact note. A change with no stated intent is reviewed against a guess.
+- **Independence.** The author does not give the only review, and that holds when the author is an agent. A review by the same model in the same session is the author reading its own work. A second agent's review is an input to a person's decision on a binding gate, not a substitute for it.
+- **Say what was read.** The report lists what was not reviewed and why (`references/report.md`). "Looks good" on four thousand lines is a statement about the reviewer.
+
 One pass each. A pass may only answer its own question.
 
 | Lens | Its question | What it flags |
