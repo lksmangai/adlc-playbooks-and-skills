@@ -489,6 +489,11 @@ ol.asks li{margin-bottom:12px;padding-left:4px}
 .takeaway .card{background:transparent;border-color:rgba(255,255,255,.24)}
 .takeaway .card h4,.takeaway .card h3{color:var(--paper)}
 
+/* the footer line runs the width of the page, so a wide screen shows it on one line */
+footer.setfoot{container-type:inline-size}
+.sf-meta{width:max-content;max-width:100%!important}
+@supports (width:1cqw){.sf-meta{max-width:calc(100% + (100cqw - 100%)/2 - 28px)!important}}
+
 [tabindex="0"].a11y-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media print{
   @page{margin:14mm 12mm}

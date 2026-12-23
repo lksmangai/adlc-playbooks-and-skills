@@ -283,6 +283,9 @@ footer.setfoot [aria-current]{color:var(--ink);font-weight:600}
 footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <style id="a11y">
+/* a long phrase set as code in a table cell must wrap on a tablet */
+td code{white-space:normal!important}
+
 :root{--amber:#8F5B00;--green:#0E7334;--muted:#5F626B}
 .lvl.l0 .bdg{color:#566170}.lvl.l1 .bdg{color:#4F6B85}.lvl.l3 .bdg{color:#2E7D4F}
 .skiplink{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:8px 12px;z-index:99}
@@ -298,6 +301,11 @@ footer.setfoot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:r
 #hlist{overflow-x:auto}
 @media (max-width:700px){#histpanel .hrow{grid-template-columns:1fr}}
 @media print{#histpanel .hrow,#histpanel td button,#histpanel .hbtns,.skiplink{display:none!important}}
+
+/* the footer line runs the width of the page, so a wide screen shows it on one line */
+footer.setfoot{container-type:inline-size}
+.sf-meta{width:max-content;max-width:100%!important}
+@supports (width:1cqw){.sf-meta{max-width:calc(100% + (100cqw - 100%)/2 - 28px)!important}}
 
 [tabindex="0"].a11y-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media print{
