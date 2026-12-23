@@ -17,6 +17,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/grading.md`
 3. **"Can we move to A<n>?"**
    - Run `grid.py` with `--rung`, then load `references/cap.md`
+4. **One control followed across the set: where it is enforced, proved and watched; "does this capability meet the standard"**
+   - Load: `references/control-register.md`
 
 ## Procedure for grading
 

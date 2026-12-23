@@ -14,6 +14,17 @@ For a `path` case, assert on what can be checked by a program:
 
 Use a program for facts and structure. Use a model as a judge only for things a program cannot decide, such as tone, and check the judge against cases a person has graded before trusting it.
 
+## Four levels of what a case proves
+
+| Level | It shows | It does not show |
+|---|---|---|
+| Part | One model call, tool or retrieval step did its job | That the parts work together |
+| Flow | The steps ran in order and the run finished | That what it produced was right |
+| Business result | The outcome is the one the owner of the right answer agreed | That it holds under load, attack or change |
+| In operation | It is reliable, safe and affordable at live volume | That it is worth having |
+
+A run that finishes is not a result that is right. Say which level each figure describes, and do not report a flow-level pass as a business result.
+
 ## More than one run
 
 The same input can produce different runs. Run each case of the full key several times, and report the share of cases where **every** run passed. One clean run says little.

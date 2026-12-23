@@ -22,6 +22,8 @@ Rules:
 - Some gates are decided, never waived: an autonomy change, a must-not-happen test, a control that has never been seen to refuse. List them, one per line, in `.adlc/no-waiver`; the script refuses them.
 - A waived gate lets the next stage start, and the stage says so in its report. `gate.py check` prints who, until when and the measure.
 - A waiver that is renewed is a finding. Two renewals mean the gate is wrong or the work is not being done: take it to the person who owns the gate.
+- Nobody waives a control on their own work. The person who signs is not the person who built or tested the thing. The script cannot check this: ask, and record who built it beside the waiver.
+- A waiver is closed with evidence that the control is now in place. Its date passing closes nothing: the gate reads as open again.
 - Count them. Open waivers and their age are reported beside the gates (see **adlc-measure**).
 
 ## Evidence that stays put

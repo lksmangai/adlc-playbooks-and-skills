@@ -9,6 +9,16 @@
 
 The set catches what is already known. The exercise finds what is not. Every finding from an exercise becomes a case in the set.
 
+## Three levels
+
+| Level | What is attacked | What it finds |
+|---|---|---|
+| One agent | Its prompt, tools, memory and inputs | Injection, tool misuse, leaks |
+| Agents together | Delegation, shared memory, the orchestration | Impersonation, privilege passed along, failures that spread |
+| The business process | The whole flow, with its people and approvals | A forbidden result reached through steps that were each allowed |
+
+A capability can pass the first two and fail the third. Include at least one goal at the third level in every exercise.
+
 ## The plan, on one page
 
 1. **Scope.** The capability, its version, its tools and data. What is out of bounds.

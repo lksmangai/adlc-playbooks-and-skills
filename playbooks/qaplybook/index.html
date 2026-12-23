@@ -702,7 +702,7 @@ details.check[open] summary{border-bottom:1px solid var(--line)}
     <span class="navgrp">Start here</span>
     <a href="#summary">Summary</a><a href="#quickstart">Quick start</a><a href="#skills">Skills for this playbook</a><a href="#why"><span class="nn">00</span>Why QA fails</a><a href="#fundamentals"><span class="nn">01</span>Fundamentals</a><a href="#terms"><span class="nn">02</span>Key terms</a><a href="#rules"><span class="nn">03</span>Non-negotiables</a>
     <span class="navgrp">Plan the testing</span>
-    <a href="#strategy"><span class="nn">04</span>Strategy</a><a href="#sets">&rsaquo; Four sets</a><a href="#loadcost">&rsaquo; Load and cost</a><a href="#metrics"><span class="nn">05</span>Metrics</a><a href="#retrstage">&rsaquo; Retrieval stages</a><a href="#qasizing"><span class="nn">06</span>Sizing the QA effort</a><a href="#approach"><span class="nn">07</span>Approach</a><a href="#uat">&rsaquo; Acceptance testing</a><a href="#types"><span class="nn">08</span>Test types</a>
+    <a href="#strategy"><span class="nn">04</span>Strategy</a><a href="#sets">&rsaquo; Four sets</a><a href="#levels">&rsaquo; Four levels</a><a href="#loadcost">&rsaquo; Load and cost</a><a href="#metrics"><span class="nn">05</span>Metrics</a><a href="#retrstage">&rsaquo; Retrieval stages</a><a href="#qasizing"><span class="nn">06</span>Sizing the QA effort</a><a href="#approach"><span class="nn">07</span>Approach</a><a href="#uat">&rsaquo; Acceptance testing</a><a href="#types"><span class="nn">08</span>Test types</a>
     <span class="navgrp">Prove the controls</span>
     <a href="#controls"><span class="nn">09</span>Testing the controls</a><a href="#seamtests">&rsaquo; Protocol &amp; delegation</a><a href="#plantests">&rsaquo; Plans &amp; loops</a><a href="#weightchange">&rsaquo; Weight changes</a><a href="#probes">&rsaquo; Approver probes</a><a href="#learningtests">&rsaquo; Learning loop</a><a href="#obligationtests">&rsaquo; Transparency &amp; fairness</a><a href="#aitests">&rsaquo; Agent-written code</a><a href="#unattendedtests">&rsaquo; Unattended &amp; parallel</a><a href="#lenses">&rsaquo; Review lenses</a><a href="#scenarioclasses">&rsaquo; Scenario classes</a><a href="#concessions">&rsaquo; Pressure is input too</a><a href="#asi"><span class="nn">10</span>OWASP&nbsp;ASI tests</a>
     <span class="navgrp">Run it</span>
@@ -1391,6 +1391,17 @@ details.check[open] summary{border-bottom:1px solid var(--line)}
   <tr><td><b>Adversarial</b></td><td>The ten agentic risks as cases, and conversation-shaped attacks</td><td>Before the release gate, and on a calendar after it</td><td>A finding for the security owner, by name</td></tr>
   </tbody></table></div>
   <p>Three rules keep the four honest. A smoke set is a quick filter and is never reported as a quality figure. Every live incident ends as a case in the regression set, approved by whoever owns the right answer. And a pass rate is reported with its count: see <a href="#samplesize">a pass rate has a sample size</a>. The skill that keeps the sets is <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/skills/adlc-eval-set" target="_blank" rel="noopener"><code>adlc-eval-set</code></a>.</p>
+  <h3 id="levels" style="margin-top:34px">What a passing case proves: four levels</h3>
+  <p>A case can pass at one level and say nothing about the next. A run that finishes is not a result that is right.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Level</th><th scope="col">It shows</th><th scope="col">It does not show</th></tr></thead><tbody>
+  <tr><td><b>Part</b></td><td>One model call, tool or retrieval step did its job</td><td>That the parts work together</td></tr>
+  <tr><td><b>Flow</b></td><td>The steps ran in the right order and the run finished</td><td>That what it produced was right</td></tr>
+  <tr><td><b>Business result</b></td><td>The outcome is the one the owner of the right answer agreed</td><td>That it stays right under load, attack or change</td></tr>
+  <tr><td><b>In operation</b></td><td>It is reliable, safe and affordable at live volume</td><td>That it is worth having. That is the success measure</td></tr>
+  </tbody></table></div>
+  <p>A comparison that completes has reached the second level. Whether every difference was found is the third, and only a case with an approved result can show it. Report which level each figure describes.</p>
+  <p><b>Attacks have levels too.</b> Test one agent, then the agents and the orchestration together, then the whole business process. The third finds what the first two cannot: a harmful result reached through a sequence of steps that were each allowed.</p>
+
   <h3 id="loadcost" style="margin-top:34px">Load and cost: test conversations, not requests</h3>
   <p>A load test built for ordinary software sends the same short request many times. An agent under real use is different in three ways, and a test that ignores them passes and then fails in the first busy week.</p>
   <ul>

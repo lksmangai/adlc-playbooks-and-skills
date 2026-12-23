@@ -19,11 +19,13 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/exposure.md`
 4. **Agents calling agents; adding an adapter or plug-in; an extension point; "is this change additive?"**
    - Load: `references/composition.md`
-5. **Is the data ready for this design?**
+5. **Retries, lost replies, several steps in one transaction, events, two runs on one record; identifiers; "walk the design through the failure cases"**
+   - Load: `references/execution-semantics.md`
+6. **Is the data ready for this design?**
    - Load: `references/data-readiness.md`
-6. **How work arrives, the review queue, the approval screen, what each role sees**
+7. **How work arrives, the review queue, the approval screen, what each role sees**
    - Use **adlc-human-loop**.
-7. **The threat model**
+8. **The threat model**
    - Use **adlc-security-review**.
 
 ## Procedure

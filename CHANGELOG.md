@@ -7,6 +7,9 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names what the AI does, what a tool verifies and what a person decides, and the skill that carries it out. Two strips run under every phase: what evals owe and what security owes. Data readiness becomes seven checks before the design is signed.
 - QA playbook: **Four sets, four moments** (smoke, regression, full key, adversarial) and **Load and cost: test conversations, not requests**.
 - Operations playbook: **Ready for people** - trained reviewers, a route for saying a result is wrong, the capability's card, and the list of what it is made of.
+- Engineering playbook: two appendices. **The control register** follows sixteen controls across all nine documents, grouped by the seven rails, and says why meeting the standard is not the same as being mature. **The artefact register** gives nineteen artefacts one name and one identifier each, with a table of where to start by role.
+- Architecture playbook: **Execution questions in one place** - twelve questions with their rules, the filing that may have happened, one chain of identifiers, "being able to call is not being allowed", "knowledge has dates", and fourteen situations to walk a design through.
+- QA playbook: what a passing case proves, at four levels. Measurement playbook: three costs for each case.
 - Skill library 2.0.0: three new skills, `adlc-eval-set`, `adlc-security-review` and `adlc-go-live`, and the journey in the router. Details in the skill library changelog.
 - The link check no longer compares `releases.json` inside the library zip, because a release's row is written after its zip is built.
 - 245 tests.

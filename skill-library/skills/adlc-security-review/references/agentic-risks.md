@@ -17,7 +17,24 @@ For each risk write: does it apply, the control, where the control sits, and the
 | ASI09 | Human-agent trust exploitation | Can a person be led to approve the wrong thing? | The approval screen shows the real operands. The record keeps what was shown | A summary that disagrees with the operands cannot be approved |
 | ASI10 | Rogue agents | Can behaviour drift while every step is authorised? | A behavioural baseline. A stop control on a separate path | Drift calls, data and tools gradually. The alert fires and the stop works |
 
+## Threats to add where they apply
+
+| Threat | The question | A control outside the model |
+|---|---|---|
+| Poisoned tool description | Can the text that describes a tool steer the agent? | Descriptions are reviewed and pinned like code. A changed one fails its integrity check |
+| Data leaving through an answer | Can the reply carry data the asker may not see? | Access is checked at retrieval. Output is filtered for classes that must not leave |
+| Another tenant's data | Can one tenant's request reach another's records, index or memory? | Tenancy enforced at the store and at query time, not by a prompt |
+| Spend and resource exhaustion | Can inputs make it loop, fan out or spend without limit? | Ceilings on steps, fan-out, time and spend that halt the run |
+| A harmful business result from allowed steps | Can a sequence of permitted actions add up to something forbidden? | A limit on the business outcome itself, checked outside the agent: amount, count, counterparty |
+
 ## Writing the row
+
+One threat, one row, nine fields:
+
+`id · the attack, as a short story · where it enters · the harm · the control that prevents it · the control that detects it · how you recover · the test case · the evidence`
+
+A row with no detective control and no recovery assumes prevention never fails.
+
 
 - "Not applicable" needs a reason that would survive a change. "No memory" is a reason today and a review trigger tomorrow.
 - A control held in the system prompt is a wish. Name the component outside the model that enforces it.
