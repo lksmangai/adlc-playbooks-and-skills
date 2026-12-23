@@ -50,4 +50,4 @@ If you run the task by hand through a model on a few sample cases, record the re
 
 Delete the probe's code when the probe ends. Keep its findings in the record.
 
-Go deeper: https://agentic-ai-discovery-playbook.netlify.app/#evidence
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/#evidence

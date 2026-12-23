@@ -54,4 +54,4 @@ The people who receive the result share in the oversight. Tell them what the cap
 4. Read the overturn rate for the last four periods beside the threshold. No threshold written down is the finding.
 5. Ask for the catch rate on planted cases, and the date of the last batch. "We trust our reviewers" is not a rate.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#oversightwords
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#oversightwords

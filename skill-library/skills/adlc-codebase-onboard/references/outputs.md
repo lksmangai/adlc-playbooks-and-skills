@@ -106,5 +106,5 @@ In the inventory, mark every component with one of four states, from the code an
 
 A stand-in must say it is one wherever its output appears. A message that was not delivered is recorded as captured, never as sent. A status of "connected" is computed from what is configured, and names what is missing when it is false. Where a document describes the system, check that it carries the same four-way split; a description that lists only the first column is the finding.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#profile
-Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#hazards
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#profile
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/#hazards

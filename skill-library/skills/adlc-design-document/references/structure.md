@@ -37,4 +37,4 @@ Add, drop or renumber sections to fit the engagement. Keep the order.
 | Exception routing | The process flows | The control tests: each route exercised |
 | Autonomy described | The rung and the level that allows it | Gate 9 if it changes |
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#readers

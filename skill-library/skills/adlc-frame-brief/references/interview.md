@@ -30,4 +30,4 @@ A brief written from the first description records the first description. Before
 - Keep the questions and answers with the brief. They are the record of why the scope is what it is.
 - A person who answers "you decide" has not decided. Offer the recommendation again as a choice, and record who accepted it.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#baseline3
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#baseline3

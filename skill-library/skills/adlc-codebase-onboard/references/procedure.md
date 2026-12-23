@@ -38,4 +38,4 @@ The instruction file is read in every session, and an agent does what it says. T
 - Do not generate the instruction file from the code and commit it unread. Propose lines, each traced to something seen in the repository, and let a person keep the ones worth their cost.
 - When onboarding finds a long instruction file, report its size and which lines the code contradicts. Do not rewrite it unasked.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#profile
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#profile

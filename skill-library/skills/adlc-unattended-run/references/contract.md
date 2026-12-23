@@ -64,4 +64,4 @@ A fix-cycle bound stops a run that fails loudly. These stop one that keeps "maki
 
 The reviewer at the merge gate reads the agent-approved rows before the diff.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#unattendedrun
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#unattendedrun

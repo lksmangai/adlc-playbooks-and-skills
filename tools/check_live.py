@@ -14,7 +14,7 @@ import argparse, hashlib, pathlib, re, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITES = {"engineering-playbook": "engineering-playbook", "architecture-playbook": "architecture-playbook", "dev-playbook": "dev-playbook",
          "qa-playbook": "qa-playbook", "operations-playbook": "operations-playbook", "measurement-playbook": "measurement-playbook",
-         "modernise-or-overlay": "modernise-or-overlay", "adlc-audit": "adlc-audit", "discovery-playbook": "discovery-playbook", "playbook-set": "playbook-set"}
+         "modernise-or-overlay-or-replace": "modernise-or-overlay-or-replace", "adlc-audit": "adlc-audit", "discovery-playbook": "discovery-playbook", "playbook-set": "playbook-set"}
 
 
 def main():
@@ -25,12 +25,12 @@ def main():
     for p in list((ROOT / "skill-library").rglob("*.md")) + list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]:
         if "dist" in p.parts:
             continue
-        for host, frag in re.findall(r"https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)", p.read_text(encoding="utf-8")):
+        for host, frag in re.findall(r"https://lksmangai\.github\.io/adlc-playbooks-and-skills/([a-z-]+)/#([\w-]+)", p.read_text(encoding="utf-8")):
             if host in wanted:
                 wanted[host].add(frag)
     behind = missing = failed = 0
     for host, folder in SITES.items():
-        url = f"https://agentic-ai-{host}.netlify.app/"
+        url = f"https://lksmangai.github.io/adlc-playbooks-and-skills/{host}/"
         local = (ROOT / "playbooks" / folder / "index.html").read_bytes()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "adlc-check-live"}), timeout=a.timeout) as r:

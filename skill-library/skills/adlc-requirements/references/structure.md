@@ -31,7 +31,7 @@ Risks come after requirements and decisions because every mitigation cites one o
 
 `trace.py` takes the requirement sentence from the column whose heading contains "Requirement" or "Statement"; without such a heading it takes the cell that contains "shall". Keep the identifier alone in the first column, and keep notes out of the sentence.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#baseline3
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#baseline3
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#failable
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#scenarioclasses
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#failable
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#scenarioclasses

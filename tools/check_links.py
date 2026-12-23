@@ -14,7 +14,7 @@ ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Pat
 REPO = "github.com/lksmangai/adlc-playbooks-and-skills"
 HOSTS = {'engineering-playbook': 'engineering-playbook', 'architecture-playbook': 'architecture-playbook',
          'dev-playbook': 'dev-playbook', 'qa-playbook': 'qa-playbook', 'measurement-playbook': 'measurement-playbook',
-         'operations-playbook': 'operations-playbook', 'modernise-or-overlay': 'modernise-or-overlay', 'adlc-audit': 'adlc-audit', 'discovery-playbook': 'discovery-playbook', 'playbook-set': 'playbook-set'}
+         'operations-playbook': 'operations-playbook', 'modernise-or-overlay-or-replace': 'modernise-or-overlay-or-replace', 'adlc-audit': 'adlc-audit', 'discovery-playbook': 'discovery-playbook', 'playbook-set': 'playbook-set'}
 fails = []
 books = {v: (ROOT / "playbooks" / v / "index.html").read_text(encoding="utf-8") for v in HOSTS.values()}
 
@@ -30,7 +30,7 @@ for b, s in books.items():
 n2 = 0
 docs = list((ROOT / "skill-library").rglob("*.md")) + list((ROOT / "docs").glob("*.md")) + list(ROOT.glob("*.md")) + list((ROOT / "reference").rglob("*.md"))
 for p in sorted(d for d in docs if "dist" not in d.parts):
-    for host, frag in re.findall(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', p.read_text(encoding="utf-8")):
+    for host, frag in re.findall(r'https://lksmangai\.github\.io/adlc-playbooks-and-skills/([a-z-]+)/#([\w-]+)', p.read_text(encoding="utf-8")):
         if host not in HOSTS:
             fails.append(f"{p.relative_to(ROOT)}: links to an unknown playbook site '{host}'"); continue
         n2 += 1

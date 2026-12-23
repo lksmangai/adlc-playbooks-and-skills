@@ -155,14 +155,14 @@ Start with the defaults. Change one at a time. `SIGNOFF=agent` never covers a bi
 
 | Playbook | Question it answers |
 | --- | --- |
-| [Engineering](https://agentic-ai-engineering-playbook.netlify.app/) | What is the standard: stages, gates, rungs, rails |
-| [Architecture](https://agentic-ai-architecture-playbook.netlify.app/) | Where each control lives |
-| [Dev](https://agentic-ai-dev-playbook.netlify.app/) | How to wire the controls |
-| [QA](https://agentic-ai-qa-playbook.netlify.app/) | How to prove the controls refuse |
-| [Measurement](https://agentic-ai-measurement-playbook.netlify.app/) | How to show it was worth it |
-| [Operations](https://agentic-ai-operations-playbook.netlify.app/) | How to keep it running |
-| [Overlay, modernise or replace](https://agentic-ai-modernise-or-overlay.netlify.app/) | How agents meet an existing system |
-| [Audit sheet](https://agentic-ai-adlc-audit.netlify.app/) | Grade seven stages against seven rails |
+| [Engineering](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/) | What is the standard: stages, gates, rungs, rails |
+| [Architecture](https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/) | Where each control lives |
+| [Dev](https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/) | How to wire the controls |
+| [QA](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/) | How to prove the controls refuse |
+| [Measurement](https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/) | How to show it was worth it |
+| [Operations](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/) | How to keep it running |
+| [Overlay, modernise or replace](https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/) | How agents meet an existing system |
+| [Audit sheet](https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/) | Grade seven stages against seven rails |
 
 Each reference file ends with a link to the section it is drawn from. When a skill and a playbook disagree, the playbook is right and the skill has a defect.
 

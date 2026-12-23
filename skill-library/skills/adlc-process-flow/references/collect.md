@@ -44,4 +44,4 @@ Edges: `flow` (default), `handoff` for a document passing between owners, `excep
 
 The exception routes become control tests (**adlc-control-test**). The agent steps are checked against each manifest (**adlc-pod-manifest**). The person steps are the approval gates of the design.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#flowevidence
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#flowevidence

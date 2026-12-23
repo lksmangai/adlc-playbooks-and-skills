@@ -39,4 +39,4 @@ Rules for the rubric:
 - When a pass rate falls, read the runs before blaming the capability. The fault may be an ambiguous case, a grader that rejects a valid answer, or a broken environment.
 - When a pass rate stays at the top for months, the set has stopped measuring. See `references/growing-the-set.md`.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#graders
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#graders

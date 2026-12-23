@@ -45,4 +45,4 @@ go | no-go, by <person>, on <date>. If no-go: what is missing, who owns it, by w
 - "Ready for people" lines are the ones most often ticked without evidence. Ask who confirmed, and when.
 - A go with conditions is a no-go with a list. Record it that way.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#people
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#people

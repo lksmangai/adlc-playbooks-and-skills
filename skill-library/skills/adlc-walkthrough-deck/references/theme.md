@@ -35,4 +35,4 @@ Footer     : [text]  ·  Prepared for <audience>  ·  [classification]
 - When restyling: the text and slide order are unchanged - compare the extracted text before and after.
 - You looked at the rendered slides, not only at the script's output.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#readers

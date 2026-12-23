@@ -56,4 +56,4 @@ Issue for build at 90 or above. Any pending decision topic caps the score at 85.
 
 A controlled artefact: a row in its revision history, a version bump everywhere the version appears, and no renumbering of appendix letters, identifiers or figures.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#failable
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#failable

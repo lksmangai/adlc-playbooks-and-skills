@@ -48,7 +48,7 @@ The guard, the gate reader, the counters and the checker are trusted without bei
 
 Stress each one before trusting it: feed every data-file script an empty file, a truncated one, the wrong JSON type at every level and a directory, and count the stack traces. The target is zero.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#unattendedtests
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#unattendedtests
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#scenarioclasses
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#judges
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#scenarioclasses
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#judges

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/sitemap.xml

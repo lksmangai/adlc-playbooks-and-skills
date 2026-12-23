@@ -19,4 +19,4 @@ An agent nobody uses is not an agent that cannot run. The gap between the two is
 - The old path is not left running as a silent fallback for its successor (**adlc-modernise**).
 - An orphan - a running agent with no owner, no manifest or a principal that has left - is retired by the same list, starting at step 1 today.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#register
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#register

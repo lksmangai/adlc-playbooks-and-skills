@@ -22,4 +22,4 @@ Spend on the coding, review and test agents of the delivery pipeline. Each leak 
 
 Take figures from the harness's own usage export or the provider's usage report. Do not estimate token counts from file sizes and present them as measured.
 
-Go deeper: https://agentic-ai-measurement-playbook.netlify.app/#leaks
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#leaks

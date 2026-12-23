@@ -111,4 +111,4 @@ A regulated change adds `adlc-controlled-document` for the policy or record it t
 | `adlc-parallel-waves` | In Build, when a task list is split across several coding agents |
 | `adlc-unattended-run` | In Build and Prove, when a pipeline runs with nobody watching |
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#journey
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#journey

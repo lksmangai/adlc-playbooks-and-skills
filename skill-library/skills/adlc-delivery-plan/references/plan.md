@@ -46,6 +46,6 @@ The third column is a demonstration the customer can watch. It is never an inter
 - Phase numbers and names match the document's text.
 - The readiness table for retiring the old way uses the same weeks.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#sizing
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#sizing
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#readers
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#readers

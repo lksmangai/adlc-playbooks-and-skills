@@ -46,4 +46,4 @@ Verified   : confirmed [x]  needs validation [y]  rejected [z]
 
 Report the overturn count of agent-approved decisions. A rising rate means sign-off should go back to a person.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#lenses
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#lenses

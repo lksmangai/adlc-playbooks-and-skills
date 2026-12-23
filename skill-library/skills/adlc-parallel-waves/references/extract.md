@@ -60,4 +60,4 @@ wave 3: T5
 
 T1 and T3 both write `api/quote.py`: run together, the second to finish would overwrite the first. T4 would read `api/policy.py` half-written. T5 changes a file most of the codebase imports, so it runs when nothing else does. The resolution is the order, never a merge after the fact.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#waves
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#waves

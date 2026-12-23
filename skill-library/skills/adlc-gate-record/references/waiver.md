@@ -38,4 +38,4 @@ python3 scripts/gate.py verify            # exit 2 when any evidence file change
 - Evidence that is a link or a ticket number has no digest. Prefer a file in the repository, or a link that carries its own version.
 - This is a digest, not a signature: it shows that something changed, not who changed it. Where the release pipeline signs artefacts, record that signature's reference as the evidence instead.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#wirecov
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#wirecov

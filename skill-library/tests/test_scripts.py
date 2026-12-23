@@ -920,7 +920,7 @@ class SkillScan(Case):
                                  "adlc-delivery-plan/scripts/gantt.py"},
                          "a new finding in this library's own skills: read it, then fix it or add it here on purpose")
         self.assertNotIn("hidden-text", {f["class"] for f in d["findings"]}); self.assertNotIn("instruction-override", {f["class"] for f in d["findings"] if "adlc-harness-guard/" not in f["path"]})
-        self.assertEqual({h for h in d["hosts"] if not h.endswith(".netlify.app")}, {"www.w3.org"})
+        self.assertEqual({h for h in d["hosts"] if h != "lksmangai.github.io"}, {"www.w3.org"})
 
     def test_what_cannot_be_read_is_said_not_passed(self):
         self.clean()

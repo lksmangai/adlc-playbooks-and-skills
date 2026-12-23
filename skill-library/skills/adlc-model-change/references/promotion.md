@@ -33,4 +33,4 @@ Decision    : ________ by ________          (a named person)
 
 After promotion, the swap into a live capability follows the rehearsal in **adlc-operate**, and a behaviour change is a release that re-runs the controls.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#weightchange
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#weightchange

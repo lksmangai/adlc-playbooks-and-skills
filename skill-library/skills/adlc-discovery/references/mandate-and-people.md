@@ -41,4 +41,4 @@ For each seat set `heard` to `true` with `who`, or `false` with `why_not`: who w
 - Do not fill a seat with a role or a team. A seat is a person.
 - Do not start a brief, a design or a prototype. Discovery ends in a decision.
 
-Go deeper: https://agentic-ai-discovery-playbook.netlify.app/#people
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/#people

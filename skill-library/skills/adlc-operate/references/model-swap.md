@@ -39,4 +39,4 @@ A failed rehearsal: the old route stays and the calendar moves up.
 
 Controls are not in this experiment.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#modelops
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#modelops

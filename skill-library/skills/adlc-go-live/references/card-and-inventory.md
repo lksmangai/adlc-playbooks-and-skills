@@ -44,4 +44,4 @@ Rules:
 - When a supplier announces a fault, a withdrawal or a change of terms, this list answers "does it concern us" in an hour. Test that once.
 - A component that is not on the list is not allowed to load. **adlc-harness-guard** covers vetting a third-party one.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#fleet
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#fleet

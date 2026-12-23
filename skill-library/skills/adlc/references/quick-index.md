@@ -39,4 +39,4 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 
 A phrase that appears here and still seems to fit two skills is not a literal match. Go back to Precedence.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#stages
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#stages

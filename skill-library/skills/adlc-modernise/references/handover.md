@@ -20,4 +20,4 @@ Could a team that has never seen this system take it over using only the artefac
 
 Write packs to `.adlc/handover/<date>/run/` and `.adlc/handover/<date>/change/`.
 
-Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#handoverpack
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/#handoverpack

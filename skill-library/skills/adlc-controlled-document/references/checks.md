@@ -21,4 +21,4 @@
 
 For each requirement, name the control and its status: enforced, verified, partial, aspirational. Use **adlc-wiring-audit** for the evidence. A policy describing controls the code does not have is believed by every reader.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#policychain
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#policychain

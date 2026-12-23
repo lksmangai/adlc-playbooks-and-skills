@@ -45,4 +45,4 @@ If the checklist cannot be met, the extension point is in the wrong place. That 
 
 Write down each shortcut the design takes, as a table: the decision, why it was taken, and the path to production. A reader then knows which limits were chosen and which were missed.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#composition
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#composition

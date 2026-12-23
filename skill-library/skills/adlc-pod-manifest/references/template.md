@@ -67,4 +67,4 @@ failure_classes:
 | `gates` | Approval behaviour, including `on_timeout` | A record of an approval no human saw |
 | `eval` | Golden set, pinned version, minimum accuracy | A prompt tweak drops accuracy and ships |
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#pod
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#pod

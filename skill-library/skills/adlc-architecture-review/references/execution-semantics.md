@@ -64,4 +64,4 @@ Write what the design does in each. "Not applicable" needs a reason.
 | The evidence store is unavailable | Actions that need a record stop. The rest follow a stated restricted mode |
 | One agent delegates to another | Authority and scope pass down narrower or equal, never wider |
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#execution
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#execution

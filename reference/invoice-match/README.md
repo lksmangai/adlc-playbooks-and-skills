@@ -18,13 +18,13 @@ not put a person's name on a decision, so without `--approver` the walk stops at
 
 | Steps | What is shown | Script | Read more |
 |---|---|---|---|
-| 1 | Every control has a caller outside its own file | `call_sites.py` (adlc-wiring-audit) | [Dev: wiring](https://agentic-ai-dev-playbook.netlify.app/#preflight) |
-| 2 | Each control refuses, and lets the authorised case through: two arms | `tests/test_controls.py` | [QA: the first test](https://agentic-ai-qa-playbook.netlify.app/#controls) |
-| 3 | With each control removed, its refusal tests fail: 11 of 11 | `tests/prove_red.py` | [QA: seen to fail](https://agentic-ai-qa-playbook.netlify.app/#controls) |
-| 4 to 8 | The answer key: checked, approved by a person, locked, and gate 7 recorded against it | `evalset.py`, `gate.py` | [QA: four sets](https://agentic-ai-qa-playbook.netlify.app/#sets) |
-| 9 to 11 | The smoke set, then the full key three times, judged on the worst run. Then what 11 of 11 supports, in words | `evaluate.py`, `evalset.py claim` | [QA: how many cases](https://agentic-ai-qa-playbook.netlify.app/#samplesize) |
-| 12 to 16 | Gate 5 reads "not reviewed" until a person records it. One character added to the evidence afterwards is caught | `gate.py` | [Engineering: gates](https://agentic-ai-engineering-playbook.netlify.app/#gates) |
-| 17, 18 | The readiness grid for this capability, and the cap. The manifest asks for A2; the grid supports A1 | `grid.py` | [Readiness audit](https://agentic-ai-adlc-audit.netlify.app/#grade) |
+| 1 | Every control has a caller outside its own file | `call_sites.py` (adlc-wiring-audit) | [Dev: wiring](https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#preflight) |
+| 2 | Each control refuses, and lets the authorised case through: two arms | `tests/test_controls.py` | [QA: the first test](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls) |
+| 3 | With each control removed, its refusal tests fail: 11 of 11 | `tests/prove_red.py` | [QA: seen to fail](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls) |
+| 4 to 8 | The answer key: checked, approved by a person, locked, and gate 7 recorded against it | `evalset.py`, `gate.py` | [QA: four sets](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#sets) |
+| 9 to 11 | The smoke set, then the full key three times, judged on the worst run. Then what 11 of 11 supports, in words | `evaluate.py`, `evalset.py claim` | [QA: how many cases](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#samplesize) |
+| 12 to 16 | Gate 5 reads "not reviewed" until a person records it. One character added to the evidence afterwards is caught | `gate.py` | [Engineering: gates](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates) |
+| 17, 18 | The readiness grid for this capability, and the cap. The manifest asks for A2; the grid supports A1 | `grid.py` | [Readiness audit](https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#grade) |
 
 ## What the last step means
 

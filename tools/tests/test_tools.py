@@ -49,8 +49,8 @@ class Playbooks(Copy):
     OPS = "playbooks/operations-playbook/index.html"
 
     def test_a_folder_named_differently_from_its_site(self):
-        self.edit(self.OPS, 'rel="canonical" href="https://agentic-ai-operations-playbook.netlify.app/"', 'rel="canonical" href="https://agentic-ai-ops.netlify.app/"')
-        self.expect('a folder carries the name of the site it is published to')
+        self.edit(self.OPS, 'rel="canonical" href="https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/"', 'rel="canonical" href="https://lksmangai.github.io/adlc-playbooks-and-skills/ops/"')
+        self.expect('a folder carries the name of the path it is published at')
 
     def test_a_page_without_a_main_landmark(self):
         self.edit(self.OPS, '<main', '<div', count=1)
@@ -101,7 +101,7 @@ class Playbooks(Copy):
         self.expect("index says")
 
     def test_link_to_a_section_another_playbook_does_not_have(self):
-        self.edit("playbooks/qa-playbook/index.html", "engineering-playbook.netlify.app/#failable", "engineering-playbook.netlify.app/#nosuch")
+        self.edit("playbooks/qa-playbook/index.html", "adlc-playbooks-and-skills/engineering-playbook/#failable", "adlc-playbooks-and-skills/engineering-playbook/#nosuch")
         self.expect("no such section")
 
     def test_link_that_names_the_wrong_lesson(self):

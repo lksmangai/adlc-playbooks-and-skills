@@ -59,4 +59,4 @@ Both are made from the same record. Both carry DRAFT at the top and the bottom u
 
 Re-answer the affected questions, play them back and sign again when: the use changes, the data or its owner changes, a rule takes effect, a system of record is replaced, the success measure does not move, or autonomy is to be raised.
 
-Go deeper: https://agentic-ai-discovery-playbook.netlify.app/#decision
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/#decision

@@ -24,4 +24,4 @@ Security is not a stage near the end. Something is owed at every phase, and each
 
 One switch that stops the capability acting, which works when the capability itself is misbehaving. It is designed before build, tested before the gate and rehearsed on a calendar. Record who may use it and how long it took in the last rehearsal.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#strips
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#strips

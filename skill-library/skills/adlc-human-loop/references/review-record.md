@@ -34,4 +34,4 @@ Rules for filling it in:
 - A count carries the command that produced it, or is marked assumed with a range.
 - An empty *Not checked* section means everything in the references was run. Say so only if it is true.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#reviewqueue
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#reviewqueue

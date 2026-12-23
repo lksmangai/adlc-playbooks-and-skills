@@ -48,4 +48,4 @@ Every question ends in one of these.
 
 A go cannot be signed while a key question is open. The verdict available is fix gaps.
 
-Go deeper: https://agentic-ai-discovery-playbook.netlify.app/#questions
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/#questions

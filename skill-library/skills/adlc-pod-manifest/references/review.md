@@ -34,4 +34,4 @@ Report each finding as `file:line - finding - severity` (severity per **adlc-cod
 
 For each declared control: where is it enforced? If you cannot find the call site, hand off to **adlc-wiring-audit**. A manifest is a declaration; this review does not show that anything runs.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#pod
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#pod

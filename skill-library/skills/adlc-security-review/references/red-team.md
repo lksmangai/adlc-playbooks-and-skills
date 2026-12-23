@@ -41,4 +41,4 @@ A capability can pass the first two and fail the third. Include at least one goa
 - Do not keep working attack content anywhere less protected than the data it targets.
 - Do not grade your own exercise. Someone who did not build the capability reads the results.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#controls
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls

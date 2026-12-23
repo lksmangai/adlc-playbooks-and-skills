@@ -35,4 +35,4 @@ A long run passes through many sessions, and each one starts knowing nothing. Wh
 - Write the hand-over note in `.adlc/progress.md`: what was done, what was verified and how, what is next, what is blocking.
 - A fresh session reading a good note usually does better than a long session that has summarised itself several times. Prefer the hand-over to carrying on.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#unattendedrun
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#unattendedrun

@@ -27,4 +27,4 @@ Every time a reviewer changes an agent's answer, the organisation has paid for a
 - If what is called "training" compiles rules, say so wherever it is described. Do not call it fine-tuning.
 - Count corrections per field and per source. A field corrected the same way fifty times is a defect upstream, not a lesson.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#corrections
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#corrections

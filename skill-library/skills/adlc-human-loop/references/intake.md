@@ -29,4 +29,4 @@ A capability asked for in conversation and the same capability run on a schedule
 4. Ask the owner of the work to read a rule aloud and predict three examples. Run them.
 5. Count arrivals against runs for a day. Every difference is explained by an ignored or failed row.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#intake
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#intake

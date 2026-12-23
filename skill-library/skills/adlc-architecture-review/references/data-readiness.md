@@ -26,4 +26,4 @@
 - Do not use live personal data for the sample where a masked copy will do.
 - Do not mark **Removable** true without trying a deletion.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#dataready
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#dataready

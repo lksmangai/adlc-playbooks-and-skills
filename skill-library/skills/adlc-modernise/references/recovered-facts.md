@@ -42,4 +42,4 @@ A model reads old code quickly and explains it fluently, and it is confident whe
 - Capture behaviour as characterisation tests before changing anything, wrong behaviour included. A known defect goes on the deliberately-dropped list with a decision by a named person, not silently into the new system or out of it.
 - Prove parity by running old and new on the same input and reconciling the results, by count and by value, for a stated period that includes the rare cycles.
 
-Go deeper: https://agentic-ai-modernise-or-overlay.netlify.app/#provenance
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/#provenance

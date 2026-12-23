@@ -4,16 +4,16 @@ Nine self-contained HTML pages. Each is one file with its styles, figures and sc
 
 | Playbook | Folder | Lessons | Figures | Published at |
 | --- | --- | --- | --- | --- |
-| Start here (the front door) | `playbook-set` | - | 1 | https://agentic-ai-playbook-set.netlify.app/ |
-| Discovery | `discovery-playbook` | 16 | 9 | https://agentic-ai-discovery-playbook.netlify.app/ |
-| Engineering | `engineering-playbook` | 12 | 25 | https://agentic-ai-engineering-playbook.netlify.app/ |
-| Architecture | `architecture-playbook` | 12 | 26 | https://agentic-ai-architecture-playbook.netlify.app/ |
-| Developer | `dev-playbook` | 39 | 82 | https://agentic-ai-dev-playbook.netlify.app/ |
-| QA | `qa-playbook` | 24 | 37 | https://agentic-ai-qa-playbook.netlify.app/ |
-| Operations | `operations-playbook` | 14 | 22 | https://agentic-ai-operations-playbook.netlify.app/ |
-| Measurement | `measurement-playbook` | 25 | 43 | https://agentic-ai-measurement-playbook.netlify.app/ |
-| Overlay, modernise or replace | `modernise-or-overlay` | 21 | 39 | https://agentic-ai-modernise-or-overlay.netlify.app/ |
-| Readiness audit sheet | `adlc-audit` | - | 9 diagrams | https://agentic-ai-adlc-audit.netlify.app/ |
+| Start here (the front door) | `playbook-set` | - | 1 | https://lksmangai.github.io/adlc-playbooks-and-skills/playbook-set/ |
+| Discovery | `discovery-playbook` | 16 | 9 | https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/ |
+| Engineering | `engineering-playbook` | 12 | 25 | https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/ |
+| Architecture | `architecture-playbook` | 12 | 26 | https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/ |
+| Developer | `dev-playbook` | 39 | 82 | https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/ |
+| QA | `qa-playbook` | 24 | 37 | https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/ |
+| Operations | `operations-playbook` | 14 | 22 | https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/ |
+| Measurement | `measurement-playbook` | 25 | 43 | https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/ |
+| Overlay, modernise or replace | `modernise-or-overlay` | 21 | 39 | https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/ |
+| Readiness audit sheet | `adlc-audit` | - | 9 diagrams | https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/ |
 
 The files in this repository may be ahead of the published sites. See [Maintaining](maintaining.md#publishing-a-playbook-change).
 

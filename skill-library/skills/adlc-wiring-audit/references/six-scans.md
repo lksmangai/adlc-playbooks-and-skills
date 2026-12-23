@@ -51,4 +51,4 @@ A rule book, a knowledge base or a policy store can be filled, displayed and edi
 - Ask for an unrelated case. It should retrieve nothing. Returning the nearest passage regardless is worse than returning none.
 - Edit a shared rule set. Does the screen say which other agents the edit changes?
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#preflight
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#preflight

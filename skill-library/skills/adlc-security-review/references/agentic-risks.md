@@ -60,4 +60,4 @@ A row with no detective control and no recovery assumes prevention never fails.
 - A control held in the system prompt is a wish. Name the component outside the model that enforces it.
 - Mark each control as **designed**, **wired** or **tested**. Only **adlc-wiring-audit** promotes designed to wired, and only a test seen to fail promotes wired to tested.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#asi
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#asi

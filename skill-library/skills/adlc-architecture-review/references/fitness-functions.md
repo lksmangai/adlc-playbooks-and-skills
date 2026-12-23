@@ -20,4 +20,4 @@ An automated check that fails the build when a boundary is breached. Write each 
 3. Run it. If it fails today, that is a finding: record it, do not weaken the check. Start it as a ratchet - the list of known violations may only shrink.
 4. Breach the boundary on purpose, see red, revert. Record the build.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#fitness
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#fitness

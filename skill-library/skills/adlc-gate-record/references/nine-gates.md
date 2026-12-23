@@ -16,6 +16,6 @@ One name in the Accountable column, always.
 
 Gate ids for `gate.py`: `g1-baseline g2-architecture g3-merge g4-change g5-golive g6-data g7-evalset g8-severity g9-autonomy`. Phase review gates inside a build use `phase-<n>`.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates
 
-Go deeper: https://agentic-ai-adlc-audit.netlify.app/#farend
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#farend

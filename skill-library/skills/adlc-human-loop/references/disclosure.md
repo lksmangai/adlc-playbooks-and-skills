@@ -35,4 +35,4 @@ Count destinations before and after. State the finding in one sentence - usually
 3. Call the interface behind a hidden screen with that role's credentials. Refused.
 4. Ask a new user to find the three most common tasks. Time it.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#disclosure
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#disclosure

@@ -30,4 +30,4 @@ A study of failed runs across several multi-agent frameworks (the MAST taxonomy)
 - Most of these are not fixed by a better prompt for one agent. They are fixed in the structure: who hands what to whom, and who checks.
 - Before adding an agent to fix a failure, ask whether one agent with a check would do. More agents add more hand-offs.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#hypothesis
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#hypothesis

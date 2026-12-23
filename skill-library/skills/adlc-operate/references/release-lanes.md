@@ -41,4 +41,4 @@ way back           : [previous version, loads: yes/no, last rehearsed]
 approved           : shadow ______   on ______
 ```
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#release
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#release

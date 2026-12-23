@@ -3,7 +3,7 @@ name: adlc-<skill-name>
 description: "<One sentence saying what to use this skill for, in the words a team member would use.> Covers <the concrete surface: artefact names, file names, commands, and every literal string someone might type>."
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # <Skill name>

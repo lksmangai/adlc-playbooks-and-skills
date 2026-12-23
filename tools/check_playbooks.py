@@ -15,7 +15,7 @@ import bisect, html, math, re, sys, pathlib, collections
 
 HOSTS = {'engineering-playbook': 'engineering-playbook', 'architecture-playbook': 'architecture-playbook',
          'dev-playbook': 'dev-playbook', 'qa-playbook': 'qa-playbook', 'measurement-playbook': 'measurement-playbook',
-         'operations-playbook': 'operations-playbook', 'modernise-or-overlay': 'modernise-or-overlay', 'adlc-audit': 'adlc-audit', 'discovery-playbook': 'discovery-playbook', 'playbook-set': 'playbook-set'}
+         'operations-playbook': 'operations-playbook', 'modernise-or-overlay-or-replace': 'modernise-or-overlay-or-replace', 'adlc-audit': 'adlc-audit', 'discovery-playbook': 'discovery-playbook', 'playbook-set': 'playbook-set'}
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / 'playbooks')
 docs = {}
 for name in HOSTS.values():
@@ -74,12 +74,12 @@ for b, s in docs.items():
             elif t.start() < high:
                 f.append(f'menu entry "{label}" is listed after a section that comes later on the page')
             high = max(high, t.start() if t else high)
-    for host, frag in re.findall(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', s):
+    for host, frag in re.findall(r'https://lksmangai\.github\.io/adlc-playbooks-and-skills/([a-z-]+)/#([\w-]+)', s):
         if host in HOSTS and frag not in ids[HOSTS[host]]:
             f.append(f'link to {host}#{frag}: no such section')
     for m in re.finditer(r'<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>', s, re.S):
         href, text = m.group(1), html.unescape(re.sub(r'<[^>]+>', '', m.group(2)))
-        ext = re.match(r'https://agentic-ai-([a-z-]+)\.netlify\.app/#([\w-]+)', href)
+        ext = re.match(r'https://lksmangai\.github\.io/adlc-playbooks-and-skills/([a-z-]+)/#([\w-]+)', href)
         if ext and ext.group(1) in HOSTS: tb, frag = HOSTS[ext.group(1)], ext.group(2)
         elif href.startswith('#'): tb, frag = b, href[1:]
         else: continue
@@ -113,9 +113,9 @@ for b, s in docs.items():
         f.append('the page links to LICENSE.txt and the folder does not hold it')
     elif 'href="LICENSE.txt"' not in s:
         f.append('the page does not link to its licence')
-    can = re.search(r'<link rel="canonical" href="https://agentic-ai-([a-z-]+)\.netlify\.app/"', s)
+    can = re.search(r'<link rel="canonical" href="https://lksmangai\.github\.io/adlc-playbooks-and-skills/([a-z-]+)/"', s)
     if not can or can.group(1) != b:
-        f.append(f'the folder is "{b}" and the page says its site is "{can.group(1) if can else "nothing"}": a folder carries the name of the site it is published to')
+        f.append(f'the folder is "{b}" and the page says its site is "{can.group(1) if can else "nothing"}": a folder carries the name of the path it is published at')
     for tag in ('section', 'figure', 'table', 'svg'):
         o, c = len(re.findall(rf'<{tag}[\s>]', s)), len(re.findall(rf'</{tag}>', s))
         if o != c: f.append(f'<{tag}> opened {o} times, closed {c}')

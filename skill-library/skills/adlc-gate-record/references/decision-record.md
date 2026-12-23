@@ -33,4 +33,4 @@ A person approved the evidence as it stood on the day. If the evidence is edited
 - When it has changed, do not judge whether the change "counts". Tell the accountable person what changed and ask for the decision again. Record the new decision with `set`; the earlier one stays in the history.
 - Do not restore the old file to make `verify` pass.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates

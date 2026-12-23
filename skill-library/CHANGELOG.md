@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.1
+
+The playbooks have one address.
+
+- Every link from a skill to a playbook section now points at `https://lksmangai.github.io/adlc-playbooks-and-skills/`, where the ten pages are published from this repository on every push. The pages are the same; their address changed. A copy of 2.0.0 or earlier still points at the previous addresses.
+- The path of the Overlay, modernise or replace playbook is `modernise-or-overlay-or-replace`.
+- No skill's instructions, description or script changed. Routing is as measured for 2.0.0.
+- 243 tests in this folder.
+
 ## v2.0.0
 
 The whole journey, and the three skills it was missing.

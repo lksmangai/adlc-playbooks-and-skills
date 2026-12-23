@@ -39,6 +39,6 @@ Level = grade + 1.
 
 `ADLC1-` then 49 characters, rail-major: the seven stages of rail one, then rail two, in the order of the tables above. Each character is `0`-`4`, or `-` for ungraded.
 
-Go deeper: https://agentic-ai-adlc-audit.netlify.app/
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/
 
-Go deeper: https://agentic-ai-adlc-audit.netlify.app/#skills
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#skills

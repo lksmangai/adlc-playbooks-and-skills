@@ -2,7 +2,7 @@
 
 [![check](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml/badge.svg)](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-[![Build agents that run, not agents that exist](playbooks/engineering-playbook/og-card.png)](https://agentic-ai-engineering-playbook.netlify.app/)
+[![Build agents that run, not agents that exist](playbooks/engineering-playbook/og-card.png)](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/)
 
 **A working standard for agentic AI you can trust with autonomy - free to download, use and change.**
 
@@ -15,7 +15,7 @@ A playbook explains a practice once and says why. A skill does it every time: wh
 
 ## Try it in ten minutes
 
-1. **Read** the [Engineering playbook](https://agentic-ai-engineering-playbook.netlify.app/): the summary and lessons 00 to 03 give you the vocabulary.
+1. **Read** the [Engineering playbook](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/): the summary and lessons 00 to 03 give you the vocabulary.
 2. **Install** the skills where your coding agent loads them. For Claude Code, in the repository you want to work in:
 
    ```
@@ -41,16 +41,16 @@ Python 3.9 or later for the helper scripts; no packages, no service, no cost. Ot
 
 | Playbook | Read it online | Its one line |
 | --- | --- | --- |
-| **Start here** | [open](https://agentic-ai-playbook-set.netlify.app/) | The front door: what each document answers, where to start by role, one search, one glossary, a crosswalk from other frameworks |
-| Discovery | [open](https://agentic-ai-discovery-playbook.netlify.app/) | Whether to start at all: five seats, twenty-eight questions, a grade on every answer, and a signed go, fix gaps or stop |
-| Engineering | [open](https://agentic-ai-engineering-playbook.netlify.app/) | Fourteen stages, nine gates, two ladders and one cap. The front door to the set |
-| Architecture | [open](https://agentic-ai-architecture-playbook.netlify.app/) | Decide in code first; ask a model only when the code abstains |
-| Developer | [open](https://agentic-ai-dev-playbook.netlify.app/) | Report wiring coverage, not design coverage |
-| QA | [open](https://agentic-ai-qa-playbook.netlify.app/) | A test that has never failed is not a test |
-| Operations | [open](https://agentic-ai-operations-playbook.netlify.app/) | Agents are not boring. Operating them must be |
-| Measurement | [open](https://agentic-ai-measurement-playbook.netlify.app/) | Deployment is not an outcome |
-| Overlay, modernise or replace | [open](https://agentic-ai-modernise-or-overlay.netlify.app/) | Overlay first, then modernise what it proved |
-| Readiness audit sheet | [open](https://agentic-ai-adlc-audit.netlify.app/) | Seven stages by seven rails, graded 0 to 4. Autonomy never above the weakest rail |
+| **Start here** | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/playbook-set/) | The front door: what each document answers, where to start by role, one search, one glossary, a crosswalk from other frameworks |
+| Discovery | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/) | Whether to start at all: five seats, twenty-eight questions, a grade on every answer, and a signed go, fix gaps or stop |
+| Engineering | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/) | Fourteen stages, nine gates, two ladders and one cap. The front door to the set |
+| Architecture | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/) | Decide in code first; ask a model only when the code abstains |
+| Developer | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/) | Report wiring coverage, not design coverage |
+| QA | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/) | A test that has never failed is not a test |
+| Operations | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/) | Agents are not boring. Operating them must be |
+| Measurement | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/) | Deployment is not an outcome |
+| Overlay, modernise or replace | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/) | Overlay first, then modernise what it proved |
+| Readiness audit sheet | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/) | Seven stages by seven rails, graded 0 to 4. Autonomy never above the weakest rail |
 
 The same pages are in [`playbooks/`](playbooks/) as self-contained HTML; open any `index.html` in a browser.
 

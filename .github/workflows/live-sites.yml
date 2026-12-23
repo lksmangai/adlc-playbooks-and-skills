@@ -1,6 +1,6 @@
 name: live sites
 # Run by hand after deploying the playbooks: Actions > live sites > Run workflow.
-# It compares the nine published sites with the copies in this repository and lists any linked section that is missing live.
+# It compares the ten published pages with the copies in this repository and lists any linked section that is missing live.
 on:
   workflow_dispatch:
 permissions:

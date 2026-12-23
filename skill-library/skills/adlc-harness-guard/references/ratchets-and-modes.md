@@ -32,4 +32,4 @@ The call site, the entry in the list of control names, and the catalogue row. On
 
 List every non-blocking job by name beside the figure it produces. A `continue-on-error` gate reported as a gate is a claim nobody checked.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#practicereg
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#practicereg

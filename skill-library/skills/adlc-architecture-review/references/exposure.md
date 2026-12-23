@@ -47,4 +47,4 @@ Read the current specification before a design is signed: these change. As of th
 - **A signed agent card shows the card was not altered. It does not show the agent is who it says.** Decide which peers you trust from your own list, and treat every reply from a peer as untrusted input.
 - **Count the three properties** in **adlc-security-review** (untrusted input, sensitive reach, the power to act) for each exposed capability and for each chain of agents that can be formed through it.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#toolrouting
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#toolrouting

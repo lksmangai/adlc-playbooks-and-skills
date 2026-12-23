@@ -24,4 +24,4 @@ One key, cut four ways. A case may be in more than one set.
 4. Keep the run output with the gate evidence: the cases run, the runs for each, the failures.
 5. A set that was not run is reported as not run. It is not a pass.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#sets
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#sets

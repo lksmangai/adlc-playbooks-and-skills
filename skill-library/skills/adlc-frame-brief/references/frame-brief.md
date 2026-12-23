@@ -43,4 +43,4 @@ Open questions        : [every field left unknown]
 
 Seven rails: evaluation and observability, security and guardrails, governance and oversight, cost and token economics, context and memory, value and outcome, reliability and recovery.
 
-Go deeper: Engineering Playbook, lesson 01 and Appendix B - https://agentic-ai-engineering-playbook.netlify.app/#templates
+Go deeper: Engineering Playbook, lesson 01 and Appendix B - https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#templates

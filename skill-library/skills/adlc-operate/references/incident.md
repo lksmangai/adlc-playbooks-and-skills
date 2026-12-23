@@ -41,6 +41,6 @@ The `notification` line cannot be filled in for the first time during an inciden
 - Do not change the system, its logs, its memory or its indexes in a way that would prevent a later examination. Freeze first (step 2 above).
 - Rehearse one notification a year, to the point of a draft that the named person would send.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#incident
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#incident
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#scaffoldreview
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#scaffoldreview

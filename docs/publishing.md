@@ -75,18 +75,16 @@ A private repository can be made public later; a public one cannot be made un-se
 - Re-read the playbooks and `skill-library/` for anything internal. Repository profiles are already kept out.
 - Remember the git history becomes public too, not only the current files.
 
-## After deploying the playbooks
+## How the playbooks are published
 
-Each folder carries the name of its site: the folder `qa-playbook` is published to `agentic-ai-qa-playbook`, and so on for all ten. The check fails if a folder and its page disagree.
+The ten pages are published by GitHub Pages from the `playbooks/` folder, at https://lksmangai.github.io/adlc-playbooks-and-skills/. Each page is at the path of its folder: `playbooks/qa-playbook/` is `.../qa-playbook/`. The root address sends a visitor to the front door, `playbook-set`.
 
-Each folder holds `index.html`, `og-card.png`, `LICENSE.txt`, `robots.txt` and `sitemap.xml`. Deploy the folder as it is.
+Nothing is uploaded by hand. A push to `main` that changes anything under `playbooks/` runs the **pages** workflow, which publishes the folder as it is. To publish again without a change, run that workflow from the Actions tab.
 
-There are ten sites: the nine documents and the front door, `playbook-set`, which goes to `agentic-ai-playbook-set`. Deploy the front door last, because its search and glossary are built from the other nine.
+To switch this on in a new copy of the repository, once: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 
-Deploy the Discovery playbook first, or together with the others: the other eight pages and six skill references link to it, and until it is live those links open an error page.
+Each folder holds `index.html`, `og-card.png`, `LICENSE.txt`, `robots.txt` and `sitemap.xml`. The check fails if a folder's name and the address its page gives for itself disagree.
 
-Run the **live sites** workflow from the Actions tab (or `python3 tools/check_live.py` on a machine with network access). It says which of the nine sites still serve an older page than this repository holds, and lists any section a skill links to that the live page does not have.
+After a publish, run the **live sites** workflow from the Actions tab (or `python3 tools/check_live.py` on a machine with network access). It says which pages still serve an older copy than this repository holds, and lists any section a skill links to that the live page lacks.
 
-## Showing the playbooks from GitHub
-
-The playbooks are already published on their own sites and link to each other there, so nothing more is needed. GitHub can also serve HTML through GitHub Pages, but for a private repository that depends on your plan and a Pages site is normally visible to anyone who has the address. Check both before turning it on.
+A fork publishes at its own address. The pages, the skills and the checks all carry this repository's address, so a fork that wants its own must replace it throughout; `tools/check_links.py` will name anything missed.

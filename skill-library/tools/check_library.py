@@ -215,7 +215,7 @@ for p in sorted(SK.glob("*/scripts/*.py")):
 # a skill named in the router or its index exists
 for md in [SK / "adlc" / "SKILL.md", *sorted((SK / "adlc" / "references").glob("*.md"))]:
     for name in sorted(set(re.findall(r"\badlc-[a-z]+(?:-[a-z]+)*\b", md.read_text(encoding="utf-8")))):
-        if name not in dirs and name not in ("adlc-skills",):
+        if name not in dirs and name not in ("adlc-skills", "adlc-playbooks-and-skills"):
             fail(f"{md.relative_to(ROOT)}: names {name}, and there is no such skill")
 
 # every helper script has a test class

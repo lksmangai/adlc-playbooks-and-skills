@@ -27,4 +27,4 @@ capability : ...                    baseline : [period, stored at]
 signal     | threshold | owner | last fired (date, live or drill) | action taken
 ```
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#slo
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#slo

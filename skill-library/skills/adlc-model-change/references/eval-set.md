@@ -24,4 +24,4 @@
 
 Check golds for omissions and for values not printed in the source before using them. A model scored wrong against an incomplete gold is a defect in the gold - prove which, do not assume.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#modelgov
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#modelgov

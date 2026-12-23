@@ -27,4 +27,4 @@ For each kind of data the capability reads or produces, record: what it is, its 
 
 State a period for each copy and what removes it. "Kept for debugging" with no end date is not a period.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#dataops
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#dataops

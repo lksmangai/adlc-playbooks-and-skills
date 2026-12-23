@@ -56,4 +56,4 @@ Estimate from what comparable work actually took. Give a range and what would mo
 
 Refuse a measure with no baseline. Use **adlc-measure** for the full metric card.
 
-Go deeper: https://agentic-ai-discovery-playbook.netlify.app/#assumptions
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/#assumptions

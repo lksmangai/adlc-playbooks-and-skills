@@ -2,6 +2,13 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 2.0.1 - 2026-12-23
+
+- **The playbooks are published from this repository**, on GitHub Pages, at https://lksmangai.github.io/adlc-playbooks-and-skills/. A push to `main` that changes `playbooks/` publishes them; nothing is uploaded by hand. All ten pages are under one address, each at the path of its folder.
+- Every address in the pages, the skills, the documents and the checks follows. The earlier addresses, one site for each page, are no longer the published ones.
+- The folder and path of the Overlay, modernise or replace playbook is `modernise-or-overlay-or-replace`.
+- Skill library 2.0.1 carries the new addresses and nothing else.
+
 ## 2.0.0 - 2026-12-23
 
 - Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names what the AI does, what a tool verifies and what a person decides, and the skill that carries it out. Two strips run under every phase: what evals owe and what security owes. Data readiness becomes seven checks before the design is signed.

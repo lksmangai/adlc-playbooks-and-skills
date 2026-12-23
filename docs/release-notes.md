@@ -1,20 +1,22 @@
 # Release notes
 
-Text to paste into **Releases > Create a new release** on GitHub. Tag `v2.0.0`, target `main`.
+Text to paste into **Releases > Create a new release** on GitHub. Tag `v2.0.1`, target `main`.
 
 ## Title
 
-2.0.0 - the whole journey: who acts at every step, and three new skills
+2.0.1 - the playbooks have one address
 
 ## Notes
 
 A working standard for agentic AI you can trust with autonomy: nine playbooks for people and thirty skills for AI coding agents. MIT licence - free to download, use and change.
 
+**What changed in 2.0.1.** The ten playbook pages are now published from this repository, at https://lksmangai.github.io/adlc-playbooks-and-skills/, and every link in the skills points there. Nothing else changed: no skill's instructions, description or script. If you installed 2.0.0, its links point at the previous addresses; take 2.0.1 to follow the pages.
+
 **What is in it**
 
 - Nine playbooks: Discovery, Engineering, Architecture, Developer, QA, Operations, Measurement, Overlay, modernise or replace, and the readiness audit sheet. Self-contained HTML, also published online (addresses in the README).
-- Skill library 2.0.0: thirty skills, each a short instruction file, references loaded on demand and, for thirteen of them, standard-library scripts for the checks.
-- New in 2.0.0: the journey on one page in the Engineering playbook (thirty-five steps, and at each one what the AI does, what a tool verifies and what a person decides), and three skills: `adlc-eval-set` for the answer key, `adlc-security-review` for the threat model, `adlc-go-live` for the go or no-go.
+- Skill library 2.0.1: thirty skills, each a short instruction file, references loaded on demand and, for thirteen of them, standard-library scripts for the checks.
+- New in 2.0: the journey on one page in the Engineering playbook (thirty-five steps, and at each one what the AI does, what a tool verifies and what a person decides), and three skills: `adlc-eval-set` for the answer key, `adlc-security-review` for the threat model, `adlc-go-live` for the go or no-go.
 - A front door for the set: one page with the nine documents, where to start by role, a search across all nine, one glossary and a crosswalk from other frameworks.
 - Each playbook has a "Skills for this playbook" section; each skill links back to the playbook sections it implements.
 - Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing.
@@ -35,7 +37,6 @@ Then, in a new session of your coding agent: "Set up ADLC here and map this repo
 
 **Known limits**
 
-- Links from a skill to a playbook section work once that playbook's site has been deployed from this release.
 - Skill selection was measured from the descriptions alone, not in a real coding tool.
 
 - The helper scripts are covered by tests for every documented exit code and refusal, and were stress-run on malformed input until none produced a stack trace. `guard_scan.py` is a text scan: it over-reports, and it can miss a threshold lowered under a new name. Skill selection was measured from the descriptions alone: a model shown only the 26 names and descriptions chose the intended skill for all 163 recorded prompts on three passes. That is not a run in a real harness; `skill-library/tests/ROUTING-RESULTS.md` says what it does and does not show.

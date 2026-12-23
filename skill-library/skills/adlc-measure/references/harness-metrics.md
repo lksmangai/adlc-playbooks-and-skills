@@ -24,4 +24,4 @@ The gates, guards and skills are a system too. These numbers say whether it is h
 - A measure of how often a skill was used says nothing about whether it helped. Pair any usage count with the outcome it was meant to move.
 - Prune or merge a skill on the selection results and the findings it produced, not on how seldom it was called. Some controls are rarely needed and must still be there.
 
-Go deeper: https://agentic-ai-measurement-playbook.netlify.app/#governance
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#governance

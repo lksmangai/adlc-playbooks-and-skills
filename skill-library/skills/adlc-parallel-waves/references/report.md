@@ -41,4 +41,4 @@
 
 After the wave, apply each report's `decisions` and `map_update` to the coordinator-only files once. Commit only where the profile allows it.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#waves
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#waves

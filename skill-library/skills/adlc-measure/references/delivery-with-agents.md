@@ -39,4 +39,4 @@ Report these for the team and the pipeline. Never for a person.
 - Attribute spend to a capability and an owner before trying to reduce it. What cannot be attributed cannot be managed (`references/spend-leaks.md`, leak 7).
 - A falling price per token is not a budget. Agents use more tokens per task each year, and the bill follows use.
 
-Go deeper: https://agentic-ai-measurement-playbook.netlify.app/#costpercase
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#costpercase

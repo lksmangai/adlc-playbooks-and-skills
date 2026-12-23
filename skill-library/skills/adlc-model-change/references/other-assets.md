@@ -30,4 +30,4 @@ One row per asset. An asset that is not on this list is changed by whoever touch
 - **Rollback is named per asset**: the previous version, that it still loads, and what else must be rolled back with it. An embedding model rolls back with its index or not at all.
 - Releasing any of these to a live capability is a gated release with its own shadow run: **adlc-operate**.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#otherassets
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#otherassets

@@ -34,4 +34,4 @@ Left behind    : nothing (probes removed)
 
 If three hypotheses are refuted, stop and re-read the contract and the earliest surprising step before writing a fourth. Unattended: after two failed fix attempts, stop with `needs_person`.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#hypothesis
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#hypothesis

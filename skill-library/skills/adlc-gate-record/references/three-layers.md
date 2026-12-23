@@ -46,4 +46,4 @@ Copy `scripts/gate.py` to `.adlc/bin/gate.py` when installing the hook. Offer th
 
 `gate.py set` appends to the gate's `history` rather than overwriting it, so a gate that was open and then passed shows both decisions, each with who, when and on what evidence. Read the history before trusting a pass that followed a refusal.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gatelayers
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gatelayers

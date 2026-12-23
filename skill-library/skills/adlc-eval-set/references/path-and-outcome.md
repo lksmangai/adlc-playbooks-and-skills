@@ -51,4 +51,4 @@ Run `python3 scripts/evalset.py claim --passed N --of M` and report its sentence
 - Do not compare two releases on a difference smaller than the range.
 - A pass rate with no false-pass check beside it is half a number. Sample passed cases and have a person confirm they are right.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#samplesize
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#samplesize

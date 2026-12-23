@@ -35,4 +35,4 @@ Count the reports and how many were upheld. A capability with no reports either 
 - Do not write "users trained" from a meeting invitation. Ask who confirmed it.
 - Do not design the route so that the capability itself answers the complaint.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#people
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#people

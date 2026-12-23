@@ -47,4 +47,4 @@ The scan over-reports, and a clean scan is not a safe skill. It cannot follow ob
 - Tool servers and connectors follow the same steps, and their tool descriptions are read as carefully as their code: a description is an instruction to every agent that sees it.
 - Remove what is not used. Every installed description is read in every session, and every one is surface.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#thirdparty
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#thirdparty

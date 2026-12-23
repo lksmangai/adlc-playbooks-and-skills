@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://agentic-ai-modernise-or-overlay.netlify.app/sitemap.xml

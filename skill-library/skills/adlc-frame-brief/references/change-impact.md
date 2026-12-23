@@ -26,4 +26,4 @@ Could not verify   : [explicit]
 - A changed model, prompt, threshold, knowledge release or retrieval index is a release. It re-runs the controls.
 - The specification moves in the same change as the code, interface or data.
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#gates
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates

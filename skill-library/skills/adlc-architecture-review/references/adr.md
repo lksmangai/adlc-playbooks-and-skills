@@ -48,4 +48,4 @@ Before gate 2, give the record alone to a reader who was not in the design conve
 
 Implementation order: bound the use case; map the deterministic path; define contracts and trust boundaries; build the smallest end-to-end slice with evidence and error handling; evaluate before expanding autonomy.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#review
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#review

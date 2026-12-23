@@ -50,7 +50,7 @@ controls refuse   NOT_RUN  - why
 - ...
 ```
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#aitests
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#aitests
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#practicereg
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#judges
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#practicereg
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#judges

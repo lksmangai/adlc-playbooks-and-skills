@@ -39,4 +39,4 @@ run_record:
 
 Completion alone is not an objective. Pair it with quality on a sampled slice; add cost per successful outcome and time awaiting approval. Each has a target, a measure, a budget and one owner.
 
-Go deeper: https://agentic-ai-operations-playbook.netlify.app/#slo
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#slo

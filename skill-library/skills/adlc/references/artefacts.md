@@ -28,4 +28,4 @@ Every artefact the playbooks ask for, under one name and one identifier. Use the
 - If a repository already has the artefact under another name, keep its file and record the mapping in the profile. Do not create a second copy.
 - An artefact that does not exist is reported as missing, with the step of the journey that should have produced it (`journey.md`).
 
-Go deeper: https://agentic-ai-engineering-playbook.netlify.app/#artefactregister
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#artefactregister

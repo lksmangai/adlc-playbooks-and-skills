@@ -22,4 +22,4 @@
 2. Exit 2: name the capping rail and stage, and the first move. The answer is no.
 3. Exit 0: the cap allows it. Say that the decision is still gate 9, and list what the sponsor should be shown: the grid with evidence, the period of clean live running, and the override and escalation numbers from **adlc-measure**.
 
-Go deeper: https://agentic-ai-adlc-audit.netlify.app/#aftergrade
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#aftergrade

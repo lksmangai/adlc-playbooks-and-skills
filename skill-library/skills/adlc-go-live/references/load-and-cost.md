@@ -32,4 +32,4 @@ State the volume, the mix, the conversation length, the environment and the date
 
 If the stop line was reached, say so first.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#loadcost
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#loadcost

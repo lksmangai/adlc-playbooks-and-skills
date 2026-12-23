@@ -40,4 +40,4 @@ For output that varies run to run, do not write one exact answer. Write what any
 - Cases that contain personal or client data follow the same rules as that data. Prefer masked copies.
 - The expected results are approved by the person who owns the right answer, by name, before the build starts.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#approach
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#approach

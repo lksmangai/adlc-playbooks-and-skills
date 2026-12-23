@@ -42,4 +42,4 @@ Walk it top to bottom. Stop at the first rung that does the job, and record whic
 
 Code that is not written has no defects, needs no tests and costs no tokens to read next time. The second-best change is the one that deletes more than it adds.
 
-Go deeper: https://agentic-ai-dev-playbook.netlify.app/#buildchange
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#buildchange

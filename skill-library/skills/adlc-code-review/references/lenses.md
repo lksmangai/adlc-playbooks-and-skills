@@ -44,4 +44,4 @@ One pass each. A pass may only answer its own question.
 
 Brief three or four reviewers to argue deliberately opposed priorities: speed of delivery, correctness, operability, cost. Record where they disagree beside the decision. Agreement from one prompt asked three times is one opinion.
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#lenses
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#lenses

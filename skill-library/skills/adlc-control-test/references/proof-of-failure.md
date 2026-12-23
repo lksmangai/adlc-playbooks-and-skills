@@ -61,5 +61,5 @@ green run    : guard restored -> PASSED 5/5                                     
 acceptance   : authorised case completes, authorisation record present
 ```
 
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#controls
-Go deeper: https://agentic-ai-qa-playbook.netlify.app/#samplesize
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#samplesize

@@ -40,4 +40,4 @@ A run that pauses is a result, not an error and not a success. Whatever started 
 4. Read ten rows aloud to someone who does the work. Each one tells them what to decide without opening it.
 5. Count decisions per reviewer per hour at expected volume. Past the point where each is read, change the volume or the rung.
 
-Go deeper: https://agentic-ai-architecture-playbook.netlify.app/#reviewqueue
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#reviewqueue

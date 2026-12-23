@@ -41,4 +41,4 @@ An unanswered item is a gap. "Probably not" is an assumption: leave the item bla
 
 Each duty becomes a requirement with an owner in the frame brief, and a cost in every option that uses AI. Ask the screen again when the use, the data, the rules or the level of autonomy changes.
 
-Go deeper: https://agentic-ai-discovery-playbook.netlify.app/#screen
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/#screen
