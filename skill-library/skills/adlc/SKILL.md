@@ -3,7 +3,7 @@ name: adlc
 description: "Top-level router for agentic AI delivery work under the team's ADLC playbooks. Use for any request about framing, designing, building, testing, reviewing, auditing, measuring, operating or modernising an agentic capability, then route to the narrowest adlc-* skill. Covers Pod, agent.yaml, gate, rail, readiness grid, ADLC1- grid code, autonomy rung A1-A5, level L1-L5."
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # ADLC router
@@ -58,7 +58,7 @@ Each record in `.adlc/` has its own checker. To read across them - a gate record
 
 ## When the request is ambiguous
 
-If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, what the AI does, what a tool verifies, what a person decides. If it names an artefact, `references/artefacts.md` gives its one name, its owner and the skill that writes it. If the person uses another framework's words - a governance domain, their own gate names, adoption levels - translate with `references/crosswalk.md` and then work in this set's terms.
+If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, with the agent's part, the automated check and the human decision. If it names an artefact, `references/artefacts.md` gives its one name, its owner and the skill that writes it. If the person uses another framework's words - a governance domain, their own gate names, adoption levels - translate with `references/crosswalk.md` and then work in this set's terms.
 
 Ask one concrete question about the outcome the person wants. Never ask which skill.
 

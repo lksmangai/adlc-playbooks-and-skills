@@ -2,6 +2,13 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 2.0.2 - 2026-12-23
+
+- **A new line for the set: "Declared. Wired. Evidenced. Only then, autonomous."** It is built from the framework's own readiness grades and its cap on autonomy. It replaces the earlier three-part line on the front door, in the Engineering playbook's journey figure, on the share image and in the skill library.
+- The journey table's three columns are named **The agent's part**, **The automated check** and **The human decision**, in the Engineering playbook and in the router skill.
+- The front door's share image shows the nine playbooks as a grid: Engineering in the middle, the other eight clockwise from Discovery to Audit.
+- Skill library 2.0.2 and playbook edition 2.0.2. No rule, step, gate or grade changed.
+
 ## 2.0.1 - 2026-12-23
 
 - The author's poems are published beside the playbooks, from `poems/`: sixteen pages, with a list of them at `/poems/`. They are not part of the standard, the front door does not link to them, and they keep their authors' rights - the MIT licence does not cover that folder. A check for them runs with the others.
@@ -14,7 +21,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 
 ## 2.0.0 - 2026-12-23
 
-- Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names what the AI does, what a tool verifies and what a person decides, and the skill that carries it out. Two strips run under every phase: what evals owe and what security owes. Data readiness becomes seven checks before the design is signed.
+- Engineering playbook: **The journey on one page**. Thirty-five steps in seven phases, from the first question to retirement. Each names the agent's part, the automated check and the human decision, and the skill that carries it out. Two strips run under every phase: what evals owe and what security owes. Data readiness becomes seven checks before the design is signed.
 - QA playbook: **Four sets, four moments** (smoke, regression, full key, adversarial) and **Load and cost: test conversations, not requests**.
 - Operations playbook: **Ready for people** - trained reviewers, a route for saying a result is wrong, the capability's card, and the list of what it is made of.
 - Engineering playbook: two appendices. **The control register** follows sixteen controls across all nine documents, grouped by the seven rails, and says why meeting the standard is not the same as being mature. **The artefact register** gives nineteen artefacts one name and one identifier each, with a table of where to start by role.

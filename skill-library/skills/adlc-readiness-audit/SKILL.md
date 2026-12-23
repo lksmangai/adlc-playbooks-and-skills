@@ -3,7 +3,7 @@ name: adlc-readiness-audit
 description: "Grade an agentic capability on the seven-stage by seven-rail readiness grid, read a grid code, find the rail that caps autonomy and name the first move. Covers readiness audit, 49 cells, grade 0-4 absent/declared/wired/evidenced/self-verifying, ADLC1- grid code, grid.py, level L1-L5, rung A1-A5, 'can we raise autonomy', the cap."
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
 ---
 
 # Readiness audit

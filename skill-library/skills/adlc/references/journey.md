@@ -1,12 +1,12 @@
 # The journey: every step, and who acts
 
-Thirty-five steps in seven phases, from the first question to retirement. At each one the AI does the work, a tool verifies, and a person decides. Use it to find where a request sits and which skill carries it out. A small change does not visit every step: it enters at Build and leaves at the release gate.
+Thirty-five steps in seven phases, from the first question to retirement. Each one names the agent's part, the automated check and the human decision. Use it to find where a request sits and which skill carries it out. A small change does not visit every step: it enters at Build and leaves at the release gate.
 
 "None" is deliberate. It says what kind of step it is. Never fill a "person decides" cell yourself.
 
 ## Decide: before there is a brief
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Discovery | Keeps the record and drafts the questions | The checker refuses a go while a key question is open | Sponsor, delivery lead and risk owner sign go, fix gaps or stop | `adlc-discovery` |
 | Intake screen | Lists the rule sets that may apply | Records which rules were read, and when | The risk owner answers each question | `adlc-discovery` |
@@ -14,7 +14,7 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 
 ## Specify: what it must do, and how we will know
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Requirement capture | Extracts candidates, each with its source | Every requirement has an id and a source | The product owner decides what counts | `adlc-requirements` |
 | Prototype and reactions | Builds something to react to, on sample data | None | The people who will use it react, and scope is set | `adlc-requirements` |
@@ -24,7 +24,7 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 
 ## Design: data, security and shape
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Plan | Splits the work into tasks traced to requirements | A task with no requirement is flagged | The delivery lead accepts the plan | `adlc-delivery-plan` |
 | Repository analysis | Maps code, interfaces and data | Scans find what is reachable and what calls what | None. It is input to the decision | `adlc-codebase-onboard` |
@@ -36,7 +36,7 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 
 ## Build: small changes, checked as they land
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Build | Writes a failing test, then the smallest change | Scope check, change guard, dependency allow-list | None at this step | `adlc-build-change` |
 | Smoke set | Runs the short set on every change | The pipeline blocks on any failure | None. A person is not asked to wave it through | `adlc-eval-set` |
@@ -44,7 +44,7 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 
 ## Prove: evidence before the gate
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Control tests | Writes a test for each control | Each test has been seen to fail once | The QA lead accepts the proof | `adlc-control-test` |
 | Full answer key | Runs every case several times | A scorer grades the path and the outcome | The QA lead reads the failures, not only the rate | `adlc-eval-set` |
@@ -56,7 +56,7 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 
 ## Release: to people, in steps
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Go-live readiness | Fills the checklist from the evidence | None. Each line points at its evidence | A named owner says go or no-go | `adlc-go-live` |
 | People ready | Drafts the training and the capability's card | None | The reviewers' manager confirms they are trained | `adlc-go-live` |
@@ -64,7 +64,7 @@ Thirty-five steps in seven phases, from the first question to retirement. At eac
 
 ## Operate: and learn
 
-| Step | The AI does | A tool verifies | A person decides | Skill |
+| Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Observe | None | Detectors on a stable baseline. A record for every run | Whoever is on call decides the response | `adlc-operate` |
 | Incident and fix | Reproduces, tests one hypothesis at a time, fixes | A regression test seen red first. Three attempts at most | The incident owner sets the severity | `adlc-debug` |

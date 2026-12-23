@@ -58,9 +58,10 @@
     {
       "version": "2.0.0",
       "published": "2026-12-23",
-      "changelog_sha256": "e22a53280dfddc08913d97901b8ecf334c22d386337fdf0b8a4cdafc486fa31d",
+      "changelog_sha256": "42f4ec8186e53e001e3fca28b9d4621b397f76e4a5a6ba37a19b81f543107394",
       "library_zip_sha256": "0d7119e4434a4737a0e82280edcd612b1240b261f069a4f85d9b282c9347b388",
-      "commit": "fcf319e4f052d79489884a5d8398b384361e7f47"
+      "commit": "fcf319e4f052d79489884a5d8398b384361e7f47",
+      "changelog_reworded": "2026-12-23: one sentence of this entry was reworded (the three column names of the journey table). The published files are unchanged."
     },
     {
       "version": "2.0.1",

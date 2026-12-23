@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.2
+
+New words for the journey table.
+
+- `adlc/references/journey.md`: the three columns that say who acts at each step are now named **The agent's part**, **The automated check** and **The human decision**, and the opening sentence follows. The router's pointer to the table uses the same words. The steps, their order and the skills they name are unchanged.
+- The line the playbooks carry is now "Declared. Wired. Evidenced. Only then, autonomous." - three of the five grades of the readiness grid, and the cap. The earlier three-part line is no longer used anywhere.
+- No skill's description or script changed. Routing is as measured for 2.0.0.
+- 243 tests in this folder.
+
 ## v2.0.1
 
 The playbooks have one address.
@@ -17,7 +26,7 @@ The whole journey, and the three skills it was missing.
 - **`scripts/evalset.py`**: one key, `.adlc/evalset.json`. `check` lists gaps: a case with no expected result, source, input or set; an empty or oversized smoke set; a held-out case in the smoke set; an empty full key. `approve` stores a named person's approval with a digest of the cases, so a changed input or expected result withdraws it. `lock` records the regression cases, and from then on one that disappears is a gap unless it was retired with a reason and a name. `claim` says in words what a result supports: the rule of three for a clean run, a 95% range otherwise.
 - **`adlc-security-review`** (new): the security model of one capability. What security owes at each phase; a threat model against the ten agentic risks, each with a control outside the model and a test; data rules that reach memory, indexes and traces; a red-team plan. Four references.
 - **`adlc-go-live`** (new): the step between a passed gate and the first live case. A checklist where every line points at evidence; load and cost tested with whole conversations at peak; reviewers trained on cases the capability gets wrong; a tested route for saying a result is wrong; the capability's card; the list of what it is made of. Four references.
-- **Router**: `references/journey.md` lists thirty-five steps in seven phases, from the first question to retirement, with what the AI does, what a tool verifies, what a person decides and the skill for each. Three precedence rules and the dependency order place the new skills.
+- **Router**: `references/journey.md` lists thirty-five steps in seven phases, from the first question to retirement, with the agent's part, the automated check, the human decision and the skill for each. Three precedence rules and the dependency order place the new skills.
 - **`adlc-architecture-review`**: data readiness as seven checks before the design is signed - reachable, allowed, described, fit, answerable, stable, removable.
 - **Connections across the set**: `adlc-readiness-audit` gains the control register (sixteen controls, each with where it is enforced, proved and watched, and its evidence); the router gains the artefact register (nineteen artefacts under one name each); `adlc-architecture-review` gains the twelve execution questions, the call that may have happened, one chain of identifiers and fourteen situations to walk a design through.
 - **`adlc-security-review`**: five more threats, the nine fields of a threat row, and three levels of red team. **`adlc-eval-set`**: four levels of what a passing case proves. **`adlc-gate-record`**: nobody waives a control on their own work, and a waiver closes on evidence.
