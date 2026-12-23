@@ -23,6 +23,8 @@ jobs:
         run: python3 tools/check_links.py
       - name: Tests for the helper scripts and the library checker
         run: python3 -m unittest discover -s skill-library/tests
+      - name: Poems - addresses, files and the rights line
+        run: python3 tools/check_poems.py
       - name: Tests for the repository checkers
         run: python3 -m unittest discover -s tools/tests
       - name: The checks left the tree as they found it
