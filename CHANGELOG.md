@@ -9,6 +9,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - The front door's share image shows the nine playbooks as a grid: Engineering in the middle, the other eight clockwise from Discovery to Audit.
 - The journey figure is redrawn: each phase card now carries what that phase owes to evals and to security, in place of two bars under the row.
 - The footer line (edition, date, maintainer) runs on one line on a wide screen; it was held to a narrow column. The audit sheet no longer scrolls sideways at tablet width.
+- The README and Getting started say where to copy the skills for GitHub Copilot, Cursor, Google Antigravity and OpenAI Codex as well as Claude Code. The skills themselves did not change.
 - Skill library 2.0.2 and playbook edition 2.0.2. No rule, step, gate or grade changed.
 
 ## 2.0.1 - 2026-12-23

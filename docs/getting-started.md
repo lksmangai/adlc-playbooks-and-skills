@@ -24,9 +24,22 @@ Requirements: Python 3.9 or later for the helper scripts. No packages.
 The playbooks link to the same files: each "Skills for this playbook" table has a download link under every skill name.
 
 1. Copy every folder under `skill-library/skills/` except `_template` to where your coding agent loads skills from.
-   - Claude Code, for one repository: `.claude/skills/`, then commit.
-   - Claude Code, for yourself everywhere: `~/.claude/skills/`.
-   - Another harness: wherever it reads `SKILL.md` folders.
+   The skills are plain `SKILL.md` folders in the open Agent Skills format, so the same folders work in every agent that reads it. Only the destination differs:
+
+   | Coding agent | For one repository | For yourself, everywhere |
+   | --- | --- | --- |
+   | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+   | GitHub Copilot (CLI, cloud agent, agent mode in VS Code) | `.github/skills/`, `.claude/skills/` or `.agents/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` |
+   | Cursor | `.cursor/skills/` or `.agents/skills/`; it also reads `.claude/skills/` | see Cursor's documentation |
+   | Google Antigravity (app, CLI, IDE) | `.agents/skills/` | `~/.gemini/config/skills/` |
+   | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
+   | Another agent | wherever it reads `SKILL.md` folders | |
+
+   - Commit the folder when you install for one repository, so the whole team gets the same skills.
+   - A team on more than one of these agents can use `.agents/skills/`, which Copilot, Cursor, Antigravity and Codex all read; Claude Code needs `.claude/skills/`.
+   - Folder names were checked against each vendor's documentation in December 2026. They change; if a skill does not load, check that agent's documentation first.
+   - Thirteen skills call small Python scripts. They need a mode in which the agent may run commands (agent mode). In a chat-only mode the instructions still load, but the numbers the scripts produce will not.
+   - The routing figure in this repository (199 of 200 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
    - The Claude app: run `python3 skill-library/tools/package.py`. It writes one `.skill` file per skill to `skill-library/dist/`, which you can add in the app if your organisation allows uploaded skills.
 2. Start a new session so the skills are picked up.
 3. Say: "Set up ADLC here and map this repo." `adlc-codebase-onboard` reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.

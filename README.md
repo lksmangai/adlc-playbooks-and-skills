@@ -16,7 +16,7 @@ A playbook explains a practice once and says why. A skill does it every time: wh
 ## Try it in ten minutes
 
 1. **Read** the [Engineering playbook](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/): the summary and lessons 00 to 03 give you the vocabulary.
-2. **Install** the skills where your coding agent loads them. For Claude Code, in the repository you want to work in:
+2. **Install** the skills where your coding agent loads them. They are plain `SKILL.md` folders, so the same ones work in Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex and any other agent that reads the open Agent Skills format; only the folder differs. For Claude Code, in the repository you want to work in:
 
    ```
    git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git /tmp/adlc
@@ -24,12 +24,20 @@ A playbook explains a practice once and says why. A skill does it every time: wh
    cp -r /tmp/adlc/skill-library/skills/adlc* .claude/skills/
    ```
 
+   | Coding agent | Copy into (one repository) |
+   | --- | --- |
+   | Claude Code | `.claude/skills/` |
+   | GitHub Copilot | `.github/skills/` |
+   | Cursor | `.cursor/skills/` |
+   | Google Antigravity | `.agents/skills/` |
+   | OpenAI Codex | `.agents/skills/` |
+
 3. **Ask**, in a new session: *"Set up ADLC here and map this repo."* It reads the code and writes a profile, a code map and an inventory. It changes nothing else.
 4. **Then ask** the question this standard starts from: *"Which controls actually run?"*
 
 No git? Use **Code > Download ZIP** on this page, or take a single skill as a `.skill` file from [`skill-library/dist/`](skill-library/dist/).
 
-Python 3.9 or later for the helper scripts; no packages, no service, no cost. Other agents and the fuller set-up are in [Getting started](docs/getting-started.md).
+Python 3.9 or later for the helper scripts; no packages, no service, no cost. The folders for each agent, for one repository or for all of yours, and the fuller set-up are in [Getting started](docs/getting-started.md).
 
 ## Three ideas worth taking
 
