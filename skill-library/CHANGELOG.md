@@ -26,7 +26,8 @@ An independent recheck of all thirty skills against the playbooks, the published
 - `adlc-operate`: a drill is run from the written runbook by someone who did not write it, and a review action is closed by its evidence, never by its date. `adlc-go-live`: the stop and rollback rehearsals name who ran them.
 - The scripts' tests and the checker pass on Python 3.9 and on 3.13, and the repository now runs both on every push.
 - The zip carries `BUILD.json`: the version, the counts, the number of tests that passed, the Python used and the routing stamp it was built with.
-- 260 tests in this folder.
+- `tools/identify.py` names what it was given when that is not the library zip (a single `.skill`, a bundle of release files, not a zip) and reports the build record of a zip that carries one, saying so when the record names another version.
+- 262 tests in this folder.
 
 ## v2.1.0
 

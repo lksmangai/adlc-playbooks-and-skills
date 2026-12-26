@@ -363,6 +363,25 @@ class Identify(unittest.TestCase):
         (self.tmp / "junk.zip").write_text("not a zip")
         self.assertEqual(self.run_(self.tmp / "junk.zip").returncode, 1); self.assertEqual(self.run_(self.tmp / "nope.zip").returncode, 1)
 
+    def test_what_is_not_the_library_zip_is_named_for_what_it_is(self):
+        import zipfile
+        one = self.tmp / "adlc-debug.skill"; bundle = self.tmp / "release-files.zip"; other = self.tmp / "other.zip"
+        with zipfile.ZipFile(one, "w") as z: z.writestr("adlc-debug/SKILL.md", "x")
+        with zipfile.ZipFile(bundle, "w") as z: z.writestr("adlc-debug.skill", "x"); z.writestr("adlc-skills-1.9.0.zip", "x")
+        with zipfile.ZipFile(other, "w") as z: z.writestr("notes.txt", "x")
+        for target, needle in ((one, "a single packaged skill"), (bundle, "a bundle of release files"), (other, "not a copy of the library"), (self.tmp / "junk.txt", "not a zip file")):
+            if target.suffix == ".txt": target.write_text("hello")
+            r = self.run_(target)
+            self.assertEqual(r.returncode, 1, target); self.assertIn(needle, r.stderr); self.assertNotIn("StopIteration", r.stderr)
+
+    def test_the_build_record_in_a_zip_is_reported_and_a_wrong_one_is_said(self):
+        import zipfile
+        for said, needle in (("2.0.0", "Its build record: 31 skills, 260 tests passed on Python 3.13.1, routing 229 of 229."), ("9.9.9", "names version 9.9.9, which is not the version it says")):
+            p = self.make("b.zip", "2.0.0", self.log)
+            with zipfile.ZipFile(p, "a") as z:
+                z.writestr("adlc-skills/BUILD.json", json.dumps({"version": said, "skills": 31, "tests_passed": 260, "python_used_to_build": "3.13.1", "routing_measured": {"passed": 229, "total": 229}}))
+            r = self.run_(p); self.assertEqual(r.returncode, 2); self.assertIn(needle, r.stdout)
+
     def test_a_folder_is_identified_by_its_changelog_entry(self):
         d = self.tmp / "folder"; d.mkdir(); (d / "VERSION").write_text("1.9.0\n"); (d / "CHANGELOG.md").write_text(self.log)
         self.assertEqual(self.run_(d).returncode, 0)

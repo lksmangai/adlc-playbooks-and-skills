@@ -4,6 +4,8 @@ What was read when the skills and the playbooks were last reviewed against publi
 
 A source being listed here does not mean the skill follows it in every detail, or that the source endorses this library.
 
+Read these again before the next minor version, and sooner when one of them changes: a new edition of the OWASP agentic list, a revision of the Agent Skills or Model Context Protocol specification, a change to the dates of a regulation the playbooks cite, or a vendor moving the folder its agent loads skills from. Until then the date above is when the reading was done, not a claim that nothing has moved.
+
 ## Evaluation
 
 | Source | Informed |

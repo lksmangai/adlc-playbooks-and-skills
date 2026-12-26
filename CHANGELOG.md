@@ -16,7 +16,7 @@ The release for 1 January 2027. An independent recheck of the thirty skills agai
 - The link check also compares the nine gate names and the five grade words between the skills and the playbooks, and looks for credential-shaped text in everything published.
 - **One command to install:** `python3 skill-library/tools/install.py --agent <name>` copies every skill into that coding agent's folder and refuses to write over what is there.
 - The tests run on the oldest and the newest supported Python (3.9 and 3.13) on every push, and the check that the published pages match the repository now also runs on the first of each month.
-- 302 tests: 260 for the skill library and 42 for the repository's checkers, the reference implementation and the poems.
+- 304 tests: 262 for the skill library and 42 for the repository's checkers, the reference implementation and the poems.
 - **The playbooks were rechecked the same way, and four things were added.** Architecture: *When the window fills: what must still be true* (rules are read again from their source after a compaction; a large tool result goes to a file; it is tested). Developer: *Every coding agent's configuration is a protected path*. QA: *A model may recognise a test* (make cases look like the work; report the gap between the offline and the live rate). Measurement: *Energy and carbon: a line on the card, with its limits*.
 - Checked and found current: the dates the playbooks give for the EU AI Act after the 2026 omnibus (stand-alone high-risk rules from 2 December 2027).
 - Playbook edition 2.2.0.

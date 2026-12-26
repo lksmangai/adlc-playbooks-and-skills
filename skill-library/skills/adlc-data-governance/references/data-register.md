@@ -27,6 +27,8 @@ An agent makes copies. One run commonly leaves data in six places, and each has 
 | Traces and replay corpus, evaluation cases | Real inputs with their outputs |
 | Caches, exports, backups | Anything |
 
+The `.adlc/` folder is a store too. Its records name approvers and owners and can quote inputs, so it has its own row: what it holds, the period your retention rule gives evidence, and what removes it.
+
 For each store the register records `holds` (which datasets), `keeps_for` (a period, or the rule that sets it), `removed_by` (what actually removes the data), and where it holds personal data `on_erasure` and `erasure_tested`.
 
 ## Four labels, set at the door
