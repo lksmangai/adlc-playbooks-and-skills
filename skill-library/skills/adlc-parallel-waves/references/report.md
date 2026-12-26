@@ -13,7 +13,7 @@
 ```json
 {
   "task_id": "T3",
-  "status": "done",
+  "status": "partial",
   "files_modified": ["src/tools/lookup.py"],
   "files_created": [],
   "tests": {"passed": 4, "total": 4},

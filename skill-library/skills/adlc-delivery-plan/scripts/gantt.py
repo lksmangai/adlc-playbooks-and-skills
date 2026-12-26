@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draw a delivery plan as an SVG Gantt chart from a plan file, and check it.
 
-  gantt.py plan.json -o plan.svg        exit 0 clean, 2 when a check fails (the chart is still written)
+  gantt.py plan.json -o plan.svg        exit 0 clean, 2 when a check fails (the chart is still written),
+                                        1 the command could not be understood
                                       or the file cannot be read (nothing is written)
 
 plan.json:
@@ -40,6 +41,8 @@ def main():
     p = json.load(open(a.plan, encoding="utf-8"))
     cats = {**DEFAULT, **p.get("categories", {})}
     r0, r1 = d(p["range"][0]), d(p["range"][1])
+    if r1 < r0:
+        print(f"error: the plan's range ends ({p['range'][1]}) before it starts ({p['range'][0]})", file=sys.stderr); return 2
     total = (r1 - r0).days + 1
     problems, rows = [], []
     for name, colour in list(cats.items()):        # a colour goes into the picture as written, so it must be a colour

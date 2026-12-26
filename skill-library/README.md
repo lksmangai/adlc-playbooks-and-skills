@@ -205,7 +205,7 @@ python3 -m unittest discover -s tests           # every helper script and the ch
 python3 tools/identify.py                       # which published edition this copy is, if any
 ```
 
-All three read only. In the repository they run on every push. Each `.skill` file in a release is built from the same folders these tests ran against, and the release carries a `SHA256SUMS` file to check a download with. Whether an agent picks the right skill is measured separately: `tests/ROUTING-RESULTS.md` gives the figure, the date and the method.
+All three read only. In the repository the check and the tests run on every push. Each `.skill` file in a release is built from the same folders these tests ran against, and the release carries a `SHA256SUMS` file to check a download with. Whether an agent picks the right skill is measured separately: `tests/ROUTING-RESULTS.md` gives the figure, the date and the method.
 
 ## Changing the library
 

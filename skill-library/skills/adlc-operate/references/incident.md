@@ -5,17 +5,29 @@ Fill from the run records and the audit trail. Leave a blank where a person must
 ```
 incident            : [id]       capability : [id]       severity : [called by the quality lead]
 effect_landed       : [what actually happened in the world, with a count]
-kind_of_effect      : [record of authority | sent outside | money moved | data exposed | none]
+kind_of_effect      : [financial | a record of authority | sent outside | regulated | cascading | none]
 first_evidence      : [date and what changed]
 first_signal        : [date and which signal]        time_to_first_signal : [duration]
 timeline            : T+0 raised -> T+.. paused -> T+.. inventory ([n]) -> T+.. owner decision -> T+.. recovery
 notification        : clocks assessed by ________ at T+..
 reversal            : [correcting entries, corrections sent by a person, waived]
-fence_verdict       : controls held, declaration wrong | control missing | control present and bypassed | control failed open
+fence_verdict       : controls held, declaration wrong | a control failed (missing, bypassed or failed open) | both
 changed_beforehand  : [release, lane, shadow evidence]
-rung_decision       : ________  (gate 9)
-permanent_case      : [the regression case added, and when]
+rung_decision       : [Sev-1: down one rung, taken at once] recorded at gate 9 on ________; reviewed on ________
+permanent_case      : [the regression case id and the date committed: within five working days]
 ```
+
+## Severity is the effect that landed
+
+The quality lead calls it (gate 8), from the effect and not from how the fault looks. It can be raised at any time. It is lowered only by the person who called it, with the reason written.
+
+| Severity | What it is | In the first hour |
+| --- | --- | --- |
+| Sev-1 | A wrong irreversible effect landed (money, a record of authority, a message to someone outside), or the audit trail itself is in doubt | Pause the capability. Inventory the effects. Call the owner. Assess the notification clocks. The capability moves down one rung at once |
+| Sev-2 | Runs are not starting or never ending; a control has stopped running; evidence is being lost; the quality budget is spent with nothing yet shown to have landed wrongly | Contain, correct, tell the owner. Hold the review inside two working days |
+| Sev-3 | A fault contained before any effect, or a cost anomaly | A ticket with the failure class, and a candidate case for the answer key |
+
+A cascading effect, a wrong output that another capability then read, is inventoried separately for each downstream capability, with its owner.
 
 ## Order of work
 
@@ -23,7 +35,7 @@ permanent_case      : [the regression case added, and when]
 2. Inventory before clean-up: every run on the affected version, every effect it had. Freeze memory and indexes before anything is deleted.
 3. Query backward from the first evidence, not from the first signal.
 4. Separate what the controls did from what the declaration said.
-5. Every incident adds a permanent regression case. Track the time from incident to case.
+5. Every incident adds a permanent regression case, committed within five working days. The review is not closed until the case is committed. Track the time from incident to case.
 
 ## Know the clocks before the incident
 

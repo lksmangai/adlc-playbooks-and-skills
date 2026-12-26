@@ -29,7 +29,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 ## Rules
 
-- At most three hypotheses, each with a prediction written before its experiment.
+- One hypothesis at a time, each with a prediction written before its experiment. After three are refuted, stop and re-read before writing a fourth.
 - One variable per experiment.
 - The fix changes the confirmed cause and nothing else. No refactor rides along.
 - The regression test fails before the fix and passes after. Show both runs.

@@ -23,7 +23,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role, in-the-loop or on-the-loop | - | Architecture |
 | [`adlc-process-flow`](../skill-library/skills/adlc-process-flow/SKILL.md) | Process flows with owners and failure routes | `flow.py` | Engineering, Architecture |
 | [`adlc-delivery-plan`](../skill-library/skills/adlc-delivery-plan/SKILL.md) | Delivery plan and Gantt chart | `gantt.py` | Dev |
-| [`adlc-design-document`](../skill-library/skills/adlc-design-document/SKILL.md) | Solution design document for one customer | - | Architecture |
+| [`adlc-design-document`](../skill-library/skills/adlc-design-document/SKILL.md) | Solution design document for one customer | - | Engineering |
 | [`adlc-pod-manifest`](../skill-library/skills/adlc-pod-manifest/SKILL.md) | Write and review agent.yaml | - | Dev |
 | [`adlc-model-change`](../skill-library/skills/adlc-model-change/SKILL.md) | Training, eval sets, promotion | - | Dev, QA |
 
@@ -62,7 +62,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 
 | Skill | What it does | Helper script | Playbook |
 | --- | --- | --- | --- |
-| [`adlc-controlled-document`](../skill-library/skills/adlc-controlled-document/SKILL.md) | Policies, standards, registers | - | Dev (compliance) |
+| [`adlc-controlled-document`](../skill-library/skills/adlc-controlled-document/SKILL.md) | Policies, standards, registers | - | Operations |
 | [`adlc-walkthrough-deck`](../skill-library/skills/adlc-walkthrough-deck/SKILL.md) | Walkthrough and gate-review decks | - | Engineering |
 
 ## How a skill is built

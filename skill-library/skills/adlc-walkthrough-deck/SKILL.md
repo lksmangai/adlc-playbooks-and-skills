@@ -32,4 +32,4 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 - A number on a slide has its pair beside it or on the next slide.
 - Status colours mean the same thing on every slide and in every deck.
 - A slide never claims a higher grade than the audit recorded.
-- Restyling changes colours and fonts. It never changes text or slide order.
+- Restyling changes colours, the logo and, only when asked, fonts. It never changes text or slide order.

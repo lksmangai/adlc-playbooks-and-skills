@@ -28,11 +28,11 @@ The release gate is gate 5, go or no-go. It is listed in Prove, where its eviden
 
 | Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
-| Plan | Splits the work into tasks traced to requirements | A task with no requirement is flagged | The delivery lead accepts the plan | `adlc-delivery-plan` |
-| Repository analysis | Maps code, interfaces and data | Scans find what is reachable and what calls what | None. It is input to the decision | `adlc-codebase-onboard` |
+| Plan | Splits the work into phases and dated tasks | Dates, work types and milestones are checked against the plan's range | The delivery lead accepts the plan | `adlc-delivery-plan` |
+| Repository analysis | Maps code, interfaces and data | None. Each recovered fact is marked extracted, inferred or ambiguous | None. It is input to the decision | `adlc-codebase-onboard` |
 | Data readiness | Profiles a real sample and lists the gaps | Seven checks, each with evidence | The data owner confirms the use | `adlc-data-governance` |
 | Security model | Drafts the threat model against the ten agentic risks | None yet. The tests come later | The security owner accepts what is left | `adlc-security-review` |
-| Architecture decision | Drafts the record, with the rejected option | Fitness functions state what must stay true | Architect and platform owner sign gate 2 | `adlc-architecture-review` |
+| Architecture decision | Drafts the record, with the rejected option | Fitness functions state what must stay true | The architect signs gate 2; the platform owner signs the access inside it | `adlc-architecture-review` |
 | Manifest and contracts | Writes what the agent may do, and each tool contract | Schemas validate. Declared limits are enforced | The platform owner signs the access | `adlc-pod-manifest` |
 | The human loop | Designs the queue and the approval screen | None | Reviewers confirm they can decide from the screen | `adlc-human-loop` |
 
@@ -69,10 +69,10 @@ The release gate is gate 5, go or no-go. It is listed in Prove, where its eviden
 | Step | The agent's part | The automated check | The human decision | Skill |
 |---|---|---|---|---|
 | Observe | None | Detectors on a stable baseline. A record for every run | Whoever is on call decides the response | `adlc-operate` |
-| Incident and fix | Reproduces, tests one hypothesis at a time, fixes | A regression test seen red first. Three attempts at most | The incident owner sets the severity | `adlc-debug` |
+| Incident and fix | Reproduces, tests one hypothesis at a time, fixes | A regression test seen red first. Three attempts at most | The quality lead calls the severity at gate 8 | `adlc-debug` |
 | Incident becomes a case | Drafts a case from the incident | The set's checker accepts it | The domain owner approves the expected result | `adlc-eval-set` |
 | Outcome measured | Computes the number by its recorded method | The method is the same as the baseline's | The sponsor reads it with its paired number | `adlc-measure` |
-| Model or asset change | Plans the swap and rehearses it | A frozen set and a promotion gate | The owner promotes or holds | `adlc-model-change` |
+| Model or asset change | Plans the change and the evidence for promoting it | A frozen set and a promotion gate | The owner promotes or holds | `adlc-model-change` |
 | Review and renew | Prepares the five agreements | Each agreement carries a date | The owner renews, or steps autonomy down | `adlc-operate` |
 | Retire | Lists what must be removed | A scan shows nothing still calls it | The owner signs the retirement | `adlc-operate` |
 

@@ -54,7 +54,7 @@
     {
       "name": "adlc-design-document",
       "purpose": "Solution design document for one customer",
-      "playbook": "Architecture"
+      "playbook": "Engineering"
     },
     {
       "name": "adlc-pod-manifest",
@@ -149,7 +149,7 @@
     {
       "name": "adlc-controlled-document",
       "purpose": "Policies, standards, registers",
-      "playbook": "Dev (compliance)"
+      "playbook": "Operations"
     },
     {
       "name": "adlc-walkthrough-deck",

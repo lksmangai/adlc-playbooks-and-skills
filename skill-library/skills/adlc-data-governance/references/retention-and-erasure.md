@@ -18,7 +18,7 @@ The periods are placeholders for the organisation's own. They belong in a policy
 "Delete everything about this person" is done when every store returns a receipt, not when the first store says done.
 
 1. Check for a legal hold before anything is removed. Record who checked.
-2. Run `data_register.py receipt <request-id>`. It prints one row for every store that holds personal data, and refuses if the register has gaps.
+2. Run `data_register.py receipt <request-id>`. It prints one row for every store that holds personal data, and refuses if the register has gaps. A store where erasure has never been tried does not stop it: the receipt is how that first trial is recorded.
 3. Work down the rows. Each store does what the register says it does:
    - the source system deletes;
    - run records, the audit trail and approval records keep the row and destroy the key that unlocks the personal content;

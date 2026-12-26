@@ -8,8 +8,8 @@ version: 0.1.0
 owner: <named person>                # supplied by the user
 team: <team>
 autonomy:
-  system_a_level: A1                 # rung of the SYSTEM this agent runs in; <= readiness level
-  tier: suggest                      # DERIVED: the highest side_effects[].tier below; CI checks it
+  system_a_level: A2                 # rung of the SYSTEM this agent runs in; <= readiness level. An A1 agent declares no side effect
+  tier: approve                      # DERIVED: the highest side_effects[].tier below; CI checks it
 prompt_version: ${PROMPT_VERSION}    # a prompt edit is a deploy
 knowledge_version: ${KNOWLEDGE_VERSION}
 identity:

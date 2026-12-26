@@ -14,7 +14,8 @@ is recorded as passed while the record it rests on says otherwise.
   any gate passed                        and the evidence file behind it changed after the decision
 
 A gate is matched by its number: `7`, `G7`, `gate-7` and `g7-evalset` are the same gate. A phase gate inside a build
-(`phase-7`) is not one of the nine and is not read here. A gate under a live waiver is not
+(`phase-7`) is not one of the nine and is not read here. Any other name cannot be placed and is reported as a
+disagreement: a gate this cannot recognise is a gate nothing was read against. A gate under a live waiver is not
 "passed" here, and nothing is asked of the record behind it.
 
 Exit 0 the records agree, 2 they disagree (each finding is listed), 3 no gate is recorded so there is nothing
@@ -45,8 +46,12 @@ def run(name, *args):
 
 
 def number(gate):
-    m = re.fullmatch(r"(?:g|gate)?[-_ ]?([1-9])(?:[-_ ][a-z][a-z-]*)?", str(gate).strip().lower())   # 7, G7, gate-7, g7-evalset; never phase-7
+    m = re.match(r"(?:g|gate)?[\s_-]*0?([1-9])(?![0-9])", str(gate).strip().lower())   # 7, G7, gate-07, g7-evalset, "Gate 5: go/no-go"; never phase-7
     return int(m.group(1)) if m else None
+
+
+def a_phase(gate):
+    return bool(re.match(r"phase[\s_-]*\d+", str(gate).strip().lower()))
 
 
 def to_root():
@@ -84,15 +89,20 @@ def main():
         print("the gate record cannot be read; run gate.py list to see why", file=sys.stderr); return 4
     if not rows:
         print("no gate is recorded: nothing to compare"); return 3
-    gates = {}
+    gates, unnamed = {}, []
     for r in rows:
         n = number(r.get("gate"))
         if n is not None:
             gates.setdefault(n, []).append(r)
+        elif not a_phase(r.get("gate")):
+            unnamed.append(str(r.get("gate")))
     passed = lambda n: any(r.get("status") == "passed" for r in gates.get(n, []))
     cleared = lambda n: any(r.get("status") == "passed" or r.get("waiver_live") for r in gates.get(n, []))
 
     findings, unreadable = [], []
+    for name in unnamed:
+        findings.append(f"the gate recorded as '{name}' cannot be matched to one of the nine, so nothing was read against it. "
+                        "Name it by its number (g1-baseline ... g9-autonomy), or phase-<n> for a phase gate inside a build")
     if passed(1) and os.path.exists(os.path.join(".adlc", "discovery.json")):
         code, _ = run("discovery", "status")
         if code == 4:

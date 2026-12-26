@@ -4,7 +4,7 @@ A key that has not changed since launch grades the capability that was shipped. 
 
 ## Every incident becomes a case
 
-When an incident closes:
+When an incident is contained, and before its review closes (within five working days):
 
 1. Write the input that went wrong as a case, with `source` set to the incident id.
 2. Ask whoever owns the right answer for the expected result. Do not copy the fix's output into `expected`.

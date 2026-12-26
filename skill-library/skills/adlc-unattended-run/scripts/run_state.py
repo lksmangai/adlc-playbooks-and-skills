@@ -75,6 +75,8 @@ def limits(base):
                     line = line.split("#")[0].strip()
                     if line.startswith("LIMIT_") and "=" in line:
                         k, v = (x.strip() for x in line.split("=", 1)); raw[k] = v
+                        if k not in ("LIMIT_MINUTES", "LIMIT_FILES", "LIMIT_LINES", "LIMIT_BASE"):
+                            print(f"limits: {k} in {p} is not a limit this knows (LIMIT_MINUTES, LIMIT_FILES, LIMIT_LINES, LIMIT_BASE) - stop with needs_person"); return 2
         except (OSError, UnicodeDecodeError) as e:
             print(f"limits: {p} cannot be read ({e}) - stop with needs_person"); return 2
     for k in ("LIMIT_MINUTES", "LIMIT_FILES", "LIMIT_LINES", "LIMIT_BASE"):
@@ -177,14 +179,19 @@ def main():
             sys.exit("refused: needs_person requires --question with the exact question")
         if not a.reason.strip():
             sys.exit("refused: --reason cannot be empty")
-        started = now                                # a run starts at its first record and ends at "complete"
+        started, fresh = now, True                   # a run starts at its first record and ends at "complete"
         try:
             with open(os.path.join(D, "run_state.json"), encoding="utf-8") as fh:
                 prev = json.load(fh)
             if isinstance(prev, dict) and prev.get("state") != "complete" and isinstance(prev.get("started"), str):
-                started = prev["started"]
+                started, fresh = prev["started"], False
         except (OSError, ValueError):
             pass
+        if fresh and a.state == "running":           # a new run: the fix cycles counted are the last run's
+            try:
+                os.remove(os.path.join(D, "fix_cycles.json"))
+            except OSError:
+                pass
         write(os.path.join(D, "run_state.json"), {"state": a.state, "reason": a.reason, "next_action": a.next,
                                                    "question": a.question, "at": now, "started": started})
         print(f"{a.state}: {a.reason}"); return 0

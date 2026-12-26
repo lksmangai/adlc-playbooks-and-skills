@@ -100,3 +100,17 @@ Two reviewers who had not seen the work read the skills and the playbooks agains
 These skills were not changed in this review: `adlc-requirements`, `adlc-design-document`, `adlc-controlled-document`, `adlc-process-flow`, `adlc-delivery-plan`, `adlc-walkthrough-deck`, `adlc-frame-brief`, `adlc-build-change`, `adlc-gate-record`, `adlc-readiness-audit`, `adlc-wiring-audit`, `adlc-control-test`, `adlc-parallel-waves`.
 
 `adlc-frame-brief`, `adlc-build-change`, `adlc-controlled-document`, `adlc-delivery-plan`, `adlc-control-test` and `adlc-parallel-waves` were read in full beside the sources above, and nothing was found that they lacked. The others were compared by their section headings only, because the practice they rest on (requirements, design documents, process flows, decks, the gate record, the grid, the wiring scans) changed little in 2026. That is a judgement from one review, not a proof.
+
+## Final read before release, 26 December 2026
+
+Twenty readers who had not seen the work: fourteen took the playbooks line by line, three took the skills file by file and ran every script on input meant to break it, and three read across (skill against skill, playbook against playbook, skill against the playbook section it cites). Each finding was reproduced before anything was changed. What was changed is in the two changelogs.
+
+Left as they are, on purpose:
+
+| Finding | Why it stands |
+| --- | --- |
+| The self-check tables in four playbooks describe a grade 2 more loosely than the maturity table describes L3 | The self-check is a ten-minute first reading and says so; the audit sheet is the instrument a gate reads |
+| The buyer board's straight-through figure and its touch ladder describe different slices of the same cases | The ladder shows a referred case. A sentence saying so is owed in the next edition |
+| Two figures draw fewer rows than their tables now hold (anomaly signals, a record's copies) | The tables are right. The figures are redrawn in the next edition |
+| `discovery.py` accepts an option whose four numbers are blank | The sign-off is by three named people who read the options; the script checks the record's shape |
+

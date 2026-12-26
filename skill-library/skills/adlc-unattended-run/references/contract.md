@@ -40,7 +40,9 @@ A fix-cycle bound stops a run that fails loudly. These stop one that keeps "maki
 | Fix cycles per check | Fixed at two | `run_state.py fix-cycle` |
 | Spend: tokens or money | In the harness or at the provider | The harness. This library's script cannot see spend |
 
-- Run `run_state.py stop running --reason ...` when the run begins: that is the start the clock is measured from.
+- Run `run_state.py stop running --reason ...` when the run begins: that is the start the clock is measured from. The clock keeps that start until the run is recorded `complete`, so time spent waiting for a person, or since a failure, counts: a run resumed days later is past its minutes and stops again, which is the intended answer. Record `complete` only when the work is.
+- Fix cycles are counted for the run. They start again from zero when `stop running` begins a new run after a `complete`; they are not reset by a wait or a resume.
+- A line in `.adlc/settings` that starts `LIMIT_` and is not one of the four names is an error, not no limit: `limits` exits 2.
 - Run `run_state.py limits` before each task and each phase. Exit 2 means `stop needs_person`: a ceiling is passed, or one that is set cannot be measured.
 - A person raises a ceiling. The run never edits `.adlc/settings` to give itself more.
 - If nothing can cap spend where the run executes, say so before starting. A run with no spend ceiling is not ready to be left alone.

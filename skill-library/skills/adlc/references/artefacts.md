@@ -21,7 +21,7 @@ Every artefact the playbooks ask for, under one name and one identifier. Use the
 | AR-15 | Capability card and list of components | Capability owner | `per the profile` | `adlc-go-live` |
 | AR-16 | Metric card | Business owner | `per the profile` | `adlc-measure` |
 | AR-17 | Run record | Operations | `one for each run` | `adlc-operate` |
-| AR-18 | Incident record | Incident owner | `.adlc/bugs/` | `adlc-debug` |
+| AR-18 | Incident record | Quality lead | `per the profile` | `adlc-operate` |
 | AR-19 | Handover pack, on a legacy path | System owner | `per the profile` | `adlc-modernise` |
 | AR-20 | Data register | Data owner | `.adlc/data-register.json` | `adlc-data-governance` |
 
@@ -34,7 +34,7 @@ Who reads each artefact next, and what must be true of it first. A reader checks
 | AR-01 Discovery record | `adlc-frame-brief` | The verdict is go, signed by all three roles against the record as it stands (`discovery.py status` exits 0) |
 | AR-02 Frame brief | `adlc-requirements`, `adlc-eval-set` | The sponsor has accepted the outcome and the stop criteria |
 | AR-03 Requirements baseline | `adlc-architecture-review`, `adlc-build-change`, `adlc-eval-set` | Gate 1 is passed and the document has not changed since (`gate.py verify`) |
-| AR-05 Answer key | `adlc-build-change`, `adlc-go-live` | Approved by its owner and unchanged since (`evalset.py check` exits 0); gate 7 passed |
+| AR-05 Answer key (it may be drafted from an unsigned baseline; it is approved, at gate 7, only against the signed one) | `adlc-build-change`, `adlc-go-live` | Approved by its owner and unchanged since (`evalset.py check` exits 0); gate 7 passed |
 | AR-20 Data register | `adlc-architecture-review`, `adlc-security-review`, `adlc-operate` | `data_register.py check` exits 0; gate 6 passed by the data owner |
 | AR-06 Architecture decision record | `adlc-pod-manifest`, `adlc-build-change` | Gate 2 is passed |
 | AR-07 Threat model | `adlc-control-test`, `adlc-go-live` | The security owner has accepted what is left |
@@ -44,7 +44,7 @@ Who reads each artefact next, and what must be true of it first. A reader checks
 | AR-12 Readiness grid | `adlc-gate-record`, `adlc-go-live` | Graded by two graders and sampled (`adlc-readiness-audit`); evidence newer than the last change behind each cell |
 | AR-13 Gate record | every later step | `gate.py check` exits 0: passed, or waived by a named person until a date that has not gone by |
 | AR-14 Go-live checklist | `adlc-operate` | Gate 5 is passed by name |
-| AR-18 Incident record | `adlc-eval-set`, `adlc-gate-record` | Severity set by the incident owner |
+| AR-18 Incident record | `adlc-eval-set`, `adlc-gate-record` | Severity called by the quality lead (gate 8) |
 
 What the reader does with what it finds:
 

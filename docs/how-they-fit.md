@@ -24,6 +24,9 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Prove a control | QA: tests seen to fail; scenario classes | `adlc-control-test` | A test seen red, then green |
 | Review | QA: review lenses | `adlc-code-review` | Findings with file, line and severity |
 | Debug | Developer: one hypothesis at a time | `adlc-debug` | Hypothesis ledger, regression test |
+| Build the answer key | QA: four sets, graders, what a result supports | `adlc-eval-set` | An approved, locked answer key |
+| Review security | QA: the ten agentic risks, access to memory and traces | `adlc-security-review` | Threat model and findings |
+| Go live | Operations: the go-live checklist and the people | `adlc-go-live` | Readiness checklist, capability card |
 | Check wiring | Developer: wiring coverage; a call site is not a path | `adlc-wiring-audit` | Six scans, reachability from entry points, a fix order |
 | Record a gate | Engineering lesson 01: nine gates | `adlc-gate-record` | Decision record and machine-readable state |
 | Grade readiness | Readiness audit sheet | `adlc-readiness-audit` | Grid code, capping rail, first move |

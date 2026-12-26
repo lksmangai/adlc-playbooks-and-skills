@@ -5,7 +5,9 @@
   gate.py waive <gate> --by "<person>" --reason R --measure M --until YYYY-MM-DD
   gate.py check <gate>                 exit 0 passed (or waived and not expired), 2 open, 3 not reviewed,
                                        4 record unreadable
-  gate.py list [--open-only] [--quiet | --json]
+  gate.py list [--open-only] [--require-record] [--quiet | --json]
+                                       with --open-only: exit 2 when any gate is open. With --require-record:
+                                       exit 3 when there is no record or it holds no gate (use both in a hook)
   gate.py verify [<gate>]              exit 0 evidence files unchanged since each decision, 2 changed or missing
 
 A waiver is the one way round an open gate, and it is a record: who, why, the compensating measure and the
@@ -16,7 +18,8 @@ the evidence was edited after the decision. That is a digest, not a signature: i
 Exit 1 is a refusal or a command that could not be understood; nothing was written. Any exit other than 0
 means stop. Every `set` is appended to that gate's `history`, so an earlier decision is never overwritten.
 A record with an entry that is not in the expected shape is unreadable as a whole (4): one bad entry is a
-reason to distrust the file, not to skip the entry.
+reason to distrust the file, not to skip the entry. An entry that is readable but names no person and date, or
+a waiver with no reason, measure or readable end date, is read as open (2): nobody can be asked about it.
 Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, datetime, json, os, re, sys, hashlib
@@ -45,9 +48,15 @@ def today():
     return datetime.datetime.now(datetime.timezone.utc).date()
 
 
+def said(g, *fields):
+    """A decision somebody can be asked about: each field is words, not a blank, a number or nothing."""
+    return all(isinstance(g.get(f), str) and g[f].strip() for f in fields)
+
+
 def waiver_live(g):
-    try:
-        return g.get("status") == "waived" and datetime.date.fromisoformat(str(g.get("until"))) >= today()
+    try:                                           # a waiver with no person, reason, measure or readable end date is not a waiver
+        return (g.get("status") == "waived" and said(g, "by", "reason", "measure", "until")
+                and datetime.date.fromisoformat(g["until"]) >= today())
     except ValueError:
         return False
 
@@ -72,7 +81,7 @@ def save(data):
 
 
 def is_passed(g):
-    return g.get("status") == "passed" and type(g.get("blocking")) is int and g["blocking"] == 0
+    return g.get("status") == "passed" and type(g.get("blocking")) is int and g["blocking"] == 0 and said(g, "by", "date")
 
 
 class Parser(argparse.ArgumentParser):
@@ -89,7 +98,7 @@ def load():
         if not isinstance(data, dict) or not isinstance(data.get("gates"), dict):
             raise ValueError("no 'gates' object")
         for k, v in data["gates"].items():
-            if not isinstance(v, dict) or not isinstance(v.get("history", []), list):
+            if not isinstance(v, dict) or not isinstance(v.get("history", []), list) or not all(isinstance(h, dict) for h in v.get("history", [])):
                 raise ValueError(f"the entry for gate {k!r} is not in the expected shape")
         return data, 0
     except Exception as e:  # unreadable is its own answer, never "proceed"
@@ -121,7 +130,7 @@ def main():
     s.add_argument("--by", required=True); s.add_argument("--evidence", required=True)
     s.add_argument("--blocking", type=int, default=0)
     c = sub.add_parser("check"); c.add_argument("gate")
-    l = sub.add_parser("list"); l.add_argument("--open-only", action="store_true"); l.add_argument("--quiet", action="store_true"); l.add_argument("--json", action="store_true")
+    l = sub.add_parser("list"); l.add_argument("--open-only", action="store_true"); l.add_argument("--quiet", action="store_true"); l.add_argument("--require-record", action="store_true"); l.add_argument("--json", action="store_true")
     w = sub.add_parser("waive"); w.add_argument("gate"); w.add_argument("--by", required=True); w.add_argument("--reason", required=True)
     w.add_argument("--measure", required=True); w.add_argument("--until", required=True)
     v = sub.add_parser("verify"); v.add_argument("gate", nargs="?")
@@ -238,6 +247,8 @@ def main():
     if code == 4:
         return 4
     gates = (data or {"gates": {}})["gates"]
+    if a.require_record and not gates:
+        print("no gate has been recorded: missing means not reviewed", file=sys.stderr); return 3
     opened = [k for k, v in gates.items() if not is_passed(v) and not waiver_live(v)]
     if a.json:
         rows = []

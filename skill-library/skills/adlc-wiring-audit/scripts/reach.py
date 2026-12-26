@@ -10,9 +10,10 @@ It builds a graph by parsing, and links a name to every function in the tree wit
 over-connects on purpose (using a class counts as reaching all of its methods): "NO PATH" is the strong answer, and a path it prints is a lead to open and read,
 not proof. It cannot see a call made through a string, a registry filled at run time or a framework's own
 routing - name those handlers as entries. Tests are not searched.
-An --entry may be written relative to the current directory or to --root.
+An --entry may be written relative to the current directory or to --root. An entry that names a file and no
+function starts from every function in that file. A name imported under another name (`import x as y`) is followed.
 Exit 0 every control has a path, 2 at least one has none or could not be parsed, 1 an entry or directory was
-not found, cannot be parsed, or lies outside --root.
+not found, cannot be parsed, or lies outside --root, or the controls directory is outside --root.
 """
 import argparse, ast, collections, json, pathlib, sys
 
@@ -44,8 +45,10 @@ def main():
     root, cdir = pathlib.Path(a.root).resolve(), pathlib.Path(a.controls).resolve()
     if not root.is_dir() or not cdir.is_dir():
         print("error: --root and the controls directory must both exist", file=sys.stderr); return 1
+    if root != cdir and root not in cdir.parents:
+        print("error: the controls directory must be inside --root", file=sys.stderr); return 1
 
-    uses, by_name, modules, imports, unparsed, methods = {}, collections.defaultdict(set), {}, {}, set(), {}
+    uses, by_name, modules, imports, unparsed, methods, alias = {}, collections.defaultdict(set), {}, {}, set(), {}, {}
     for f in sorted(root.rglob("*.py")):
         rel = f.relative_to(root)
         if SKIP & set(rel.parts) or f.name.startswith("test_"):
@@ -56,6 +59,8 @@ def main():
             unparsed.add(str(rel)); continue
         mod = (str(rel), "<module>"); modules[str(rel)] = f
         top, imported = [], set()
+        alias[str(rel)] = {al.asname: al.name.split(".")[-1] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
+                           for al in n.names if al.asname}           # `import x as y`: a use of y is a use of x
         for n in tree.body:
             if isinstance(n, (ast.Import, ast.ImportFrom)):
                 imported |= {(al.name if isinstance(n, ast.Import) else (n.module or "")).split(".")[-1] for al in n.names}
@@ -98,7 +103,10 @@ def main():
     def out_edges(node):
         t = set()
         for name in uses.get(node, ()):
-            t |= {x for x in by_name.get(name, ()) if x in uses}
+            real = alias.get(node[0], {}).get(name)
+            for nm in (name, real) if real else (name,):
+                t |= {x for x in by_name.get(nm, ()) if x in uses}
+                t |= stems.get(nm, set()) if nm == real else set()
         for name in imports.get(node, ()):
             t |= stems.get(name, set())
         t |= set(methods.get(node, ()))
@@ -124,8 +132,9 @@ def main():
             if not hit:
                 print(f"error: no function {func} in {path}", file=sys.stderr); return 1
             starts += hit
-        else:
+        else:                                   # a file with no function named: anything in it may be what the framework calls
             starts.append((rel, "<module>"))
+            starts += [n for n in uses if n[0] == rel and n[1] != "<module>"]
 
     parent, queue = {s: None for s in starts}, collections.deque(starts)
     while queue:

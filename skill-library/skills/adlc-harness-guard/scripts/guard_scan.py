@@ -21,7 +21,7 @@ DEFAULT_PROTECTED = [".github/workflows/*", ".github/CODEOWNERS", "CODEOWNERS", 
                      ".mcp.json", ".cursor/mcp.json", ".cursor/hooks.json", ".vscode/mcp.json", ".codex/config.toml", ".gemini/settings.json", ".github/hooks/*",
                      "*baseline*", "*_floor*", ".adlc/protected-paths", ".adlc/gates.json",
                      # what sets a run's own limits, and what steers the agent: a run that edits these is giving itself more
-                     ".adlc/settings", ".adlc/no-waiver", ".claude/settings.local.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+                     ".env", ".env.*", ".adlc/settings", ".adlc/no-waiver", ".claude/settings.local.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
                      ".github/copilot-instructions.md", ".cursor/rules/*", ".claude/skills/*", ".claude/agents/*", ".agents/skills/*",
                      ".github/skills/*", ".cursor/skills/*", ".gemini/config/skills/*"]
 SKIP = re.compile(r"@pytest\.mark\.(skip|skipif|xfail)|pytest\.(skip|xfail|importorskip)\(|unittest\.skip|\b(it|test|describe)\.(skip|todo)\(|\bx(it|describe)\(|\.only\(")
@@ -55,6 +55,8 @@ def unquote(p):
 
 
 def protected(path, globs):
+    if os.path.basename(path).startswith(".env") and os.path.basename(path).endswith((".example", ".sample", ".template")):
+        return None                                # a committed example of the file holds no secret
     for g in globs:
         d = g.rstrip("/")
         if fnmatch.fnmatch(path, g) or fnmatch.fnmatch(os.path.basename(path), g) or (d and path.startswith(d + "/")):
@@ -96,11 +98,13 @@ def main():
     files = {}                                     # path -> {"add": [...], "del": [...], "st": "A|M|D|T"}
     for st, path in zip(status[0::2], status[1::2]):
         files[path] = {"add": [], "del": [], "st": st[:1]}
-    cur = None
+    cur, in_hunk = None, False
     for line in diff.splitlines():
         if line.startswith("diff --git"):
-            cur = None
-        elif line.startswith("--- ") or line.startswith("+++ "):
+            cur, in_hunk = None, False
+        elif line.startswith("@@"):
+            in_hunk = True                         # from here a line that begins +++ or --- is content, not a file header
+        elif not in_hunk and (line.startswith("--- ") or line.startswith("+++ ")):
             p = unquote(line[4:].rstrip("\t"))
             if p[:2] in ("a/", "b/") and p[2:] in files:
                 cur = p[2:]

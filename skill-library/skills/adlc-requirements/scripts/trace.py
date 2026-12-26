@@ -5,9 +5,11 @@
 
 Reads requirement rows (an identifier alone in the first cell of a table row), user stories (a line starting
 USnn, with a "Traces to ..." line) and scenarios (a line starting Snn, with "Exercises USnn" and optionally
-"Class X"). Exit 1 when a join is missing; with --strict also when a writing rule is broken; 2 when the
-document cannot be read, the --csv file cannot be written or the command could not be understood (nothing
-is reported).
+"Class X"). Identifiers are read with the prefixes FR and NFR unless --prefixes names others. The first row
+that states a requirement defines it; the same identifier in a later table (the matrix, a status list) is ignored.
+Exit 1 when a join is missing; with --strict also when a writing rule is broken; 2 when the document cannot be
+read, holds no requirement rows, the --csv file cannot be written or the command could not be understood
+(nothing is reported).
 Never claim coverage without running this first.
 """
 import argparse, csv, re, sys, zipfile
@@ -46,7 +48,7 @@ def blocks_md(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("doc"); ap.add_argument("--csv"); ap.add_argument("--strict", action="store_true")
-    ap.add_argument("--prefixes", default="FR,NFR,KM,AR,AS,RC")
+    ap.add_argument("--prefixes", default="FR,NFR")
     a = ap.parse_args()
     given = [p.strip() for p in a.prefixes.split(",") if p.strip()]
     if not given:
@@ -74,7 +76,8 @@ def main():
                 else:
                     sentence = max(shall or b[1:], key=len) if len(b) > 1 else ""
                 pri = next((c for c in b if c.lower() in ("must", "should", "could", "won't", "wont")), "")
-                reqs[b[0]] = {"text": sentence, "pri": pri.lower()}
+                if b[0] not in reqs or not reqs[b[0]]["text"]:      # the first row that states it defines it: a matrix or a status table lower down repeats the id and must not replace the sentence
+                    reqs[b[0]] = {"text": sentence, "pri": pri.lower()}
             else:
                 hdr = b
             continue
@@ -89,10 +92,13 @@ def main():
         if cur and cur[0] == "S":
             if re.search(r"exercises", b, re.I):
                 scen[cur[1]]["us"] |= set(re.findall(r"US\d{2,3}", b.split("xercises", 1)[-1]))
-            c = re.search(r"\bclass\s+([A-L])\b", b, re.I)
+            c = re.search(r"\bclass\s+([A-K])\b", b, re.I)
             if c:
                 scen[cur[1]]["cls"] = c.group(1).upper()
 
+    if not reqs:
+        print(f"error: no requirement rows found in {a.doc}. A requirement is a table row whose first cell is an identifier alone, such as FR-001 "
+              f"(prefixes read: {', '.join(given)}; give others with --prefixes). Nothing was traced.", file=sys.stderr); return 2
     gaps, lint = [], []
     by_req = {r: sorted(u for u, s in stories.items() if r in s["traces"]) for r in reqs}
     by_us = {u: sorted(s for s, d in scen.items() if u in d["us"]) for u in stories}

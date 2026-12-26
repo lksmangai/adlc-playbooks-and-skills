@@ -4,6 +4,9 @@
   python3 tools/package.py        (runs tools/check_library.py and the tests first; refuses to package a failing library;
 then re-opens every package and compares it, file by file, with the folder it was built from;
 --seal, run once a release is published, records the version so its changelog entry cannot be rewritten;
+--seal --published-zip <file> records the hash of the zip that was actually attached to the release (download it
+and name it here): a rebuild on another machine or another day need not be byte-identical, and identify.py compares
+against the hash on record;
 the built zip is then unpacked and its own check and tests are run from inside it;
 a version already recorded as published is never rebuilt)
 """
@@ -104,6 +107,14 @@ if "--seal" in sys.argv[1:]:                      # after the release is publish
         tag = subprocess.run(["git", "rev-list", "-n1", f"v{version}"], cwd=ROOT, capture_output=True, text=True)
         row = {"version": version, "published": datetime.date.today().isoformat(), "changelog_sha256": digest,
                "library_zip_sha256": hashlib.sha256((dist / f"adlc-skills-{version}.zip").read_bytes()).hexdigest()}
+        if "--published-zip" in sys.argv[1:]:       # the file people can download is the one on record, not this rebuild
+            given = pathlib.Path(sys.argv[sys.argv.index("--published-zip") + 1]) if sys.argv.index("--published-zip") + 1 < len(sys.argv) else None
+            if given is None or not given.is_file():
+                sys.exit("seal failed - --published-zip needs the path of the zip downloaded from the release")
+            theirs = hashlib.sha256(given.read_bytes()).hexdigest()
+            if theirs != row["library_zip_sha256"]:
+                print(f"note: the published zip differs from the one just built here (file times or Python version); recording the published one")
+            row["library_zip_sha256"] = theirs
         if tag.returncode == 0 and tag.stdout.strip():
             row["commit"] = tag.stdout.strip()
         rel["released"].append(row)

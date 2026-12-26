@@ -2,16 +2,20 @@
 """Check a process-flow description and write it as a Mermaid flowchart.
 
   flow.py flow.json [-o flow.mmd]        exit 0 clean, 2 when a check fails (the chart is still written)
-                                       or the file cannot be read (nothing is written)
+                                       or the file cannot be read (nothing is written),
+                                       1 the command could not be understood
 
 flow.json:
 {"title": "Renewal intake", "tracks": ["Email", "Portal"], "agents": ["Intake agent"],
  "steps": [{"id": "a1", "track": "Email", "kind": "source",   "text": "Renewal email arrives"},
            {"id": "a2", "track": "Email", "kind": "agent",    "text": "Extract the reference", "owner": "Intake agent", "can_fail": true},
-           {"id": "a3", "track": "Email", "kind": "decision", "text": "Reference matches an account?"}],
+           {"id": "a3", "track": "Email", "kind": "decision", "text": "Reference matches an account?"},
+           {"id": "a4", "track": "Email", "kind": "system",   "text": "Open the renewal", "owner": "Policy system"},
+           {"id": "x1", "track": "Email", "kind": "exception", "text": "Review queue"}],
  "edges": [["a1", "a2"], ["a2", "a3"], ["a3", "a4", {"label": "Yes"}], ["a3", "x1", {"label": "No", "type": "exception"}]],
  "exceptions": [{"from": "a2", "route": "Unreadable email goes to the review queue"}]}
 kind: source | agent | system | person | decision | document | exception | hub.  edge type: flow | handoff | exception.
+Step ids and track names are yours; the chart is written with ids of its own, so any name is safe to draw.
 """
 import argparse, json, sys
 
@@ -43,9 +47,11 @@ def main():
             if not s.get("owner"): P.append(f"{s['id']}: an agent step names no agent")
             elif s["owner"] not in f.get("agents", []): P.append(f"{s['id']}: agent {s['owner']!r} is not in the agent list")
         if s.get("kind") in ("person", "system") and not s.get("owner"): P.append(f"{s['id']}: names no owner")
-    for x, y, _ in edges:
+    for x, y, o in edges:
         for n in (x, y):
             if n not in steps: P.append(f"edge {x}->{y}: unknown step {n}")
+        if o.get("type", "flow") not in ("flow", "handoff", "exception"):
+            P.append(f"edge {x}->{y}: unknown line kind {o.get('type')!r}; there are three: flow, handoff, exception")
     outs = {i: [e for e in edges if e[0] == i] for i in steps}
     ins = {i: [e for e in edges if e[1] == i] for i in steps}
     for i, s in steps.items():
@@ -65,18 +71,22 @@ def main():
     by_track = {}
     for s in f["steps"]:
         by_track.setdefault(s.get("track") or "", []).append(s)
+    clean = lambda x: str(x).replace('"', "'").replace("<", "(").replace(">", ")").replace("|", "/").replace("\n", " ")
+    nid = {s["id"]: f"n{k}" for k, s in enumerate(f["steps"])}        # ids of our own: a step called 'end', or a track with brackets, would not parse
     def node(s):
         a, b = SHAPE.get(s["kind"], ("[", "]"))
-        t = s["text"].replace('"', "'") + (f"<br/><i>{s['owner']}</i>" if s.get("owner") else "") + (" ⚠" if s.get("can_fail") else "")
-        return f'    {s["id"]}{a}"{t}"{b}:::{s["kind"]}'
-    for tr, ss in by_track.items():
+        t = clean(s["text"]) + (f"<br/><i>{clean(s['owner'])}</i>" if s.get("owner") else "") + (" ⚠" if s.get("can_fail") else "")
+        return f'    {nid[s["id"]]}{a}"{t}"{b}:::{s["kind"] if s.get("kind") in KINDS else "system"}'
+    for k, (tr, ss) in enumerate(by_track.items()):
         if tr:
-            L.append(f'  subgraph {tr.replace(" ", "_")}["{tr}"]'); L += [node(s) for s in ss]; L.append("  end")
+            L.append(f'  subgraph t{k}["{clean(tr)}"]'); L += [node(s) for s in ss]; L.append("  end")
         else:
             L += [node(s) for s in ss]
     for x, y, o in edges:
+        if x not in nid or y not in nid:
+            continue
         arrow = {"handoff": "-.->", "exception": "==>"}.get(o.get("type", "flow"), "-->")
-        L.append(f'  {x} {arrow}' + (f'|{o["label"]}|' if o.get("label") else "") + f' {y}')
+        L.append(f'  {nid[x]} {arrow}' + (f'|"{clean(o["label"])}"|' if o.get("label") else "") + f' {nid[y]}')
     L += [f"  classDef {k} {v}" for k, v in STYLE.items()]
     open(a.out, "w", encoding="utf-8").write("\n".join(L) + "\n")
     summary = f'{len(f.get("tracks", []))} tracks · {len(f.get("agents", []))} agents · {len(flagged)} steps that can fail · {len(f.get("exceptions", []))} exception routes'

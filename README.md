@@ -72,12 +72,12 @@ Every skill reads the repository's own profile first and uses its tools and its 
 
 | Folder | Contents |
 | --- | --- |
-| [`playbooks/`](playbooks/) | Nine self-contained HTML pages. Open any `index.html` in a browser; nothing to install |
-| [`skill-library/`](skill-library/) | The skills, their index, routing test cases and two tools. Version in `skill-library/VERSION` |
+| [`playbooks/`](playbooks/) | Ten self-contained HTML pages: the front door, eight playbooks and the audit sheet. Open any `index.html` in a browser; nothing to install |
+| [`skill-library/`](skill-library/) | The skills, their index, routing test cases and four tools (check, package, install, identify). Version in `skill-library/VERSION` |
 | [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes, and the [sources](docs/sources.md) the skills were last checked against |
 | [`reference/`](reference/) | A small capability you can run: manifest, one choke point, seven controls, control tests, proof of failure and an answer key. `python3 walk.py` takes it through eighteen steps with the skill library's own scripts |
 | [`poems/`](poems/) | Sixteen pages of the author's poems in Tamil and English, published beside the playbooks. Not part of the standard. **All rights reserved: the MIT licence does not cover this folder** |
-| [`tools/`](tools/) | `check_playbooks.py` and `check_links.py`, with their own tests |
+| [`tools/`](tools/) | `check_playbooks.py`, `check_links.py`, `check_poems.py`, `check_live.py` and `archive.py`, with their own tests |
 | `.github/` | The automated check, and templates for issues and pull requests |
 
 ## Start here

@@ -6,7 +6,8 @@
   data_register.py receipt <request-id> [--file .adlc/data-register.json]
         print an erasure receipt to fill in: one row for every store that holds personal data, with who removed
         it and, separately, who searched for it afterwards and what they found.
-        exit 0 printed, 2 the register has gaps (a receipt from it would miss a store), 3 no register, 4 unreadable
+        exit 0 printed, 2 the register has gaps (a receipt from it would miss a store), 3 no register, 4 unreadable.
+        A store where erasure has not been tried yet does not stop the receipt: the receipt is that first trial.
   data_register.py schema
         print the format of the register as a JSON Schema, made from the same field lists the check uses. exit 0
 
@@ -15,13 +16,30 @@ The register is JSON: {"version": 1, "capability": "...", "datasets": [...], "st
            basis, and basis_evidence (where that basis is written: a file in the repository, or a link)
   store:   id, holds (dataset ids), keeps_for, removed_by, and when it holds personal data: on_erasure,
            erasure_tested (a date) and erasure_evidence (where the result of that trial is kept)
-A pointer that is a file path must exist; a link (anything with ://) or a record id is taken as written.
+The owner is a named person, not a team. "not checked yet" and "unknown" count as empty. erasure_tested is a
+date that has happened. A pointer that is a file path must exist; a link (anything with ://) or a record id is taken as written.
 This reads only. It writes nothing. Exit 1 is a command that could not be understood. Any exit other than 0 means stop.
 Run it from anywhere inside the repository: the records are read at its root.
 """
-import argparse, json, os, pathlib, re, sys
+import argparse, datetime, json, os, pathlib, re, sys
 
-NOT_A_PERSON = {"", "tbd", "todo", "n/a", "na", "none", "unknown", "owner", "someone", "team", "?"}
+NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "unknown", "owner", "someone", "team", "the", "data", "platform", "agent", "ai", "bot",
+                "system", "tbc", "pending", "nobody", "anyone", "everyone", "client", "customer", "lead", "manager", "ops", "support",
+                "admin", "engineering", "product", "security", "risk", "compliance", "legal", "squad", "group", "department", "business",
+                "office", "function", "of", "and", "not", "checked", "yet", "known"}
+NOT_KNOWN = re.compile(r"^\s*(not (yet )?(checked|known|seen)( yet)?|unknown|tbd|tbc|todo|n/?a|\?+|-+)\s*\.?\s*$", re.I)   # the skill's own mark for "nobody has looked"
+
+
+def names_a_person(v):
+    words = re.findall(r"[^\W\d_]+", str(v).lower())
+    return bool(words) and not all(w in NOT_A_PERSON for w in words)
+
+
+def a_past_date(v):
+    try:
+        return datetime.date.fromisoformat(v) <= datetime.date.today()
+    except (ValueError, TypeError):
+        return False
 NO_PERIOD = re.compile(r"^\s*$|indefinite|forever|for ?ever|permanent|as long as|until further|for debugging|unlimited|tbd|todo|unknown", re.I)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 VERSION = 1
@@ -78,7 +96,7 @@ def load(path):
 
 
 def text(x):
-    return x.strip() if isinstance(x, str) else ""
+    return x.strip() if isinstance(x, str) and not NOT_KNOWN.match(x) else ""          # "not checked yet" is an honest mark and still a gap
 
 
 def gaps(d, base=pathlib.Path(".")):
@@ -92,7 +110,7 @@ def gaps(d, base=pathlib.Path(".")):
         if i in ids:
             out.append(f"{i}: listed twice")
         ids.append(i)
-        if text(ds.get("owner")).lower() in NOT_A_PERSON:
+        if not names_a_person(text(ds.get("owner"))):
             out.append(f"{i}: no named owner; the owner is the person who can say whether this use is allowed")
         for f in ("what", "class", "purpose", "processed_in"):
             if not text(ds.get(f)):
@@ -110,10 +128,12 @@ def gaps(d, base=pathlib.Path(".")):
     seen = []
     for n, st in enumerate(d["stores"], 1):
         i = text(st.get("id")) or f"store {n}"
+        if not text(st.get("id")):
+            out.append(f"{i}: no id")
         if i in seen:
             out.append(f"{i}: listed twice")
         seen.append(i)
-        holds = st.get("holds") if isinstance(st.get("holds"), list) else []
+        holds = [h for h in st.get("holds", []) if isinstance(h, str)] if isinstance(st.get("holds"), list) else []
         if not holds:
             out.append(f"{i}: 'holds' names no dataset")
         for h in holds:
@@ -127,8 +147,8 @@ def gaps(d, base=pathlib.Path(".")):
         if personal & set(holds):
             if not text(st.get("on_erasure")):
                 out.append(f"{i}: holds personal data and does not say what an erasure request does here")
-            if not DATE.match(text(st.get("erasure_tested"))):
-                out.append(f"{i}: erasure here has not been tried ('erasure_tested' needs a date, YYYY-MM-DD); declared is not evidenced")
+            if not (DATE.match(text(st.get("erasure_tested"))) and a_past_date(text(st.get("erasure_tested")))):
+                out.append(f"{i}: erasure here has not been tried ('erasure_tested' needs a date that has happened, YYYY-MM-DD); declared is not evidenced")
             else:
                 why = pointer(st.get("erasure_evidence"), base)
                 if why:
@@ -155,6 +175,7 @@ def to_root():
 
 
 def main():
+    here = os.getcwd()
     to_root()
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
@@ -166,6 +187,8 @@ def main():
         ap.error("give a command: check, receipt or schema")
     if a.cmd == "schema":
         print(json.dumps(schema(), indent=2)); return 0
+    if a.file != ".adlc/data-register.json" and not os.path.isabs(a.file):
+        a.file = os.path.join(here, a.file)                       # a path you give is read from where you gave it
     d = load(a.file)
     base = pathlib.Path(a.file).resolve().parent
     base = base.parent if base.name == ".adlc" else base          # pointers are written from the repository root
@@ -178,10 +201,11 @@ def main():
                 print(f"gap  {g}")
             print(f"{len(d['datasets'])} dataset(s), {len(d['stores'])} store(s), {len(found)} gap(s)")
         return 2 if found else 0
-    if found:
-        print(f"the register has {len(found)} gap(s); a receipt drawn from it could miss a store. Run 'check' and close them first.", file=sys.stderr)
+    blocking = [g for g in found if "erasure here has not been tried" not in g and "'erasure_evidence'" not in g]   # the receipt is what a first trial produces
+    if blocking:
+        print(f"the register has {len(blocking)} gap(s) that a receipt cannot be drawn through; it could miss a store. Run 'check' and close them first.", file=sys.stderr)
         return 2
-    rows = [s for s in d["stores"] if personal & set(s.get("holds", []))]
+    rows = [s for s in d["stores"] if isinstance(s.get("holds"), list) and personal & {h for h in s["holds"] if isinstance(h, str)}]
     print(f"Erasure receipt   request: {a.request}   capability: {d.get('capability', '')}")
     print("received: ________   legal hold checked: ________ by ________")
     print(f"{'store':22} {'action':40} {'removed by':11} {'date':9} {'searched by':12} found afterwards")

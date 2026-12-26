@@ -14,7 +14,7 @@ The hook protects sessions that load it. The change guard runs on every pull req
 | Skip added | `skip`, `xfail`, `importorskip`, `.skip(`, `xit(`, a quarantine entry |
 | Assertion removed | An `assert` / `expect(` deleted from a test file with none added |
 
-`guard_scan.py` reports the first, the third in common spellings, and the fourth to seventh. It is a text scan of `git diff`: it over-reports, and every finding is read by a person.
+`guard_scan.py` reports the first, the second where the file is named as a baseline, the third in common spellings, and the fourth to seventh. It is a text scan of `git diff`: it over-reports, and every finding is read by a person.
 
 ```
 python3 scripts/guard_scan.py --base origin/main                     # exit 2 when there are findings

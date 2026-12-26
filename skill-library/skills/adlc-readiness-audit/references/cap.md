@@ -12,8 +12,8 @@
 
 - The rung may not exceed the overall level, and the level is the lowest of the seven rails.
 - From A2 upward, any irreversible, financial, binding or externally sent action stays at `approve`.
-- The agent never raises its own rung. A rung change is gate 9, decided by the business sponsor.
-- Step up on live evidence. Step down at once on a severe event.
+- The agent never raises its own rung. A rung change is gate 9, decided by the business sponsor. A step down is the one change that does not wait for the gate: it is taken at once and recorded there afterwards.
+- Step up on live evidence. Step down at once on a severe event: a Sev-1 moves the capability down one rung the same day.
 - A stronger model is not evidence for a higher rung.
 
 ## Answering "can we move to A<n>?"

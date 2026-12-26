@@ -975,6 +975,7 @@ class SkillScan(Case):
         where = {f["path"] for f in d["findings"]}
         self.assertEqual(where, {"adlc-harness-guard/scripts/skill_scan.py", "adlc-harness-guard/references/third-party.md", "adlc-gate-record/references/three-layers.md",
                                  "adlc-delivery-plan/scripts/gantt.py",
+                             "adlc-harness-guard/scripts/guard_scan.py",           # names the secrets file as a path it protects; it never opens one
                                  "adlc-data-governance/scripts/data_register.py"},     # the address that names the JSON Schema dialect; nothing is fetched
                          "a new finding in this library's own skills: read it, then fix it or add it here on purpose")
         self.assertNotIn("hidden-text", {f["class"] for f in d["findings"]}); self.assertNotIn("instruction-override", {f["class"] for f in d["findings"] if "adlc-harness-guard/" not in f["path"]})
@@ -1545,7 +1546,7 @@ class EvalSet(Case):
         self.write(".adlc/evalset.json", {"cases": [{"id": "a", "kind": 5, "input": {}, "expected": [], "source": 9, "sets": [1, None, "smoke"], "path": "x", "held_out": "yes"},
                                                    {"id": "b", "kind": "path", "path": 7, "sets": ["full"]}],
                                          "retired": [{"id": "z", "by": 4}], "locked": ["z", "q"], "approval": {"by": 7, "digest": []}})
-        self.assertEqual(self.run_("check").returncode, 2); self.assertEqual(self.run_("lock").returncode, 0)
+        self.assertEqual(self.run_("check").returncode, 2); self.assertEqual(self.run_("lock").returncode, 2)   # a retirement nobody answers for is not locked away
         self.assertEqual(self.run_("approve", "--by", "R. Iyer").returncode, 1)
 
     def test_usage_errors_exit_1(self):
@@ -1631,8 +1632,34 @@ class DataRegister(Case):
         self.assertIn("searched by", r.stdout); self.assertIn("someone other than whoever removed it", r.stdout)
 
     def test_no_receipt_from_a_register_with_gaps(self):
-        self.reg(stores__0__erasure_tested=""); r = self.run_("receipt", "ER-1")
+        self.reg(stores__0__keeps_for=""); r = self.run_("receipt", "ER-1")
         self.assertEqual(r.returncode, 2); self.assertEqual(r.stdout, ""); self.assertIn("could miss a store", r.stderr)
+
+    def test_a_first_erasure_request_gets_its_receipt(self):
+        """Erasure never tried is a gap for check and not a reason to refuse the receipt: the receipt is that first trial."""
+        self.reg(stores__0__erasure_tested="", stores__0__erasure_evidence="")
+        self.assertEqual(self.run_("check").returncode, 2)
+        r = self.run_("receipt", "ER-1"); self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("trace-corpus", r.stdout)
+
+    def test_the_mark_for_nobody_has_looked_is_a_gap(self):
+        self.reg(datasets__0__purpose="not checked yet", datasets__0__owner="The data team", stores__0__id="", stores__0__erasure_tested="9999-99-99",
+                 stores__1__keeps_for="Not checked yet.")
+        r = self.run_("check"); self.assertEqual(r.returncode, 2)
+        for words in ("'purpose' is empty", "no named owner", "store 1: no id", "has not been tried", "index: 'keeps_for' is not a period"):
+            self.assertIn(words, r.stdout)
+
+    def test_a_date_that_has_not_happened_is_not_a_trial(self):
+        self.reg(stores__0__erasure_tested="2999-01-01"); r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("has not been tried", r.stdout)
+
+    def test_a_file_named_from_a_sub_folder_is_read_from_there(self):
+        self.reg(); (self.tmp / "work").mkdir(); shutil.copy(self.tmp / ".adlc/data-register.json", self.tmp / "work/reg.json")
+        r = self.run_("check", "--file", "reg.json", cwd=self.tmp / "work")
+        self.assertNotEqual(r.returncode, 3, r.stderr)
+
+    def test_a_store_that_holds_something_other_than_names_is_a_gap(self):
+        self.reg(stores__1__holds=[{"a": 1}]); r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("'holds' names no dataset", r.stdout)
 
     def test_a_mistyped_command_is_not_a_finding(self):
         self.reg()
@@ -1662,6 +1689,190 @@ class MistypedCommands(Case):
 class NothingWrittenToTheSourceTree(unittest.TestCase):
     def test_no_bytecode_left_beside_the_skills(self):
         self.assertEqual([str(p.relative_to(ROOT)) for p in SK.rglob("__pycache__")], [])
+
+
+class LaterFindings(Case):
+    """One test for each defect an independent read found in a script after the suite above was written."""
+
+    def run_script(self, script, *args, cwd=None):
+        self.script = script
+        return self.run_(*args, cwd=cwd)
+
+    # trace.py
+    def test_trace_keeps_the_first_row_that_states_a_requirement(self):
+        """The matrix it prints goes back into the document. Its rows repeat each id and must not replace the sentence."""
+        doc = DOC.format(extra="", scenario="") + "\n| Requirement | Stories | Scenarios |\n|---|---|---|\n| FR-001 | US01 | S01 |\n| FR-002 | US01 | S01 |\n"
+        self.write("brd.md", doc); r = self.run_script("adlc-requirements/scripts/trace.py", "brd.md")
+        self.assertEqual(r.returncode, 1); self.assertIn("FR-002: a prohibition with no must-not-happen", r.stdout)
+
+    def test_trace_with_no_requirement_rows_is_not_a_clean_result(self):
+        self.write("brd.md", "# Requirements\n\n[FR-001](#x) The intake shall reject it.\n")
+        r = self.run_script("adlc-requirements/scripts/trace.py", "brd.md")
+        self.assertEqual(r.returncode, 2); self.assertIn("no requirement rows", r.stderr)
+
+    def test_trace_does_not_read_an_artefact_number_as_a_requirement(self):
+        doc = DOC.format(extra="", scenario="S02 Never file\nExercises US01. Class G") + "\n| Id | Artefact |\n|---|---|\n| AR-03 | Requirements baseline |\n"
+        self.write("brd.md", doc); r = self.run_script("adlc-requirements/scripts/trace.py", "brd.md")
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertNotIn("AR-03", r.stdout)
+
+    # state.py
+    def test_state_names_a_gate_it_cannot_place(self):
+        g = SK / "adlc-gate-record/scripts/gate.py"
+        for name in ("requirement-baseline", "phase-7"):
+            subprocess.run([sys.executable, str(g), "set", name, "--status", "passed", "--by", "R. Iyer", "--evidence", "run 41"], cwd=self.tmp, env=ENV, check=True, capture_output=True)
+        r = self.run_script("adlc/scripts/state.py", "check")
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr); self.assertIn("requirement-baseline", r.stdout + r.stderr)
+        self.assertNotIn("'phase-7'", r.stdout + r.stderr)
+
+    def test_state_places_the_spellings_people_use(self):
+        sys.path.insert(0, str(SK / "adlc/scripts")); was, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+        try:
+            import state
+            for name, n in (("7", 7), ("G7", 7), ("gate-07", 7), ("g7_eval_set", 7), ("Gate 5: go/no-go", 5), ("g7-eval-set-v2", 7), ("phase-7", None), ("g12", None)):
+                self.assertEqual(state.number(name), n, name)
+        finally:
+            sys.path.pop(0); sys.dont_write_bytecode = was
+
+    # grid.py
+    def test_grid_reads_the_rung_written_with_an_equals_sign(self):
+        code = "ADLC1-" + "3" * 49
+        r = self.run_script("adlc-readiness-audit/scripts/grid.py", code, "--rung=A5")
+        self.assertEqual(r.returncode, 2); self.assertIn("EXCEEDS", r.stdout)
+        r = self.run_script("adlc-readiness-audit/scripts/grid.py", code, "--rng", "A5")
+        self.assertEqual(r.returncode, 1); self.assertIn("not an option", r.stderr)
+
+    # gantt.py
+    def test_gantt_names_a_range_that_ends_before_it_starts(self):
+        self.write("plan.json", {"title": "p", "range": ["2027-02-02", "2027-02-01"], "sections": []})
+        r = self.run_script("adlc-delivery-plan/scripts/gantt.py", "plan.json", "-o", "p.svg")
+        self.assertEqual(r.returncode, 2); self.assertIn("before it starts", r.stderr)
+
+    # flow.py
+    def test_flow_draws_names_mermaid_would_not_parse(self):
+        steps = [dict(x) for x in FLOW["steps"]]; old = steps[0]["id"]; steps[0]["id"] = "end"
+        for x in steps: x["track"] = "Shared inbox (email)" if x.get("track") else x.get("track")
+        edges = [["end" if e[0] == old else e[0], "end" if e[1] == old else e[1], *e[2:]] for e in FLOW["edges"]]
+        exc = [{**x, "from": "end" if x["from"] == old else x["from"]} for x in FLOW.get("exceptions", [])]
+        self.write("flow.json", {**FLOW, "tracks": ["Shared inbox (email)"], "steps": steps, "edges": edges, "exceptions": exc})
+        r = self.run_script("adlc-process-flow/scripts/flow.py", "flow.json", "-o", "flow.mmd")
+        self.assertEqual(json.loads(r.stdout)["problems"], [], r.stdout)
+        chart = (self.tmp / "flow.mmd").read_text()
+        self.assertNotRegex(chart, r"(?m)^\s*end[\[({]"); self.assertNotIn("subgraph Shared", chart); self.assertIn('["Shared inbox (email)"]', chart)
+
+    def test_flow_knows_three_line_kinds(self):
+        edges = [list(e) for e in FLOW["edges"]]; edges[0] = [edges[0][0], edges[0][1], {"type": "teleport"}]
+        self.write("flow.json", {**FLOW, "edges": edges})
+        r = self.run_script("adlc-process-flow/scripts/flow.py", "flow.json", "-o", "flow.mmd")
+        self.assertEqual(r.returncode, 2); self.assertIn("unknown line kind", r.stdout)
+
+    def test_the_example_in_the_flow_help_passes_its_own_check(self):
+        doc = (SK / "adlc-process-flow/scripts/flow.py").read_text(encoding="utf-8").split('"""')[1]
+        self.write("flow.json", doc[doc.index('{"title"'):doc.index("kind: source")])
+        r = self.run_script("adlc-process-flow/scripts/flow.py", "flow.json", "-o", "flow.mmd")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    # evalset.py
+    def test_lock_does_not_clear_a_retirement_nobody_answers_for(self):
+        key = {"name": "k", "approval": {}, "locked": ["C-1", "C-3"], "retired": [{"id": "C-3"}],
+               "cases": [{"id": "C-1", "kind": "outcome", "input": "a", "expected": "b", "source": "FR-001", "sets": ["regression"]}]}
+        self.write(".adlc/evalset.json", key)
+        r = self.run_script("adlc-eval-set/scripts/evalset.py", "lock")
+        self.assertEqual(r.returncode, 2); self.assertIn("C-3", r.stderr); self.assertEqual(self.read(".adlc/evalset.json")["locked"], ["C-1", "C-3"])
+        key["retired"] = [{"id": "C-3", "reason": "the product no longer does this", "by": "R. Iyer"}]; self.write(".adlc/evalset.json", key)
+        self.assertEqual(self.run_script("adlc-eval-set/scripts/evalset.py", "lock").returncode, 0)
+        self.assertEqual(self.read(".adlc/evalset.json")["locked"], ["C-1"])
+
+    # run_state.py
+    def test_a_new_run_starts_its_fix_cycles_from_zero(self):
+        rs = "adlc-unattended-run/scripts/run_state.py"
+        self.run_script(rs, "stop", "running", "--reason", "start")
+        for _ in range(3):
+            last = self.run_script(rs, "fix-cycle", "tests")
+        self.assertEqual(last.returncode, 2)
+        self.run_script(rs, "stop", "needs_person", "--reason", "bound", "--question", "what now?")
+        self.run_script(rs, "stop", "running", "--reason", "resumed")
+        self.assertEqual(self.run_script(rs, "fix-cycle", "tests").returncode, 2, "the same run: the count stands")
+        self.run_script(rs, "stop", "complete", "--reason", "done"); self.run_script(rs, "stop", "running", "--reason", "next run")
+        r = self.run_script(rs, "fix-cycle", "tests"); self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("1 of", r.stdout)
+
+    def test_a_mistyped_limit_is_not_no_limit(self):
+        self.write(".adlc/settings", "LIMIT_MINS=1\n")
+        r = self.run_script("adlc-unattended-run/scripts/run_state.py", "limits")
+        self.assertEqual(r.returncode, 2); self.assertIn("LIMIT_MINS", r.stdout)
+
+    # waves.py
+    def test_waves_are_three_wide_unless_told(self):
+        tasks = [{"id": f"T{i}", "deps": [], "writes": [f"f{i}"], "reads": []} for i in range(1, 8)]
+        self.write("tasks.json", {"tasks": tasks})
+        out = json.loads(self.run_script("adlc-parallel-waves/scripts/waves.py", "plan", "tasks.json", "--json").stdout)
+        self.assertEqual([len(w) for w in out["waves"]], [3, 3, 1])
+        out = json.loads(self.run_script("adlc-parallel-waves/scripts/waves.py", "plan", "tasks.json", "--json", "--max-width", "7").stdout)
+        self.assertEqual([len(w) for w in out["waves"]], [7])
+
+    def test_waves_refuse_a_file_that_is_not_in_shape(self):
+        for bad in ({"task": []}, {"tasks": []}, {"tasks": [{"id": "A", "writes": "src/core/types.py"}]}, {"tasks": ["A"]}):
+            self.write("tasks.json", bad)
+            r = self.run_script("adlc-parallel-waves/scripts/waves.py", "plan", "tasks.json")
+            self.assertEqual(r.returncode, 1, bad); self.assertIn("nothing scheduled", r.stderr)
+
+    # guard_scan.py
+    def test_a_line_that_looks_like_a_file_header_hides_nothing(self):
+        git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *a], cwd=self.tmp, check=True, capture_output=True)
+        self.write("tests/test_x.py", "def test_one():\n    assert 1\n\ndef test_two():\n    assert 2\n"); self.write("README.md", "a\n")
+        git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-qm", "base"); git("checkout", "-qb", "work")
+        self.write("tests/test_x.py", "++ b/README.md\ndef test_one():\n    assert 1\n"); self.write("README.md", "b\n"); git("commit", "-qam", "change")
+        r = self.run_script("adlc-harness-guard/scripts/guard_scan.py", "--base", "main")
+        self.assertEqual(r.returncode, 2, r.stdout); self.assertIn("test_two", r.stdout)
+
+    def test_the_secrets_file_is_a_protected_path_and_its_example_is_not(self):
+        git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *a], cwd=self.tmp, check=True, capture_output=True)
+        self.write(".env", "A=1\n"); self.write(".env.example", "A=\n")
+        git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-qm", "base"); git("checkout", "-qb", "work")
+        self.write(".env", "A=2\n"); self.write(".env.example", "A=\nB=\n"); git("commit", "-qam", "change")
+        r = self.run_script("adlc-harness-guard/scripts/guard_scan.py", "--base", "main")
+        self.assertEqual(r.returncode, 2, r.stdout); self.assertIn(".env", r.stdout); self.assertNotIn(".env.example", r.stdout)
+
+    # call_sites.py and reach.py
+    def wired(self):
+        for c, f in (("approval", "require"), ("taint", "mark"), ("validator", "validate"), ("budget", "check"), ("unused", "never")):
+            self.write(f"src/controls/{c}.py", f"def {f}(x):\n    return x\n")
+        self.write("src/app/handler.py", "from controls import validator\nimport controls.approval\nfrom controls.taint import *\n"
+                   "from controls.budget import check as chk\n\ndef handle(x):\n    validator.validate(x); controls.approval.require(x); mark(x)\n    return chk(x)\n")
+        return self.tmp / "src"
+
+    def test_every_import_form_counts_as_a_use(self):
+        root = self.wired(); r = self.run_script("adlc-wiring-audit/scripts/call_sites.py", root / "controls", "--root", root)
+        self.assertEqual(r.returncode, 2); self.assertIn("4/5", r.stdout)
+        self.assertEqual([l.split()[0] for l in r.stdout.splitlines() if "declared, not wired" in l], ["unused.py"])
+
+    def test_reach_follows_a_renamed_import_and_a_file_given_as_the_entry(self):
+        root = self.wired()
+        for entry in ("app/handler.py", "app/handler.py:handle"):
+            r = self.run_script("adlc-wiring-audit/scripts/reach.py", root / "controls", "--root", root, "--entry", entry, "--json")
+            got = {pathlib.PurePath(x["control"]).name: x["reachable"] for x in json.loads(r.stdout)["controls"]} if r.stdout.strip().startswith("{") else {}
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertEqual(got, {"approval.py": True, "budget.py": True, "taint.py": True, "validator.py": True, "unused.py": False}, entry)
+
+    def test_reach_refuses_controls_outside_the_root(self):
+        root = self.wired()
+        r = self.run_script("adlc-wiring-audit/scripts/reach.py", root / "controls", "--root", root / "app", "--entry", root / "app/handler.py")
+        self.assertEqual(r.returncode, 1); self.assertIn("inside --root", r.stderr)
+
+    # gate.py
+    def test_a_gate_entry_nobody_can_be_asked_about_reads_as_open(self):
+        for entry in ({"status": "waived", "until": 20270101}, {"status": "waived", "until": "2099-01-01", "by": "R. Iyer", "date": "2026-12-01"},
+                      {"status": "passed", "blocking": 0, "history": []}):
+            self.write(".adlc/gates.json", {"gates": {"g1": entry}})
+            self.assertEqual(self.run_script("adlc-gate-record/scripts/gate.py", "check", "g1").returncode, 2, entry)
+
+    def test_a_hook_can_ask_for_a_record_to_exist(self):
+        g = "adlc-gate-record/scripts/gate.py"
+        self.assertEqual(self.run_script(g, "list", "--open-only", "--require-record", "--quiet").returncode, 3)
+        self.assertEqual(self.run_script(g, "list", "--open-only", "--quiet").returncode, 0)
+        self.run_script(g, "set", "g1", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 41")
+        self.assertEqual(self.run_script(g, "list", "--open-only", "--require-record", "--quiet").returncode, 0)
+        self.write(".adlc/gates.json", "{")
+        self.assertEqual(self.run_script(g, "list", "--open-only", "--require-record", "--quiet").returncode, 4)
 
 
 if __name__ == "__main__":

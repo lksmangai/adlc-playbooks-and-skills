@@ -27,7 +27,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 ## Procedure
 
 1. Read `.adlc/data-register.json` if it exists, and the classes and retention rules the profile names.
-2. Fill the register from what can be shown: a contract clause, a field list, a configuration value. Mark each fact you could not see "not checked yet".
+2. Fill the register from what can be shown: a contract clause, a field list, a configuration value. Mark each fact you could not see "not checked yet": the check reads that mark as a gap, which is what it is.
 3. Run `data_register.py check`. Exit 0 nothing is missing; 2 gaps, each listed; 3 no register; 4 unreadable.
 4. For gate 6, put the seven checks and their evidence in front of the data owner. Record the decision with **adlc-gate-record**.
 5. Run it again when a source, an owner, a contract, a store or a model endpoint changes.

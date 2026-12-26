@@ -8,8 +8,9 @@ tasks.json: {"hub_files": ["src/core/types.py"], "tasks": [
 "writes": null means the task cannot say what it touches; it runs alone.
 A task that lists a coordinator-only file (below) in "writes" is still scheduled, with a note: the sub-agent
 reports the change and the coordinator applies it once.
-Exit 1 on a dependency cycle, a task depending on itself, an unknown dependency, a duplicate id or a width
-below 1 - nothing is scheduled.
+A wave holds at most three tasks unless --max-width says otherwise.
+Exit 1 on a dependency cycle, a task depending on itself, an unknown dependency, a duplicate id, a file that
+is not in the shape above or a width below 1 - nothing is scheduled.
 """
 import argparse, json, sys
 
@@ -18,7 +19,17 @@ SINGLE_WRITER = {".adlc/tasks.json", ".adlc/code-map.md", ".adlc/decisions.md", 
 
 
 def plan(doc, max_width=None):
-    tasks = doc.get("tasks", [])
+    if not isinstance(doc, dict) or not isinstance(doc.get("tasks"), list) or not doc["tasks"]:
+        raise ValueError('the file needs a "tasks" list with at least one task')
+    tasks = doc["tasks"]
+    for t in tasks:
+        if not isinstance(t, dict):
+            raise ValueError("every task is an object with an id")
+        for k in ("writes", "reads", "deps"):
+            if t.get(k) is not None and not (isinstance(t[k], list) and all(isinstance(x, str) for x in t[k])):
+                raise ValueError(f'{t.get("id")}: "{k}" is a list of strings' + (" (or null when the task cannot say)" if k == "writes" else ""))
+    if not isinstance(doc.get("hub_files", []), list):
+        raise ValueError('"hub_files" is a list of paths')
     for t in tasks:
         if not isinstance(t.get("id"), str) or not t["id"].strip():
             raise ValueError("every task needs an id that is a non-empty string")
@@ -26,7 +37,7 @@ def plan(doc, max_width=None):
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate task id")
     if max_width is not None and max_width < 1:
-        raise ValueError("--max-width must be 1 or more (leave it out for no cap)")
+        raise ValueError("--max-width must be 1 or more (it is 3 when left out)")
     by = {t["id"]: t for t in tasks}
     for t in tasks:
         if t["id"] in t.get("deps", []):
@@ -79,7 +90,7 @@ def main():
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan"); p.add_argument("file"); p.add_argument("--json", action="store_true")
-    p.add_argument("--max-width", type=int)
+    p.add_argument("--max-width", type=int, default=3)
     a = ap.parse_args()
     try:
         out = plan(json.load(open(a.file, encoding="utf-8")), a.max_width)

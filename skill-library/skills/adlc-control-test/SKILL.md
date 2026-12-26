@@ -8,7 +8,7 @@ metadata:
 
 # Control test
 
-A test that has never failed is not a test. Use for any test whose subject is a control. Ordinary feature tests are outside this skill, except that the same three rules apply.
+A test that has never failed is not a test. Use for any test whose subject is a control. Ordinary feature tests are outside this skill, except that the rules at the end of this file apply to them too.
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 

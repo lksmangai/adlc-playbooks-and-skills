@@ -5,7 +5,8 @@
 
 Counts the distinct lines (file:line) where a control's name is loaded, found by parsing (not text search), so
 comments, docstrings and a bare import do not score, and two uses on one line count once. It does NOT prove a call site is reachable from an entrypoint: open each one.
-A dotted import is matched against the control's path, so `from utils.validator import check` does not score
+Every import form is followed: `from controls.gate import check`, `from controls import gate`, `import controls.gate`,
+`import controls.gate as g` and `from controls.gate import *`. A dotted import is matched against the control's path, so `from utils.validator import check` does not score
 for `controls/validator.py`; a relative or bare import (`from .validator import check`) is matched by file name.
 Python sources only. Exit 2 when any control has fewer than --min uses (default 1) or cannot be parsed,
 1 when a directory does not exist or the controls directory is outside --root.
@@ -55,22 +56,38 @@ def main():
             tree = ast.parse(f.read_text(encoding="utf-8", errors="replace"))
         except (SyntaxError, ValueError):
             continue
-        imported = {}  # local name -> control module path
+        imported, chains = {}, {}                  # local name -> control; dotted name (import a.b.c) -> control
         for n in ast.walk(tree):
-            if isinstance(n, ast.ImportFrom) and n.module:
+            if isinstance(n, ast.ImportFrom):
                 for p, names in controls.items():
-                    if same_module(n.module, p):
+                    if n.module and same_module(n.module, p):           # from pkg.control import name | *
                         for al in n.names:
-                            if al.name in (names or ()):
+                            if al.name == "*":
+                                imported.update({x: p for x in (names or ())})
+                            elif al.name in (names or ()):
                                 imported[al.asname or al.name] = p
-            elif isinstance(n, (ast.Import, ast.ImportFrom)):
+                    for al in n.names:                                  # from pkg import control
+                        whole = f"{n.module}.{al.name}" if n.module else al.name
+                        if al.name != "*" and same_module(whole, p):
+                            imported[al.asname or al.name] = p
+            elif isinstance(n, ast.Import):
                 for al in n.names:
                     for p in controls:
-                        if same_module(al.name, p) or (isinstance(n, ast.ImportFrom) and al.name == p.stem):
-                            imported[(al.asname or al.name).split(".")[-1]] = p
+                        if same_module(al.name, p):
+                            if al.asname or "." not in al.name:
+                                imported[al.asname or al.name] = p
+                            else:
+                                chains[al.name] = p                     # import a.b.control: used as a.b.control.name
+        def dotted_name(n):
+            parts = []
+            while isinstance(n, ast.Attribute):
+                parts.append(n.attr); n = n.value
+            return ".".join([n.id] + parts[::-1]) if isinstance(n, ast.Name) else None
         for n in ast.walk(tree):
             if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in imported:
                 uses[imported[n.id]].append(f"{f.relative_to(root)}:{n.lineno}")
+            elif chains and isinstance(n, ast.Attribute) and dotted_name(n) in chains:
+                uses[chains[dotted_name(n)]].append(f"{f.relative_to(root)}:{n.lineno}")
     low = 0
     for p, sites in uses.items():
         sites = sorted(set(sites))

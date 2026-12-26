@@ -5,11 +5,24 @@ Each is a count. The first three say whether controls are wired at all; the last
 | # | Scan | Run | The number means |
 | --- | --- | --- | --- |
 | 1 | Control call sites | `python3 scripts/call_sites.py <controls-dir> --root <src>`. If the repository has its own `wiring_coverage.py`, prefer it: it also proves reachability from an entrypoint | Zero call sites is a control that is documentation with a test suite. A control file the script cannot parse is listed as such and never counted as wired |
-| 2 | Irreversible actions | `grep -rnE "\.(write\|update\|delete\|create\|insert\|upsert\|send\|submit\|post\|put\|patch\|execute\|commit\|charge\|approve)\(" <adapters>` | For each: is there an idempotency key and an approval check on the same path? The second is the finding |
+| 2 | Irreversible actions | Command 2 below | For each: is there an idempotency key and an approval check on the same path? The second is the finding |
 | 3 | Egress paths | List HTTP, RPC and socket clients from the lockfile, then grep for each outside the gateway module | More than one way out is a second door, with the redaction on the wrong one |
-| 4 | Prompt-held policy | `grep -rniE "max_\|limit\|allow\|api[_-]?key\|threshold" <prompts>` | Any hit is policy that can be argued with |
-| 5 | Untrusted ingress | `grep -rnE "retriev\|search_result\|tool_output" <src>` | Is it marked as data where it enters a prompt? Unmarked ingress is the precondition for injection |
-| 6 | Authority scope | `grep -rnE "role\|scope\|policy_arn" <src> <deploy>` plus the deployment manifest | Permissions held minus permissions used is the excess |
+| 4 | Prompt-held policy | Command 4 below | Any hit is policy that can be argued with |
+| 5 | Untrusted ingress | Command 5 below | Is it marked as data where it enters a prompt? Unmarked ingress is the precondition for injection |
+| 6 | Authority scope | Command 6 below plus the deployment manifest | Permissions held minus permissions used is the excess |
+
+The commands, to copy. They are written here and not in the table because a table cell cannot hold the `|` they need:
+
+```sh
+# 2
+grep -rnE "\.(write|update|delete|create|insert|upsert|send|submit|post|put|patch|execute|commit|charge|approve)\(" <adapters>
+# 4
+grep -rniE "max_|limit|allow|api[_-]?key|threshold" <prompts>
+# 5
+grep -rnE "retriev|search_result|tool_output" <src>
+# 6
+grep -rnE "role|scope|policy_arn" <src> <deploy>
+```
 
 ## Report format
 

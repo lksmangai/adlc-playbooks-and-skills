@@ -33,7 +33,7 @@ Crossing height/order : [what is transformed, and which component first]
 Target autonomy       : [rung, and the readiness level that allows it]
 Parity or scope       : M: parity set and dual-run period | R: deliberately-dropped list, signed by [name]
 Rollback              : [what it means on this path, and when it was last run]
-Exit                  : [which of the three exits, and its rehearsal date]
+Exit                  : [which exit: switch it off | take it elsewhere | hand it over; and the date each was rehearsed]
 Hard rails            : [the rails that decide this path]
 ```
 

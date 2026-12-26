@@ -4,7 +4,9 @@
   evalset.py init                      write an empty key
   evalset.py check [--json]            exit 0 the key is sound, 2 gaps listed, 3 no key, 4 key unreadable
   evalset.py approve --by "<person>"   record that a named person approved the expected results as they stand
-  evalset.py lock                      record the regression cases present now; from here the set only grows
+  evalset.py lock                      record the regression cases present now; from here one leaves only by a
+                                       retirement with a reason and a named person. Exit 2, nothing locked, when a
+                                       retirement has neither
   evalset.py claim --passed N --of M   say what a result supports, in words. Exit 0; 1 if the numbers make no sense
 
 A case is one input with the result a person agreed is right. Each case names its sets: smoke (every change),
@@ -191,8 +193,12 @@ def main():
         d["approval"] = {"by": a.by.strip(), "on": str(datetime.datetime.now(datetime.timezone.utc).date()), "digest": digest(d)}
         save(d); print(f"approved by {a.by.strip()}: {len(d['cases'])} cases, digest {d['approval']['digest'][:12]}"); return 0
     if a.cmd == "lock":
-        now = sorted(({c["id"].strip() for c in d["cases"] if "regression" in c["sets"]} | set(d["locked"])) - {c["id"].strip() for c in d["retired"]})
-        d["locked"] = now; save(d); print(f"locked {len(now)} regression case(s). From here the set only grows"); return 0
+        good = {c["id"].strip() for c in d["retired"] if text(c.get("reason")) and names_a_person(c.get("by", ""))}
+        bad = sorted({c["id"].strip() for c in d["retired"]} - good)
+        if bad:                                     # a retirement nobody answers for does not take a case out of the lock
+            print("refused: retired without a reason and a named person: " + ", ".join(bad) + ". Nothing was locked", file=sys.stderr); return 2
+        now = sorted(({c["id"].strip() for c in d["cases"] if "regression" in c["sets"]} | set(d["locked"])) - good)
+        d["locked"] = now; save(d); print(f"locked {len(now)} regression case(s). From here a case leaves only by a retirement with a reason and a name"); return 0
 
 
 if __name__ == "__main__":

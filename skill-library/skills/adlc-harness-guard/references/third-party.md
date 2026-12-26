@@ -19,7 +19,7 @@ python3 scripts/skill_scan.py <folder>        # reads every file, runs nothing; 
 | destructive | Deletion, a forced push, a dropped table |
 | unreadable | A binary, or a link out of the folder: nothing in it was checked |
 
-The scan over-reports, and a clean scan is not a safe skill. It cannot follow obfuscated code or judge intent. It tells a person where to look first; the person still reads every file. Run on this library's own `skills` folder (`skill_scan.py skills`) it reports findings in five files, all expected: the scanner's own rule and help text, the examples quoted in the table above, the pre-push hook example in the gate-record skill, an XML namespace in the chart script, and the address that names the JSON Schema dialect in the data register script. Run from the library root it reports more, from the test fixtures that plant these defects on purpose. A test keeps that list from growing unnoticed.
+The scan over-reports, and a clean scan is not a safe skill. It cannot follow obfuscated code or judge intent. It tells a person where to look first; the person still reads every file. Run on this library's own `skills` folder (`skill_scan.py skills`) it reports findings in six files, all expected: the scanner's own rule and help text, the examples quoted in the table above, the change guard naming the secrets file as a path it protects, the pre-push hook example in the gate-record skill, an XML namespace in the chart script, and the address that names the JSON Schema dialect in the data register script. Run from the library root it reports more, from the test fixtures that plant these defects on purpose. A test keeps that list from growing unnoticed.
 
 ## The check a scan cannot do
 

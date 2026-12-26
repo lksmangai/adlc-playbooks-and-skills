@@ -54,7 +54,7 @@ A helper script keeps one contract, because unattended runs branch on it: it rea
 
 Test a skill the way a control is tested: see it fail first. Before writing one, give the task to an agent without it and keep what the agent did wrong - the step it skipped, the excuse it gave for skipping it. The skill exists to change exactly that. Write those excuses into the skill as things that mean stop ("the tests are slow, so I will run them at the end"). Then run the task again with the skill, and keep both transcripts with the pull request. A skill nobody has seen change an agent's behaviour is a document.
 
-A description is loaded in every session, by every user. Aim for about 450 characters; go over only when a `Covers` literal is what makes a recorded prompt route correctly. Four are over today because their boundaries needed the literals (`adlc-model-change`, `adlc-operate`, `adlc-human-loop`, `adlc-architecture-review`). The check fails above 650: past that, move a literal into the router's index and measure routing again.
+A description is loaded in every session, by every user. Aim for about 450 characters; go over only when a `Covers` literal is what makes a recorded prompt route correctly. Fifteen are over today, each because its boundary needed the literals; `tools/check_library.py` prints the length of every one. The check fails above 650: past that, move a literal into the router's index and measure routing again.
 
 Once a version is published, its changelog entry is fixed. Run `python3 tools/package.py --seal` after publishing: it records the version in `releases.json`, and from then on the check fails if that entry changes. A correction to something already released goes under the current version.
 

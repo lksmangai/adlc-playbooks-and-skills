@@ -25,13 +25,13 @@ The lane is chosen by what could change silently and how far the effects reach. 
 - **Shadow ends in a decision.** Before it starts, write the volume it must reach, the agreement it must show and the date it ends. Shadow acts on nothing.
 - **Promotion to shadow and promotion to on are two approvals.** The artefact tested is the artefact promoted, by digest.
 - **The way back is rehearsed.** Re-point to the previous version and revert the cache namespace with it. A key-version bump is never rolled back blind: reconcile runs in flight first.
-- **Every lane ends in a release record** naming which of the six moved, the versions before and after, and the shadow result.
+- **Every lane ends in a release record** naming which of the six moved, the versions before and after, the cache namespace it bumped, and the shadow result.
 
 ## The release record
 
 ```
 release            : [capability] [date]
-moved              : code | prompt | threshold/rule | model | knowledge | manifest | rung      (one)
+moved              : code | prompt | threshold/rule | model | knowledge | manifest      (one of the six; a rung change is recorded at gate 9, not here)
 from -> to         : [version or digest] -> [version or digest]
 lane               : A | B | C        chosen by: [the pipeline rule, path:line | a person - finding]
 re-run             : [golden diff by slice: worst slice, delta] [controls] [routing tests] [drills]

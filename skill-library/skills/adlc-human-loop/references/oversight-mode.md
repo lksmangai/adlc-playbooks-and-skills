@@ -31,7 +31,7 @@ A person who approves a hundred correct proposals approves the hundred-and-first
 | --- | --- |
 | A high approval rate is not evidence of quality | Read it beside the overturn rate from an independent sample. Never use it alone to argue for a higher rung |
 | Known-wrong cases in the queue | On a calendar, cases with a planted fault are put through the normal queue. The share that reviewers catch is reported. The reviewers know the practice exists, not which cases |
-| A floor on time per decision | A decision made faster than the case can be read is counted. A rising count is a finding about the load, not about the person |
+| Decisions faster than a read are counted | A decision made faster than the case can be read is counted, and never blocked: a minimum review time produces theatre. A rising count is a finding about the load, not about the person |
 | Fewer, better questions | Low-risk cases are settled by a written policy, not by a prompt each time. A person is asked only where their answer can change the outcome |
 | The one thing to check | The screen shows the real operands and names the check this decision needs. It does not show everything the system knows |
 | Practice | Reviewers still do a share of the work by hand, so that they can tell a wrong result when they see one |

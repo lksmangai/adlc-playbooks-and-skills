@@ -17,11 +17,17 @@ WORD = ["absent", "declared", "wired", "evidenced", "self-verifying"]
 def main():
     if not sys.argv[1:] or sys.argv[1] in ("-h", "--help"):
         print(__doc__.strip()); return 0 if sys.argv[1:] else 1
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = []
+    for x in sys.argv[1:]:                          # --rung=A3 is the same as --rung A3
+        argv += ["--rung", x.split("=", 1)[1]] if x.startswith("--rung=") else [x]
+    unknown = [x for x in argv if x.startswith("--") and x != "--rung"]
+    if unknown:
+        print(f"not an option: {' '.join(unknown)} - the only one is --rung A1..A5", file=sys.stderr); return 1
+    args = [a for a in argv if not a.startswith("--")]
     rung = None
-    if "--rung" in sys.argv:
-        i = sys.argv.index("--rung")
-        rung = sys.argv[i + 1].upper() if i + 1 < len(sys.argv) else ""
+    if "--rung" in argv:
+        i = argv.index("--rung")
+        rung = argv[i + 1].upper() if i + 1 < len(argv) else ""
         if not re.fullmatch(r"A[1-5]", rung):
             print(f"not a rung: {rung or '(nothing)'} - expected A1 to A5", file=sys.stderr); return 1
         args = [a for a in args if a.upper() != rung]
