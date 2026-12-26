@@ -26,8 +26,9 @@ The periods are placeholders for the organisation's own. They belong in a policy
    - cache namespaces are purged;
    - the index is rebuilt if it held the person's data. By design it should hold reference facts only;
    - backups are covered by key destruction, or expire inside the stated period. Know which applies to each.
-4. Search for the person in every store afterwards. Write down what was found.
-5. Each row gets a name and a date. The request is closed when every row is dated.
+4. Search for the person in every store afterwards. The person who searches is not the person who removed: a store that reports its own deletion has confirmed nothing. Write the query used and what it found.
+5. Each row gets two names and a date: who removed, who searched. The request is closed when every row is dated and every search found nothing. A search that finds something re-opens that row.
+6. Keep the receipt and the queries where the register's `erasure_evidence` points, and put the date in `erasure_tested`. The receipt records that the data went; it must not itself hold the data.
 
 Rehearse one request a year, end to end. A store that cannot return a receipt is the finding.
 

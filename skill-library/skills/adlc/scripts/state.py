@@ -7,6 +7,7 @@ Each record has its own checker, and each checker reads one file. This reads acr
 is recorded as passed while the record it rests on says otherwise.
 
   gate 1 (requirement baseline) passed   and a discovery record exists that is not a go signed as it stands
+  gate 6 (data readiness) passed         and the data register is missing or has gaps
   gate 7 (evaluation set) passed         and the answer key is missing, has gaps, or changed after approval
   gate 5 (go or no-go) passed            and gate 7 is neither passed nor under a live waiver
   gate 5 (go or no-go) passed            and no regression case is locked in the answer key
@@ -27,7 +28,7 @@ import argparse, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.normpath(os.path.join(HERE, "..", ".."))
 SIBLINGS = {"gate": "adlc-gate-record/scripts/gate.py", "evalset": "adlc-eval-set/scripts/evalset.py",
-            "discovery": "adlc-discovery/scripts/discovery.py"}
+            "discovery": "adlc-discovery/scripts/discovery.py", "data": "adlc-data-governance/scripts/data_register.py"}
 
 
 class Parser(argparse.ArgumentParser):
@@ -80,6 +81,14 @@ def main():
             unreadable.append(".adlc/discovery.json")
         elif code != 0:
             findings.append("gate 1 is recorded as passed, and the discovery record is not a go signed against the record as it stands. Run discovery.py status")
+    if passed(6):
+        code, _ = run("data", "check")
+        if code == 4:
+            unreadable.append(".adlc/data-register.json")
+        elif code == 3:
+            findings.append("gate 6 (data readiness) is recorded as passed, and there is no data register at .adlc/data-register.json")
+        elif code != 0:
+            findings.append("gate 6 (data readiness) is recorded as passed, and the data register has gaps. Run data_register.py check")
     if passed(7):
         code, _ = run("evalset", "check")
         if code == 4:
@@ -124,7 +133,7 @@ def main():
         for x in findings:
             print(f"DISAGREE    {x}")
         if not findings and not unreadable:
-            print(f"the records agree: {len(rows)} gate(s) read against the discovery record, the answer key and the evidence files")
+            print(f"the records agree: {len(rows)} gate(s) read against the discovery record, the data register, the answer key and the evidence files")
     return 4 if unreadable else 2 if findings else 0
 
 

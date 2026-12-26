@@ -936,10 +936,11 @@ class SkillScan(Case):
         r = self.run_(SK, "--json"); d = json.loads(r.stdout)
         where = {f["path"] for f in d["findings"]}
         self.assertEqual(where, {"adlc-harness-guard/scripts/skill_scan.py", "adlc-harness-guard/references/third-party.md", "adlc-gate-record/references/three-layers.md",
-                                 "adlc-delivery-plan/scripts/gantt.py"},
+                                 "adlc-delivery-plan/scripts/gantt.py",
+                                 "adlc-data-governance/scripts/data_register.py"},     # the address that names the JSON Schema dialect; nothing is fetched
                          "a new finding in this library's own skills: read it, then fix it or add it here on purpose")
         self.assertNotIn("hidden-text", {f["class"] for f in d["findings"]}); self.assertNotIn("instruction-override", {f["class"] for f in d["findings"] if "adlc-harness-guard/" not in f["path"]})
-        self.assertEqual({h for h in d["hosts"] if h != "lksmangai.github.io"}, {"www.w3.org"})
+        self.assertEqual({h for h in d["hosts"] if h != "lksmangai.github.io"}, {"www.w3.org", "json-schema.org"})
 
     def test_what_cannot_be_read_is_said_not_passed(self):
         self.clean()
@@ -1268,6 +1269,19 @@ class State(Case):
         r = self.run_("check")
         self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("the records agree", r.stdout)
 
+    def test_gate_6_passed_with_no_data_register_or_one_with_gaps(self):
+        self.gate("6")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("gate 6 (data readiness) is recorded as passed, and there is no data register", r.stdout)
+        reg = {"version": 1, "datasets": [{"id": "forms", "what": "form catalogue", "owner": "B. Iyer", "class": "internal", "personal": False,
+                                           "purpose": "name the form", "processed_in": "own tenant"}],
+               "stores": [{"id": "index", "holds": ["forms"], "keeps_for": "for debugging", "removed_by": "rebuild"}]}
+        self.write(".adlc/data-register.json", reg)
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("the data register has gaps", r.stdout)
+        reg["stores"][0]["keeps_for"] = "until the next knowledge release"; self.write(".adlc/data-register.json", reg)
+        r = self.run_("check"); self.assertEqual(r.returncode, 0, r.stdout)
+        self.write(".adlc/data-register.json", "{not json"); self.assertEqual(self.run_("check").returncode, 4)
+
     def test_gate_7_passed_with_no_answer_key(self):
         self.gate("7")
         r = self.run_("check")
@@ -1484,15 +1498,20 @@ class DataRegister(Case):
     script = "adlc-data-governance/scripts/data_register.py"
 
     def reg(self, **change):
-        d = {"capability": "renewal-check",
+        self.write("docs/contract-clause-7.md", "clause 7"); self.write(".adlc/erasure/2026-12-01.md", "searched, not found")
+        d = {"version": 1, "capability": "renewal-check",
              "datasets": [{"id": "policies", "what": "client policy documents", "owner": "A. Rao", "class": "confidential", "personal": True,
-                           "purpose": "compare renewal terms", "processed_in": "own tenant", "basis": "service contract, clause 7"},
+                           "purpose": "compare renewal terms", "processed_in": "own tenant", "basis": "service contract, clause 7",
+                           "basis_evidence": "docs/contract-clause-7.md"},
                           {"id": "forms", "what": "carrier form catalogue", "owner": "B. Iyer", "class": "internal", "personal": False,
                            "purpose": "name the form", "processed_in": "own tenant"}],
              "stores": [{"id": "trace-corpus", "holds": ["policies", "forms"], "keeps_for": "90 days", "removed_by": "nightly sweep",
-                         "on_erasure": "swept", "erasure_tested": "2026-12-01"},
+                         "on_erasure": "swept", "erasure_tested": "2026-12-01",
+                         "erasure_evidence": ".adlc/erasure/2026-12-01.md"},
                         {"id": "index", "holds": ["forms"], "keeps_for": "until the next knowledge release", "removed_by": "rebuild"}]}
         for path, v in change.items():
+            if path == "version":
+                d["version"] = v; continue
             kind, i, field = path.split("__"); d[kind][int(i)][field] = v
         self.write(".adlc/data-register.json", d)
 
@@ -1501,6 +1520,25 @@ class DataRegister(Case):
         r = self.run_("check")
         self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("2 dataset(s), 2 store(s), 0 gap(s)", r.stdout)
         self.assertEqual(before, sorted(p.name for p in (self.tmp / ".adlc").iterdir()))
+
+    def test_the_format_has_a_version_and_the_script_prints_it_as_a_schema(self):
+        self.reg(version=None); r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn('add "version": 1', r.stdout)
+        r = self.run_("schema"); s = json.loads(r.stdout)
+        self.assertEqual(r.returncode, 0); self.assertEqual(s["$id"], "adlc-data-register-v1"); self.assertEqual(s["properties"]["version"], {"const": 1})
+        self.assertIn("owner", s["properties"]["datasets"]["items"]["required"]); self.assertIn("keeps_for", s["properties"]["stores"]["items"]["required"])
+        self.assertEqual(s["properties"]["datasets"]["items"]["then"]["required"], ["basis", "basis_evidence"])
+
+    def test_a_pointer_to_evidence_must_lead_somewhere(self):
+        for change, needle in (({"datasets__0__basis_evidence": ""}, "'basis_evidence' is empty"),
+                               ({"datasets__0__basis_evidence": "docs/no-such-file.md"}, "points at docs/no-such-file.md, which is not there"),
+                               ({"stores__0__erasure_evidence": ""}, "'erasure_evidence' is empty"),
+                               ({"stores__0__erasure_evidence": ".adlc/erasure/missing.md"}, "which is not there")):
+            with self.subTest(change=change):
+                self.reg(**change); r = self.run_("check")
+                self.assertEqual(r.returncode, 2, r.stdout); self.assertIn(needle, r.stdout)
+        self.reg(datasets__0__basis_evidence="https://example.com/contracts/7", stores__0__erasure_evidence="ticket 4412")
+        self.assertEqual(self.run_("check").returncode, 0)
 
     def test_each_gap_is_named(self):
         for change, needle in (({"datasets__0__owner": "TBD"}, "policies: no named owner"),
@@ -1531,6 +1569,7 @@ class DataRegister(Case):
         self.reg(); r = self.run_("receipt", "ER-2027-001")
         self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("request: ER-2027-001", r.stdout)
         self.assertIn("trace-corpus", r.stdout); self.assertNotIn("\nindex", r.stdout); self.assertIn("every one of the 1 row(s)", r.stdout)
+        self.assertIn("searched by", r.stdout); self.assertIn("someone other than whoever removed it", r.stdout)
 
     def test_no_receipt_from_a_register_with_gaps(self):
         self.reg(stores__0__erasure_tested=""); r = self.run_("receipt", "ER-1")
@@ -1538,7 +1577,7 @@ class DataRegister(Case):
 
     def test_a_mistyped_command_is_not_a_finding(self):
         self.reg()
-        for args in ((), ("chekc",), ("receipt",), ("check", "--jsn")):
+        for args in ((), ("chekc",), ("receipt",), ("check", "--jsn"), ("schema", "extra")):
             self.assertEqual(self.run_(*args).returncode, 1, args)
 
 

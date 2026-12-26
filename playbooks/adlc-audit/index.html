@@ -382,10 +382,10 @@ footer.setfoot{container-type:inline-size}
       <li><b>Two graders per rail.</b> Where the owner and the challenger differ, the lower grade stands until the artefact is produced inside ten minutes. Record the disagreement verbatim.</li>
       <li><b>Every 3 or 4 names its artefact.</b> A link, a build number or an audit-row id written beside the grade. No artefact, no grade.</li>
       <li><b>Every grade change is dated and reasoned.</b> The old grade, the new grade, the date, the reason and who agreed, with the version of this sheet that was used. A grid that only ever moves up is the one to sample first.</li>
-      <li><b>A level is sampled before anything consumes it.</b> Before a release gate reads the overall level, someone outside the team re-checks five cells graded 3 or 4. If any one fails, the rail that holds the failed cell is re-graded in full - every rail that holds one, if more than one cell fails. The re-checker picks the five, not the team: drawn at random from the cells at 3 or 4, at least one from each rail that has any, with the list written on the sheet beside the date. Two kinds of cell go in before the draw: any cell at 3 or 4 that guards an action which cannot be undone, and any that has risen since the last audit. The draw fills what is left of the five, and if those alone come to more than five, all of them are re-checked. With fewer than five such cells, re-check all of them. With none, there is nothing to sample and the level cannot read above L3.</li>
+      <li><b>A level is sampled before anything consumes it.</b> Before a release gate reads the overall level, someone outside the team re-checks a sample of the cells graded 3 or 4. If any one fails, the rail that holds the failed cell is re-graded in full - every rail that holds one, if more than one cell fails. The re-checker picks the sample, not the team, in three steps. First, any cell at 3 or 4 that guards an action which cannot be undone, and any that has risen since the last audit. Second, one cell drawn at random from every rail that has a 3 or 4 and is not yet in the sample. Third, more drawn at random until there are at least five. On most grids that is five to seven cells: seven rails can each need one, so five is the least and never the most. The list is written on the sheet beside the date. With fewer than five such cells, re-check all of them. With none, there is nothing to sample and the level cannot read above L3.</li>
     </ol>
-    <figure class="figbox"><svg viewBox="0 0 860 250" role="img" aria-labelledby="smpT smpD"><title id="smpT">Five sampled cells, one failure, one rail re-graded</title><desc id="smpD">A seven by seven grid of illustrative grades, stages as rows and rails as columns. Five cells graded 3 or 4 are sampled by someone outside the team: Frame by Evaluation, Build by Evaluation, Ground by Governance, Design by Context and Deploy by Reliability. Four pass. Ground by Governance fails, so the whole Governance column is re-graded, and only that column. The Evaluation rail, which had two sampled cells that both passed, is left alone.</desc><g font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="#17181D">
-<text x="0" y="16" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="12" fill="#445A72">FIVE CELLS SAMPLED, ONE FAILS - WHICH RAIL IS RE-GRADED</text>
+    <figure class="figbox"><svg viewBox="0 0 860 250" role="img" aria-labelledby="smpT smpD"><title id="smpT">Six sampled cells, one failure, one rail re-graded</title><desc id="smpD">A seven by seven grid of illustrative grades, stages as rows and rails as columns. Six rails have a cell at 3 or 4, so six cells are sampled by someone outside the team, one from each: Frame by Evaluation, Build by Security, Ground by Governance, Design by Context, Frame by Value and Deploy by Reliability. Cost has none and is not sampled. Five pass. Ground by Governance fails, so the whole Governance column is re-graded, and only that column.</desc><g font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="#17181D">
+<text x="0" y="16" font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="12" fill="#445A72">ONE CELL FROM EVERY RAIL THAT HAS ONE - SIX SAMPLED, ONE FAILS</text>
 <text x="100.0" y="34" text-anchor="middle" fill="#6C6F79">Eval</text>
 <text x="146.0" y="34" text-anchor="middle" fill="#6C6F79">Sec</text>
 <text x="192.0" y="34" text-anchor="middle" fill="#B3261E" font-weight="700">Gov</text>
@@ -401,7 +401,8 @@ footer.setfoot{container-type:inline-size}
 <rect x="170" y="40" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="191" y="57" text-anchor="middle" fill="#9A9CA3">2</text>
 <rect x="216" y="40" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="237" y="57" text-anchor="middle" fill="#9A9CA3">2</text>
 <rect x="262" y="40" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="283" y="57" text-anchor="middle" fill="#9A9CA3">3</text>
-<rect x="308" y="40" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="329" y="57" text-anchor="middle" fill="#9A9CA3">3</text>
+<rect x="308" y="40" width="42" height="24" fill="#DCEFE2" stroke="#159A47" stroke-width="1.6"/>
+<text x="321" y="57" text-anchor="middle" font-weight="700">3</text><text x="338" y="57" text-anchor="middle" font-weight="700" fill="#159A47">&#10003;</text>
 <rect x="354" y="40" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="375" y="57" text-anchor="middle" fill="#9A9CA3">2</text>
 <text x="70" y="83" text-anchor="end" fill="#6C6F79">Ground</text>
 <rect x="78" y="66" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="99" y="83" text-anchor="middle" fill="#9A9CA3">3</text>
@@ -422,9 +423,9 @@ footer.setfoot{container-type:inline-size}
 <rect x="308" y="92" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="329" y="109" text-anchor="middle" fill="#9A9CA3">2</text>
 <rect x="354" y="92" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="375" y="109" text-anchor="middle" fill="#9A9CA3">3</text>
 <text x="70" y="135" text-anchor="end" fill="#6C6F79">Build</text>
-<rect x="78" y="118" width="42" height="24" fill="#DCEFE2" stroke="#159A47" stroke-width="1.6"/>
-<text x="91" y="135" text-anchor="middle" font-weight="700">4</text><text x="108" y="135" text-anchor="middle" font-weight="700" fill="#159A47">&#10003;</text>
-<rect x="124" y="118" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="145" y="135" text-anchor="middle" fill="#9A9CA3">3</text>
+<rect x="78" y="118" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="99" y="135" text-anchor="middle" fill="#9A9CA3">4</text>
+<rect x="124" y="118" width="42" height="24" fill="#DCEFE2" stroke="#159A47" stroke-width="1.6"/>
+<text x="137" y="135" text-anchor="middle" font-weight="700">3</text><text x="154" y="135" text-anchor="middle" font-weight="700" fill="#159A47">&#10003;</text>
 <rect x="170" y="118" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="191" y="135" text-anchor="middle" fill="#9A9CA3">3</text>
 <rect x="216" y="118" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="237" y="135" text-anchor="middle" fill="#9A9CA3">2</text>
 <rect x="262" y="118" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="283" y="135" text-anchor="middle" fill="#9A9CA3">2</text>
@@ -455,15 +456,15 @@ footer.setfoot{container-type:inline-size}
 <rect x="262" y="196" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="283" y="213" text-anchor="middle" fill="#9A9CA3">2</text>
 <rect x="308" y="196" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="329" y="213" text-anchor="middle" fill="#9A9CA3">2</text>
 <rect x="354" y="196" width="42" height="24" fill="#FCFBF7" stroke="#DAD7CC"/><text x="375" y="213" text-anchor="middle" fill="#9A9CA3">3</text>
-<text x="440" y="58" fill="#17181D" font-weight="700" font-size="11.5">The sample: five cells graded 3 or 4, re-checked by</text>
-<text x="440" y="74" fill="#17181D" font-weight="700" font-size="11.5">someone outside the team before a gate reads the level.</text>
-<text x="440" y="100" fill="#159A47" font-weight="400" font-size="11.5">&#10003;  Frame, Build &#215; Eval - both hold. Eval is left alone.</text>
+<text x="440" y="58" fill="#17181D" font-weight="700" font-size="11.5">The sample: one cell from each rail that has a 3 or 4,</text>
+<text x="440" y="74" fill="#17181D" font-weight="700" font-size="11.5">re-checked by someone outside the team. Cost has none.</text>
+<text x="440" y="100" fill="#159A47" font-weight="400" font-size="11.5">&#10003;  Frame &#215; Eval, Build &#215; Sec, Frame &#215; Value - hold.</text>
 <text x="440" y="118" fill="#159A47" font-weight="400" font-size="11.5">&#10003;  Design &#215; Ctx and Deploy &#215; Rel - hold.</text>
 <text x="440" y="144" fill="#B3261E" font-weight="700" font-size="11.5">&#10007;  Ground &#215; Gov - the artefact was not there.</text>
 <text x="440" y="170" fill="#17181D" font-weight="400" font-size="11.5">So the Governance rail is re-graded, all seven cells.</text>
 <text x="440" y="188" fill="#17181D" font-weight="400" font-size="11.5">A second failure on another rail would add that rail too.</text>
 <text x="440" y="214" fill="#6C6F79" font-weight="400" font-size="11.5">Grades are illustrative.</text>
-</g></svg><figcaption>The sample can land on several rails. Only a rail with a failed cell is re-graded, and it is re-graded whole, because one grade that did not hold is evidence about how that column was graded.</figcaption></figure>
+</g></svg><figcaption>The sample reaches every rail that has something to check, which is why it can be more than five. Only a rail with a failed cell is re-graded, and it is re-graded whole, because one grade that did not hold is evidence about how that column was graded.</figcaption></figure>
     <h4 class="sh4" role="heading" aria-level="3">One sheet per capability scope</h4>
     <p style="margin:0 0 4px">Grade one capability on one path. An estate on two paths - a replacement programme with an overlay bridging it - gets two sheets, and the bridge's sheet carries its retirement date in SCOPE.</p>
     <h4 class="sh4" role="heading" aria-level="3">Evidence has an age</h4>

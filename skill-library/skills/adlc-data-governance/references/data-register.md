@@ -1,6 +1,6 @@
 # The data register and the store map
 
-One file says what the capability reads and where every copy lives: `.adlc/data-register.json`, or the place the profile names. `data_register.py check` reads it.
+One file says what the capability reads and where every copy lives: `.adlc/data-register.json`, or the place the profile names. It opens with `"version": 1`, the version of this format. `data_register.py check` reads it, and `data_register.py schema` prints the same format as a JSON Schema.
 
 ## Datasets: what is read
 
@@ -12,6 +12,7 @@ One file says what the capability reads and where every copy lives: `.adlc/data-
 | `personal` | `true` or `false`. Pseudonymised data is personal. Unknown is not an answer |
 | `purpose` | Why this capability reads it. One purpose; a second use is a second decision |
 | `basis` | For personal data: the consent, contract term or rule that allows this use, as the owner stated it |
+| `basis_evidence` | For personal data: where that basis is written. A file in the repository, a link, or a record id. A file path must exist |
 | `processed_in` | Where it is stored and processed, and whether any of it crosses a residency boundary |
 
 ## Stores: where the copies are
@@ -29,7 +30,7 @@ An agent makes copies. One run commonly leaves data in six places, and each has 
 
 The `.adlc/` folder is a store too. Its records name approvers and owners and can quote inputs, so it has its own row: what it holds, the period your retention rule gives evidence, and what removes it.
 
-For each store the register records `holds` (which datasets), `keeps_for` (a period, or the rule that sets it), `removed_by` (what actually removes the data), and where it holds personal data `on_erasure` and `erasure_tested`.
+For each store the register records `holds` (which datasets), `keeps_for` (a period, or the rule that sets it), `removed_by` (what actually removes the data), and where it holds personal data `on_erasure`, `erasure_tested` (the date an erasure was last tried there) and `erasure_evidence` (where the result of that trial is kept).
 
 ## Four labels, set at the door
 

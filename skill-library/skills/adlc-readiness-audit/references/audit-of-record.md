@@ -18,9 +18,11 @@ Ask a week before for: the entry-point list, the baseline and its method, every 
 1. **Two graders for each rail.** Where they differ, the lower grade stands until the artefact is produced. Record the disagreement in their words.
 2. **Every 3 or 4 names its artefact** and its date: a link, a build number, a record id. No artefact, no grade.
 3. **Every change of grade is dated and reasoned:** old grade, new grade, date, reason, who agreed, and the version of the sheet. A grid that only ever moves up is the first to sample.
-4. **A level is sampled before a gate reads it.** Someone outside the team re-checks five cells graded 3 or 4, and picks them:
+4. **A level is sampled before a gate reads it.** Someone outside the team re-checks a sample of the cells graded 3 or 4, and picks it in three steps:
    - First, any such cell that guards an action which cannot be undone, and any that has risen since the last audit.
-   - Then a random draw fills what is left of the five, with at least one from each rail that has any. If the first kind alone come to more than five, re-check them all.
+   - Second, one cell drawn at random from every rail that has a 3 or 4 and is not yet in the sample.
+   - Third, more drawn at random until there are at least five.
+   - That is five to seven cells on most grids. Seven rails can each need one, so five is the least and never the most.
    - Fewer than five cells at 3 or 4: re-check all of them. None: the level cannot read above L3.
    - One failure re-grades that whole rail, all seven cells. Rails whose sampled cells held are left alone.
 

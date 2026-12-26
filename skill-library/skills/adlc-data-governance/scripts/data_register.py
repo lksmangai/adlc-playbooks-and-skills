@@ -4,12 +4,18 @@
   data_register.py check   [--file .adlc/data-register.json] [--json]
         exit 0 nothing missing, 2 gaps listed, 3 no register, 4 register unreadable
   data_register.py receipt <request-id> [--file .adlc/data-register.json]
-        print an erasure receipt to fill in: one row for every store that holds personal data.
+        print an erasure receipt to fill in: one row for every store that holds personal data, with who removed
+        it and, separately, who searched for it afterwards and what they found.
         exit 0 printed, 2 the register has gaps (a receipt from it would miss a store), 3 no register, 4 unreadable
+  data_register.py schema
+        print the format of the register as a JSON Schema, made from the same field lists the check uses. exit 0
 
-The register is JSON: {"capability": "...", "datasets": [...], "stores": [...]}.
-  dataset: id, what, owner, class, personal (true|false), purpose, processed_in, and basis when personal is true
-  store:   id, holds (dataset ids), keeps_for, removed_by, and when it holds personal data: on_erasure, erasure_tested (a date)
+The register is JSON: {"version": 1, "capability": "...", "datasets": [...], "stores": [...]}.
+  dataset: id, what, owner, class, personal (true|false), purpose, processed_in, and when personal is true:
+           basis, and basis_evidence (where that basis is written: a file in the repository, or a link)
+  store:   id, holds (dataset ids), keeps_for, removed_by, and when it holds personal data: on_erasure,
+           erasure_tested (a date) and erasure_evidence (where the result of that trial is kept)
+A pointer that is a file path must exist; a link (anything with ://) or a record id is taken as written.
 This reads only. It writes nothing. Exit 1 is a command that could not be understood. Any exit other than 0 means stop.
 """
 import argparse, json, pathlib, re, sys
@@ -17,6 +23,37 @@ import argparse, json, pathlib, re, sys
 NOT_A_PERSON = {"", "tbd", "todo", "n/a", "na", "none", "unknown", "owner", "someone", "team", "?"}
 NO_PERIOD = re.compile(r"^\s*$|indefinite|forever|for ?ever|permanent|as long as|until further|for debugging|unlimited|tbd|todo|unknown", re.I)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+VERSION = 1
+DATASET = ["id", "what", "owner", "class", "personal", "purpose", "processed_in"]      # always; then basis, basis_evidence when personal
+STORE = ["id", "holds", "keeps_for", "removed_by"]                                     # always; then the three below when it holds personal data
+PERSONAL_DATASET, PERSONAL_STORE = ["basis", "basis_evidence"], ["on_erasure", "erasure_tested", "erasure_evidence"]
+
+
+def schema():
+    s = lambda d="": {"type": "string", "minLength": 1, **({"description": d} if d else {})}
+    ds = {f: s() for f in DATASET + PERSONAL_DATASET}; ds["personal"] = {"type": "boolean"}
+    ds["basis_evidence"] = s("where the basis is written: a file in the repository, or a link")
+    st = {f: s() for f in STORE + PERSONAL_STORE}; st["holds"] = {"type": "array", "items": {"type": "string"}, "minItems": 1}
+    st["erasure_tested"] = {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+    st["erasure_evidence"] = s("where the result of the erasure trial is kept")
+    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"adlc-data-register-v{VERSION}", "title": "ADLC data register",
+            "type": "object", "required": ["version", "datasets", "stores"],
+            "properties": {"version": {"const": VERSION}, "capability": {"type": "string"},
+                           "datasets": {"type": "array", "items": {"type": "object", "required": DATASET, "properties": ds,
+                                        "if": {"properties": {"personal": {"const": True}}, "required": ["personal"]},
+                                        "then": {"required": PERSONAL_DATASET}}},
+                           "stores": {"type": "array", "items": {"type": "object", "required": STORE, "properties": st,
+                                      "description": f"a store that holds a personal dataset also requires {', '.join(PERSONAL_STORE)}"}}}}
+
+
+def pointer(value, base):
+    """'' when the pointer can be followed, else what is wrong with it."""
+    v = text(value)
+    if not v:
+        return "is empty"
+    if "://" in v or not re.search(r"[/\\]|\.\w{1,5}$", v):          # a link, or a record id such as 'ticket 4412'
+        return ""
+    return "" if (base / v.split("#")[0]).exists() else f"points at {v}, which is not there"
 
 
 class Parser(argparse.ArgumentParser):
@@ -43,8 +80,10 @@ def text(x):
     return x.strip() if isinstance(x, str) else ""
 
 
-def gaps(d):
+def gaps(d, base=pathlib.Path(".")):
     out, ids, personal = [], [], set()
+    if d.get("version") != VERSION:
+        out.append(f"the register does not say which version of the format it is written in: add \"version\": {VERSION}")
     for n, ds in enumerate(d["datasets"], 1):
         i = text(ds.get("id")) or f"dataset {n}"
         if not text(ds.get("id")):
@@ -63,6 +102,9 @@ def gaps(d):
             personal.add(i)
             if not text(ds.get("basis")):
                 out.append(f"{i}: personal data with no 'basis' (the consent, contract term or rule that allows this use)")
+            why = pointer(ds.get("basis_evidence"), base)
+            if why:
+                out.append(f"{i}: 'basis_evidence' {why}; a basis nobody can be shown is a basis that was said")
     held = set()
     seen = []
     for n, st in enumerate(d["stores"], 1):
@@ -86,6 +128,10 @@ def gaps(d):
                 out.append(f"{i}: holds personal data and does not say what an erasure request does here")
             if not DATE.match(text(st.get("erasure_tested"))):
                 out.append(f"{i}: erasure here has not been tried ('erasure_tested' needs a date, YYYY-MM-DD); declared is not evidenced")
+            else:
+                why = pointer(st.get("erasure_evidence"), base)
+                if why:
+                    out.append(f"{i}: 'erasure_evidence' {why}; the trial has a date and no record of what was found")
     for i in ids:
         if i not in held:
             out.append(f"{i}: no store holds it; a dataset the capability reads is kept somewhere, if only in a trace or a cache")
@@ -97,11 +143,16 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
     c = sub.add_parser("check"); c.add_argument("--file", default=".adlc/data-register.json"); c.add_argument("--json", action="store_true")
     r = sub.add_parser("receipt"); r.add_argument("request"); r.add_argument("--file", default=".adlc/data-register.json")
+    sub.add_parser("schema")
     a = ap.parse_args()
     if not a.cmd:
-        ap.error("give a command: check or receipt")
+        ap.error("give a command: check, receipt or schema")
+    if a.cmd == "schema":
+        print(json.dumps(schema(), indent=2)); return 0
     d = load(a.file)
-    found, personal = gaps(d)
+    base = pathlib.Path(a.file).resolve().parent
+    base = base.parent if base.name == ".adlc" else base          # pointers are written from the repository root
+    found, personal = gaps(d, base)
     if a.cmd == "check":
         if a.json:
             print(json.dumps({"capability": d.get("capability"), "datasets": len(d["datasets"]), "stores": len(d["stores"]), "gaps": found}, indent=2))
@@ -116,10 +167,12 @@ def main():
     rows = [s for s in d["stores"] if personal & set(s.get("holds", []))]
     print(f"Erasure receipt   request: {a.request}   capability: {d.get('capability', '')}")
     print("received: ________   legal hold checked: ________ by ________")
-    print(f"{'store':24} {'action':44} {'done by':12} date")
+    print(f"{'store':22} {'action':40} {'removed by':11} {'date':9} {'searched by':12} found afterwards")
     for s in rows:
-        print(f"{text(s.get('id')):24} {text(s.get('on_erasure')):44} {'________':12} ________")
-    print(f"closed: when every one of the {len(rows)} row(s) is dated. A row left blank is a store that still holds the data.")
+        print(f"{text(s.get('id')):22} {text(s.get('on_erasure')):40} {'________':11} {'________':9} {'________':12} yes / no")
+    print(f"closed: when every one of the {len(rows)} row(s) is dated, each was searched afterwards by someone other than whoever removed it,")
+    print("        and every search reads no. A blank row is a store that still holds the data; a 'yes' re-opens that row.")
+    print("keep:   this receipt, with the queries used for each search, where the register's erasure_evidence points.")
     return 0
 
 

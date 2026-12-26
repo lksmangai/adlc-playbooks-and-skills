@@ -17,7 +17,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 1. **What data is this, whose is it, where are the copies: write or review the register**
    - Load: `references/data-register.md`
-   - Run `python3 scripts/data_register.py check`
+   - Run `python3 scripts/data_register.py check`; `python3 scripts/data_register.py schema` prints the format, version 1, for another tool to read
 2. **"Is the data ready?", gate 6, a real sample to profile**
    - Load: `references/data-readiness.md`
 3. **A deletion or erasure request, a retention period, test or migration copies**
@@ -37,7 +37,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 - The owner of a dataset is a named person who can say whether this use is allowed. Never write one in, and never write a basis for personal data that nobody showed you.
 - "May we use it" is answered by the data owner, in writing. You report what the contract or policy says and who said it; you do not conclude that a use is lawful.
 - A store with no period, or a period with nothing that removes the data, is a gap. "Kept for debugging" is not a period.
-- Erasure is evidenced only when it was tried: one record removed, then searched for in every store. Until then it is declared.
+- Erasure is evidenced only when it was tried: one record removed, then searched for in every store by someone other than whoever removed it, with the result kept where `erasure_evidence` points. Until then it is declared.
+- A pointer to evidence is a file in the repository, a link or a record id. Never fill one in with a path you did not open.
 - An audit trail is not exempt from an erasure request. The row stays and the key that unlocks personal content is destroyed.
 - Serving data is not training data. A tuning set is a separate, approved subset: use **adlc-model-change**.
 - Never open live personal data to fill the register where a masked sample will do, and never paste a record into a report.

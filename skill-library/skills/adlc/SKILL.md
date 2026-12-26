@@ -40,7 +40,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 
 ## Do the records agree?
 
-Each record in `.adlc/` has its own checker. To read across them - a gate recorded as passed while the answer key changed, go-live passed before the evaluation set was approved, evidence edited after a decision - run `python3 scripts/state.py check`. Exit 0 they agree, 2 they disagree, 3 no gate is recorded, 4 a record cannot be read. It needs the whole library installed.
+Each record in `.adlc/` has its own checker. To read across them - a gate recorded as passed while the answer key changed, data readiness passed while the data register has gaps, go-live passed before the evaluation set was approved, evidence edited after a decision - run `python3 scripts/state.py check`. Exit 0 they agree, 2 they disagree, 3 no gate is recorded, 4 a record cannot be read. It needs the whole library installed.
 
 ## Dependency order
 
@@ -61,7 +61,7 @@ Each record in `.adlc/` has its own checker. To read across them - a gate record
 
 ## When the request is ambiguous
 
-If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, with the agent's part, the automated check and the human decision. If it names an artefact, `references/artefacts.md` gives its one name, its owner and the skill that writes it. If the person uses another framework's words - a governance domain, their own gate names, adoption levels - translate with `references/crosswalk.md` and then work in this set's terms.
+If the request names a literal thing - a file name, an identifier prefix, a document type - look it up in `references/quick-index.md` before asking. If it names a step in the lifecycle, or asks who does what, look it up in `references/journey.md`: every step, with the agent's part, the automated check and the human decision. If it names an artefact, `references/artefacts.md` gives its one name, its owner, the skill that writes it, who reads it next and what to do when it is missing, a draft or out of date. If the person uses another framework's words - a governance domain, their own gate names, adoption levels - translate with `references/crosswalk.md` and then work in this set's terms.
 
 Ask one concrete question about the outcome the person wants. Never ask which skill.
 
