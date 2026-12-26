@@ -49,6 +49,8 @@ No skill names an organisation, a customer, a colour or a template. Those belong
 
 Each playbook has a "Skills for this playbook" table that links to skill folders in this repository, and skills carry `Go deeper:` links to playbook sections on the published sites. Renaming a skill folder or a section `id` breaks one of those; `python3 tools/check_links.py` fails when either side points at something the other no longer has, when a packaged `.skill` file differs from its folder, and when the grid script's rail or stage names drift from the audit sheet.
 
+The shared vocabulary has one machine-readable home for each list, and the check compares the rest against it: rails, stages and grade words in `adlc-readiness-audit/scripts/grid.py` (against the audit sheet), the nine gates in `adlc-gate-record/references/nine-gates.md` (against the Engineering playbook), the artefact register in `adlc/references/artefacts.md` (against the Engineering playbook) and the published-frameworks table in `adlc/references/crosswalk.md` (against the front door). Change a name in both places in one commit; the check names the other place when you forget.
+
 When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request.
 
 ## Releases

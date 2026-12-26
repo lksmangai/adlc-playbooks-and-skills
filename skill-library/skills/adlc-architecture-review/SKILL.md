@@ -1,6 +1,6 @@
 ---
 name: adlc-architecture-review
-description: "Write or review an architecture decision record and design for an agentic capability before build: deterministic-first decisions, which actions need a person's approval at all, the governed boundary, tool contracts, fitness functions, and how a capability is described when exposed to other agents. Covers ADR, gate 2, decision ladder, 'does this need an approval gate', approval policy, choke point, egress, idempotency key, fitness function, MCP exposure, tool description, agent-to-agent, plug-in, registry, extension point, additive change, 'design review'."
+description: "Write or review an architecture decision record and design for an agentic capability before build: deterministic-first decisions, which actions need a person's approval at all, the governed boundary, tool contracts, fitness functions, and how a capability is described when exposed to other agents. Covers ADR, gate 2, decision ladder, 'does this need an approval gate', approval policy, choke point, egress, idempotency key, fitness function, MCP exposure, tool description, agent-to-agent, plug-in, registry, extension point, additive change, 'design review', context design, context window, compaction."
 license: MIT
 metadata:
   version: "2.2.0"

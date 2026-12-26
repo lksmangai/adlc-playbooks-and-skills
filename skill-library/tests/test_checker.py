@@ -87,6 +87,16 @@ class Checker(unittest.TestCase):
         self.cases(lambda c: c.pop("adlc-debug"))
         self.expect("add an entry for adlc-debug")
 
+    def test_too_few_prompts_that_should_load_nothing(self):
+        p = self.lib / "tests" / "routing-cases.json"; d = json.loads(p.read_text(encoding="utf-8"))
+        d["no_skill"] = d["no_skill"][:2]; p.write_text(json.dumps(d), encoding="utf-8")
+        self.expect("'no_skill' needs at least 5 prompts")
+
+    def test_a_prompt_cannot_be_both_a_case_and_nothing(self):
+        p = self.lib / "tests" / "routing-cases.json"; d = json.loads(p.read_text(encoding="utf-8"))
+        d["no_skill"].append(d["cases"]["adlc-debug"]["must_select"][0]); p.write_text(json.dumps(d), encoding="utf-8")
+        self.expect("it cannot be both")
+
     def test_too_few_routing_cases(self):
         self.cases(lambda c: c["adlc-debug"].update(must_select=c["adlc-debug"]["must_select"][:2]))
         self.expect("adlc-debug needs at least 3 must_select")
@@ -211,6 +221,15 @@ class RoutingScore(unittest.TestCase):
     def test_all_pass(self):
         r = self.score(self.rows())
         self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("3/3 prompts passed", r.stdout)
+
+    def test_a_prompt_that_should_load_nothing(self):
+        self.cases["no_skill"] = ["p9"]; (self.tmp / "cases.json").write_text(json.dumps(self.cases))
+        r = self.score(self.rows(p9=None))
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("4/4 prompts passed", r.stdout); self.assertIn("should load nothing", r.stdout)
+        r = self.score(self.rows(p9="adlc-a"))
+        self.assertEqual(r.returncode, 2, r.stdout); self.assertIn("3 loaded one where none was due", r.stdout)
+        self.cases["no_skill"] = "p9"; (self.tmp / "cases.json").write_text(json.dumps(self.cases))
+        self.assertEqual(self.score(self.rows()).returncode, 1)
 
     def test_one_miss_in_three_fails(self):
         rows = self.rows(); rows[0]["selected"] = "adlc-b"

@@ -18,8 +18,8 @@ Every line points at evidence or says "not done" with an owner. A named person r
 - [ ] Behaviour at a rate limit ..................... <queue | shed | fail, as designed>
 
 ## Able to stop
-- [ ] Stop control rehearsed ........................ <date, time taken, who>
-- [ ] Rollback rehearsed ............................ <date, time taken>
+- [ ] Stop control rehearsed ........................ <date, time taken, who - not the runbook's author>
+- [ ] Rollback rehearsed ............................ <date, time taken, who - not the runbook's author>
 - [ ] Degraded mode designed and tried ............. <what the people see>
 
 ## Ready for people

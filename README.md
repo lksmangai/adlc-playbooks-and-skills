@@ -104,7 +104,7 @@ python3 -m unittest discover -s tools/tests           # the repository checkers 
 
 All need Python 3.9 or later and no packages, and all run on every pull request. The checkers read only. Each checker is itself tested by planting one defect at a time in a copy and expecting it to be named.
 
-Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the thirty names and descriptions chose the intended skill for all 213 recorded prompts on each of three passes. An earlier run of 200 missed one prompt on one pass, and the results say which. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
+Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the thirty names and descriptions chose the intended skill for all 221 recorded prompts on each of three passes, eight of which are requests that should load no skill at all. Earlier runs missed one prompt of 200 and four of 221, and the results say which and what changed. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
 
 ## What is deliberately not here
 

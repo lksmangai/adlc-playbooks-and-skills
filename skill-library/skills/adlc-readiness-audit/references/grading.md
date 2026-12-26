@@ -48,6 +48,4 @@ A grade of 3 or 4 rests on an artefact, and an artefact describes the system as 
 
 Where either fails, grade the cell 2 until the evidence is produced again, and say in the record that it lapsed, not that it failed.
 
-Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/
-
-Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#skills
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#grade

@@ -39,7 +39,7 @@ The playbooks link to the same files: each "Skills for this playbook" table has 
    - A team on more than one of these agents can use `.agents/skills/`, which Copilot, Cursor, Antigravity and Codex all read; Claude Code needs `.claude/skills/`.
    - Folder names were checked against each vendor's documentation in December 2026. They change; if a skill does not load, check that agent's documentation first.
    - Thirteen skills call small Python scripts. They need a mode in which the agent may run commands (agent mode). In a chat-only mode the instructions still load, but the numbers the scripts produce will not.
-   - The routing figure in this repository (213 of 213 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
+   - The routing figure in this repository (221 of 221 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
    - The Claude app: run `python3 skill-library/tools/package.py`. It writes one `.skill` file per skill to `skill-library/dist/`, which you can add in the app if your organisation allows uploaded skills.
 2. Start a new session so the skills are picked up.
 3. Say: "Set up ADLC here and map this repo." `adlc-codebase-onboard` reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.
@@ -62,6 +62,17 @@ onboard -> frame brief -> requirements -> gate 1
 You do not have to name a skill. "Write a frame brief for renewal triage", "which controls actually run?" and "can we go to A3?" each route to the right one. The table of what to say is in [`skill-library/README.md`](../skill-library/README.md).
 
 Every arrow that crosses a gate is a person's decision. The skills prepare the evidence and record the outcome. They never decide.
+
+## Starting smaller than the set
+
+Thirty skills and nine playbooks are the whole shelf, not the first week. A first capability owes less:
+
+- **Three gates are on every change:** the requirement baseline, the architecture and the merge. The other six bind only when their trigger holds (a change request, a release, data in scope, AI behaviour in scope, an exception, a rung change). The Engineering playbook's gate lesson has the table.
+- **Start at the lowest rung.** At A1 a person does the work and the agent assists, and the cap asks for no more than level 1. Each rung above is earned by evidence, so the controls arrive when the autonomy does.
+- **The control register says which rows apply.** Its "Applies to" column drops what a small, low-consequence capability does not owe. Nothing in a profile or a starting point loosens a control that does apply.
+- **A first pass in five requests:** map the repository, write the frame brief, agree the answer key, make one change test-first, record the gate. The other skills load when the work reaches them.
+
+A shared platform, several teams or a regulated use adds rows; it does not change the method. The front door's "by role" table and each playbook's quick start say where to read next.
 
 ## What to expect from the skills
 

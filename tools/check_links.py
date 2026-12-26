@@ -94,6 +94,24 @@ for block in ("RAILS", "STAGES"):
     for name in re.findall(r'"([^"]+)"', m.group(1)) if m else []:
         if name.lower() not in sheet:
             fails.append(f"grid.py {block} has '{name}', which the audit sheet does not use: change both together")
+_m = re.search(r"WORD\s*=\s*\[(.*?)\]", grid, re.S)
+for name in re.findall(r'"([^"]+)"', _m.group(1)) if _m else []:
+    if name.lower() not in sheet:
+        fails.append(f"grid.py WORD has '{name}', which the audit sheet does not use: change both together")
+_eng = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", books["engineering-playbook"]))).lower()
+_gates = re.findall(r"^\| (\d) ([^|]+?) \|", (SK / "adlc-gate-record" / "references" / "nine-gates.md").read_text(encoding="utf-8"), re.M)
+if [n for n, _ in _gates] != [str(i) for i in range(1, 10)]:
+    fails.append("skills/adlc-gate-record/references/nine-gates.md should list gates 1 to 9, in order")
+for _n, name in _gates:
+    if name.lower() not in _eng:
+        fails.append(f"nine-gates.md calls gate {_n} '{name}', which the Engineering playbook does not: change both together")
+
+# no credential-shaped text anywhere that is published (the library check covers the skills; this covers the rest)
+for _p in sorted(ROOT.rglob("*")):
+    if _p.is_file() and _p.suffix in (".md", ".py", ".json", ".yml", ".yaml", ".html", ".txt") and ".git" not in _p.parts and "dist" not in _p.parts and "tests" not in _p.parts:
+        _t = _p.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][A-Za-z0-9/+_-]{20,}['\"]", _t) or re.search(r"AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}", _t):
+            fails.append(f"{_p.relative_to(ROOT)} contains something shaped like a credential")
 
 # 5. the same list in a playbook and in a skill
 _art = set(re.findall(r"\bAR-\d\d\b", (SK / "adlc" / "references" / "artefacts.md").read_text(encoding="utf-8")))

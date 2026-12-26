@@ -164,6 +164,18 @@ class Links(Copy):
         r = self.run_()
         self.assertIn("'Context & recall', which the audit sheet does not use", r.stdout)
 
+    def test_a_gate_or_grade_named_differently_in_a_skill_and_a_playbook(self):
+        self.edit("skill-library/skills/adlc-gate-record/references/nine-gates.md", "| 6 Data readiness |", "| 6 Data sign-off |")
+        self.edit("skill-library/skills/adlc-readiness-audit/scripts/grid.py", '"evidenced"', '"zz-shown"')
+        r = self.run_()
+        self.assertIn("calls gate 6 'Data sign-off', which the Engineering playbook does not", r.stdout)
+        self.assertIn("WORD has 'zz-shown', which the audit sheet does not use", r.stdout)
+
+    def test_something_shaped_like_a_credential_outside_the_skills(self):
+        self.edit("docs/getting-started.md", "# Getting started", "# Getting started\n\ntoken = '" + "a1B2" * 6 + "'")
+        r = self.run_()
+        self.assertIn("docs/getting-started.md contains something shaped like a credential", r.stdout)
+
 
 del Copy   # the base class holds no tests of its own to run
 

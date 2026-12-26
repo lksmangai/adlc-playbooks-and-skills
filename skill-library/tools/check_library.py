@@ -173,6 +173,18 @@ for prompt, kinds in sorted(both_sides.items()):
     elif kinds.count("near_miss") > 1:
         fail(f"tests/routing-cases.json: the prompt {prompt!r} is a near miss for two skills; the scorer can hold one expectation for a prompt")
 
+# the other side of every boundary at once: requests that use the library's words and are not its work
+try:
+    _none = json.loads((ROOT / "tests" / "routing-cases.json").read_text(encoding="utf-8")).get("no_skill", [])
+except (OSError, ValueError):
+    _none = []
+if not isinstance(_none, list) or len([p for p in _none if isinstance(p, str) and p.strip()]) < 5:
+    fail("tests/routing-cases.json: 'no_skill' needs at least 5 prompts that should load nothing; a router that is never tested on what is not its work is only half tested")
+else:
+    for prompt in _none:
+        if " ".join(str(prompt).split()).lower() in both_sides:
+            fail(f"tests/routing-cases.json: the prompt {prompt!r} is in 'no_skill' and is also a case for a skill; it cannot be both")
+
 # a released version's changelog entry is never rewritten
 rel_path = ROOT / "releases.json"
 if rel_path.exists():

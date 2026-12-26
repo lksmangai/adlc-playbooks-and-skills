@@ -53,7 +53,7 @@ Hold it once the effect is contained. It is blameless and it is specific.
 | What changed beforehand | The release records for the window, by kind of change |
 | What detected it | Which signal, owned by whom, or who outside the team reported it first |
 | Loop closure | The regression case ids, the commit, the rung decision, the re-audit date |
-| Actions | Each with one owner and a date. No action without both |
+| Actions | Each with one owner and a date. No action without both. An action is closed by its evidence - the test, the control record, the drill - never by its date passing |
 
 A Sev-1 or Sev-2 is a re-audit trigger. Set the re-audit date before the review ends.
 

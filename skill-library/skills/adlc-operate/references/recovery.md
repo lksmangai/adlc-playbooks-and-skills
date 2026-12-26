@@ -24,7 +24,7 @@ The stores of decisions (approvals, revocations, the audit record) are never rol
 
 ## Twelve failures, one required behaviour each
 
-Check that the design declares each row and that a drill exists for it.
+Check that the design declares each row and that a drill exists for it. A drill is run from the written runbook by someone who did not write it; where they had to ask, the runbook is the finding.
 
 | When this fails | The required behaviour |
 | --- | --- |

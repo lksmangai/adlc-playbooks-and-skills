@@ -27,11 +27,14 @@ def main():
     a = ap.parse_args()
     norm = lambda p: " ".join(str(p).split()).lower()
     try:
-        cases = json.loads(pathlib.Path(a.cases).read_text(encoding="utf-8"))["cases"]
+        whole = json.loads(pathlib.Path(a.cases).read_text(encoding="utf-8"))
+        cases = whole["cases"]
         prompts = {}
         for skill, c in cases.items():
             for p in list(c.get("must_select", [])) + [pair[0] for pair in c.get("near_miss", [])]:
                 prompts.setdefault(norm(p), p)
+        for p in whole.get("no_skill", []):
+            prompts.setdefault(norm(p), p)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
         print(f"error: cannot read the cases file ({type(e).__name__}: {e})", file=sys.stderr); return 1
     if a.list:
