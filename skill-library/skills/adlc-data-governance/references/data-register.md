@@ -54,4 +54,4 @@ Class, purpose, retention class and the source's entitlement are attached when a
 - A store the register does not list. Search the code for where prompts, traces and caches are written.
 - A fallback route or a second model endpoint that takes the data across a class or residency boundary.
 
-Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#datafoundation
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#dataregister
