@@ -351,5 +351,52 @@ class Identify(unittest.TestCase):
         self.assertEqual(self.run_(d).returncode, 2)
 
 
+
+
+class Install(unittest.TestCase):
+    """install.py copies every skill into one agent's folder, and refuses to write over what is there."""
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-inst-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+
+    def run_it(self, *args):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "install.py"), *args], env={**ENV, "HOME": str(self.tmp / "home")}, capture_output=True, text=True, timeout=120)
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def test_each_agent_gets_every_skill_in_its_own_folder(self):
+        want = sorted(p.name for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists())
+        for agent, folder in (("claude", ".claude/skills"), ("copilot", ".github/skills"), ("cursor", ".cursor/skills"), ("antigravity", ".agents/skills")):
+            repo = self.tmp / agent; repo.mkdir()
+            r = self.run_it("--agent", agent, "--repo", str(repo))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(sorted(p.name for p in (repo / folder).iterdir()), want)
+            self.assertTrue((repo / folder / "adlc-gate-record" / "scripts" / "gate.py").exists())
+            self.assertFalse((repo / folder / "_template").exists())
+
+    def test_it_refuses_to_write_over_a_skill_and_copies_nothing(self):
+        repo = self.tmp / "r"; (repo / ".claude/skills/adlc").mkdir(parents=True); (repo / ".claude/skills/adlc/mine.txt").write_text("keep")
+        r = self.run_it("--agent", "claude", "--repo", str(repo))
+        self.assertEqual(r.returncode, 2); self.assertIn("Nothing was copied", r.stderr)
+        self.assertEqual([p.name for p in (repo / ".claude/skills").iterdir()], ["adlc"])
+        self.assertEqual((repo / ".claude/skills/adlc/mine.txt").read_text(), "keep")
+        self.assertEqual(self.run_it("--agent", "claude", "--repo", str(repo), "--force").returncode, 0)
+        self.assertFalse((repo / ".claude/skills/adlc/mine.txt").exists())
+
+    def test_a_dry_run_copies_nothing(self):
+        repo = self.tmp / "d"; repo.mkdir()
+        r = self.run_it("--agent", "codex", "--repo", str(repo), "--dry-run")
+        self.assertEqual(r.returncode, 0); self.assertIn("would copy", r.stdout); self.assertEqual(list(repo.iterdir()), [])
+
+    def test_user_install_goes_under_home_and_an_unknown_one_is_refused(self):
+        r = self.run_it("--agent", "copilot", "--user")
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertTrue((self.tmp / "home/.copilot/skills/adlc/SKILL.md").exists())
+        r = self.run_it("--agent", "cursor", "--user")
+        self.assertEqual(r.returncode, 2); self.assertIn("--dest", r.stderr)
+
+    def test_one_of_agent_or_dest_is_required(self):
+        self.assertEqual(self.run_it().returncode, 2)
+        self.assertEqual(self.run_it("--agent", "claude", "--dest", str(self.tmp / "x")).returncode, 2)
+
 if __name__ == "__main__":
     unittest.main()

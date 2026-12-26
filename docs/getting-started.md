@@ -39,7 +39,7 @@ The playbooks link to the same files: each "Skills for this playbook" table has 
    - A team on more than one of these agents can use `.agents/skills/`, which Copilot, Cursor, Antigravity and Codex all read; Claude Code needs `.claude/skills/`.
    - Folder names were checked against each vendor's documentation in December 2026. They change; if a skill does not load, check that agent's documentation first.
    - Thirteen skills call small Python scripts. They need a mode in which the agent may run commands (agent mode). In a chat-only mode the instructions still load, but the numbers the scripts produce will not.
-   - The routing figure in this repository (199 of 200 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
+   - The routing figure in this repository (213 of 213 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
    - The Claude app: run `python3 skill-library/tools/package.py`. It writes one `.skill` file per skill to `skill-library/dist/`, which you can add in the app if your organisation allows uploaded skills.
 2. Start a new session so the skills are picked up.
 3. Say: "Set up ADLC here and map this repo." `adlc-codebase-onboard` reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.

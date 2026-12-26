@@ -15,8 +15,13 @@ An independent recheck of all thirty skills against the playbooks, the published
 - Every skill passes the Agent Skills reference validator (`agentskills validate`), as well as this library's own checker.
 - `README.md` says where to copy the skills for GitHub Copilot, Cursor, Google Antigravity and OpenAI Codex as well as Claude Code.
 - The router's phrase index points to the new references.
-- No skill's description changed, so routing is as measured for 2.0.0.
-- 245 tests in this folder.
+- `tools/install.py`: one command copies every skill into the folder of the coding agent you name (`--agent claude | copilot | cursor | antigravity | codex`), for one repository or with `--user` for all of yours. It refuses to write over skills that are already there, and `--dry-run` copies nothing.
+- The router's precedence list says that a review of a diff is `adlc-code-review` whoever wrote the diff, and that `adlc-parallel-waves` is for splitting the work and checking completion reports.
+- `adlc-walkthrough-deck`: a deck is checked for contrast, for status not shown by colour alone and for alternative text. `adlc-operate/references/drift.md`: cost per case moving with no release behind it is a drift signal. `README.md`: the records in `.adlc/` are evidence and are kept as your retention policy says.
+- **Routing was measured again: 213 of 213 prompts on each of three passes.** No description changed since 2.0.0; thirteen prompts were added for the content that 2.1.0 and 2.2.0 put into existing skills, to check that the unchanged descriptions still lead there. `tests/ROUTING-RESULTS.md` has the row and its limits.
+- The scripts' tests and the checker pass on Python 3.9 and on 3.13, and the repository now runs both on every push.
+- The zip carries `BUILD.json`: the version, the counts, the number of tests that passed, the Python used and the routing stamp it was built with.
+- 250 tests in this folder.
 
 ## v2.1.0
 

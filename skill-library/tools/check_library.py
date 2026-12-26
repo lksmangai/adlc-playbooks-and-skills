@@ -58,7 +58,7 @@ for n in dirs:
     if not desc:
         fail(f"skills/{n}/SKILL.md: add a description")
     if len(desc) > 1024:
-        fail(f"skills/{n}/SKILL.md: description is {len(desc)} characters; the limit is 1024")
+        fail(f"skills/{n}/SKILL.md: description is {len(desc)} characters; the Agent Skills format allows at most 1024, and this library's own ceiling is 650")
     if "<" in desc or ">" in desc:
         fail(f"skills/{n}/SKILL.md: remove angle brackets from the description")
     if "Covers " not in desc:

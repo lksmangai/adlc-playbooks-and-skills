@@ -16,6 +16,7 @@ No release moved, and the numbers did. The inputs changed, or the world the answ
 - **Each signal has a threshold and an owner written before it fires.** "We will know it when we see it" is no monitor.
 - **A drift alarm opens a lane B review** (`references/release-lanes.md`): the golden set is re-run, and extended with cases from the new population. It is never answered by moving the threshold that fired.
 - **Drift in the eval set counts too.** A golden set that no longer resembles live traffic passes a capability that is failing. Compare the set's mix with production's on a schedule.
+- **Cost drifts too.** Cost per completed case, tokens per case and resets per session moving with no release behind them is a drift signal, with a threshold and an owner like the others (`adlc-measure`).
 - **Check the monitor.** Record when each drift check last fired, in production or in a drill. One that has never fired has never been seen to work.
 - **Sustained drift is a rung question.** If the outcome signal stays past its threshold, the capability steps down a rung while the cause is found. Stepping down needs nobody's permission.
 - **Memory and learned rules drift with the world.** Anything the capability has been taught is reviewed against the same signals, and refreshed or retired.

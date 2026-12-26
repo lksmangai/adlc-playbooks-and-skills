@@ -24,6 +24,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Three questions about a control, three skills.** Does it run on the request path: **adlc-wiring-audit**. Does it refuse when it should: **adlc-control-test**. How far has the whole capability got, and what caps it: **adlc-readiness-audit**.
 - **People meeting the capability** - how work arrives, the review queue, the approval screen, what each role sees - is **adlc-human-loop**.
 - **Building is its own skill.** Writing or changing code - implement, add, extend, refactor - is **adlc-build-change**: ask first, reuse before writing, test first, the smallest diff.
+- **A review of a diff is a review, whoever wrote the diff.** Reading what sub-agents changed is **adlc-code-review**. Splitting work between sub-agents and checking their completion reports is **adlc-parallel-waves**.
 - **A fault before a review.** Unexpected behaviour, a failing run or "it stopped" is **adlc-debug**. Reading a change that works is **adlc-code-review**.
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
 - **Path before plan on a legacy system.** Any request to wrap, rebuild or replace an existing system starts at **adlc-modernise**.

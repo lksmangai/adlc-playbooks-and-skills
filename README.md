@@ -37,7 +37,7 @@ A playbook explains a practice once and says why. A skill does it every time: wh
 
 No git? Use **Code > Download ZIP** on this page, or take a single skill as a `.skill` file from [`skill-library/dist/`](skill-library/dist/).
 
-Python 3.9 or later for the helper scripts; no packages, no service, no cost. The folders for each agent, for one repository or for all of yours, and the fuller set-up are in [Getting started](docs/getting-started.md).
+Python 3.9 or later for the helper scripts; no packages, no service, no cost. Or let one command do the copying: `python3 skill-library/tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`). The folders for each agent, for one repository or for all of yours, and the fuller set-up are in [Getting started](docs/getting-started.md).
 
 ## Three ideas worth taking
 
@@ -104,7 +104,7 @@ python3 -m unittest discover -s tools/tests           # the repository checkers 
 
 All need Python 3.9 or later and no packages, and all run on every pull request. The checkers read only. Each checker is itself tested by planting one defect at a time in a copy and expecting it to be named.
 
-Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the thirty names and descriptions chose the intended skill for 199 of 200 recorded prompts on three passes; the one that did not hold is named in the results. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
+Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the thirty names and descriptions chose the intended skill for all 213 recorded prompts on each of three passes. An earlier run of 200 missed one prompt on one pass, and the results say which. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours.
 
 ## What is deliberately not here
 

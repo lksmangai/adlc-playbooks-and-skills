@@ -8,6 +8,22 @@ permissions:
 env:
   PYTHONDONTWRITEBYTECODE: "1"
 jobs:
+  oldest-and-newest-python:
+    # the scripts promise Python 3.9 or later; run their tests on the oldest and the newest
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tests for the helper scripts and the library checker
+        run: python3 -m unittest discover -s skill-library/tests
+      - name: Skill library - structure, routing cases, links and index
+        run: python3 skill-library/tools/check_library.py
   check:
     runs-on: ubuntu-latest
     steps:

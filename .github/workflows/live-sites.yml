@@ -3,6 +3,8 @@ name: live sites
 # It compares the ten published pages with the copies in this repository and lists any linked section that is missing live.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 1 * *"   # the first of each month: are the published pages still the repository's pages, with every linked section there?
 permissions:
   contents: read
 jobs:

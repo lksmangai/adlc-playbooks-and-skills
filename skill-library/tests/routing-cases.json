@@ -39,7 +39,8 @@
    "must_select": [
     "Should we put agents in front of the legacy policy system or rebuild it?",
     "Declare the path for claims intake: O, M or R",
-    "Prepare the handover pack for the client's engineering team"
+    "Prepare the handover pack for the client's engineering team",
+    "The legacy system has no API - may the agent drive its screens instead?"
    ],
    "near_miss": [
     [
@@ -135,7 +136,9 @@
    "must_select": [
     "Draft the ADR for the renewal check",
     "Review this design before gate 2",
-    "Write the description for the tool we expose over MCP"
+    "Write the description for the tool we expose over MCP",
+    "The agent forgets its rules once the history has been compacted - review the context design",
+    "Review what goes into the model's context window and in what order"
    ],
    "near_miss": [
     [
@@ -286,7 +289,8 @@
     "Can I edit the CI workflow to fix this?",
     "Check this branch for removed tests or added skips before I open the PR",
     "Add a ratchet for broad exception handlers",
-    "I found a skill on GitHub that does code review - is it safe to install?"
+    "I found a skill on GitHub that does code review - is it safe to install?",
+    "The agent wants to add a server to .cursor/mcp.json - is it allowed to?"
    ],
    "near_miss": [
     [
@@ -357,7 +361,8 @@
     "Which of our eval cases should run on every pull request and which only before release?",
     "All 40 cases passed. What pass rate can we actually claim from that?",
     "Last week's incident is closed. Add it to the regression set so it cannot come back",
-    "The agent got the right answer but called the refund tool twice. How do we test for that?"
+    "The agent got the right answer but called the refund tool twice. How do we test for that?",
+    "Our offline pass rate is higher than what we see live - is the model spotting the test cases?"
    ],
    "near_miss": [
     [
@@ -378,7 +383,9 @@
    "must_select": [
     "Write a test that proves the approval gate refuses",
     "This control test has never failed - is that a problem?",
-    "Add tests for the budget ceiling"
+    "Add tests for the budget ceiling",
+    "Write the test that the AI disclosure is shown before the first model output",
+    "Test that the fairness thresholds block a release"
    ],
    "near_miss": [
     [
@@ -458,7 +465,8 @@
     "Write the threat model for the renewal agent against the OWASP agentic top 10",
     "Could a poisoned document in the index make the agent change its goal? Review the design for that",
     "Plan a red-team exercise before we raise this capability's autonomy",
-    "A customer asked us to delete their data. Does that reach the agent's memory and the traces?"
+    "A customer asked us to delete their data. Does that reach the agent's memory and the traces?",
+    "Could someone plant an answer in the shared response cache that other tenants then receive?"
    ],
    "near_miss": [
     [
@@ -531,7 +539,8 @@
    "must_select": [
     "What level are we at? ADLC1-3333323232331233333332332232333333333333333333333",
     "Can we move this capability to A3?",
-    "Grade the security rail"
+    "Grade the security rail",
+    "This evidence is a year old - does the grade of 3 still stand?"
    ],
    "near_miss": [
     [
@@ -553,7 +562,9 @@
     "Write a metric card for straight-through processing",
     "Is cost per case safe to report on its own?",
     "Where is our AI delivery spend going?",
-    "How often are our gates being waived or overridden?"
+    "How often are our gates being waived or overridden?",
+    "What share of cases must the agent finish before it saves any money?",
+    "Estimate the energy used per completed case"
    ],
    "near_miss": [
     [
@@ -595,7 +606,9 @@
     "What should our run record contain?",
     "We are changing the extraction prompt in production - what review does that need?",
     "Completion rate fell and nothing was released - is this drift?",
-    "Decommission the old reconciliation agent"
+    "Decommission the old reconciliation agent",
+    "Is it safe to resume the runs after last night's restore?",
+    "Write up the post-incident review for the wrong filings"
    ],
    "near_miss": [
     [

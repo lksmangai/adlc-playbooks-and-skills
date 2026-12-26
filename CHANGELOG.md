@@ -10,7 +10,10 @@ The release for 1 January 2027. An independent recheck of the thirty skills agai
 - **The guard knows more than one coding agent.** `guard_scan.py` protects the settings, hooks and tool-server lists of Cursor, Copilot, Codex and Gemini-based agents by default, and `skill_scan.py` reports a skill that writes into any agent's folders.
 - **The format's own validator passes.** All thirty skills pass `agentskills validate`. The thirteen that ship scripts say so in the `compatibility` field.
 - The skill library's README lists the install folder for five coding agents.
-- No skill's description changed, so the routing measurement stands. 285 tests: 245 for the skill library and 40 for the repository's checkers, the reference implementation and the poems.
+- **Routing measured again: 213 of 213 prompts on each of three passes**, with thirteen prompts added for the new content and no description changed.
+- **One command to install:** `python3 skill-library/tools/install.py --agent <name>` copies every skill into that coding agent's folder and refuses to write over what is there.
+- The tests run on the oldest and the newest supported Python (3.9 and 3.13) on every push, and the check that the published pages match the repository now also runs on the first of each month.
+- 290 tests: 250 for the skill library and 40 for the repository's checkers, the reference implementation and the poems.
 - **The playbooks were rechecked the same way, and four things were added.** Architecture: *When the window fills: what must still be true* (rules are read again from their source after a compaction; a large tool result goes to a file; it is tested). Developer: *Every coding agent's configuration is a protected path*. QA: *A model may recognise a test* (make cases look like the work; report the gap between the offline and the live rate). Measurement: *Energy and carbon: a line on the card, with its limits*.
 - Checked and found current: the dates the playbooks give for the EU AI Act after the 2026 omnibus (stand-alone high-risk rules from 2 December 2027).
 - Playbook edition 2.2.0.

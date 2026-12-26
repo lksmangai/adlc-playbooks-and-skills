@@ -24,6 +24,7 @@ A must-select prompt passes only when its skill loaded on every run. One pass in
 | 2026-12-22 | 1.8.0 | The same | 163 / 163 | None. Against 1.7.0, two descriptions changed (`adlc-model-change`, `adlc-wiring-audit`) and five prompts were added |
 | 2026-12-22 | 1.9.0 | The same | 175 / 175 | None. Against 1.8.0, one skill was added (`adlc-discovery`), no existing description changed, and twelve prompts were added, three of them near misses on neighbouring skills |
 | 2026-12-23 | 2.0.0 | The same | 199 / 200 | One. "Review what the sub-agents changed" (a near miss on `adlc-parallel-waves`, intended for `adlc-code-review`) went to `adlc-parallel-waves` on one pass of three. Three skills were added, no existing description changed, and twenty-five prompts were added. The run was not repeated to get a cleaner figure |
+| 2026-12-26 | 2.2.0 | The same | 213 / 213 | None. No skill was added and no description changed since 2.0.0. Thirteen prompts were added for what 2.1.0 and 2.2.0 put into existing skills (context design, the tests the rules ask for, recovery and the incident review, the break-even rate, energy, a screen as the only door, a cache that can be written, evidence that has aged, another agent's configuration). The prompt that missed on one pass in the 2.0.0 run went to `adlc-code-review` on all three passes this time, with nothing changed: read that as the spread between runs, not as a fix |
 
 The raw results are kept in the repository, which is public and is the source of truth, not in the installed copy: https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/tests/results - each file written by `record_routing.py` and kept beside the cases file it was recorded against. The installed copy carries only the stamp, `tests/results/measured.json`: the date, the score, and a hash of the descriptions and cases it was measured on. The commands below run in a checkout of the repository. The cases file grows, so score an old run with its own:
 
@@ -34,6 +35,7 @@ python3 tests/routing_score.py tests/results/2026-12-22-run3.jsonl --cases tests
 python3 tests/routing_score.py tests/results/2026-12-22-run4.jsonl --cases tests/results/2026-12-22-run4.cases.json        # 163/163
 python3 tests/routing_score.py tests/results/2026-12-22-run5.jsonl --cases tests/results/2026-12-22-run5.cases.json        # 175/175
 python3 tests/routing_score.py tests/results/2026-12-23-run6.jsonl --cases tests/results/2026-12-23-run6.cases.json        # 199/200
+python3 tests/routing_score.py tests/results/2026-12-26-run7.jsonl --cases tests/results/2026-12-26-run7.cases.json        # 213/213
 ```
 
 Scored against today's cases file, the first two report six prompts with no runs: those prompts were added later. The scorer says so.

@@ -18,8 +18,11 @@ if (ROOT / "VERSION").read_text().strip() in _published:
     sys.exit(f"v{(ROOT / 'VERSION').read_text().strip()} is recorded as published. Its files are fixed: change VERSION before building again.")
 if subprocess.call([sys.executable, str(ROOT / "tools" / "check_library.py")]) != 0:
     sys.exit("check failed - nothing packaged")
-if subprocess.call([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"], cwd=ROOT) != 0:
-    sys.exit("tests failed - nothing packaged")
+_t = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"], cwd=ROOT, capture_output=True, text=True)
+if _t.returncode != 0:
+    sys.stderr.write(_t.stderr[-3000:]); sys.exit("tests failed - nothing packaged")
+import re as _re0, platform as _pf
+_ran = _re0.search(r"Ran (\d+) tests?", _t.stderr)
 SK = ROOT / "skills"
 dist = ROOT / "dist"; dist.mkdir(exist_ok=True)
 for old in dist.glob("*"):
@@ -38,6 +41,18 @@ with zipfile.ZipFile(dist / f"adlc-skills-{version}.zip", "w", zipfile.ZIP_DEFLA
     for f in sorted(ROOT.rglob("*")):
         if f.is_file() and not (skip & set(f.relative_to(ROOT).parts)) and not (f.relative_to(ROOT).parts[:2] == ("tests", "results") and f.name != "measured.json"):   # raw routing runs stay in the repository; the stamp ships
             z.write(f, f"adlc-skills/{f.relative_to(ROOT)}")
+    # what this build was checked with, so a copy can say how it was made
+    _stamp = json.loads((ROOT / "tests" / "results" / "measured.json").read_text(encoding="utf-8")) if (ROOT / "tests" / "results" / "measured.json").exists() else None
+    z.writestr("adlc-skills/BUILD.json", json.dumps({
+        "version": version,
+        "skills": len([d for d in SK.iterdir() if d.is_dir() and (d / "SKILL.md").exists()]),
+        "scripts": len(list(SK.glob("*/scripts/*.py"))),
+        "checker": "tools/check_library.py: 0 failures",
+        "tests_passed": int(_ran.group(1)) if _ran else None,
+        "python_used_to_build": _pf.python_version(),
+        "routing_measured": _stamp,
+        "how_to_check": "python3 tools/check_library.py && python3 -m unittest discover -s tests; python3 tools/identify.py <this zip> says whether it is a published release",
+    }, indent=2) + "\n")
 # verify what was built against the source it was built from, file by file
 lib = zipfile.ZipFile(dist / f"adlc-skills-{version}.zip")
 lib_files = {i.filename: lib.read(i) for i in lib.infolist() if not i.is_dir()}

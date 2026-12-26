@@ -34,5 +34,6 @@ Footer     : [text]  ·  Prepared for <audience>  ·  [classification]
 - The logo is the real one, in the right variant for its background.
 - When restyling: the text and slide order are unchanged - compare the extracted text before and after.
 - You looked at the rendered slides, not only at the script's output.
+- Everyone in the room can read it: text and status colours meet a 4.5 to 1 contrast against their background, no status is shown by colour alone, and every chart and picture has alternative text.
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#readers

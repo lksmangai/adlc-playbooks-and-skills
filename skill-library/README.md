@@ -8,7 +8,7 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 
 ## Set-up (ten minutes, once per repository)
 
-1. **Install the whole library.** Skills hand work to each other, so install all thirty folders from `skills/` (not `_template`).
+1. **Install the whole library.** Skills hand work to each other, so install all thirty folders from `skills/` (not `_template`). One command does it: `python3 tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`), run from the repository you want them in; add `--user` to install for yourself everywhere, or `--dry-run` to see what it would do. It refuses to write over skills that are already there. To copy by hand instead:
    The skills are plain `SKILL.md` folders in the open Agent Skills format, so the same folders work in every agent that reads it. Only the destination differs:
 
    | Coding agent | For one repository (commit it) | For yourself, everywhere |
@@ -104,7 +104,7 @@ If an agent using these skills does any of the above, that is a defect in the li
 
 ## Where things are kept
 
-Everything lives in `.adlc/` at the repository root.
+Everything lives in `.adlc/` at the repository root. Gate records, decisions, audits, reviews and incident records there are evidence: keep them for as long as your retention policy says such records are kept, and do not prune them to tidy the repository.
 
 | Path | What | Written by |
 | --- | --- | --- |
