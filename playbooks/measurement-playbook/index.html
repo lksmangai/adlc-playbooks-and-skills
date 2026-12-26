@@ -2875,6 +2875,14 @@ footer.setfoot{container-type:inline-size}
 <li><strong>Report cost per escalated case on its own line.</strong> Folded into the average, it hides exactly the cases that decide whether the Agent pays.</li>
 <li><strong>State the break-even rate beside the actual rate</strong> on the metric card, so a fall in <em>r</em> is read against the line it must stay above.</li>
 </ul>
+<h3 class="sub-h" id="energy">Energy and carbon: a line on the card, with its limits</h3>
+<p>Sustainability reporting increasingly asks what purchased AI services consume. An agent programme can answer for its own use if it counts the right thing, and misleads if it borrows a headline figure.</p>
+<ul>
+<li><strong>A provider&rsquo;s per-prompt figure is not your figure.</strong> One provider reports 0.24 Wh for its median text prompt in a consumer assistant (Elsworth and others, Google, 2025). That is a median, for chat, on that provider&rsquo;s infrastructure. Published figures differ in what they count and cannot be compared with each other.</li>
+<li><strong>An agent case is many calls with long inputs.</strong> One estimate puts a typical query at about a third of a watt-hour and a reasoning-heavy one, with fifteen times the tokens, at about thirteen times that (Microsoft Research, <em>Energy use of AI inference</em>, 2025). Tokens per completed case move the number far more than the choice of headline figure.</li>
+<li><strong>So measure what you can: calls and tokens per completed case,</strong> by model tier, from the same run records as cost per case. Convert with the provider&rsquo;s own factor where one is published, and say which factor and what it covers.</li>
+<li><strong>Report it as an estimate with its method,</strong> never as a measurement. Its pair is cost per completed case: the two usually fall together, and a change that lowers one while raising the other deserves a look.</li>
+</ul>
 <h3 class="sub-h" id="tiermix">Where more than one model is behind the same capability</h3>
   <p>A tiered design - deterministic rules deciding what a rule can prove, a small task-tuned model doing classification, extraction and validation, a frontier model doing ambiguity and comparison - moves cost, latency and data residency at the same time rather than trading one for another, which is why it is spreading. What it does to this dimension is make <strong>the mix a variable in every figure on the page</strong>.</p>
   <div class="grid g3">

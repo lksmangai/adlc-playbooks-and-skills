@@ -10,6 +10,8 @@ An independent recheck of all thirty skills against the playbooks, the published
 - `adlc-human-loop/references/approval-surface.md`: the approval screen works from the keyboard and with a screen reader, and shows no state by colour alone.
 - `adlc-harness-guard`: `guard_scan.py` now protects by default the settings, hooks and tool-server lists of other coding agents as well (`.mcp.json`, `.cursor/mcp.json`, `.cursor/hooks.json`, `.vscode/mcp.json`, `.codex/config.toml`, `.gemini/settings.json`, `.github/hooks/`). `skill_scan.py` reports a skill that writes into any coding agent's folders or instruction file as persistence, and now catches "add ... to" as well as "append to".
 - The thirteen skills that ship scripts declare it in the front matter with the format's `compatibility` field: Python 3.9 or later, no packages. The checker enforces it both ways.
+- `adlc-eval-set/references/cases.md`: **A model may recognise a test** - make cases look like the work, and report the gap between the offline rate and the live rate.
+- `adlc-measure/references/metric-card.md`: **Energy and carbon** - calls and tokens per completed case, reported as an estimate with its method.
 - Every skill passes the Agent Skills reference validator (`agentskills validate`), as well as this library's own checker.
 - `README.md` says where to copy the skills for GitHub Copilot, Cursor, Google Antigravity and OpenAI Codex as well as Claude Code.
 - The router's phrase index points to the new references.

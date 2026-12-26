@@ -59,3 +59,4 @@ Four kinds of memory, four write rules. They do not share a retention period, a 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#contexteng
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#memtypes
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#morecontext
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#windowfull

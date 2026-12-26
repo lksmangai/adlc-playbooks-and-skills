@@ -63,6 +63,14 @@ Label every benefit figure with the step it has reached, and never add figures f
 
 A figure with no evidence for its step moves down to the last step it can show.
 
+## Energy and carbon
+
+- A provider's per-prompt figure is a median for its own product and is not your figure. Published figures differ in what they count.
+- Measure calls and tokens per completed case, by model tier, from the same run records as cost per case.
+- Convert with the provider's own factor where one is published; state the factor and what it covers.
+- Report an estimate with its method, never a measurement. Its pair is cost per completed case.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#cards
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#estimates
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#energy

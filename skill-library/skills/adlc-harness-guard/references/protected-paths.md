@@ -28,3 +28,4 @@ Exit code 2 (or a structured deny) blocks. Exit code 1 does not. A hook that cra
 One test per guard, on every pull request: a known-bad input is blocked, a known-good input passes. A hook that stopped firing looks exactly like a clean run.
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#harness
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#agentconfig

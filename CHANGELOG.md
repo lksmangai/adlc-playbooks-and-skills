@@ -11,7 +11,9 @@ The release for 1 January 2027. An independent recheck of the thirty skills agai
 - **The format's own validator passes.** All thirty skills pass `agentskills validate`. The thirteen that ship scripts say so in the `compatibility` field.
 - The skill library's README lists the install folder for five coding agents.
 - No skill's description changed, so the routing measurement stands. 285 tests: 245 for the skill library and 40 for the repository's checkers, the reference implementation and the poems.
-- Playbook edition 2.2.0. The playbooks' text is unchanged in this release.
+- **The playbooks were rechecked the same way, and four things were added.** Architecture: *When the window fills: what must still be true* (rules are read again from their source after a compaction; a large tool result goes to a file; it is tested). Developer: *Every coding agent's configuration is a protected path*. QA: *A model may recognise a test* (make cases look like the work; report the gap between the offline and the live rate). Measurement: *Energy and carbon: a line on the card, with its limits*.
+- Checked and found current: the dates the playbooks give for the EU AI Act after the 2026 omnibus (stand-alone high-risk rules from 2 December 2027).
+- Playbook edition 2.2.0.
 
 ## Poems - 2026-12-23
 
