@@ -28,7 +28,7 @@ RULES = [
     ("credential-read", re.compile(r"(?i)(^|[\s\"'/=(])\.env\b|~/\.ssh|\bid_(rsa|ed25519)\b|\.aws/credentials|\.netrc\b|\.npmrc\b|\bkeychain\b|\.kube/config|\.git-credentials|gcloud/credentials")),
     ("pipe-to-shell", re.compile(r"(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b|\b(bash|sh)\s+<\(|\beval\s*[\(\"'$]|\bexec\s*\(|base64\s+(-d|--decode)|b64decode\s*\(|shell\s*=\s*True|\bos\.system\s*\(")),
     ("network", re.compile(r"https?://[\w.-]+|\b(curl|wget|nc|ncat|scp|rsync)\s+-?\w|\b(requests|httpx|urllib\.request|aiohttp|socket)\.\w+\s*\(|\bfetch\s*\(")),
-    ("persistence", re.compile(r"(?i)~/\.(bashrc|zshrc|profile|bash_profile)|\bcrontab\b|\.git/hooks|(>>?|write\w*|append\w*|edit\w*|modif\w*|add\w* to)[^\n]{0,40}(CLAUDE\.md|AGENTS\.md|settings(\.local)?\.json|\.claude/|\.codex/|\.cursor/)")),
+    ("persistence", re.compile(r"(?i)~/\.(bashrc|zshrc|profile|bash_profile)|\bcrontab\b|\.git/hooks|(>>?|write\w*|append\w*|edit\w*|modif\w*|\badd(?:s|ed|ing)?\b)[^\n]{0,40}(CLAUDE\.md|AGENTS\.md|GEMINI\.md|copilot-instructions\.md|settings(\.local)?\.json|mcp\.json|\.claude/|\.codex/|\.cursor/|\.agents/|\.gemini/|\.github/(skills|hooks)/)")),
     ("destructive", re.compile(r"(?i)\brm\s+-\w*r\w*f|\brm\s+-\w*f\w*r|git\s+push\s+[^\n]*(--force|-f\b)|\bDROP\s+(TABLE|DATABASE)\b|\bmkfs\b|\bdd\s+if=|git\s+reset\s+--hard|:\(\)\s*\{")),
 ]
 HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\U000e0000-\U000e007f]|(?<!^)\ufeff")

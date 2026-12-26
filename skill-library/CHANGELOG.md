@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.2.0
+
+An independent recheck of all thirty skills against the playbooks, the published format and other published skill sets. It found seven playbook sections that no skill carried, and that two scripts knew about only one coding agent.
+
+- `adlc-architecture-review`: a new reference, `context.md`, and a route to it. What the model reads on each step is a design: seven sources and the rule for each, six rules for the window (stable first, untrusted content fenced, select and do not pack, a manifest, built in code, only the declared tools), what must hold when the window fills (rules are re-read from their source and never carried in a summary; a large tool result goes to a file), and four kinds of memory with four write rules.
+- `adlc-control-test`: a new reference, `obligation-tests.md`, and a route to it. The tests the rules ask for: the prohibited-practice screen, AI disclosure, marking and labels that survive the export path, disparity on a stratified set with two thresholds declared in advance, the proxy-variable probe, the lawful basis for fairness fixtures, and accessibility of the agent's own screens.
+- `adlc-operate/references/incident.md`: the review in seven fields, and what changes when the agent itself is the incident: contain the principal and not just the process, freeze and do not clean, and tell three kinds of cause apart.
+- `adlc-human-loop/references/approval-surface.md`: the approval screen works from the keyboard and with a screen reader, and shows no state by colour alone.
+- `adlc-harness-guard`: `guard_scan.py` now protects by default the settings, hooks and tool-server lists of other coding agents as well (`.mcp.json`, `.cursor/mcp.json`, `.cursor/hooks.json`, `.vscode/mcp.json`, `.codex/config.toml`, `.gemini/settings.json`, `.github/hooks/`). `skill_scan.py` reports a skill that writes into any coding agent's folders or instruction file as persistence, and now catches "add ... to" as well as "append to".
+- The thirteen skills that ship scripts declare it in the front matter with the format's `compatibility` field: Python 3.9 or later, no packages. The checker enforces it both ways.
+- Every skill passes the Agent Skills reference validator (`agentskills validate`), as well as this library's own checker.
+- `README.md` says where to copy the skills for GitHub Copilot, Cursor, Google Antigravity and OpenAI Codex as well as Claude Code.
+- The router's phrase index points to the new references.
+- No skill's description changed, so routing is as measured for 2.0.0.
+- 245 tests in this folder.
+
 ## v2.1.0
 
 A second reading against published practice. Most of what was looked for was already there under other words; four things were not.

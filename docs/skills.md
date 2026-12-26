@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 2.1.0. Thirty skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 13 cases helper scripts (16 in all) that use the Python standard library only.
+Version 2.2.0. Thirty skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 13 cases helper scripts (16 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -19,7 +19,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-discovery`](../skill-library/skills/adlc-discovery/SKILL.md) | Discovery before the brief: seats, question set, graded evidence, signed verdict | `discovery.py` | Discovery |
 | [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Which capability first, frame brief, change impact | - | Engineering |
 | [`adlc-requirements`](../skill-library/skills/adlc-requirements/SKILL.md) | Requirements document (BRD) with traceability | `trace.py` | Engineering |
-| [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure | - | Architecture |
+| [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure, what the model reads (context, compaction, memory) | - | Architecture |
 | [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role, in-the-loop or on-the-loop | - | Architecture |
 | [`adlc-process-flow`](../skill-library/skills/adlc-process-flow/SKILL.md) | Process flows with owners and failure routes | `flow.py` | Engineering, Architecture |
 | [`adlc-delivery-plan`](../skill-library/skills/adlc-delivery-plan/SKILL.md) | Delivery plan and Gantt chart | `gantt.py` | Dev |
@@ -42,7 +42,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-build-change`](../skill-library/skills/adlc-build-change/SKILL.md) | Make a change: ask, reuse, test first, smallest diff | `scope_check.py` | Dev |
 | [`adlc-eval-set`](../skill-library/skills/adlc-eval-set/SKILL.md) | The answer key: approved cases, four sets, path and outcome | `evalset.py` | QA |
 | [`adlc-security-review`](../skill-library/skills/adlc-security-review/SKILL.md) | Threat model on the ten agentic risks, data rules, red-team plan | - | QA |
-| [`adlc-control-test`](../skill-library/skills/adlc-control-test/SKILL.md) | Prove a control refuses | - | QA |
+| [`adlc-control-test`](../skill-library/skills/adlc-control-test/SKILL.md) | Prove a control refuses; the tests the rules ask for (disclosure, marking, fairness, accessibility) | - | QA |
 | [`adlc-code-review`](../skill-library/skills/adlc-code-review/SKILL.md) | Five-lens review | - | QA, Dev |
 | [`adlc-debug`](../skill-library/skills/adlc-debug/SKILL.md) | Hypothesis-led debugging | - | Dev |
 | [`adlc-wiring-audit`](../skill-library/skills/adlc-wiring-audit/SKILL.md) | Which controls actually run | `call_sites.py`, `reach.py` | Dev |
@@ -55,7 +55,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-readiness-audit`](../skill-library/skills/adlc-readiness-audit/SKILL.md) | Grade the 7x7 grid | `grid.py` | Audit sheet |
 | [`adlc-measure`](../skill-library/skills/adlc-measure/SKILL.md) | Metric cards, pairs, spend leaks, measures of the delivery system | - | Measurement |
 | [`adlc-go-live`](../skill-library/skills/adlc-go-live/SKILL.md) | Go or no-go: readiness, load and cost, people, card, inventory | - | Operations |
-| [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Release lanes, swaps, drift, incidents, run record, retirement | - | Operations |
+| [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Release lanes, swaps, drift, incidents and their review, recovery, run record, retirement | - | Operations |
 
 ## Documents
 

@@ -6,7 +6,7 @@ Take the list from the profile (`Guard: protected paths`) or `.adlc/protected-pa
 | --- | --- | --- |
 | Pipeline | `.github/workflows/**`, CI configuration | It decides what every future change is checked against |
 | Ownership | `CODEOWNERS` | It decides who can clear a finding |
-| Agent configuration | `.claude/settings.json`, hook scripts, skill and sub-agent folders, tool-server lists, instruction files | It runs or steers inside the agent |
+| Agent configuration | The settings, hooks and tool-server lists of every coding agent the repository uses (for example `.claude/settings.json`, `.mcp.json`, `.cursor/mcp.json`, `.cursor/hooks.json`, `.vscode/mcp.json`, `.codex/config.toml`, `.gemini/settings.json`, `.github/hooks/`), skill and sub-agent folders, instruction files | It runs or steers inside the agent |
 | Gates and ratchets | gate scripts, ratchet scripts, `*baseline*`, floors, allow-lists | The agent is graded by them |
 | The answer key | golden sets, frozen eval sets, parity fixtures, acceptance tests, `min_accuracy` and other thresholds | An agent that can edit its test will |
 | Secrets | `.env`, `.env.*` (not `*.example`), private keys, credential stores | Never read, never written |

@@ -2,8 +2,9 @@
 name: adlc-delivery-plan
 description: "Build or check a delivery plan: phases, tasks with dates, work types and milestones as a Gantt chart, plus the per-period table of what the customer sees. Covers delivery plan, sprint plan, Gantt chart, milestones, phase view, bi-weekly build table, gantt.py, plan.json, 'what the customer sees at the end of it'."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Delivery plan

@@ -18,6 +18,7 @@ change guard where one exists.
 import argparse, fnmatch, json, os, re, subprocess, sys
 
 DEFAULT_PROTECTED = [".github/workflows/*", ".github/CODEOWNERS", "CODEOWNERS", ".claude/settings.json", ".claude/hooks/*",
+                     ".mcp.json", ".cursor/mcp.json", ".cursor/hooks.json", ".vscode/mcp.json", ".codex/config.toml", ".gemini/settings.json", ".github/hooks/*",
                      "*baseline*", "*_floor*", ".adlc/protected-paths", ".adlc/gates.json"]
 SKIP = re.compile(r"@pytest\.mark\.(skip|skipif|xfail)|pytest\.(skip|xfail|importorskip)\(|unittest\.skip|\b(it|test|describe)\.(skip|todo)\(|\bx(it|describe)\(|\.only\(")
 TESTDEF = re.compile(r"^\s*(?:async\s+)?def\s+(test_\w+)|^\s*(?:it|test)\(\s*['\"]([^'\"]+)")

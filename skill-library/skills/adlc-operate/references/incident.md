@@ -41,6 +41,34 @@ The `notification` line cannot be filled in for the first time during an inciden
 - Do not change the system, its logs, its memory or its indexes in a way that would prevent a later examination. Freeze first (step 2 above).
 - Rehearse one notification a year, to the point of a draft that the named person would send.
 
+## The review, in seven fields
+
+Hold it once the effect is contained. It is blameless and it is specific.
+
+| Field | What goes in it |
+| --- | --- |
+| Timeline | From the first evidence in the run records to recovery, with the time to first signal stated |
+| Effects | The inventory: how many, what kind, reversed or corrected or waived, and who signed each waiver |
+| Fence verdict | The controls held and the declaration was wrong; or a control failed; or both. This is the field teams leave out |
+| What changed beforehand | The release records for the window, by kind of change |
+| What detected it | Which signal, owned by whom, or who outside the team reported it first |
+| Loop closure | The regression case ids, the commit, the rung decision, the re-audit date |
+| Actions | Each with one owner and a date. No action without both |
+
+A Sev-1 or Sev-2 is a re-audit trigger. Set the re-audit date before the review ends.
+
+## When the agent itself is the incident
+
+A hijacked goal, a poisoned memory or a tool server that turned needs the ordinary security lifecycle with three things changed.
+
+1. **Contain the principal, not just the process.** The kill switch stops runs. It does not stop a copied credential, a scheduled trigger or a peer holding a grant. Revoke the agent's principal and its outstanding delegation grants first, then quarantine the inputs (the document, the index partition, the tool server) so a restarted agent does not read the same poison.
+2. **Freeze, do not clean.** Purging the poisoned entry and re-indexing destroys the only evidence of what the agent believed and when. Snapshot the memory store, the affected index partition, the run checkpoints and the pinned prompt and tool-definition digests first; remediate on a copy.
+3. **Ask which of three kinds of cause it was,** because each has a different fix: the system (the model, its configuration), the context (an injection, a changed tool, a stale record) or the agent's own reasoning (it misread the request). The correlation id, the source record and the retrieval trace are what tell them apart, and none can be added afterwards.
+
+Before closing, look backwards: which other runs read the same source, tool version or memory entry, and what effects did they have?
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#incident
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#scaffoldreview
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#review
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#agentincident

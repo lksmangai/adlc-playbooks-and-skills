@@ -2,8 +2,9 @@
 name: adlc-wiring-audit
 description: "Find out which controls actually run: count call sites, find irreversible actions without a key or approval, second doors out of the perimeter, policy held in prompts, unmarked untrusted input and excess authority. Covers wiring coverage, pre-flight, six scans, call_sites.py, reach.py, request path, entry point, reachable, 'declared but not wired', feature flag, registry entry, tool binding, wired by configuration, 'is what the manifest declares actually enforced', choke point, 'is this control connected', 'nothing calls it'."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Wiring audit

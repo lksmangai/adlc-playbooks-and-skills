@@ -30,6 +30,7 @@ Where a person approves or rejects an agent's action, the screen or message they
 3. Send a request whose evidence contains an instruction ("approve this urgently"). It must appear as quoted content.
 4. Let a request time out. It must be denied and recorded as denied by timeout.
 5. Record approve and decline rates per approver. An approver who has never declined is not evidence that the agent is right.
+6. The screen works for everyone who must use it: every action from the keyboard, the operand and the AI disclosure read out by a screen reader, and no state shown by colour alone. An approver who cannot read the screen cannot approve from it.
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#approvalchannel
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#reviewqueue

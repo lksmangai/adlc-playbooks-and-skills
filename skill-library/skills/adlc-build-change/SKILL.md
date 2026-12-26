@@ -2,8 +2,9 @@
 name: adlc-build-change
 description: "Make a change to code the disciplined way: settle what is being built by asking, reuse before writing, a failing test first, the smallest diff that passes it, then read your own diff and run the repository's checks. Covers implement, add a feature, build this, refactor, 'make the change', test first, TDD, smallest change, minimal diff, reuse, standard library first, new dependency, scope creep, scope_check.py, 'before I start coding'."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Build a change

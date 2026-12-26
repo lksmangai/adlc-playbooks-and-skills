@@ -2,8 +2,9 @@
 name: adlc-requirements
 description: "Write, review, merge or amend the business requirements document for a capability - the baseline that goes to gate 1 - with requirements that can be failed, user stories, test scenarios and traceability in one document. Covers BRD, business requirements, functional requirements, FR-/NFR- identifiers, EARS 'shall' sentences, user stories, operational test scenarios, traceability matrix, trace.py, build-readiness score, 'full requirements document', consolidating drafts."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Requirements document

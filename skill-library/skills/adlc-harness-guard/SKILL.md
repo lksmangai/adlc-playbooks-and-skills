@@ -2,8 +2,9 @@
 name: adlc-harness-guard
 description: "Set up, check or work within the guard rails on coding agents in a repository: protected paths, the pre-tool hook, the change guard on every pull request, ratchets and baselines, enforcement modes, and the practice register. Covers protected paths, third-party skill or plugin, 'is this skill safe to install', vetting an MCP or tool server, skill_scan.py, guard hook, change guard, guard_scan.py, ratchet, baseline, floor, skip/xfail added, test removed, observe|enforce soak, PASS/FAIL/NOT_RUN, practice register ENFORCED/VERIFIED/PARTIAL/ASPIRATIONAL."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Harness guard

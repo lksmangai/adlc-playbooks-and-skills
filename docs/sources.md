@@ -67,6 +67,15 @@ A source being listed here does not mean the skill follows it in every detail, o
 | Writing on unit economics for agents during 2026, much of it from vendors | `adlc-measure`: the break-even rate. The formula is arithmetic and is ours; the figures in the playbook are made up and say so |
 | IETF, [AI agent authentication and authorization](https://datatracker.ietf.org/doc/html/draft-klrc-aiagent-auth) (an Internet-Draft, work in progress) | Checked against the Architecture playbook's identity section, which already uses token exchange that only narrows. Nothing changed |
 
+## Final recheck, 26 December 2026
+
+| Source | Informed |
+| --- | --- |
+| [Agent Skills specification](https://agentskills.io/specification) and its reference validator | Every skill validated; the `compatibility` field on the thirteen skills that ship scripts |
+| [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) | Checked against how this library measures routing (labelled prompts, near-misses, three passes). Descriptions left as measured |
+| Anthropic, Effective context engineering for AI agents, as summarised in [a public digest](https://agentic-ai.readthedocs.io/en/latest/ContextEngineering/anthropic/), and other 2026 writing on context rot and compaction | `adlc-architecture-review`: `context.md`. The rules themselves come from the Architecture and Developer playbooks; the points on tool results kept in files and on re-reading rules after compaction were sharpened by this reading |
+| Published skill sets and indexes: [awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) and the most-starred general sets of 2026 | Compared by kind of skill. The general development workflow they share (plan, test first, review, debug) is already here; nothing was copied |
+
 ## Reviewed, and left as they were
 
 These skills were not changed in this review: `adlc-requirements`, `adlc-design-document`, `adlc-controlled-document`, `adlc-process-flow`, `adlc-delivery-plan`, `adlc-walkthrough-deck`, `adlc-frame-brief`, `adlc-build-change`, `adlc-gate-record`, `adlc-readiness-audit`, `adlc-wiring-audit`, `adlc-control-test`, `adlc-parallel-waves`.

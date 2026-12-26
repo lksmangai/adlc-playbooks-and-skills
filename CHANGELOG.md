@@ -2,6 +2,17 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 2.2.0 - 2026-12-26
+
+The release for 1 January 2027. An independent recheck of the thirty skills against the playbooks, the published Agent Skills format and other published skill sets.
+
+- **Seven playbook sections had no skill carrying them. They do now.** Context design (what the model reads, what happens when the window fills, what is remembered) in `adlc-architecture-review`; the tests the rules ask for (disclosure, marking, fairness, prohibited uses, accessibility) in `adlc-control-test`; the incident review in seven fields and the agent-as-incident procedure in `adlc-operate`; an accessible approval screen in `adlc-human-loop`.
+- **The guard knows more than one coding agent.** `guard_scan.py` protects the settings, hooks and tool-server lists of Cursor, Copilot, Codex and Gemini-based agents by default, and `skill_scan.py` reports a skill that writes into any agent's folders.
+- **The format's own validator passes.** All thirty skills pass `agentskills validate`. The thirteen that ship scripts say so in the `compatibility` field.
+- The skill library's README lists the install folder for five coding agents.
+- No skill's description changed, so the routing measurement stands. 285 tests: 245 for the skill library and 40 for the repository's checkers, the reference implementation and the poems.
+- Playbook edition 2.2.0. The playbooks' text is unchanged in this release.
+
 ## Poems - 2026-12-23
 
 - Thirteen poem pages gained a moving picture drawn from the poem: the pot boiling over for Pongal, the flag being hoisted for Independence Day, the letter உ and the offerings for Vinayaka Chaturthi, and so on. Each has a pause button and a text description, and stays still for readers who ask for no motion. The playbooks and the skills are untouched.

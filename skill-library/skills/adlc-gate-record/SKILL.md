@@ -2,8 +2,9 @@
 name: adlc-gate-record
 description: "Record, check or audit a delivery gate so that it holds: write the gate decision record, set or read the machine-readable gate state, and verify the next stage actually reads it. Covers nine gates, gate decision record, .adlc/gates.json, gate.py set/check/list/waive/verify, open|passed|waived, waiver, override, exception with an expiry, evidence digest, pre-push lock, 'audit the receiving end'."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Gate record

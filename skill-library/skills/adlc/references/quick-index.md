@@ -6,7 +6,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | --- | --- |
 | `agent.yaml`, `pod.yaml`, a manifest block | adlc-pod-manifest |
 | BRD, FR- / NFR-, traceability | adlc-requirements |
-| ADR, fitness function, tool description | adlc-architecture-review |
+| ADR, fitness function, tool description, context design, compaction, what is remembered | adlc-architecture-review |
 | Gantt, milestones, phase table | adlc-delivery-plan |
 | swim lanes, exception route, flowchart | adlc-process-flow |
 | policy, SOP, exception register | adlc-controlled-document |
@@ -15,7 +15,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | call sites, wiring coverage | adlc-wiring-audit |
 | grid code, `ADLC1-`, the cap | adlc-readiness-audit |
 | metric card, paired metric, spend leak | adlc-measure |
-| incident, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
+| incident, post-incident review, recovery plan, restore, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
 | embedding model, re-index, OCR or parser upgrade, knowledge graph build | adlc-model-change |
 | answer key, eval set, smoke set, regression set, pass rate claim, `evalset.py` | adlc-eval-set |
 | threat model, ASI01-ASI10, goal hijack, memory poisoning, red team | adlc-security-review |
@@ -30,7 +30,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | trigger, inbox, review queue, approval screen | adlc-human-loop |
 | code review, PR review, "is this ready to merge", finding with file:line | adlc-code-review |
 | bug, broken run, "not working", stuck in running, root cause | adlc-debug |
-| control test, "seen to fail", proof of failure, two-arm test, NOT_RUN | adlc-control-test |
+| control test, "seen to fail", proof of failure, two-arm test, NOT_RUN, disclosure test, fairness by group, marking of synthetic content | adlc-control-test |
 | unattended, headless, run ceilings, "why did it stop", `run_state.py` | adlc-unattended-run |
 | fan-out, waves, sub-agent report, write-write conflict, `waves.py` | adlc-parallel-waves |
 | legacy, brownfield, overlay, strangler, Path O / M / R, parity set, handover pack | adlc-modernise |

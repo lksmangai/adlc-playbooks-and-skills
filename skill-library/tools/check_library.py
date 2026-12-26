@@ -121,6 +121,15 @@ for n in dirs:
         fail(f"skills/{n}/SKILL.md: the front matter must carry metadata.version \"{(ROOT / 'VERSION').read_text().strip()}\" (it says {_v.group(1) if _v else 'nothing'}); a loader reads the front matter, not the VERSION file")
     if (SK / n / "SKILL.md").exists() and (front(SK / n / "SKILL.md")[0] or {}).get("license") != "MIT":
         fail(f"skills/{n}/SKILL.md: add 'license: MIT' to the front matter; a skill installed alone must say what it is licensed under")
+    if (SK / n / "SKILL.md").exists():
+        _comp = (front(SK / n / "SKILL.md")[0] or {}).get("compatibility") or ""
+        _has = any((SK / n / "scripts").glob("*.py")) if (SK / n / "scripts").is_dir() else False
+        if _has and "Python" not in str(_comp):
+            fail(f"skills/{n}/SKILL.md: it ships scripts, so 'compatibility' in the front matter must say they need Python")
+        if not _has and _comp:
+            fail(f"skills/{n}/SKILL.md: 'compatibility' is set but the skill ships no script; the format says to leave it out unless there is a requirement")
+        if len(str(_comp)) > 500:
+            fail(f"skills/{n}/SKILL.md: 'compatibility' is over the format's 500 characters")
 if (SK / "_template" / "SKILL.md").exists():
     fail("skills/_template must ship SKILL.md.template, not SKILL.md - otherwise it is loaded as a skill")
 for other in set(re.findall(r"adlc-[a-z-]+[a-z]", router)):

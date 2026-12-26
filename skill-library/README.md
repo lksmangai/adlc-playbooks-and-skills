@@ -9,9 +9,18 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 ## Set-up (ten minutes, once per repository)
 
 1. **Install the whole library.** Skills hand work to each other, so install all thirty folders from `skills/` (not `_template`).
-   - Claude Code, for one repository: copy them into `.claude/skills/` and commit.
-   - Claude Code, for yourself everywhere: copy them into `~/.claude/skills/`.
-   - Another harness: copy them to wherever it loads `SKILL.md` folders from.
+   The skills are plain `SKILL.md` folders in the open Agent Skills format, so the same folders work in every agent that reads it. Only the destination differs:
+
+   | Coding agent | For one repository (commit it) | For yourself, everywhere |
+   | --- | --- | --- |
+   | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+   | GitHub Copilot | `.github/skills/`, `.claude/skills/` or `.agents/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` |
+   | Cursor | `.cursor/skills/` or `.agents/skills/` | see Cursor's documentation |
+   | Google Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+   | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
+   | Another agent | wherever it loads `SKILL.md` folders from | |
+
+   Folder names were checked against each vendor's documentation in December 2026; they change. The scripts need a mode in which the agent may run commands. The routing figure in this library was measured with one model; `tests/` holds the prompts and a scorer to measure it in yours.
    - The Claude app: `python3 tools/package.py` builds one `.skill` file per skill into `dist/`. You can add those there if your organisation allows uploaded skills.
 2. **Start a new session** so the skills are picked up.
 3. **Onboard the repository.** Say: *"Set up ADLC here and map this repo."* This runs `adlc-codebase-onboard`, which reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.

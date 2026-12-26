@@ -3,7 +3,7 @@ name: adlc-walkthrough-deck
 description: "Build or restyle the walkthrough or gate-review deck for a capability: what it is, the flow, the controls and autonomy, the evidence, the plan and the decisions being asked - in the organisation's slide theme. Covers walkthrough deck, gate review slides, presentation, steering pack, slide theme, recolour a deck, status legend, takeaway bar."
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Walkthrough deck
