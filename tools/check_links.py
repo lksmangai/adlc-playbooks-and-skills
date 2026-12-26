@@ -8,7 +8,7 @@ Fails (exit 1) on:
   - rail or stage names in the readiness-grid script that the audit sheet does not use.
 Reads only. Standard library only. Usage: python3 tools/check_links.py [repository-root]
 """
-import html, pathlib, re, sys, zipfile
+import html, json, pathlib, re, sys, zipfile
 
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 REPO = "github.com/lksmangai/adlc-playbooks-and-skills"
@@ -74,6 +74,11 @@ if DIST.is_dir():
                 rel = i.filename.split("/", 1)[-1]
                 src = ROOT / "skill-library" / rel
                 if rel == "releases.json":           # the row for a release is written after its zip is built
+                    continue
+                if rel == "BUILD.json":              # written by the packager: check what it says, not a source file
+                    _b = json.loads(zf.read(i))
+                    if _b.get("version") != (ROOT / "skill-library" / "VERSION").read_text().strip() or _b.get("skills") != len([d for d in (ROOT / "skill-library" / "skills").iterdir() if (d / "SKILL.md").exists()]) or not _b.get("tests_passed"):
+                        fails.append(f"skill-library/dist/{zips[0]}: BUILD.json does not describe this build: run skill-library/tools/package.py")
                     continue
                 if not i.is_dir() and (not src.is_file() or src.read_bytes() != zf.read(i)):
                     fails.append(f"skill-library/dist/{zips[0]} is out of date ({rel}): run skill-library/tools/package.py"); break
