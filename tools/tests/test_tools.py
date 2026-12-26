@@ -177,6 +177,54 @@ class Links(Copy):
         self.assertIn("docs/getting-started.md contains something shaped like a credential", r.stdout)
 
 
+class Archive(unittest.TestCase):
+    """A copy handed to someone carries a list of what it holds and what was left out on purpose."""
+
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix="adlc-arc-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.repo = self.tmp / "repo"; (self.repo / "tools").mkdir(parents=True); (self.repo / "poems").mkdir(); (self.repo / "docs").mkdir()
+        shutil.copy(ROOT / "tools" / "archive.py", self.repo / "tools" / "archive.py")
+        for f, t in (("README.md", "read me"), ("docs/a.md", "a"), ("poems/p.html", "p")):
+            (self.repo / f).write_text(t)
+        g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *a], cwd=self.repo, check=True, capture_output=True)
+        g("init", "-q"); g("add", "-A"); g("commit", "-qm", "base")
+
+    def run_(self, *args):
+        r = subprocess.run([sys.executable, str(self.repo / "tools" / "archive.py"), *map(str, args)], env=ENV, capture_output=True, text=True, timeout=60)
+        self.assertNotIn("Traceback", r.stderr)
+        return r
+
+    def test_a_copy_with_a_folder_left_out_says_so_and_checks_clean(self):
+        z = self.tmp / "copy.zip"
+        r = self.run_("make", z, "--without", "poems")
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("left out on purpose: poems", r.stdout)
+        with zipfile.ZipFile(z) as f:
+            self.assertNotIn("poems/p.html", f.namelist()); self.assertIn("ARCHIVE-MANIFEST.json", f.namelist())
+        r = self.run_("check", z)
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("Left out on purpose: poems", r.stdout)
+
+    def test_a_copy_that_lost_or_changed_a_file_is_not_the_copy_that_was_made(self):
+        z = self.tmp / "copy.zip"; self.run_("make", z)
+        out = self.tmp / "x"; out.mkdir()
+        with zipfile.ZipFile(z) as f:
+            f.extractall(out)
+        self.assertEqual(self.run_("check", out).returncode, 0)
+        (out / "docs" / "a.md").write_text("changed"); (out / "README.md").unlink(); (out / "new.txt").write_text("n")
+        r = self.run_("check", out)
+        self.assertEqual(r.returncode, 2)
+        for needle in ("changed   docs/a.md", "missing   README.md", "not listed new.txt"):
+            self.assertIn(needle, r.stdout)
+
+    def test_a_copy_with_no_manifest_and_a_folder_that_is_not_there(self):
+        plain = self.tmp / "plain.zip"
+        with zipfile.ZipFile(plain, "w") as f:
+            f.writestr("README.md", "x")
+        r = self.run_("check", plain); self.assertEqual(r.returncode, 1); self.assertIn("was not made with archive.py", r.stderr)
+        self.assertEqual(self.run_("make", self.tmp / "y.zip", "--without", "nosuch").returncode, 1)
+        self.assertEqual(self.run_("check", self.tmp / "nope.zip").returncode, 1)
+
+
 del Copy   # the base class holds no tests of its own to run
 
 if __name__ == "__main__":

@@ -53,6 +53,10 @@ The shared vocabulary has one machine-readable home for each list, and the check
 
 When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request.
 
+## Handing someone a copy
+
+To send the repository to a reviewer as one file, and smaller where that helps: `python3 tools/archive.py make adlc-copy.zip --without poems`. The zip carries `ARCHIVE-MANIFEST.json`: the commit, what was left out on purpose, and the SHA-256 of every file. The person who receives it runs `python3 tools/archive.py check adlc-copy.zip` (or points it at the folder they extracted) and learns whether it is the copy that was made, and what was left out by intent and not by accident. This is for copies passed by hand; a release is identified by `skill-library/tools/identify.py`.
+
 ## Releases
 
 - The skill library is versioned in `skill-library/VERSION` (semantic versioning: a new skill or rule is a minor version, a changed meaning is a major one).

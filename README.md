@@ -37,7 +37,7 @@ A playbook explains a practice once and says why. A skill does it every time: wh
 
 No git? Use **Code > Download ZIP** on this page, or take a single skill as a `.skill` file from [`skill-library/dist/`](skill-library/dist/).
 
-Python 3.9 or later for the helper scripts; no packages, no service, no cost. Or let one command do the copying: `python3 skill-library/tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`). The folders for each agent, for one repository or for all of yours, and the fuller set-up are in [Getting started](docs/getting-started.md).
+Python 3.9 or later for the helper scripts; no packages, no service, no cost. Or let one command do the copying: `python3 skill-library/tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`). Add `--user` to install for all your repositories: that works for Claude Code, Copilot, Antigravity and Codex, and for Cursor the script asks you to name the folder with `--dest`. The folders for each agent, for one repository or for all of yours, and the fuller set-up are in [Getting started](docs/getting-started.md).
 
 ## Three ideas worth taking
 
