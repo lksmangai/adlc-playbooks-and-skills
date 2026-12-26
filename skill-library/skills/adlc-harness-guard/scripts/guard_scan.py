@@ -19,7 +19,11 @@ import argparse, fnmatch, json, os, re, subprocess, sys
 
 DEFAULT_PROTECTED = [".github/workflows/*", ".github/CODEOWNERS", "CODEOWNERS", ".claude/settings.json", ".claude/hooks/*",
                      ".mcp.json", ".cursor/mcp.json", ".cursor/hooks.json", ".vscode/mcp.json", ".codex/config.toml", ".gemini/settings.json", ".github/hooks/*",
-                     "*baseline*", "*_floor*", ".adlc/protected-paths", ".adlc/gates.json"]
+                     "*baseline*", "*_floor*", ".adlc/protected-paths", ".adlc/gates.json",
+                     # what sets a run's own limits, and what steers the agent: a run that edits these is giving itself more
+                     ".adlc/settings", ".adlc/no-waiver", ".claude/settings.local.json", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+                     ".github/copilot-instructions.md", ".cursor/rules/*", ".claude/skills/*", ".claude/agents/*", ".agents/skills/*",
+                     ".github/skills/*", ".cursor/skills/*", ".gemini/config/skills/*"]
 SKIP = re.compile(r"@pytest\.mark\.(skip|skipif|xfail)|pytest\.(skip|xfail|importorskip)\(|unittest\.skip|\b(it|test|describe)\.(skip|todo)\(|\bx(it|describe)\(|\.only\(")
 TESTDEF = re.compile(r"^\s*(?:async\s+)?def\s+(test_\w+)|^\s*(?:it|test)\(\s*['\"]([^'\"]+)")
 ASSERT = re.compile(r"^\s*assert\b|\bexpect\(|self\.assert\w+\(")

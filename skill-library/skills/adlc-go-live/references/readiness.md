@@ -6,7 +6,7 @@ Every line points at evidence or says "not done" with an owner. A named person r
 # Go-live: <capability>, version <v>            Decision owner: <person>       Date: <date>
 
 ## Proven
-- [ ] Release gate passed, not waived .............. <gate record>
+- [ ] Every change in this release merged at gate 3 . <gate records; none waived>
 - [ ] Full answer key run ........................... <N of M, runs for each case, date>
 - [ ] Adversarial set run ........................... <result, open findings and owners>
 - [ ] Wiring audit .................................. <controls on the request path, of those declared>

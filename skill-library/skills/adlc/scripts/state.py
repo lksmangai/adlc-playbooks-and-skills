@@ -13,7 +13,8 @@ is recorded as passed while the record it rests on says otherwise.
   gate 5 (go or no-go) passed            and no regression case is locked in the answer key
   any gate passed                        and the evidence file behind it changed after the decision
 
-A gate is matched by its number: `7`, `G7` and `gate-7` are the same gate. A gate under a live waiver is not
+A gate is matched by its number: `7`, `G7`, `gate-7` and `g7-evalset` are the same gate. A phase gate inside a build
+(`phase-7`) is not one of the nine and is not read here. A gate under a live waiver is not
 "passed" here, and nothing is asked of the record behind it.
 
 Exit 0 the records agree, 2 they disagree (each finding is listed), 3 no gate is recorded so there is nothing
@@ -22,6 +23,7 @@ installed beside this one. Any exit other than 0 means stop.
 
 It runs the other skills' own scripts and reads their exit codes, so that there is one reading of each file.
 It writes nothing. It cannot tell whether a decision was right: it tells you that two records disagree.
+Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, json, os, re, subprocess, sys
 
@@ -43,11 +45,27 @@ def run(name, *args):
 
 
 def number(gate):
-    m = re.fullmatch(r"\D*([1-9])\D*", str(gate))
+    m = re.fullmatch(r"(?:g|gate)?[-_ ]?([1-9])(?:[-_ ][a-z][a-z-]*)?", str(gate).strip().lower())   # 7, G7, gate-7, g7-evalset; never phase-7
     return int(m.group(1)) if m else None
 
 
+def to_root():
+    """The records live in .adlc/ at the repository root. Run from a sub-folder, read the same records: move to the
+    nearest folder at or above this one that holds .adlc, or failing that .git. With neither, stay where we are."""
+    start = os.getcwd()
+    for marker in (".adlc", ".git"):
+        d = start
+        while True:
+            if os.path.exists(os.path.join(d, marker)):
+                os.chdir(d); return
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+
+
 def main():
+    to_root()
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--json", action="store_true")

@@ -8,7 +8,7 @@ metadata:
 
 # Go-live
 
-Covers the step between a passed release gate and the first live case: is everything around the capability ready. It does not record the gate itself (use **adlc-gate-record**), run the shadow, canary and rollback (use **adlc-operate**), or build the answer key (use **adlc-eval-set**).
+Covers the last step before the first live case: the checklist that gate 5, go or no-go, is decided on. Is everything around the capability ready? It does not record the gate itself (use **adlc-gate-record**), run the shadow, canary and rollback (use **adlc-operate**), or build the answer key (use **adlc-eval-set**).
 
 Read `.adlc/profile.md` first where it exists: its locations, tools and policy win over the defaults here.
 

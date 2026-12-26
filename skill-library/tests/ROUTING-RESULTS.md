@@ -45,6 +45,23 @@ Scored against today's cases file, the first two report six prompts with no runs
 
 When you record a run, copy `routing-cases.json` beside the results file under the same date, and score it with `--stamp`. The stamp holds a hash of the descriptions and the cases; `tools/check_library.py` then prints a note whenever either has changed since, so the last figure is never quoted for a build it does not describe. The raw runs are left out of the library zip; the stamp ships with it.
 
+### When the harness shortens or drops the descriptions
+
+A coding agent does not always show the model every description in full. Claude Code gives the listing of skills a budget of 1% of the model's context window and, past it, drops the descriptions of the skills used least, keeping the name; Codex and Antigravity have budgets of their own. The 31 descriptions here come to about 14,200 characters, which is more than that budget on a 200,000-token model. So the same 229 prompts were run twice more on 2026-12-26, three passes each, with less to read:
+
+| What the model was shown | Prompts right on all three passes | Runs right |
+| --- | --- | --- |
+| Name and full description (the stamped run above) | 229 / 229 | 687 / 687 |
+| Name and the first 150 characters of the description | 211 / 229 | 651 / 687 |
+| Name only | 199 / 229 | 607 / 687 |
+
+- The eight prompts that should load nothing loaded nothing in every pass of both.
+- The misses fall on skills whose name does not say what they are asked for: `adlc-frame-brief` and `adlc-harness-guard` most, then `adlc-model-change` and `adlc-operate`.
+- A request sent to the router `adlc` is not lost: the router's own precedence list and index then choose. That second step is not scored here.
+- These are not stamped: the stamp is for the full descriptions. The results are `results/2026-12-26-run11-short.jsonl` and `results/2026-12-26-run11-names.jsonl`, against the same cases file as the last stamped run.
+
+What to do about it is in the README: raise the budget where the agent lets you, and keep the first sentence of a description the one that says what the skill is for.
+
 ### Method of these runs, and what it does not show
 
 - Each pass was a fresh agent given only the name and description of every skill in that version (26 up to 1.8.0, 27 in 1.9.0, 30 from 2.0.0, 31 in the last 2.2.0 row), in a shuffled order, and all the prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run. From the third 2.2.0 row on, the cases file also holds `no_skill` prompts: requests that use this library's words (a gate, an audit, a review, a rail) and are not its work. They pass only when nothing loads.

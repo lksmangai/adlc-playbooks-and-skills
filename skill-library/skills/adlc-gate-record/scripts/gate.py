@@ -17,11 +17,13 @@ Exit 1 is a refusal or a command that could not be understood; nothing was writt
 means stop. Every `set` is appended to that gate's `history`, so an earlier decision is never overwritten.
 A record with an entry that is not in the expected shape is unreadable as a whole (4): one bad entry is a
 reason to distrust the file, not to skip the entry.
+Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, datetime, json, os, re, sys, hashlib
 
 PATH = os.path.join(".adlc", "gates.json")
 NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "agent", "ai", "claude", "auto", "automatic", "bot", "system", "unknown",
+                "assistant", "copilot", "codex", "gemini", "gpt", "llm", "model", "x", "xx", "xxx", "me", "self", "user", "name",
                 "tbc", "pending", "the", "team", "nobody", "anyone", "someone", "everyone",
                 # a role or a group can be asked nothing: a decision names the person who holds the role
                 "lead", "leads", "manager", "management", "owner", "owners", "qa", "qe", "devops", "ops", "oncall", "on", "call",
@@ -95,7 +97,23 @@ def load():
         return None, 4
 
 
+def to_root():
+    """The records live in .adlc/ at the repository root. Run from a sub-folder, read the same records: move to the
+    nearest folder at or above this one that holds .adlc, or failing that .git. With neither, stay where we are."""
+    start = os.getcwd()
+    for marker in (".adlc", ".git"):
+        d = start
+        while True:
+            if os.path.exists(os.path.join(d, marker)):
+                os.chdir(d); return
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+
+
 def main():
+    to_root()
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("set")
@@ -186,6 +204,8 @@ def main():
         now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
         entry = {"status": a.status, "by": a.by, "evidence": a.evidence, "blocking": a.blocking,
                  "date": now.date().isoformat(), "at": now.isoformat()}
+        if a.status == "passed" and "://" not in a.evidence and not os.path.isfile(a.evidence) and re.search(r"[/\\]|\.\w{1,5}$", a.evidence.strip()):
+            sys.exit(f"refused: the evidence {a.evidence} is written as a file and is not there. Give the path from the repository root, a link, or a record id")
         if os.path.isfile(a.evidence):
             try:
                 entry["evidence_sha256"] = digest(a.evidence)

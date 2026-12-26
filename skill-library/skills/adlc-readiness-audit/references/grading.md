@@ -48,4 +48,10 @@ A grade of 3 or 4 rests on an artefact, and an artefact describes the system as 
 
 Where either fails, grade the cell 2 until the evidence is produced again, and say in the record that it lapsed, not that it failed.
 
+An artefact that can only be made once - a baseline captured before the change, an intake record, a signed decision - is not made again. It is produced again by being shown: someone outside the team is shown the original and its method at the audit, and that showing is dated. Such a cell lapses only when the original can no longer be produced.
+
+## A 2 before anything is built
+
+The stage minima ask for a 2 on some rails before Build. It is earned on a thin slice, not on the finished system: the dispatcher, the approval gate or the idempotency key exists as a skeleton on the path, with one test that exercises it. The design document that describes it is the 1. With only the document, the stage is left under a waiver (**adlc-gate-record**), not with a 2.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#grade

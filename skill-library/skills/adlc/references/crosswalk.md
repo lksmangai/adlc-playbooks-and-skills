@@ -76,7 +76,7 @@ Our scale starts one step earlier, at L1 Ad hoc. Meeting the standard and being 
 
 ## Published frameworks
 
-Where a person works from one of these, use the row to find the part of this set that answers it. The descriptions are summaries, last checked against each framework's published text in December 2026. Read the framework's own current text before relying on one.
+Where a person works from one of these, use the row to find the part of this set that answers it. The descriptions are summaries, last checked against each framework's published text in December 2026. Read the framework's own current text before relying on one. The NIST row describes AI RMF 1.0, which is still the published version; a draft successor (NIST SP 2400-101 ipd) has been open for comment since 9 December 2026.
 
 | Framework | What it asks for | Here |
 |---|---|---|

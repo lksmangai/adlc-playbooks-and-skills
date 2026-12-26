@@ -60,4 +60,8 @@ wave 3: T5
 
 T1 and T3 both write `api/quote.py`: run together, the second to finish would overwrite the first. T4 would read `api/policy.py` half-written. T5 changes a file most of the codebase imports, so it runs when nothing else does. The resolution is the order, never a merge after the fact.
 
+## A checkout for each sub-agent
+
+Disjoint write sets stop two agents overwriting one file. They do not stop one agent's tests reading another's half-written change. Give each sub-agent in a wave its own checkout of the same commit (a git worktree, or a clone), on its own branch, and bring the results together when the wave ends: in task order, running the checks after each. Where separate checkouts are not possible, run the wave's tasks one after another and say that it was not parallel.
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#waves

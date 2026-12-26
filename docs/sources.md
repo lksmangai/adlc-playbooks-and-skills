@@ -81,6 +81,20 @@ Read these again before the next minor version, and sooner when one of them chan
 | Elsworth and others, [Measuring the environmental impact of delivering AI at Google scale](https://arxiv.org/abs/2508.15734), and Microsoft Research, [Energy use of AI inference](https://www.microsoft.com/en-us/research/publication/energy-use-of-ai-inference-efficiency-pathways-and-test-time-compute/) | `adlc-measure`: energy and carbon. Both are the providers' own figures or estimates and are quoted as such |
 | European Parliament, [Digital Omnibus on AI](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai) | Checked the dates the playbooks give. Nothing changed |
 
+## Independent read, 26 December 2026
+
+Two reviewers who had not seen the work read the skills and the playbooks against what is published. These are the sources behind what changed.
+
+| Source | Informed |
+| --- | --- |
+| Claude Code documentation, [Skills: "Skill descriptions are cut short"](https://code.claude.com/docs/en/skills) | The library's README and `tests/ROUTING-RESULTS.md`: a listing budget of 1% of the context window, past which descriptions are dropped; routing measured again with short descriptions and with names only |
+| Anthropic, [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), and agentskills.io, [Evaluating skill output quality](https://agentskills.io/skill-creation/evaluating-skills) | The README now says that output quality, with a skill and without, has not been measured |
+| Claude Code documentation on sandboxing and on worktrees | `adlc-unattended-run`: where a run executes; `adlc-parallel-waves`: a checkout for each sub-agent |
+| NIST, [SP 2400-101 initial public draft](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf) (9 December 2026), the draft successor to AI RMF 1.0 | Developer and Measurement playbooks, the front door's frameworks table and the router's crosswalk: 1.0 is still the published version; the successor is cited as a draft |
+| NIST, [Control overlays project (COSIS)](https://csrc.nist.gov/projects/cosis): renamed 20 October 2026; IR 8605 and 8605A drafts, 11 December 2026 | Developer playbook, Appendix A |
+| OWASP GenAI Security Project, [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/) (announced 1 September 2026, specification 0.1) | Developer playbook, Appendix A: hooks at which a policy check allows, denies or changes an agent's next action |
+| EU AI Act, Article 50(2) and the transitional period that ended on 2 December 2026 | QA, Developer and Measurement playbooks: the marking duty now applies to systems already on the market |
+
 ## Reviewed, and left as they were
 
 These skills were not changed in this review: `adlc-requirements`, `adlc-design-document`, `adlc-controlled-document`, `adlc-process-flow`, `adlc-delivery-plan`, `adlc-walkthrough-deck`, `adlc-frame-brief`, `adlc-build-change`, `adlc-gate-record`, `adlc-readiness-audit`, `adlc-wiring-audit`, `adlc-control-test`, `adlc-parallel-waves`.

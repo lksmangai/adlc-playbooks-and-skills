@@ -4,6 +4,8 @@ Thirty-five steps in seven phases, from the first question to retirement. Each o
 
 "None" is deliberate. It says what kind of step it is. Never fill a "person decides" cell yourself.
 
+The release gate is gate 5, go or no-go. It is listed in Prove, where its evidence is assembled, and it is decided at the go-live review, once the checklist in the Release phase is complete.
+
 ## Decide: before there is a brief
 
 | Step | The agent's part | The automated check | The human decision | Skill |

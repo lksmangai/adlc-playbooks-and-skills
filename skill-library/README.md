@@ -20,7 +20,7 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
    | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` |
    | Another agent | wherever it loads `SKILL.md` folders from | |
 
-   Folder names were checked against each vendor's documentation in December 2026; they change. The scripts need a mode in which the agent may run commands. The routing figure in this library was measured with one model; `tests/` holds the prompts and a scorer to measure it in yours.
+   Folder names were checked against each vendor's documentation in December 2026; they change. The scripts need a mode in which the agent may run commands. **A harness may not show every description.** Claude Code gives the listing of skills 1% of the model's context window and, past that, keeps only the names of the skills used least; other agents have budgets of their own. These 31 descriptions come to about 14,200 characters, more than that budget on a 200,000-token model. Measured the same way as the routing figure: 229 of 229 prompts with full descriptions, 211 with the first 150 characters, 199 with names only (`tests/ROUTING-RESULTS.md`). In Claude Code raise it with `skillListingBudgetFraction` (for example `0.02`) or `SLASH_COMMAND_TOOL_CHAR_BUDGET`; `/doctor` shows what the listing costs. Starting a request with `/adlc` always reaches the router. **Not measured at all:** whether an agent's work is better with a skill than without it. The scripts are tested, the structure is checked and selection is measured; output quality is not. The published guidance on skills asks for it: the same task run with the skill and without, and the two results compared. The routing figure in this library was measured with one model; `tests/` holds the prompts and a scorer to measure it in yours.
    - The Claude app: `python3 tools/package.py` builds one `.skill` file per skill into `dist/`. You can add those there if your organisation allows uploaded skills.
 2. **Start a new session** so the skills are picked up.
 3. **Onboard the repository.** Say: *"Set up ADLC here and map this repo."* This runs `adlc-codebase-onboard`, which reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.
@@ -70,10 +70,11 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 ## A typical path through a piece of work
 
 ```
-onboard -> (modernise: declare the path) -> frame brief -> gate 1
-        -> architecture review -> gate 2 -> pod manifest
-        -> build (unattended / parallel if you choose) -> control tests -> code review -> gate 3
-        -> wiring audit -> readiness audit -> go-live -> operate + measure
+onboard -> (modernise: declare the path) -> discovery: go, fix gaps or stop
+        -> frame brief -> requirements -> gate 1 -> answer key approved (gate 7)
+        -> data register and readiness (gate 6) -> architecture review, security review, human loop -> gate 2
+        -> pod manifest -> build (unattended / parallel if you choose) -> control tests -> code review -> gate 3
+        -> wiring audit -> readiness audit -> go-live checklist -> gate 5 -> operate + measure
 ```
 
 Each arrow that says *gate* is a person's decision. The skills prepare the evidence and record the outcome; they never decide.
@@ -92,7 +93,7 @@ policy, standard, register: whenever one is needed        deck: for every gate r
 
 ## What the skills will not do - by design
 
-- **Approve anything on your behalf.** A binding gate needs a named person. `gate.py` refuses a blank or placeholder name, and refuses `passed` while blocking findings are open.
+- **Approve anything on your behalf.** A binding gate needs a named person. `gate.py` refuses a blank name and the placeholders it knows (it cannot tell an invented name from a real one), and refuses `passed` while blocking findings are open.
 - **Weaken a check to pass it.** No skipped tests, loosened assertions or lowered thresholds. If a check looks wrong the agent says so and asks.
 - **Read credential files, or run destructive commands without showing you the exact target.**
 - **Invent a number, an owner or a baseline.** Unknown fields are left marked unknown and listed as questions.
@@ -105,14 +106,18 @@ If an agent using these skills does any of the above, that is a defect in the li
 
 ## Where things are kept
 
-Everything lives in `.adlc/` at the repository root. Gate records, decisions, audits, reviews and incident records there are evidence: keep them for as long as your retention policy says such records are kept, and do not prune them to tidy the repository.
+Everything lives in `.adlc/` at the repository root; the scripts find that root from any folder inside the repository. Gate records, decisions, audits, reviews and incident records there are evidence: keep them for as long as your retention policy says such records are kept, and do not prune them to tidy the repository.
 
 | Path | What | Written by |
 | --- | --- | --- |
 | `profile.md`, `code-map.md`, `inventory.md` | The map of the repository | onboard |
 | `profile.<layer>.md`, listed under the profile's *Layers* | What differs for one client, regulator or runtime. A layer may tighten the profile and never loosen it; the stricter rule holds | you |
+| `discovery.json`, `discovery/` | The discovery record, its sign-off and the two documents rendered from it | discovery |
 | `frame/`, `adr/` | Frame briefs and decision records | frame-brief, architecture-review |
-| `gates.json`, `gates/` | Gate state and decision records | gate-record |
+| `evalset.json` | The answer key: cases, sets, approval, locked regression cases | eval-set |
+| `data-register.json`, `erasure/` | What is read, where every copy is kept, and the receipts of erasure requests | data-governance |
+| `security/`, `go-live/` | The threat model and red-team plan; the go-live checklist and its evidence | security-review, go-live |
+| `gates.json`, `gates/`, `no-waiver` | Gate state and decision records; the gates that may never be waived, one a line | gate-record, by a person |
 | `settings`, `run_state.json`, `progress.md` | Unattended-run settings, why it stopped, where it is | unattended-run |
 | `fix_cycles.json` | How many fix cycles each check has used, against the bound of two | unattended-run |
 | `decisions.md` | Decisions, including every one marked `approved_by: agent` | unattended-run |
@@ -130,18 +135,22 @@ The agent runs these; you can too. Where a repository has its own gate, coverage
 
 ```
 python3 skills/adlc-gate-record/scripts/gate.py list
-python3 skills/adlc/scripts/state.py check                                # do the gate record, the answer key and the discovery record agree?
+python3 skills/adlc/scripts/state.py check                                # do the gates, the answer key, the data register and the discovery record agree?
 python3 skills/adlc-gate-record/scripts/gate.py check g3-merge          # exit 0 only when passed, or waived by a named person until a date
+python3 skills/adlc-discovery/scripts/discovery.py check                  # exit 0 only when nothing stands in the way of a go
+python3 skills/adlc-eval-set/scripts/evalset.py check                     # the answer key is sound, approved and unchanged since
+python3 skills/adlc-data-governance/scripts/data_register.py check        # every dataset owned, every store with a period, erasure tried
 python3 skills/adlc-unattended-run/scripts/run_state.py mode
 python3 skills/adlc-unattended-run/scripts/run_state.py status
 python3 skills/adlc-parallel-waves/scripts/waves.py plan .adlc/tasks.json --max-width 3
+python3 skills/adlc-parallel-waves/scripts/report_check.py report.json    # a sub-agent's completion report: done, partial, failed or invalid
 python3 skills/adlc-readiness-audit/scripts/grid.py ADLC1-<49 characters> --rung A3
 python3 skills/adlc-wiring-audit/scripts/call_sites.py src/controls --root src
 python3 skills/adlc-wiring-audit/scripts/reach.py src/controls --root src --entry src/app/handler.py
 python3 skills/adlc-build-change/scripts/scope_check.py --base main --scope 'src/intake/*'
 python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
 python3 skills/adlc-harness-guard/scripts/skill_scan.py path/to/someone-elses-skill   # reads, runs nothing
-python3 tools/identify.py path/to/adlc-skills-1.6.0.zip    # the published release, or a build made before it?
+python3 tools/identify.py path/to/adlc-skills-2.2.0.zip    # the published release, or a build made before it?
 python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
 python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd
 python3 skills/adlc-delivery-plan/scripts/gantt.py plan.json -o plan.svg
@@ -165,6 +174,7 @@ Start with the defaults. Change one at a time. `SIGNOFF=agent` never covers a bi
 
 | Playbook | Question it answers |
 | --- | --- |
+| [Discovery](https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/) | Whether to start at all: evidence, then go, fix gaps or stop |
 | [Engineering](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/) | What is the standard: stages, gates, rungs, rails |
 | [Architecture](https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/) | Where each control lives |
 | [Dev](https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/) | How to wire the controls |

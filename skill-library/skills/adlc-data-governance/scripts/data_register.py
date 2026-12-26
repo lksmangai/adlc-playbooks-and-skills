@@ -17,8 +17,9 @@ The register is JSON: {"version": 1, "capability": "...", "datasets": [...], "st
            erasure_tested (a date) and erasure_evidence (where the result of that trial is kept)
 A pointer that is a file path must exist; a link (anything with ://) or a record id is taken as written.
 This reads only. It writes nothing. Exit 1 is a command that could not be understood. Any exit other than 0 means stop.
+Run it from anywhere inside the repository: the records are read at its root.
 """
-import argparse, json, pathlib, re, sys
+import argparse, json, os, pathlib, re, sys
 
 NOT_A_PERSON = {"", "tbd", "todo", "n/a", "na", "none", "unknown", "owner", "someone", "team", "?"}
 NO_PERIOD = re.compile(r"^\s*$|indefinite|forever|for ?ever|permanent|as long as|until further|for debugging|unlimited|tbd|todo|unknown", re.I)
@@ -138,7 +139,23 @@ def gaps(d, base=pathlib.Path(".")):
     return out, personal
 
 
+def to_root():
+    """The records live in .adlc/ at the repository root. Run from a sub-folder, read the same records: move to the
+    nearest folder at or above this one that holds .adlc, or failing that .git. With neither, stay where we are."""
+    start = os.getcwd()
+    for marker in (".adlc", ".git"):
+        d = start
+        while True:
+            if os.path.exists(os.path.join(d, marker)):
+                os.chdir(d); return
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+
+
 def main():
+    to_root()
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     c = sub.add_parser("check"); c.add_argument("--file", default=".adlc/data-register.json"); c.add_argument("--json", action="store_true")

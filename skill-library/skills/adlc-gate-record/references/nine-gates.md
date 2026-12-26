@@ -14,6 +14,8 @@ One name in the Accountable column, always.
 | 8 Severity call | 12-13 | Quality lead | How badly does this hurt, against the agreed severity matrix? | Exceptions only |
 | 9 Autonomy change | In operation | Business sponsor, as risk owner | Has the evidence earned a step up, or does a severe event require a step down? | Any rung change |
 
+Other names for these nine: the **release gate** is gate 5. The production-readiness check and the go-live checklist are what gate 5 reads; neither is a tenth gate. A **promotion gate** for a model or an adapter is gate 5 taken for that asset. The **steady-state gate** renews five agreements on a calendar and is recorded the same way; when it moves a rung, that is gate 9. **Path gates** and **stage minima** are conditions a gate reads, not gates of their own.
+
 Gate ids for `gate.py`: `g1-baseline g2-architecture g3-merge g4-change g5-golive g6-data g7-evalset g8-severity g9-autonomy`. Phase review gates inside a build use `phase-<n>`.
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates

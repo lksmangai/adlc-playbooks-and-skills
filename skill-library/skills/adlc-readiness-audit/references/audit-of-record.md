@@ -22,7 +22,7 @@ Ask a week before for: the entry-point list, the baseline and its method, every 
    - First, any such cell that guards an action which cannot be undone, and any that has risen since the last audit.
    - Second, one cell drawn at random from every rail that has a 3 or 4 and is not yet in the sample.
    - Third, more drawn at random until there are at least five.
-   - That is five to seven cells on most grids. Seven rails can each need one, so five is the least and never the most.
+   - That is five to seven cells on most grids. Seven rails can each need one, so five is the least and never the most. The first step alone can take it past seven; then every cell it names is re-checked.
    - Fewer than five cells at 3 or 4: re-check all of them. None: the level cannot read above L3.
    - One failure re-grades that whole rail, all seven cells. Rails whose sampled cells held are left alone.
 

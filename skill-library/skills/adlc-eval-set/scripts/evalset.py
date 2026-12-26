@@ -16,6 +16,7 @@ no longer counts, and check says so. A digest shows change, not who made it.
 Exit 1 is a refusal or a command that could not be understood; nothing was written. Any exit other than 0
 means stop. The checker reads the shape of the key. It cannot tell whether an expected result is right:
 that is what the approval is for.
+Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, datetime, hashlib, json, math, os, re, sys
 
@@ -138,7 +139,23 @@ def claim(passed, of):
     return f"{passed} of {of} passed ({p:.0%}). The 95% range is roughly {max(0, mid - half):.0%} to {min(1, mid + half):.0%}. A second result inside that range is not a change."
 
 
+def to_root():
+    """The records live in .adlc/ at the repository root. Run from a sub-folder, read the same records: move to the
+    nearest folder at or above this one that holds .adlc, or failing that .git. With neither, stay where we are."""
+    start = os.getcwd()
+    for marker in (".adlc", ".git"):
+        d = start
+        while True:
+            if os.path.exists(os.path.join(d, marker)):
+                os.chdir(d); return
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+
+
 def main():
+    to_root()
     p = Parser(description=__doc__.split("\n")[0]); sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
     sub.add_parser("init"); sub.add_parser("lock")
     s = sub.add_parser("check"); s.add_argument("--json", action="store_true")

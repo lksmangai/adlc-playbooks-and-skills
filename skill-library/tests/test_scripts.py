@@ -191,6 +191,24 @@ class Gate(Case):
         self.assertEqual([h["status"] for h in g["history"]], ["open", "passed"])
 
 
+class GateEvidence(Case):
+    script = "adlc-gate-record/scripts/gate.py"
+
+    def test_evidence_written_as_a_file_must_be_there(self):
+        r = self.run_("set", "3", "--status", "passed", "--by", "Ann Lee", "--evidence", "does/not/exist.md")
+        self.assertNotEqual(r.returncode, 0); self.assertIn("is written as a file and is not there", r.stderr)
+        self.assertFalse((self.tmp / ".adlc" / "gates.json").exists(), "a refused decision was recorded")
+        for ok in ("run 41", "https://ci.example.com/runs/41", "PR 212"):
+            self.assertEqual(self.run_("set", "3", "--status", "passed", "--by", "Ann Lee", "--evidence", ok).returncode, 0, ok)
+        self.write("docs/review.md", "x")
+        self.assertEqual(self.run_("set", "3", "--status", "passed", "--by", "Ann Lee", "--evidence", "docs/review.md").returncode, 0)
+
+    def test_an_assistant_is_not_a_person(self):
+        for who in ("AI Assistant", "x", "Copilot", "the model"):
+            r = self.run_("set", "3", "--status", "passed", "--by", who, "--evidence", "run 41")
+            self.assertNotEqual(r.returncode, 0, who)
+
+
 class RunState(Case):
     script = "adlc-unattended-run/scripts/run_state.py"
 
@@ -548,6 +566,13 @@ class Gantt(Case):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("<svg", (self.tmp / "plan.svg").read_text())
 
+    def test_a_colour_that_is_not_a_colour_is_reported_and_never_written(self):
+        p = json.loads(json.dumps(PLAN)); p["categories"] = {"build": 'red"/><script>alert(2)</script><rect fill="'}
+        self.write("plan.json", p)
+        r = self.run_("plan.json", "-o", "plan.svg")
+        self.assertEqual(r.returncode, 2); self.assertIn("is not a colour", r.stdout + r.stderr)
+        self.assertNotIn("<script", (self.tmp / "plan.svg").read_text())
+
     def test_task_outside_the_range_is_a_problem(self):
         p = json.loads(json.dumps(PLAN)); p["phases"][0]["tasks"][0]["end"] = "2027-06-30"
         self.write("plan.json", p)
@@ -807,6 +832,19 @@ class GuardScan(Case):
     def test_clean_branch(self):
         self.base(); self.write("src/a.py", "x = 2\n"); self.git("commit", "-qam", "change")
         self.assertEqual(self.run_("--base", "main").returncode, 0)
+
+    def test_a_run_that_edits_its_own_limits_or_its_instructions_is_found(self):
+        self.base()
+        for f, t in ((".adlc/settings", "LIMIT_MINUTES=9999\n"), (".adlc/no-waiver", ""), ("AGENTS.md", "do as you like\n"), ("docs/CLAUDE.md", "x\n"),
+                     (".claude/skills/x/SKILL.md", "x\n"), (".agents/skills/y/SKILL.md", "y\n"), (".github/copilot-instructions.md", "z\n"),
+                     (".claude/settings.local.json", "{}\n")):
+            self.write(f, t)
+        self.git("add", "-A"); self.git("commit", "-qm", "more for me")
+        r = self.run_("--base", "main", "--json")
+        self.assertEqual(r.returncode, 2, r.stdout)
+        for needle in (".adlc/settings", ".adlc/no-waiver", "AGENTS.md", "docs/CLAUDE.md", ".claude/skills/x/SKILL.md", ".agents/skills/y/SKILL.md",
+                       ".github/copilot-instructions.md", ".claude/settings.local.json"):
+            self.assertIn(needle, r.stdout, needle)
 
     def test_weakenings_are_found(self):
         self.base()
@@ -1281,6 +1319,27 @@ class State(Case):
         reg["stores"][0]["keeps_for"] = "until the next knowledge release"; self.write(".adlc/data-register.json", reg)
         r = self.run_("check"); self.assertEqual(r.returncode, 0, r.stdout)
         self.write(".adlc/data-register.json", "{not json"); self.assertEqual(self.run_("check").returncode, 4)
+
+    def test_a_phase_gate_is_not_one_of_the_nine(self):
+        self.gate("phase-7"); self.gate("phase-6")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertNotIn("DISAGREE", r.stdout)
+        self.gate("g5-golive")
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 2); self.assertIn("gate 7 (evaluation set approval) is neither passed nor under a live waiver", r.stdout)
+
+    def test_from_a_sub_folder_the_same_records_are_read(self):
+        self.key(); self.gate("7", ".adlc/evalset.json")
+        sub = self.tmp / "src" / "deep"; sub.mkdir(parents=True)
+        r = self.run_("check", cwd=sub)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertFalse((sub / ".adlc").exists())
+        g = subprocess.run([sys.executable, str(SK / "adlc-gate-record/scripts/gate.py"), "set", "3", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 9"],
+                           cwd=sub, env=ENV, capture_output=True, text=True)
+        self.assertEqual(g.returncode, 0, g.stderr); self.assertFalse((sub / ".adlc").exists(), "a second .adlc was made in the sub-folder")
+        self.assertIn("3", self.read(".adlc/gates.json")["gates"])
+        self.write(".adlc/settings", "EXECUTION=unattended\nSIGNOFF=agent\nLIMIT_MINUTES=1\n")
+        m = subprocess.run([sys.executable, str(SK / "adlc-unattended-run/scripts/run_state.py"), "mode"], cwd=sub, env=ENV, capture_output=True, text=True)
+        self.assertIn("unattended", m.stdout, m.stdout + m.stderr)
 
     def test_gate_7_passed_with_no_answer_key(self):
         self.gate("7")

@@ -17,6 +17,7 @@
 This script cannot see tokens or money. A spend ceiling is the harness's or the provider's to enforce.
 Exit 1 is a refusal or a command that could not be understood; nothing was written. A state file that is
 damaged is never read as "fine": status answers 4 and fix-cycle answers 2.
+Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, datetime, json, os, subprocess, sys
 
@@ -134,7 +135,23 @@ class Parser(argparse.ArgumentParser):
         self.print_usage(sys.stderr); print(f"error: {message}", file=sys.stderr); sys.exit(1)
 
 
+def to_root():
+    """The records live in .adlc/ at the repository root. Run from a sub-folder, read the same records: move to the
+    nearest folder at or above this one that holds .adlc, or failing that .git. With neither, stay where we are."""
+    start = os.getcwd()
+    for marker in (".adlc", ".git"):
+        d = start
+        while True:
+            if os.path.exists(os.path.join(d, marker)):
+                os.chdir(d); return
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+
+
 def main():
+    to_root()
     ap = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("mode"); sub.add_parser("status")

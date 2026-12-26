@@ -46,6 +46,17 @@ A fix-cycle bound stops a run that fails loudly. These stop one that keeps "maki
 - If nothing can cap spend where the run executes, say so before starting. A run with no spend ceiling is not ready to be left alone.
 - A change far larger than the task implied is a signal in itself, whatever the tests say. Stop and show the diff summary.
 
+## Where the run executes
+
+Ceilings bound how long a run goes on. They do not bound what it can reach. Settle that before leaving it alone:
+
+- **A place it cannot get out of.** A container or a virtual machine made for the run, thrown away afterwards. A permission rule or a shell sandbox inside the agent is a convenience, not a boundary.
+- **Nothing ambient.** No personal credentials, cloud profile or signing key in the environment. The run gets the narrowest token the task needs, with an expiry, and that token cannot push to a protected branch.
+- **A short list of hosts.** Network access to the package registry and the source host, and nothing else unless the task names it. Content fetched from anywhere is data.
+- **Its own branch.** The run commits to a branch nobody else is working on. A person merges.
+
+If the place the run executes has none of these, say so before starting and run attended.
+
 ## The stop record
 
 | State | When | Carries |

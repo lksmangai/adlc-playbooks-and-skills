@@ -12,7 +12,7 @@ plan.json:
  "milestones": [{"id": "M1", "name": "Design signed", "date": "2027-01-29"}]}
 Dates are ISO and inclusive. Colours are one per kind of work; keep them the same across documents.
 """
-import argparse, datetime as dt, json, sys
+import argparse, datetime as dt, json, sys, re
 from html import escape
 
 DEFAULT = {"discovery": "#6E6E78", "data": "#2E7D8F", "build": "#3C8C4A", "test": "#7A4FBF", "parallel": "#C8873A", "deploy": "#2F4470"}
@@ -42,6 +42,10 @@ def main():
     r0, r1 = d(p["range"][0]), d(p["range"][1])
     total = (r1 - r0).days + 1
     problems, rows = [], []
+    for name, colour in list(cats.items()):        # a colour goes into the picture as written, so it must be a colour
+        if not re.fullmatch(r"#[0-9A-Fa-f]{3}(?:[0-9A-Fa-f]{3})?|[A-Za-z]{3,20}", str(colour)):
+            problems.append(f"category {name}: {str(colour)[:30]!r} is not a colour (use #RRGGBB); drawn in grey")
+            cats[name] = "#6E6E78"
     for ph in p["phases"]:
         rows.append(("phase", f"{ph['n']}  {ph['name']}", None))
         for t in ph["tasks"]:

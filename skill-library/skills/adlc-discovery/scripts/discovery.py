@@ -19,6 +19,7 @@ A fingerprint shows change, not who made it: it is a digest, not a signature.
 Exit 1 is a refusal or a command that could not be understood; nothing was written. Any exit other than 0
 means stop. The checker counts sources. It cannot tell whether two sources are independent, or whether an
 answer is true, and it does not try: those are for the playback and the people who sign.
+Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, datetime, hashlib, json, os, re, sys
 
@@ -408,7 +409,23 @@ def cmd_render(d, a):
     print(f"wrote {OUT}/internal.md and {OUT}/client-outcome.md" + (" - both marked DRAFT" if draft else f" - verdict: {VERDICTS[decided]}")); return 0
 
 
+def to_root():
+    """The records live in .adlc/ at the repository root. Run from a sub-folder, read the same records: move to the
+    nearest folder at or above this one that holds .adlc, or failing that .git. With neither, stay where we are."""
+    start = os.getcwd()
+    for marker in (".adlc", ".git"):
+        d = start
+        while True:
+            if os.path.exists(os.path.join(d, marker)):
+                os.chdir(d); return
+            up = os.path.dirname(d)
+            if up == d:
+                break
+            d = up
+
+
 def main():
+    to_root()
     p = Parser(description=__doc__.split("\n")[0]); sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
     s = sub.add_parser("init"); s.add_argument("--name", default="")
     s = sub.add_parser("check"); s.add_argument("--json", action="store_true")
