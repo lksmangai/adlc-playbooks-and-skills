@@ -28,7 +28,7 @@ Thirty-five steps in seven phases, from the first question to retirement. Each o
 |---|---|---|---|---|
 | Plan | Splits the work into tasks traced to requirements | A task with no requirement is flagged | The delivery lead accepts the plan | `adlc-delivery-plan` |
 | Repository analysis | Maps code, interfaces and data | Scans find what is reachable and what calls what | None. It is input to the decision | `adlc-codebase-onboard` |
-| Data readiness | Profiles a real sample and lists the gaps | Seven checks, each with evidence | The data owner confirms the use | `adlc-architecture-review` |
+| Data readiness | Profiles a real sample and lists the gaps | Seven checks, each with evidence | The data owner confirms the use | `adlc-data-governance` |
 | Security model | Drafts the threat model against the ten agentic risks | None yet. The tests come later | The security owner accepts what is left | `adlc-security-review` |
 | Architecture decision | Drafts the record, with the rejected option | Fitness functions state what must stay true | Architect and platform owner sign gate 2 | `adlc-architecture-review` |
 | Manifest and contracts | Writes what the agent may do, and each tool contract | Schemas validate. Declared limits are enforced | The platform owner signs the access | `adlc-pod-manifest` |
@@ -92,7 +92,7 @@ Most work is one of these. Each is a path through the steps above, not a separat
 
 | Situation | Skills, in order | What exists at the end |
 |---|---|---|
-| A new capability, nothing built | `adlc-discovery`, `adlc-frame-brief`, `adlc-requirements`, `adlc-eval-set`, `adlc-architecture-review`, `adlc-security-review`, `adlc-pod-manifest`, `adlc-build-change`, `adlc-control-test`, `adlc-wiring-audit`, `adlc-readiness-audit`, `adlc-go-live` | A signed go, a baseline, an approved answer key, a manifest, controls seen to refuse, a grid code and a go or no-go by name |
+| A new capability, nothing built | `adlc-discovery`, `adlc-frame-brief`, `adlc-requirements`, `adlc-eval-set`, `adlc-data-governance`, `adlc-architecture-review`, `adlc-security-review`, `adlc-pod-manifest`, `adlc-build-change`, `adlc-control-test`, `adlc-wiring-audit`, `adlc-readiness-audit`, `adlc-go-live` | A signed go, a baseline, an approved answer key, a manifest, controls seen to refuse, a grid code and a go or no-go by name |
 | A change to a capability that is live | `adlc-frame-brief` (change impact note), `adlc-build-change`, `adlc-code-review`, `adlc-eval-set` (regression), `adlc-operate` (release lane) | An impact note, a reviewed change, the regression result, a release record |
 | An incident, and the fix | `adlc-operate` (incident record), `adlc-debug`, `adlc-control-test`, `adlc-eval-set` (the incident becomes a case), `adlc-gate-record` (the severity call, and the rung) | An incident record, a regression test seen red first, a new permanent case, a decision on the rung |
 | An existing system an agent will meet | `adlc-codebase-onboard`, `adlc-modernise`, then the first route from `adlc-frame-brief` | A code map with every fact marked, a declared path, a seam register and a parity set |

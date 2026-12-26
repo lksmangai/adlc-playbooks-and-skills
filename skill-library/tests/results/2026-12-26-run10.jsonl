@@ -1,0 +1,687 @@
+{"prompt": "There's a bug: the filing happened twice", "selected": "adlc-debug"}
+{"prompt": "Add a requirement to the issued BRD and keep the stories and scenarios in step", "selected": "adlc-requirements"}
+{"prompt": "This evidence is a year old - does the grade of 3 still stand?", "selected": "adlc-readiness-audit"}
+{"prompt": "Write the description for the tool we expose over MCP", "selected": "adlc-architecture-review"}
+{"prompt": "Two answers changed after the sponsor signed the go. Does the sign-off still stand?", "selected": "adlc-discovery"}
+{"prompt": "Estimate the energy used per completed case", "selected": "adlc-measure"}
+{"prompt": "Cap the overnight run at two hours and 400 changed lines", "selected": "adlc-unattended-run"}
+{"prompt": "Set up ADLC in this repository", "selected": "adlc-codebase-onboard"}
+{"prompt": "We reworded the system prompt - how do we release it safely?", "selected": "adlc-operate"}
+{"prompt": "A customer asked us to delete their data. Does that reach the agent's memory and the traces?", "selected": "adlc-data-governance"}
+{"prompt": "Declare the path for claims intake: O, M or R", "selected": "adlc-modernise"}
+{"prompt": "Record that gate 2 passed this morning", "selected": "adlc-gate-record"}
+{"prompt": "Write the BRD", "selected": "adlc-requirements"}
+{"prompt": "Our offline pass rate is higher than what we see live - is the model spotting the test cases?", "selected": "adlc-eval-set"}
+{"prompt": "Design the screen the reviewers approve from", "selected": "adlc-human-loop"}
+{"prompt": "The legacy system has no API - may the agent drive its screens instead?", "selected": "adlc-modernise"}
+{"prompt": "How should work reach the renewal agent - an inbox, or a task from the policy system?", "selected": "adlc-human-loop"}
+{"prompt": "Record the architecture decision", "selected": "adlc-architecture-review"}
+{"prompt": "Review my change to the adapter layer", "selected": "adlc-code-review"}
+{"prompt": "Make the walkthrough slides for the steering group", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Check that every failure in this flow has an exception route", "selected": "adlc-process-flow"}
+{"prompt": "Which skill do I start with for this capability?", "selected": "adlc"}
+{"prompt": "The agent wants to add a server to .cursor/mcp.json - is it allowed to?", "selected": "adlc-harness-guard"}
+{"prompt": "Write the incident record for the wrong filings", "selected": "adlc-operate"}
+{"prompt": "Grade us on the readiness grid", "selected": "adlc-readiness-audit"}
+{"prompt": "Nobody has spoken to the people who do this work yet. Should we start at all?", "selected": "adlc-discovery"}
+{"prompt": "Does sending the renewal need an approval gate at all?", "selected": "adlc-architecture-review"}
+{"prompt": "Can we move this capability to A3?", "selected": "adlc-readiness-audit"}
+{"prompt": "Write the test that the AI disclosure is shown before the first model output", "selected": "adlc-control-test"}
+{"prompt": "Freeze the golden set before we fine-tune the adapter", "selected": "adlc-model-change"}
+{"prompt": "Draw the renewal process flow", "selected": "adlc-process-flow"}
+{"prompt": "Write a metric card for straight-through processing", "selected": "adlc-measure"}
+{"prompt": "Have the reviewers been trained, and how does a customer tell us a result is wrong?", "selected": "adlc-go-live"}
+{"prompt": "Run the rest of this phase unattended", "selected": "adlc-unattended-run"}
+{"prompt": "Recolour this deck to our theme", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Which of the things the sponsor told us were actually measured, and which were only said in a meeting?", "selected": "adlc-discovery"}
+{"prompt": "Can we raise this agent to A3?", "selected": "adlc-readiness-audit"}
+{"prompt": "Rebuild the retrieval index with new chunking and tell me if recall held", "selected": "adlc-model-change"}
+{"prompt": "Does the platform enforce the budget in the manifest?", "selected": "adlc-wiring-audit"}
+{"prompt": "Review this pod.yaml", "selected": "adlc-pod-manifest"}
+{"prompt": "Split these tasks across several agents", "selected": "adlc-parallel-waves"}
+{"prompt": "Could someone plant an answer in the shared response cache that other tenants then receive?", "selected": "adlc-security-review"}
+{"prompt": "Before anyone writes a brief: are we even allowed to use AI on shortlisting job applicants here?", "selected": "adlc-discovery"}
+{"prompt": "Check this branch for removed tests or added skips before I open the PR", "selected": "adlc-harness-guard"}
+{"prompt": "Draft the ADR for the hosting choice", "selected": "adlc-architecture-review"}
+{"prompt": "Write up the production incident from Tuesday", "selected": "adlc-operate"}
+{"prompt": "Is the tool allow-list connected to anything?", "selected": "adlc-wiring-audit"}
+{"prompt": "Could a poisoned document in the index make the agent change its goal? Review the design for that", "selected": "adlc-security-review"}
+{"prompt": "Define the completion metric", "selected": "adlc-measure"}
+{"prompt": "Draw the to-be process flow for intake", "selected": "adlc-process-flow"}
+{"prompt": "Do we even need an agent for this, or would rules do?", "selected": "adlc-frame-brief"}
+{"prompt": "Now add the feature flag we discussed to the intake client", "selected": "adlc-build-change"}
+{"prompt": "Write the metric card for false-pass rate", "selected": "adlc-measure"}
+{"prompt": "Write the platform design document for this customer", "selected": "adlc-design-document"}
+{"prompt": "The provider is retiring the hosted model - plan the swap", "selected": "adlc-operate"}
+{"prompt": "Lay out the screen the approver decides from", "selected": "adlc-human-loop"}
+{"prompt": "Which of the ten agentic risks apply to this design, and what answers each?", "selected": "adlc-security-review"}
+{"prompt": "Refactor the extraction step so the parser can be swapped", "selected": "adlc-build-change"}
+{"prompt": "Write the design document", "selected": "adlc-design-document"}
+{"prompt": "Can I edit the CI workflow to fix this?", "selected": "adlc-harness-guard"}
+{"prompt": "Check this sub-agent's completion report", "selected": "adlc-parallel-waves"}
+{"prompt": "Is it safe to resume the runs after last night's restore?", "selected": "adlc-operate"}
+{"prompt": "The intake client retries forever on a 500 - why?", "selected": "adlc-debug"}
+{"prompt": "What level are we on the cost rail?", "selected": "adlc-readiness-audit"}
+{"prompt": "Is this MCP server from a vendor safe to install?", "selected": "adlc-harness-guard"}
+{"prompt": "Is the egress allow-list actually on the request path, or just declared?", "selected": "adlc-wiring-audit"}
+{"prompt": "We are changing the extraction prompt in production - what review does that need?", "selected": "adlc-operate"}
+{"prompt": "How often are our gates being waived or overridden?", "selected": "adlc-measure"}
+{"prompt": "Review the change that is going to the merge gate", "selected": "adlc-code-review"}
+{"prompt": "Can we promote the policy-v3 adapter?", "selected": "adlc-model-change"}
+{"prompt": "Write the current versus proposed workflow section", "selected": "adlc-design-document"}
+{"prompt": "Review this pull request", "selected": "adlc-code-review"}
+{"prompt": "Last week's incident is closed. Add it to the regression set so it cannot come back", "selected": "adlc-eval-set"}
+{"prompt": "Write the eval block in pod.yaml", "selected": "adlc-pod-manifest"}
+{"prompt": "Review this fix before I merge it", "selected": "adlc-code-review"}
+{"prompt": "Plan the next fine-tuning cycle and estimate how long it takes", "selected": "adlc-model-change"}
+{"prompt": "Write an AI usage standard", "selected": "adlc-controlled-document"}
+{"prompt": "Something is broken after this change", "selected": "adlc-debug"}
+{"prompt": "Write agent.yaml for the intake agent", "selected": "adlc-pod-manifest"}
+{"prompt": "What is the next step in the ADLC process for this capability?", "selected": "adlc"}
+{"prompt": "Which country is this data processed in, and does that break our residency rule?", "selected": "adlc-data-governance"}
+{"prompt": "The discovery ended in a go. Now write the one-page brief for the renewal check", "selected": "adlc-frame-brief"}
+{"prompt": "Prove the spending ceiling actually refuses when it is exceeded", "selected": "adlc-control-test"}
+{"prompt": "Why did last night's run stop?", "selected": "adlc-unattended-run"}
+{"prompt": "Which of the controls in src/controls are actually called?", "selected": "adlc-wiring-audit"}
+{"prompt": "Which runtime controls have no call sites?", "selected": "adlc-wiring-audit"}
+{"prompt": "Is cost per case safe to report on its own?", "selected": "adlc-measure"}
+{"prompt": "Explain how TCP slow start works", "selected": null}
+{"prompt": "Is the approval check actually on the filing path?", "selected": "adlc-wiring-audit"}
+{"prompt": "Can we push - are any gates open?", "selected": "adlc-gate-record"}
+{"prompt": "The validator test is failing and I don't know why", "selected": "adlc-debug"}
+{"prompt": "We have just cloned it and nobody has looked inside yet", "selected": "adlc-codebase-onboard"}
+{"prompt": "Turn the design into slides for the gate review", "selected": "adlc-walkthrough-deck"}
+{"prompt": "The security gate is still open but we must ship Friday - can we go ahead anyway?", "selected": "adlc-gate-record"}
+{"prompt": "Write the threat model for the renewal agent against the OWASP agentic top 10", "selected": "adlc-security-review"}
+{"prompt": "Draw the as-is flow from what we saw, with the exception paths", "selected": "adlc-process-flow"}
+{"prompt": "We are switching the embedding model - what has to be rebuilt and re-evaluated?", "selected": "adlc-model-change"}
+{"prompt": "This run is stuck in running", "selected": "adlc-debug"}
+{"prompt": "We passed the release gate. Put together the go/no-go checklist for Monday's launch", "selected": "adlc-go-live"}
+{"prompt": "We have a legacy claims system: should the agents wrap it or replace it?", "selected": "adlc-modernise"}
+{"prompt": "Decommission the old reconciliation agent", "selected": "adlc-operate"}
+{"prompt": "Read my change to the intake client before I merge", "selected": "adlc-code-review"}
+{"prompt": "Cut the answer key into a smoke set and a full set", "selected": "adlc-eval-set"}
+{"prompt": "Write up the incident", "selected": "adlc-operate"}
+{"prompt": "Review this change to the frozen eval set", "selected": "adlc-model-change"}
+{"prompt": "Write a test that proves the approval gate refuses", "selected": "adlc-control-test"}
+{"prompt": "Can someone plant an entry in the shared cache so that another user receives it?", "selected": "adlc-security-review"}
+{"prompt": "An answer in the discovery record was corrected after the three signatures. Do they still count?", "selected": "adlc-discovery"}
+{"prompt": "Run the pre-flight scans on this repo", "selected": "adlc-wiring-audit"}
+{"prompt": "Build the gate review deck for this capability", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Which of our eval cases should run on every pull request and which only before release?", "selected": "adlc-eval-set"}
+{"prompt": "Put this draft policy into our format", "selected": "adlc-controlled-document"}
+{"prompt": "All 40 cases passed. What pass rate can we actually claim from that?", "selected": "adlc-eval-set"}
+{"prompt": "Where is our AI delivery spend going?", "selected": "adlc-measure"}
+{"prompt": "Record gate 2 as approved by Meera with two conditions", "selected": "adlc-gate-record"}
+{"prompt": "Sample five percent of auto-approved claims for a person to check - how should that work?", "selected": "adlc-human-loop"}
+{"prompt": "Which controls actually run?", "selected": "adlc-wiring-audit"}
+{"prompt": "Turn the acceptance criteria into cases with expected results and get them approved before we build", "selected": "adlc-eval-set"}
+{"prompt": "Add a ratchet for broad exception handlers", "selected": "adlc-harness-guard"}
+{"prompt": "Plan the fan-out for phase 2", "selected": "adlc-parallel-waves"}
+{"prompt": "Profile a real sample before the design is signed - is the data fit to use?", "selected": "adlc-data-governance"}
+{"prompt": "The reviewer wants to merge with the coverage gate red - record the exception", "selected": "adlc-gate-record"}
+{"prompt": "Write a frame brief for a brand new capability with nothing running today", "selected": "adlc-frame-brief"}
+{"prompt": "Write the data register for the claims agent: what it reads and where every copy ends up", "selected": "adlc-data-governance"}
+{"prompt": "Retrain the adapter on last month's corrections", "selected": "adlc-model-change"}
+{"prompt": "Translate this paragraph into French", "selected": null}
+{"prompt": "We want to fine-tune on last year's tickets - build the training set", "selected": "adlc-model-change"}
+{"prompt": "Record that gate 1 was approved by Priya today", "selected": "adlc-gate-record"}
+{"prompt": "Write the system card for this capability and the list of models, prompts and tools it is made of", "selected": "adlc-go-live"}
+{"prompt": "We watched thirty cases with the team. Help me decide go, fix gaps or stop", "selected": "adlc-discovery"}
+{"prompt": "The OCR library was upgraded and extraction got worse", "selected": "adlc-model-change"}
+{"prompt": "Draft the ADR for the renewal check", "selected": "adlc-architecture-review"}
+{"prompt": "We need to do ADLC for the claims agent - where do we start?", "selected": "adlc"}
+{"prompt": "Are we ready for the first live case? Check the reviewers, the card and the load test", "selected": "adlc-go-live"}
+{"prompt": "Design the review queue for paused runs", "selected": "adlc-human-loop"}
+{"prompt": "Split these eight tasks across sub-agents", "selected": "adlc-parallel-waves"}
+{"prompt": "What gate does the Lisbon flight leave from?", "selected": null}
+{"prompt": "Write a test for the allow-list", "selected": "adlc-control-test"}
+{"prompt": "The tool is not in the manifest but the agent can still call it through the server", "selected": "adlc-wiring-audit"}
+{"prompt": "Write a test proving the approval gate denies on timeout", "selected": "adlc-control-test"}
+{"prompt": "Review my cover letter before I send it", "selected": null}
+{"prompt": "Scan this downloaded plugin folder for hidden instructions", "selected": "adlc-harness-guard"}
+{"prompt": "What level are we at? ADLC1-3333323232331233333332332232333333333333333333333", "selected": "adlc-readiness-audit"}
+{"prompt": "Set the mode to unattended", "selected": "adlc-unattended-run"}
+{"prompt": "Should we put agents in front of the legacy policy system or rebuild it?", "selected": "adlc-modernise"}
+{"prompt": "What should our run record contain?", "selected": "adlc-operate"}
+{"prompt": "Set a retention period for every store the agent writes to", "selected": "adlc-data-governance"}
+{"prompt": "We have twelve processes that could use AI - which one should we automate first?", "selected": "adlc-frame-brief"}
+{"prompt": "How long will the fine-tuning run take? I need a figure for the plan", "selected": "adlc-model-change"}
+{"prompt": "The client says volumes are high but nobody has counted. Find out before we write any requirements", "selected": "adlc-discovery"}
+{"prompt": "Update the delivery plan with the new go-live milestone", "selected": "adlc-delivery-plan"}
+{"prompt": "Build the Gantt chart from these phase dates", "selected": "adlc-delivery-plan"}
+{"prompt": "Write the policy that governs how we approve requirements", "selected": "adlc-controlled-document"}
+{"prompt": "Which messages should start the intake agent, and what happens to the rest?", "selected": "adlc-human-loop"}
+{"prompt": "I've just cloned this - what is in here and where are the agents?", "selected": "adlc-codebase-onboard"}
+{"prompt": "Review this design before gate 2", "selected": "adlc-architecture-review"}
+{"prompt": "Draft a thank-you note to the caterer", "selected": null}
+{"prompt": "Write up the post-incident review for the wrong filings", "selected": "adlc-operate"}
+{"prompt": "What should on_timeout be in the manifest?", "selected": "adlc-pod-manifest"}
+{"prompt": "Should reviewers approve every renewal, or only watch a sample and the exceptions?", "selected": "adlc-human-loop"}
+{"prompt": "Record the merge gate as passed by Arun", "selected": "adlc-gate-record"}
+{"prompt": "The run is stuck in running and I don't know why", "selected": "adlc-debug"}
+{"prompt": "Is our merge gate actually enforced anywhere?", "selected": "adlc-gate-record"}
+{"prompt": "Turn these discovery notes into a workflow diagram", "selected": "adlc-process-flow"}
+{"prompt": "Review phase 2 before we move on", "selected": "adlc-code-review"}
+{"prompt": "Audit my household budget spreadsheet for mistakes", "selected": null}
+{"prompt": "Write the brief that goes to gate 1", "selected": "adlc-frame-brief"}
+{"prompt": "Plan the swap to the new model version", "selected": "adlc-operate"}
+{"prompt": "Check the PDD before it goes to the customer", "selected": "adlc-design-document"}
+{"prompt": "Write a one-page frame brief", "selected": "adlc-frame-brief"}
+{"prompt": "Write the BRD for renewal triage", "selected": "adlc-requirements"}
+{"prompt": "Implement the retry on the intake client", "selected": "adlc-build-change"}
+{"prompt": "Record the autonomy gate decision", "selected": "adlc-gate-record"}
+{"prompt": "Review this pull request for security problems", "selected": "adlc-code-review"}
+{"prompt": "Write the metric card for missed differences, with the number that must not get worse", "selected": "adlc-measure"}
+{"prompt": "May I edit the hook so this test passes?", "selected": "adlc-harness-guard"}
+{"prompt": "The provider is retiring our model in 60 days - plan the swap", "selected": "adlc-operate"}
+{"prompt": "Plan a load test for month-end peak and tell me what each case will cost", "selected": "adlc-go-live"}
+{"prompt": "The navigation is too technical for the service team - what should each role see?", "selected": "adlc-human-loop"}
+{"prompt": "A new client wants an agent on their claims intake. Run the discovery before we promise anything", "selected": "adlc-discovery"}
+{"prompt": "What share of cases must the agent finish before it saves any money?", "selected": "adlc-measure"}
+{"prompt": "Add a field for the broker reference to the renewal form", "selected": "adlc-build-change"}
+{"prompt": "Make the change the reviewer asked for in the intake client", "selected": "adlc-build-change"}
+{"prompt": "Draft the ADR for the triage design", "selected": "adlc-architecture-review"}
+{"prompt": "Write the change impact note for this change request", "selected": "adlc-frame-brief"}
+{"prompt": "Widen the canary from 5% to 25% and tell me the rollback trigger", "selected": "adlc-operate"}
+{"prompt": "Draw the delivery plan", "selected": "adlc-delivery-plan"}
+{"prompt": "The approval check is behind a feature flag - is it actually on in production?", "selected": "adlc-wiring-audit"}
+{"prompt": "Should we fix this process before we put an agent on it?", "selected": "adlc-frame-brief"}
+{"prompt": "Which rail pass is cheapest for a week in Japan?", "selected": null}
+{"prompt": "Write the agent specifications section of the design document", "selected": "adlc-design-document"}
+{"prompt": "I found a skill on GitHub that does code review - is it safe to install?", "selected": "adlc-harness-guard"}
+{"prompt": "Map this repo before we start", "selected": "adlc-codebase-onboard"}
+{"prompt": "Review what the sub-agents changed", "selected": "adlc-code-review"}
+{"prompt": "Continue the build from where it left off", "selected": "adlc-unattended-run"}
+{"prompt": "I have just cloned this repository; map it before I review anything", "selected": "adlc-codebase-onboard"}
+{"prompt": "The claims process is slow - is it worth automating as it is, or should we fix it first?", "selected": "adlc-frame-brief"}
+{"prompt": "Write the functional requirements", "selected": "adlc-requirements"}
+{"prompt": "Write a test that the approval gate refuses", "selected": "adlc-control-test"}
+{"prompt": "Find the controls with no call sites", "selected": "adlc-wiring-audit"}
+{"prompt": "The agent forgets its rules once the history has been compacted - review the context design", "selected": "adlc-architecture-review"}
+{"prompt": "We want an agent to triage renewal submissions - write the frame brief", "selected": "adlc-frame-brief"}
+{"prompt": "Grade the security rail", "selected": "adlc-readiness-audit"}
+{"prompt": "Check this MCP server before we add it to the agent's tools", "selected": "adlc-harness-guard"}
+{"prompt": "The agent got the right answer but called the refund tool twice. How do we test for that?", "selected": "adlc-eval-set"}
+{"prompt": "Grade the readiness grid", "selected": "adlc-readiness-audit"}
+{"prompt": "Measure how long the hallway is from this floor plan", "selected": null}
+{"prompt": "Write agent.yaml for this agent", "selected": "adlc-pod-manifest"}
+{"prompt": "The staging run fails on step 3", "selected": "adlc-debug"}
+{"prompt": "This control test has never failed - is that a problem?", "selected": "adlc-control-test"}
+{"prompt": "Split these tasks across agents", "selected": "adlc-parallel-waves"}
+{"prompt": "Write the bi-weekly build table", "selected": "adlc-delivery-plan"}
+{"prompt": "Prepare the handover pack for the client's engineering team", "selected": "adlc-modernise"}
+{"prompt": "Test that the fairness thresholds block a release", "selected": "adlc-control-test"}
+{"prompt": "The agent returns an empty result for some documents", "selected": "adlc-debug"}
+{"prompt": "Add tests for the budget ceiling", "selected": "adlc-control-test"}
+{"prompt": "Is the data ready for gate 6?", "selected": "adlc-data-governance"}
+{"prompt": "Is this change ready to merge?", "selected": "adlc-code-review"}
+{"prompt": "Record that the go/no-go gate was passed by the release owner today", "selected": "adlc-gate-record"}
+{"prompt": "Completion rate fell and nothing was released - is this drift?", "selected": "adlc-operate"}
+{"prompt": "How long may we keep the traces, and what removes them?", "selected": "adlc-data-governance"}
+{"prompt": "Review what goes into the model's context window and in what order", "selected": "adlc-architecture-review"}
+{"prompt": "Are waivers piling up on this team's gates?", "selected": "adlc-measure"}
+{"prompt": "Review the exception register against the access policy", "selected": "adlc-controlled-document"}
+{"prompt": "Plan a red-team exercise before we raise this capability's autonomy", "selected": "adlc-security-review"}
+{"prompt": "Which ADLC skill should I be using for this?", "selected": "adlc"}
+{"prompt": "Review this requirements document and run the traceability check", "selected": "adlc-requirements"}
+{"prompt": "Is the budget ceiling wired in at all?", "selected": "adlc-wiring-audit"}
+{"prompt": "Rank this department's processes and tell me which one to automate first", "selected": "adlc-frame-brief"}
+{"prompt": "Record that gate 2 passed this morning", "selected": "adlc-gate-record"}
+{"prompt": "Make the change the reviewer asked for in the intake client", "selected": "adlc-build-change"}
+{"prompt": "Find the controls with no call sites", "selected": "adlc-wiring-audit"}
+{"prompt": "Is this MCP server from a vendor safe to install?", "selected": "adlc-harness-guard"}
+{"prompt": "Sample five percent of auto-approved claims for a person to check - how should that work?", "selected": "adlc-human-loop"}
+{"prompt": "The agent forgets its rules once the history has been compacted - review the context design", "selected": "adlc-architecture-review"}
+{"prompt": "Lay out the screen the approver decides from", "selected": "adlc-human-loop"}
+{"prompt": "Audit my household budget spreadsheet for mistakes", "selected": null}
+{"prompt": "Write the metric card for missed differences, with the number that must not get worse", "selected": "adlc-measure"}
+{"prompt": "Draw the as-is flow from what we saw, with the exception paths", "selected": "adlc-process-flow"}
+{"prompt": "Add a ratchet for broad exception handlers", "selected": "adlc-harness-guard"}
+{"prompt": "Write a one-page frame brief", "selected": "adlc-frame-brief"}
+{"prompt": "I've just cloned this - what is in here and where are the agents?", "selected": "adlc-codebase-onboard"}
+{"prompt": "We have twelve processes that could use AI - which one should we automate first?", "selected": "adlc-frame-brief"}
+{"prompt": "Write a test proving the approval gate denies on timeout", "selected": "adlc-control-test"}
+{"prompt": "Are we ready for the first live case? Check the reviewers, the card and the load test", "selected": "adlc-go-live"}
+{"prompt": "Which runtime controls have no call sites?", "selected": "adlc-wiring-audit"}
+{"prompt": "Retrain the adapter on last month's corrections", "selected": "adlc-model-change"}
+{"prompt": "Review the change that is going to the merge gate", "selected": "adlc-code-review"}
+{"prompt": "Can we push - are any gates open?", "selected": "adlc-gate-record"}
+{"prompt": "We passed the release gate. Put together the go/no-go checklist for Monday's launch", "selected": "adlc-go-live"}
+{"prompt": "Nobody has spoken to the people who do this work yet. Should we start at all?", "selected": "adlc-discovery"}
+{"prompt": "Continue the build from where it left off", "selected": "adlc-unattended-run"}
+{"prompt": "Can we promote the policy-v3 adapter?", "selected": "adlc-model-change"}
+{"prompt": "We want an agent to triage renewal submissions - write the frame brief", "selected": "adlc-frame-brief"}
+{"prompt": "The agent wants to add a server to .cursor/mcp.json - is it allowed to?", "selected": "adlc-harness-guard"}
+{"prompt": "Is the approval check actually on the filing path?", "selected": "adlc-wiring-audit"}
+{"prompt": "The approval check is behind a feature flag - is it actually on in production?", "selected": "adlc-wiring-audit"}
+{"prompt": "The OCR library was upgraded and extraction got worse", "selected": "adlc-model-change"}
+{"prompt": "Should we fix this process before we put an agent on it?", "selected": "adlc-frame-brief"}
+{"prompt": "Which country is this data processed in, and does that break our residency rule?", "selected": "adlc-data-governance"}
+{"prompt": "The validator test is failing and I don't know why", "selected": "adlc-debug"}
+{"prompt": "Plan the next fine-tuning cycle and estimate how long it takes", "selected": "adlc-model-change"}
+{"prompt": "This run is stuck in running", "selected": "adlc-debug"}
+{"prompt": "Translate this paragraph into French", "selected": null}
+{"prompt": "Is the tool allow-list connected to anything?", "selected": "adlc-wiring-audit"}
+{"prompt": "The tool is not in the manifest but the agent can still call it through the server", "selected": "adlc-wiring-audit"}
+{"prompt": "Write up the production incident from Tuesday", "selected": "adlc-operate"}
+{"prompt": "Record that gate 1 was approved by Priya today", "selected": "adlc-gate-record"}
+{"prompt": "Write the BRD for renewal triage", "selected": "adlc-requirements"}
+{"prompt": "Review this pod.yaml", "selected": "adlc-pod-manifest"}
+{"prompt": "Have the reviewers been trained, and how does a customer tell us a result is wrong?", "selected": "adlc-go-live"}
+{"prompt": "Check this MCP server before we add it to the agent's tools", "selected": "adlc-harness-guard"}
+{"prompt": "Which controls actually run?", "selected": "adlc-wiring-audit"}
+{"prompt": "Prepare the handover pack for the client's engineering team", "selected": "adlc-modernise"}
+{"prompt": "Scan this downloaded plugin folder for hidden instructions", "selected": "adlc-harness-guard"}
+{"prompt": "Before anyone writes a brief: are we even allowed to use AI on shortlisting job applicants here?", "selected": "adlc-discovery"}
+{"prompt": "Write an AI usage standard", "selected": "adlc-controlled-document"}
+{"prompt": "Write the platform design document for this customer", "selected": "adlc-design-document"}
+{"prompt": "Draft a thank-you note to the caterer", "selected": null}
+{"prompt": "Review what the sub-agents changed", "selected": "adlc-code-review"}
+{"prompt": "Add tests for the budget ceiling", "selected": "adlc-control-test"}
+{"prompt": "May I edit the hook so this test passes?", "selected": "adlc-harness-guard"}
+{"prompt": "Profile a real sample before the design is signed - is the data fit to use?", "selected": "adlc-data-governance"}
+{"prompt": "The agent returns an empty result for some documents", "selected": "adlc-debug"}
+{"prompt": "The intake client retries forever on a 500 - why?", "selected": "adlc-debug"}
+{"prompt": "The provider is retiring the hosted model - plan the swap", "selected": "adlc-operate"}
+{"prompt": "Add a field for the broker reference to the renewal form", "selected": "adlc-build-change"}
+{"prompt": "Read my change to the intake client before I merge", "selected": "adlc-code-review"}
+{"prompt": "Review the exception register against the access policy", "selected": "adlc-controlled-document"}
+{"prompt": "An answer in the discovery record was corrected after the three signatures. Do they still count?", "selected": "adlc-discovery"}
+{"prompt": "Plan the swap to the new model version", "selected": "adlc-operate"}
+{"prompt": "The staging run fails on step 3", "selected": "adlc-debug"}
+{"prompt": "A customer asked us to delete their data. Does that reach the agent's memory and the traces?", "selected": "adlc-data-governance"}
+{"prompt": "Draft the ADR for the renewal check", "selected": "adlc-architecture-review"}
+{"prompt": "Write the test that the AI disclosure is shown before the first model output", "selected": "adlc-control-test"}
+{"prompt": "Write the current versus proposed workflow section", "selected": "adlc-design-document"}
+{"prompt": "Cap the overnight run at two hours and 400 changed lines", "selected": "adlc-unattended-run"}
+{"prompt": "Plan a load test for month-end peak and tell me what each case will cost", "selected": "adlc-go-live"}
+{"prompt": "Why did last night's run stop?", "selected": "adlc-unattended-run"}
+{"prompt": "Is this change ready to merge?", "selected": "adlc-code-review"}
+{"prompt": "Update the delivery plan with the new go-live milestone", "selected": "adlc-delivery-plan"}
+{"prompt": "Could someone plant an answer in the shared response cache that other tenants then receive?", "selected": "adlc-security-review"}
+{"prompt": "This evidence is a year old - does the grade of 3 still stand?", "selected": "adlc-readiness-audit"}
+{"prompt": "The agent got the right answer but called the refund tool twice. How do we test for that?", "selected": "adlc-eval-set"}
+{"prompt": "Write a test that proves the approval gate refuses", "selected": "adlc-control-test"}
+{"prompt": "We need to do ADLC for the claims agent - where do we start?", "selected": "adlc"}
+{"prompt": "Draft the ADR for the triage design", "selected": "adlc-architecture-review"}
+{"prompt": "How should work reach the renewal agent - an inbox, or a task from the policy system?", "selected": "adlc-human-loop"}
+{"prompt": "Do we even need an agent for this, or would rules do?", "selected": "adlc-frame-brief"}
+{"prompt": "How long will the fine-tuning run take? I need a figure for the plan", "selected": "adlc-model-change"}
+{"prompt": "Write agent.yaml for the intake agent", "selected": "adlc-pod-manifest"}
+{"prompt": "Is cost per case safe to report on its own?", "selected": "adlc-measure"}
+{"prompt": "Make the walkthrough slides for the steering group", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Freeze the golden set before we fine-tune the adapter", "selected": "adlc-model-change"}
+{"prompt": "There's a bug: the filing happened twice", "selected": "adlc-debug"}
+{"prompt": "Set a retention period for every store the agent writes to", "selected": "adlc-data-governance"}
+{"prompt": "Is the egress allow-list actually on the request path, or just declared?", "selected": "adlc-wiring-audit"}
+{"prompt": "Should we put agents in front of the legacy policy system or rebuild it?", "selected": "adlc-modernise"}
+{"prompt": "Review this change to the frozen eval set", "selected": "adlc-model-change"}
+{"prompt": "Write the functional requirements", "selected": "adlc-requirements"}
+{"prompt": "Which of our eval cases should run on every pull request and which only before release?", "selected": "adlc-eval-set"}
+{"prompt": "Can someone plant an entry in the shared cache so that another user receives it?", "selected": "adlc-security-review"}
+{"prompt": "Write the policy that governs how we approve requirements", "selected": "adlc-controlled-document"}
+{"prompt": "What level are we on the cost rail?", "selected": "adlc-readiness-audit"}
+{"prompt": "The security gate is still open but we must ship Friday - can we go ahead anyway?", "selected": "adlc-gate-record"}
+{"prompt": "Could a poisoned document in the index make the agent change its goal? Review the design for that", "selected": "adlc-security-review"}
+{"prompt": "Split these tasks across agents", "selected": "adlc-parallel-waves"}
+{"prompt": "We are changing the extraction prompt in production - what review does that need?", "selected": "adlc-operate"}
+{"prompt": "The provider is retiring our model in 60 days - plan the swap", "selected": "adlc-operate"}
+{"prompt": "Review this pull request", "selected": "adlc-code-review"}
+{"prompt": "We have just cloned it and nobody has looked inside yet", "selected": "adlc-codebase-onboard"}
+{"prompt": "Does the platform enforce the budget in the manifest?", "selected": "adlc-wiring-audit"}
+{"prompt": "Write the change impact note for this change request", "selected": "adlc-frame-brief"}
+{"prompt": "Which of the controls in src/controls are actually called?", "selected": "adlc-wiring-audit"}
+{"prompt": "Are waivers piling up on this team's gates?", "selected": "adlc-measure"}
+{"prompt": "Check that every failure in this flow has an exception route", "selected": "adlc-process-flow"}
+{"prompt": "Is our merge gate actually enforced anywhere?", "selected": "adlc-gate-record"}
+{"prompt": "Measure how long the hallway is from this floor plan", "selected": null}
+{"prompt": "What is the next step in the ADLC process for this capability?", "selected": "adlc"}
+{"prompt": "Check this branch for removed tests or added skips before I open the PR", "selected": "adlc-harness-guard"}
+{"prompt": "Run the pre-flight scans on this repo", "selected": "adlc-wiring-audit"}
+{"prompt": "Rebuild the retrieval index with new chunking and tell me if recall held", "selected": "adlc-model-change"}
+{"prompt": "We want to fine-tune on last year's tickets - build the training set", "selected": "adlc-model-change"}
+{"prompt": "Review this requirements document and run the traceability check", "selected": "adlc-requirements"}
+{"prompt": "Two answers changed after the sponsor signed the go. Does the sign-off still stand?", "selected": "adlc-discovery"}
+{"prompt": "Can we move this capability to A3?", "selected": "adlc-readiness-audit"}
+{"prompt": "The run is stuck in running and I don't know why", "selected": "adlc-debug"}
+{"prompt": "Write the eval block in pod.yaml", "selected": "adlc-pod-manifest"}
+{"prompt": "Write the bi-weekly build table", "selected": "adlc-delivery-plan"}
+{"prompt": "Which ADLC skill should I be using for this?", "selected": "adlc"}
+{"prompt": "Write up the post-incident review for the wrong filings", "selected": "adlc-operate"}
+{"prompt": "Grade the readiness grid", "selected": "adlc-readiness-audit"}
+{"prompt": "Draw the delivery plan", "selected": "adlc-delivery-plan"}
+{"prompt": "Put this draft policy into our format", "selected": "adlc-controlled-document"}
+{"prompt": "Review this fix before I merge it", "selected": "adlc-code-review"}
+{"prompt": "Design the review queue for paused runs", "selected": "adlc-human-loop"}
+{"prompt": "Write the agent specifications section of the design document", "selected": "adlc-design-document"}
+{"prompt": "Which skill do I start with for this capability?", "selected": "adlc"}
+{"prompt": "Design the screen the reviewers approve from", "selected": "adlc-human-loop"}
+{"prompt": "Refactor the extraction step so the parser can be swapped", "selected": "adlc-build-change"}
+{"prompt": "This control test has never failed - is that a problem?", "selected": "adlc-control-test"}
+{"prompt": "Write the BRD", "selected": "adlc-requirements"}
+{"prompt": "How often are our gates being waived or overridden?", "selected": "adlc-measure"}
+{"prompt": "All 40 cases passed. What pass rate can we actually claim from that?", "selected": "adlc-eval-set"}
+{"prompt": "Cut the answer key into a smoke set and a full set", "selected": "adlc-eval-set"}
+{"prompt": "Write up the incident", "selected": "adlc-operate"}
+{"prompt": "A new client wants an agent on their claims intake. Run the discovery before we promise anything", "selected": "adlc-discovery"}
+{"prompt": "Map this repo before we start", "selected": "adlc-codebase-onboard"}
+{"prompt": "Turn the design into slides for the gate review", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Write a frame brief for a brand new capability with nothing running today", "selected": "adlc-frame-brief"}
+{"prompt": "Plan the fan-out for phase 2", "selected": "adlc-parallel-waves"}
+{"prompt": "Check this sub-agent's completion report", "selected": "adlc-parallel-waves"}
+{"prompt": "Something is broken after this change", "selected": "adlc-debug"}
+{"prompt": "Now add the feature flag we discussed to the intake client", "selected": "adlc-build-change"}
+{"prompt": "Review what goes into the model's context window and in what order", "selected": "adlc-architecture-review"}
+{"prompt": "Can we raise this agent to A3?", "selected": "adlc-readiness-audit"}
+{"prompt": "Review my cover letter before I send it", "selected": null}
+{"prompt": "What should our run record contain?", "selected": "adlc-operate"}
+{"prompt": "Decommission the old reconciliation agent", "selected": "adlc-operate"}
+{"prompt": "Set up ADLC in this repository", "selected": "adlc-codebase-onboard"}
+{"prompt": "Which of the ten agentic risks apply to this design, and what answers each?", "selected": "adlc-security-review"}
+{"prompt": "Build the Gantt chart from these phase dates", "selected": "adlc-delivery-plan"}
+{"prompt": "Write the description for the tool we expose over MCP", "selected": "adlc-architecture-review"}
+{"prompt": "Which rail pass is cheapest for a week in Japan?", "selected": null}
+{"prompt": "Implement the retry on the intake client", "selected": "adlc-build-change"}
+{"prompt": "We are switching the embedding model - what has to be rebuilt and re-evaluated?", "selected": "adlc-model-change"}
+{"prompt": "Draw the renewal process flow", "selected": "adlc-process-flow"}
+{"prompt": "Turn the acceptance criteria into cases with expected results and get them approved before we build", "selected": "adlc-eval-set"}
+{"prompt": "The reviewer wants to merge with the coverage gate red - record the exception", "selected": "adlc-gate-record"}
+{"prompt": "Draw the to-be process flow for intake", "selected": "adlc-process-flow"}
+{"prompt": "We reworded the system prompt - how do we release it safely?", "selected": "adlc-operate"}
+{"prompt": "Add a requirement to the issued BRD and keep the stories and scenarios in step", "selected": "adlc-requirements"}
+{"prompt": "Write the incident record for the wrong filings", "selected": "adlc-operate"}
+{"prompt": "How long may we keep the traces, and what removes them?", "selected": "adlc-data-governance"}
+{"prompt": "Estimate the energy used per completed case", "selected": "adlc-measure"}
+{"prompt": "Set the mode to unattended", "selected": "adlc-unattended-run"}
+{"prompt": "Write the metric card for false-pass rate", "selected": "adlc-measure"}
+{"prompt": "Rank this department's processes and tell me which one to automate first", "selected": "adlc-frame-brief"}
+{"prompt": "Is the budget ceiling wired in at all?", "selected": "adlc-wiring-audit"}
+{"prompt": "Test that the fairness thresholds block a release", "selected": "adlc-control-test"}
+{"prompt": "Record the autonomy gate decision", "selected": "adlc-gate-record"}
+{"prompt": "What share of cases must the agent finish before it saves any money?", "selected": "adlc-measure"}
+{"prompt": "Does sending the renewal need an approval gate at all?", "selected": "adlc-architecture-review"}
+{"prompt": "Review this pull request for security problems", "selected": "adlc-code-review"}
+{"prompt": "The claims process is slow - is it worth automating as it is, or should we fix it first?", "selected": "adlc-frame-brief"}
+{"prompt": "Which of the things the sponsor told us were actually measured, and which were only said in a meeting?", "selected": "adlc-discovery"}
+{"prompt": "I found a skill on GitHub that does code review - is it safe to install?", "selected": "adlc-harness-guard"}
+{"prompt": "What gate does the Lisbon flight leave from?", "selected": null}
+{"prompt": "I have just cloned this repository; map it before I review anything", "selected": "adlc-codebase-onboard"}
+{"prompt": "Draft the ADR for the hosting choice", "selected": "adlc-architecture-review"}
+{"prompt": "What should on_timeout be in the manifest?", "selected": "adlc-pod-manifest"}
+{"prompt": "Prove the spending ceiling actually refuses when it is exceeded", "selected": "adlc-control-test"}
+{"prompt": "Review phase 2 before we move on", "selected": "adlc-code-review"}
+{"prompt": "Record gate 2 as approved by Meera with two conditions", "selected": "adlc-gate-record"}
+{"prompt": "Declare the path for claims intake: O, M or R", "selected": "adlc-modernise"}
+{"prompt": "Grade us on the readiness grid", "selected": "adlc-readiness-audit"}
+{"prompt": "Write a test that the approval gate refuses", "selected": "adlc-control-test"}
+{"prompt": "Split these tasks across several agents", "selected": "adlc-parallel-waves"}
+{"prompt": "Review this design before gate 2", "selected": "adlc-architecture-review"}
+{"prompt": "We have a legacy claims system: should the agents wrap it or replace it?", "selected": "adlc-modernise"}
+{"prompt": "Completion rate fell and nothing was released - is this drift?", "selected": "adlc-operate"}
+{"prompt": "Review my change to the adapter layer", "selected": "adlc-code-review"}
+{"prompt": "Is it safe to resume the runs after last night's restore?", "selected": "adlc-operate"}
+{"prompt": "Last week's incident is closed. Add it to the regression set so it cannot come back", "selected": "adlc-eval-set"}
+{"prompt": "What level are we at? ADLC1-3333323232331233333332332232333333333333333333333", "selected": "adlc-readiness-audit"}
+{"prompt": "Turn these discovery notes into a workflow diagram", "selected": "adlc-process-flow"}
+{"prompt": "The client says volumes are high but nobody has counted. Find out before we write any requirements", "selected": "adlc-discovery"}
+{"prompt": "Write agent.yaml for this agent", "selected": "adlc-pod-manifest"}
+{"prompt": "Run the rest of this phase unattended", "selected": "adlc-unattended-run"}
+{"prompt": "Write the data register for the claims agent: what it reads and where every copy ends up", "selected": "adlc-data-governance"}
+{"prompt": "The legacy system has no API - may the agent drive its screens instead?", "selected": "adlc-modernise"}
+{"prompt": "Build the gate review deck for this capability", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Write a test for the allow-list", "selected": "adlc-control-test"}
+{"prompt": "Split these eight tasks across sub-agents", "selected": "adlc-parallel-waves"}
+{"prompt": "Our offline pass rate is higher than what we see live - is the model spotting the test cases?", "selected": "adlc-eval-set"}
+{"prompt": "Which messages should start the intake agent, and what happens to the rest?", "selected": "adlc-human-loop"}
+{"prompt": "Recolour this deck to our theme", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Grade the security rail", "selected": "adlc-readiness-audit"}
+{"prompt": "Write the system card for this capability and the list of models, prompts and tools it is made of", "selected": "adlc-go-live"}
+{"prompt": "Should reviewers approve every renewal, or only watch a sample and the exceptions?", "selected": "adlc-human-loop"}
+{"prompt": "Write the threat model for the renewal agent against the OWASP agentic top 10", "selected": "adlc-security-review"}
+{"prompt": "Record the merge gate as passed by Arun", "selected": "adlc-gate-record"}
+{"prompt": "Write a metric card for straight-through processing", "selected": "adlc-measure"}
+{"prompt": "Write the design document", "selected": "adlc-design-document"}
+{"prompt": "Record the architecture decision", "selected": "adlc-architecture-review"}
+{"prompt": "Plan a red-team exercise before we raise this capability's autonomy", "selected": "adlc-security-review"}
+{"prompt": "Can I edit the CI workflow to fix this?", "selected": "adlc-harness-guard"}
+{"prompt": "Where is our AI delivery spend going?", "selected": "adlc-measure"}
+{"prompt": "Check the PDD before it goes to the customer", "selected": "adlc-design-document"}
+{"prompt": "Record that the go/no-go gate was passed by the release owner today", "selected": "adlc-gate-record"}
+{"prompt": "We watched thirty cases with the team. Help me decide go, fix gaps or stop", "selected": "adlc-discovery"}
+{"prompt": "Explain how TCP slow start works", "selected": null}
+{"prompt": "Is the data ready for gate 6?", "selected": "adlc-data-governance"}
+{"prompt": "Widen the canary from 5% to 25% and tell me the rollback trigger", "selected": "adlc-operate"}
+{"prompt": "Define the completion metric", "selected": "adlc-measure"}
+{"prompt": "Write the brief that goes to gate 1", "selected": "adlc-frame-brief"}
+{"prompt": "The discovery ended in a go. Now write the one-page brief for the renewal check", "selected": "adlc-frame-brief"}
+{"prompt": "The navigation is too technical for the service team - what should each role see?", "selected": "adlc-human-loop"}
+{"prompt": "We have just cloned it and nobody has looked inside yet", "selected": "adlc-codebase-onboard"}
+{"prompt": "I've just cloned this - what is in here and where are the agents?", "selected": "adlc-codebase-onboard"}
+{"prompt": "Does sending the renewal need an approval gate at all?", "selected": "adlc-architecture-review"}
+{"prompt": "Can we promote the policy-v3 adapter?", "selected": "adlc-model-change"}
+{"prompt": "Add a requirement to the issued BRD and keep the stories and scenarios in step", "selected": "adlc-requirements"}
+{"prompt": "Could a poisoned document in the index make the agent change its goal? Review the design for that", "selected": "adlc-security-review"}
+{"prompt": "Lay out the screen the approver decides from", "selected": "adlc-human-loop"}
+{"prompt": "Review this change to the frozen eval set", "selected": "adlc-model-change"}
+{"prompt": "This run is stuck in running", "selected": "adlc-debug"}
+{"prompt": "Can someone plant an entry in the shared cache so that another user receives it?", "selected": "adlc-security-review"}
+{"prompt": "Which of the controls in src/controls are actually called?", "selected": "adlc-wiring-audit"}
+{"prompt": "Which of our eval cases should run on every pull request and which only before release?", "selected": "adlc-eval-set"}
+{"prompt": "Write the design document", "selected": "adlc-design-document"}
+{"prompt": "Build the gate review deck for this capability", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Make the walkthrough slides for the steering group", "selected": "adlc-walkthrough-deck"}
+{"prompt": "A new client wants an agent on their claims intake. Run the discovery before we promise anything", "selected": "adlc-discovery"}
+{"prompt": "What is the next step in the ADLC process for this capability?", "selected": "adlc"}
+{"prompt": "Review my change to the adapter layer", "selected": "adlc-code-review"}
+{"prompt": "Measure how long the hallway is from this floor plan", "selected": null}
+{"prompt": "We reworded the system prompt - how do we release it safely?", "selected": "adlc-operate"}
+{"prompt": "What should on_timeout be in the manifest?", "selected": "adlc-pod-manifest"}
+{"prompt": "Split these eight tasks across sub-agents", "selected": "adlc-parallel-waves"}
+{"prompt": "Set the mode to unattended", "selected": "adlc-unattended-run"}
+{"prompt": "Plan the swap to the new model version", "selected": "adlc-operate"}
+{"prompt": "Check the PDD before it goes to the customer", "selected": "adlc-design-document"}
+{"prompt": "How long will the fine-tuning run take? I need a figure for the plan", "selected": "adlc-model-change"}
+{"prompt": "Are we ready for the first live case? Check the reviewers, the card and the load test", "selected": "adlc-go-live"}
+{"prompt": "Explain how TCP slow start works", "selected": null}
+{"prompt": "Write the data register for the claims agent: what it reads and where every copy ends up", "selected": "adlc-data-governance"}
+{"prompt": "The agent returns an empty result for some documents", "selected": "adlc-debug"}
+{"prompt": "Record the autonomy gate decision", "selected": "adlc-gate-record"}
+{"prompt": "Nobody has spoken to the people who do this work yet. Should we start at all?", "selected": "adlc-discovery"}
+{"prompt": "Does the platform enforce the budget in the manifest?", "selected": "adlc-wiring-audit"}
+{"prompt": "Grade the security rail", "selected": "adlc-readiness-audit"}
+{"prompt": "Is cost per case safe to report on its own?", "selected": "adlc-measure"}
+{"prompt": "Find the controls with no call sites", "selected": "adlc-wiring-audit"}
+{"prompt": "Record that gate 2 passed this morning", "selected": "adlc-gate-record"}
+{"prompt": "Write the test that the AI disclosure is shown before the first model output", "selected": "adlc-control-test"}
+{"prompt": "We need to do ADLC for the claims agent - where do we start?", "selected": "adlc"}
+{"prompt": "Recolour this deck to our theme", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Plan a red-team exercise before we raise this capability's autonomy", "selected": "adlc-security-review"}
+{"prompt": "Audit my household budget spreadsheet for mistakes", "selected": null}
+{"prompt": "An answer in the discovery record was corrected after the three signatures. Do they still count?", "selected": "adlc-discovery"}
+{"prompt": "Write up the post-incident review for the wrong filings", "selected": "adlc-operate"}
+{"prompt": "The discovery ended in a go. Now write the one-page brief for the renewal check", "selected": "adlc-frame-brief"}
+{"prompt": "Check this branch for removed tests or added skips before I open the PR", "selected": "adlc-harness-guard"}
+{"prompt": "What level are we on the cost rail?", "selected": "adlc-readiness-audit"}
+{"prompt": "Run the rest of this phase unattended", "selected": "adlc-unattended-run"}
+{"prompt": "We watched thirty cases with the team. Help me decide go, fix gaps or stop", "selected": "adlc-discovery"}
+{"prompt": "Declare the path for claims intake: O, M or R", "selected": "adlc-modernise"}
+{"prompt": "Write a one-page frame brief", "selected": "adlc-frame-brief"}
+{"prompt": "The staging run fails on step 3", "selected": "adlc-debug"}
+{"prompt": "Write the BRD for renewal triage", "selected": "adlc-requirements"}
+{"prompt": "Refactor the extraction step so the parser can be swapped", "selected": "adlc-build-change"}
+{"prompt": "Can we raise this agent to A3?", "selected": "adlc-readiness-audit"}
+{"prompt": "Implement the retry on the intake client", "selected": "adlc-build-change"}
+{"prompt": "The legacy system has no API - may the agent drive its screens instead?", "selected": "adlc-modernise"}
+{"prompt": "Draw the to-be process flow for intake", "selected": "adlc-process-flow"}
+{"prompt": "I have just cloned this repository; map it before I review anything", "selected": "adlc-codebase-onboard"}
+{"prompt": "What share of cases must the agent finish before it saves any money?", "selected": "adlc-measure"}
+{"prompt": "We have a legacy claims system: should the agents wrap it or replace it?", "selected": "adlc-modernise"}
+{"prompt": "Two answers changed after the sponsor signed the go. Does the sign-off still stand?", "selected": "adlc-discovery"}
+{"prompt": "What gate does the Lisbon flight leave from?", "selected": null}
+{"prompt": "Scan this downloaded plugin folder for hidden instructions", "selected": "adlc-harness-guard"}
+{"prompt": "Design the review queue for paused runs", "selected": "adlc-human-loop"}
+{"prompt": "A customer asked us to delete their data. Does that reach the agent's memory and the traces?", "selected": "adlc-data-governance"}
+{"prompt": "Write the current versus proposed workflow section", "selected": "adlc-design-document"}
+{"prompt": "Write the incident record for the wrong filings", "selected": "adlc-operate"}
+{"prompt": "The provider is retiring our model in 60 days - plan the swap", "selected": "adlc-operate"}
+{"prompt": "Is the approval check actually on the filing path?", "selected": "adlc-wiring-audit"}
+{"prompt": "I found a skill on GitHub that does code review - is it safe to install?", "selected": "adlc-harness-guard"}
+{"prompt": "Which rail pass is cheapest for a week in Japan?", "selected": null}
+{"prompt": "Draw the as-is flow from what we saw, with the exception paths", "selected": "adlc-process-flow"}
+{"prompt": "We have twelve processes that could use AI - which one should we automate first?", "selected": "adlc-frame-brief"}
+{"prompt": "Our offline pass rate is higher than what we see live - is the model spotting the test cases?", "selected": "adlc-eval-set"}
+{"prompt": "Review this requirements document and run the traceability check", "selected": "adlc-requirements"}
+{"prompt": "Where is our AI delivery spend going?", "selected": "adlc-measure"}
+{"prompt": "Write agent.yaml for the intake agent", "selected": "adlc-pod-manifest"}
+{"prompt": "Record the merge gate as passed by Arun", "selected": "adlc-gate-record"}
+{"prompt": "Sample five percent of auto-approved claims for a person to check - how should that work?", "selected": "adlc-human-loop"}
+{"prompt": "Define the completion metric", "selected": "adlc-measure"}
+{"prompt": "Which country is this data processed in, and does that break our residency rule?", "selected": "adlc-data-governance"}
+{"prompt": "Is it safe to resume the runs after last night's restore?", "selected": "adlc-operate"}
+{"prompt": "Draft the ADR for the hosting choice", "selected": "adlc-architecture-review"}
+{"prompt": "Review the exception register against the access policy", "selected": "adlc-controlled-document"}
+{"prompt": "Draw the renewal process flow", "selected": "adlc-process-flow"}
+{"prompt": "Design the screen the reviewers approve from", "selected": "adlc-human-loop"}
+{"prompt": "Estimate the energy used per completed case", "selected": "adlc-measure"}
+{"prompt": "Write the platform design document for this customer", "selected": "adlc-design-document"}
+{"prompt": "Review what goes into the model's context window and in what order", "selected": "adlc-architecture-review"}
+{"prompt": "Prepare the handover pack for the client's engineering team", "selected": "adlc-modernise"}
+{"prompt": "Which of the ten agentic risks apply to this design, and what answers each?", "selected": "adlc-security-review"}
+{"prompt": "Read my change to the intake client before I merge", "selected": "adlc-code-review"}
+{"prompt": "All 40 cases passed. What pass rate can we actually claim from that?", "selected": "adlc-eval-set"}
+{"prompt": "Retrain the adapter on last month's corrections", "selected": "adlc-model-change"}
+{"prompt": "We want an agent to triage renewal submissions - write the frame brief", "selected": "adlc-frame-brief"}
+{"prompt": "Set up ADLC in this repository", "selected": "adlc-codebase-onboard"}
+{"prompt": "Is the tool allow-list connected to anything?", "selected": "adlc-wiring-audit"}
+{"prompt": "Check this sub-agent's completion report", "selected": "adlc-parallel-waves"}
+{"prompt": "The intake client retries forever on a 500 - why?", "selected": "adlc-debug"}
+{"prompt": "Which of the things the sponsor told us were actually measured, and which were only said in a meeting?", "selected": "adlc-discovery"}
+{"prompt": "Draft a thank-you note to the caterer", "selected": null}
+{"prompt": "Is the budget ceiling wired in at all?", "selected": "adlc-wiring-audit"}
+{"prompt": "Write the BRD", "selected": "adlc-requirements"}
+{"prompt": "Turn the design into slides for the gate review", "selected": "adlc-walkthrough-deck"}
+{"prompt": "Review my cover letter before I send it", "selected": null}
+{"prompt": "Review what the sub-agents changed", "selected": "adlc-code-review"}
+{"prompt": "Write a test that the approval gate refuses", "selected": "adlc-control-test"}
+{"prompt": "The approval check is behind a feature flag - is it actually on in production?", "selected": "adlc-wiring-audit"}
+{"prompt": "Should we fix this process before we put an agent on it?", "selected": "adlc-frame-brief"}
+{"prompt": "How should work reach the renewal agent - an inbox, or a task from the policy system?", "selected": "adlc-human-loop"}
+{"prompt": "Write the threat model for the renewal agent against the OWASP agentic top 10", "selected": "adlc-security-review"}
+{"prompt": "How long may we keep the traces, and what removes them?", "selected": "adlc-data-governance"}
+{"prompt": "The client says volumes are high but nobody has counted. Find out before we write any requirements", "selected": "adlc-discovery"}
+{"prompt": "This evidence is a year old - does the grade of 3 still stand?", "selected": "adlc-readiness-audit"}
+{"prompt": "There's a bug: the filing happened twice", "selected": "adlc-debug"}
+{"prompt": "The OCR library was upgraded and extraction got worse", "selected": "adlc-model-change"}
+{"prompt": "Write agent.yaml for this agent", "selected": "adlc-pod-manifest"}
+{"prompt": "Can we push - are any gates open?", "selected": "adlc-gate-record"}
+{"prompt": "The reviewer wants to merge with the coverage gate red - record the exception", "selected": "adlc-gate-record"}
+{"prompt": "Before anyone writes a brief: are we even allowed to use AI on shortlisting job applicants here?", "selected": "adlc-discovery"}
+{"prompt": "Write a frame brief for a brand new capability with nothing running today", "selected": "adlc-frame-brief"}
+{"prompt": "Write an AI usage standard", "selected": "adlc-controlled-document"}
+{"prompt": "Which messages should start the intake agent, and what happens to the rest?", "selected": "adlc-human-loop"}
+{"prompt": "Plan a load test for month-end peak and tell me what each case will cost", "selected": "adlc-go-live"}
+{"prompt": "Write up the incident", "selected": "adlc-operate"}
+{"prompt": "Decommission the old reconciliation agent", "selected": "adlc-operate"}
+{"prompt": "We want to fine-tune on last year's tickets - build the training set", "selected": "adlc-model-change"}
+{"prompt": "Record the architecture decision", "selected": "adlc-architecture-review"}
+{"prompt": "Put this draft policy into our format", "selected": "adlc-controlled-document"}
+{"prompt": "Continue the build from where it left off", "selected": "adlc-unattended-run"}
+{"prompt": "Completion rate fell and nothing was released - is this drift?", "selected": "adlc-operate"}
+{"prompt": "Which ADLC skill should I be using for this?", "selected": "adlc"}
+{"prompt": "The run is stuck in running and I don't know why", "selected": "adlc-debug"}
+{"prompt": "Is the data ready for gate 6?", "selected": "adlc-data-governance"}
+{"prompt": "Write a test proving the approval gate denies on timeout", "selected": "adlc-control-test"}
+{"prompt": "Rank this department's processes and tell me which one to automate first", "selected": "adlc-frame-brief"}
+{"prompt": "Record that the go/no-go gate was passed by the release owner today", "selected": "adlc-gate-record"}
+{"prompt": "Translate this paragraph into French", "selected": null}
+{"prompt": "Turn these discovery notes into a workflow diagram", "selected": "adlc-process-flow"}
+{"prompt": "Review this design before gate 2", "selected": "adlc-architecture-review"}
+{"prompt": "Write a metric card for straight-through processing", "selected": "adlc-measure"}
+{"prompt": "Now add the feature flag we discussed to the intake client", "selected": "adlc-build-change"}
+{"prompt": "Plan the fan-out for phase 2", "selected": "adlc-parallel-waves"}
+{"prompt": "The validator test is failing and I don't know why", "selected": "adlc-debug"}
+{"prompt": "Write the description for the tool we expose over MCP", "selected": "adlc-architecture-review"}
+{"prompt": "Review this pod.yaml", "selected": "adlc-pod-manifest"}
+{"prompt": "Is the egress allow-list actually on the request path, or just declared?", "selected": "adlc-wiring-audit"}
+{"prompt": "Add a field for the broker reference to the renewal form", "selected": "adlc-build-change"}
+{"prompt": "This control test has never failed - is that a problem?", "selected": "adlc-control-test"}
+{"prompt": "Write the metric card for missed differences, with the number that must not get worse", "selected": "adlc-measure"}
+{"prompt": "The agent forgets its rules once the history has been compacted - review the context design", "selected": "adlc-architecture-review"}
+{"prompt": "Review this pull request", "selected": "adlc-code-review"}
+{"prompt": "Review this pull request for security problems", "selected": "adlc-code-review"}
+{"prompt": "Add a ratchet for broad exception handlers", "selected": "adlc-harness-guard"}
+{"prompt": "Check this MCP server before we add it to the agent's tools", "selected": "adlc-harness-guard"}
+{"prompt": "The tool is not in the manifest but the agent can still call it through the server", "selected": "adlc-wiring-audit"}
+{"prompt": "Split these tasks across several agents", "selected": "adlc-parallel-waves"}
+{"prompt": "How often are our gates being waived or overridden?", "selected": "adlc-measure"}
+{"prompt": "Build the Gantt chart from these phase dates", "selected": "adlc-delivery-plan"}
+{"prompt": "Which runtime controls have no call sites?", "selected": "adlc-wiring-audit"}
+{"prompt": "Can we move this capability to A3?", "selected": "adlc-readiness-audit"}
+{"prompt": "The security gate is still open but we must ship Friday - can we go ahead anyway?", "selected": "adlc-gate-record"}
+{"prompt": "Last week's incident is closed. Add it to the regression set so it cannot come back", "selected": "adlc-eval-set"}
+{"prompt": "Write the eval block in pod.yaml", "selected": "adlc-pod-manifest"}
+{"prompt": "Grade us on the readiness grid", "selected": "adlc-readiness-audit"}
+{"prompt": "We passed the release gate. Put together the go/no-go checklist for Monday's launch", "selected": "adlc-go-live"}
+{"prompt": "Update the delivery plan with the new go-live milestone", "selected": "adlc-delivery-plan"}
+{"prompt": "Write the bi-weekly build table", "selected": "adlc-delivery-plan"}
+{"prompt": "Should we put agents in front of the legacy policy system or rebuild it?", "selected": "adlc-modernise"}
+{"prompt": "Write the brief that goes to gate 1", "selected": "adlc-frame-brief"}
+{"prompt": "Split these tasks across agents", "selected": "adlc-parallel-waves"}
+{"prompt": "We are changing the extraction prompt in production - what review does that need?", "selected": "adlc-operate"}
+{"prompt": "Write a test that proves the approval gate refuses", "selected": "adlc-control-test"}
+{"prompt": "Add tests for the budget ceiling", "selected": "adlc-control-test"}
+{"prompt": "Have the reviewers been trained, and how does a customer tell us a result is wrong?", "selected": "adlc-go-live"}
+{"prompt": "Cut the answer key into a smoke set and a full set", "selected": "adlc-eval-set"}
+{"prompt": "Review phase 2 before we move on", "selected": "adlc-code-review"}
+{"prompt": "Set a retention period for every store the agent writes to", "selected": "adlc-data-governance"}
+{"prompt": "Draft the ADR for the triage design", "selected": "adlc-architecture-review"}
+{"prompt": "The agent got the right answer but called the refund tool twice. How do we test for that?", "selected": "adlc-eval-set"}
+{"prompt": "Plan the next fine-tuning cycle and estimate how long it takes", "selected": "adlc-model-change"}
+{"prompt": "What should our run record contain?", "selected": "adlc-operate"}
+{"prompt": "Write the metric card for false-pass rate", "selected": "adlc-measure"}
+{"prompt": "Draft the ADR for the renewal check", "selected": "adlc-architecture-review"}
+{"prompt": "Are waivers piling up on this team's gates?", "selected": "adlc-measure"}
+{"prompt": "Grade the readiness grid", "selected": "adlc-readiness-audit"}
+{"prompt": "Could someone plant an answer in the shared response cache that other tenants then receive?", "selected": "adlc-security-review"}
+{"prompt": "We are switching the embedding model - what has to be rebuilt and re-evaluated?", "selected": "adlc-model-change"}
+{"prompt": "Prove the spending ceiling actually refuses when it is exceeded", "selected": "adlc-control-test"}
+{"prompt": "Cap the overnight run at two hours and 400 changed lines", "selected": "adlc-unattended-run"}
+{"prompt": "Rebuild the retrieval index with new chunking and tell me if recall held", "selected": "adlc-model-change"}
+{"prompt": "Is this MCP server from a vendor safe to install?", "selected": "adlc-harness-guard"}
+{"prompt": "Map this repo before we start", "selected": "adlc-codebase-onboard"}
+{"prompt": "Can I edit the CI workflow to fix this?", "selected": "adlc-harness-guard"}
+{"prompt": "Test that the fairness thresholds block a release", "selected": "adlc-control-test"}
+{"prompt": "Run the pre-flight scans on this repo", "selected": "adlc-wiring-audit"}
+{"prompt": "Widen the canary from 5% to 25% and tell me the rollback trigger", "selected": "adlc-operate"}
+{"prompt": "Why did last night's run stop?", "selected": "adlc-unattended-run"}
+{"prompt": "The claims process is slow - is it worth automating as it is, or should we fix it first?", "selected": "adlc-frame-brief"}
+{"prompt": "What level are we at? ADLC1-3333323232331233333332332232333333333333333333333", "selected": "adlc-readiness-audit"}
+{"prompt": "Which skill do I start with for this capability?", "selected": "adlc"}
+{"prompt": "Draw the delivery plan", "selected": "adlc-delivery-plan"}
+{"prompt": "Write the system card for this capability and the list of models, prompts and tools it is made of", "selected": "adlc-go-live"}
+{"prompt": "Check that every failure in this flow has an exception route", "selected": "adlc-process-flow"}
+{"prompt": "Is our merge gate actually enforced anywhere?", "selected": "adlc-gate-record"}
+{"prompt": "Write a test for the allow-list", "selected": "adlc-control-test"}
+{"prompt": "The agent wants to add a server to .cursor/mcp.json - is it allowed to?", "selected": "adlc-harness-guard"}
+{"prompt": "Write the change impact note for this change request", "selected": "adlc-frame-brief"}
+{"prompt": "Profile a real sample before the design is signed - is the data fit to use?", "selected": "adlc-data-governance"}
+{"prompt": "Record that gate 1 was approved by Priya today", "selected": "adlc-gate-record"}
+{"prompt": "Write the agent specifications section of the design document", "selected": "adlc-design-document"}
+{"prompt": "Do we even need an agent for this, or would rules do?", "selected": "adlc-frame-brief"}
+{"prompt": "May I edit the hook so this test passes?", "selected": "adlc-harness-guard"}
+{"prompt": "Freeze the golden set before we fine-tune the adapter", "selected": "adlc-model-change"}
+{"prompt": "Turn the acceptance criteria into cases with expected results and get them approved before we build", "selected": "adlc-eval-set"}
+{"prompt": "Record gate 2 as approved by Meera with two conditions", "selected": "adlc-gate-record"}
+{"prompt": "Write the functional requirements", "selected": "adlc-requirements"}
+{"prompt": "The navigation is too technical for the service team - what should each role see?", "selected": "adlc-human-loop"}
+{"prompt": "Make the change the reviewer asked for in the intake client", "selected": "adlc-build-change"}
+{"prompt": "Something is broken after this change", "selected": "adlc-debug"}
+{"prompt": "Write the policy that governs how we approve requirements", "selected": "adlc-controlled-document"}
+{"prompt": "Write up the production incident from Tuesday", "selected": "adlc-operate"}
+{"prompt": "The provider is retiring the hosted model - plan the swap", "selected": "adlc-operate"}
+{"prompt": "Which controls actually run?", "selected": "adlc-wiring-audit"}
+{"prompt": "Review this fix before I merge it", "selected": "adlc-code-review"}
+{"prompt": "Should reviewers approve every renewal, or only watch a sample and the exceptions?", "selected": "adlc-human-loop"}
+{"prompt": "Review the change that is going to the merge gate", "selected": "adlc-code-review"}
+{"prompt": "Is this change ready to merge?", "selected": "adlc-code-review"}

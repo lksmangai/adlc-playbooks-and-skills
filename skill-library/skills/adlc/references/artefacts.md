@@ -23,6 +23,7 @@ Every artefact the playbooks ask for, under one name and one identifier. Use the
 | AR-17 | Run record | Operations | `one for each run` | `adlc-operate` |
 | AR-18 | Incident record | Incident owner | `.adlc/bugs/` | `adlc-debug` |
 | AR-19 | Handover pack, on a legacy path | System owner | `per the profile` | `adlc-modernise` |
+| AR-20 | Data register | Data owner | `.adlc/data-register.json` | `adlc-data-governance` |
 
 - An owner is a person in that role, named in the artefact. You never put your own name, or a placeholder, in an owner field.
 - If a repository already has the artefact under another name, keep its file and record the mapping in the profile. Do not create a second copy.

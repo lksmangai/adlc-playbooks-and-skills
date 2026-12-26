@@ -152,8 +152,8 @@ class Links(Copy):
         self.expect("is out of date (CHANGELOG.md)")
 
     def test_a_playbook_that_states_the_wrong_number_of_skills(self):
-        self.edit("playbooks/operations-playbook/index.html", "THIRTY SKILLS", "TWENTY-SIX SKILLS")
-        self.expect("playbooks/operations-playbook says TWENTY-SIX skills; the library has 30")
+        self.edit("playbooks/operations-playbook/index.html", "THIRTY-ONE SKILLS", "TWENTY-SIX SKILLS")
+        self.expect("playbooks/operations-playbook says TWENTY-SIX skills; the library has 31")
 
     def test_library_zip_of_another_version(self):
         z = next((self.repo / "skill-library/dist").glob("adlc-skills-*.zip")); z.rename(z.with_name("adlc-skills-0.0.1.zip"))

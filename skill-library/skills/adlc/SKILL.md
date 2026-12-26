@@ -29,7 +29,8 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 - **Grading before fixing.** "Where are we / what level / can we raise autonomy" is **adlc-readiness-audit**. It names the rail, then hands off.
 - **Path before plan on a legacy system.** Any request to wrap, rebuild or replace an existing system starts at **adlc-modernise**.
 - **Finding out before framing.** A request that has no brief yet - "can we put an agent on this?", a new client, whether the use is allowed, how well a fact is known, go or stop - is **adlc-discovery**. Once the verdict is go, the page is **adlc-frame-brief**.
-- **The threat model** - the ten agentic risks, data rules that reach memory and traces, a red-team plan - is **adlc-security-review**. Vetting a third-party skill or tool stays with **adlc-harness-guard**.
+- **The data itself** - what may be read and on what basis, the register of every copy, gate 6, retention, an erasure request - is **adlc-data-governance**. Who can read or poison those copies is **adlc-security-review**.
+- **The threat model** - the ten agentic risks, access to memory, indexes and traces, a red-team plan - is **adlc-security-review**. Vetting a third-party skill or tool stays with **adlc-harness-guard**.
 - **Ready for the first live case** - the go or no-go checklist, load and cost at peak, trained reviewers, the capability's card, the list of what it is made of - is **adlc-go-live**. Shadow, canary and everything after are **adlc-operate**.
 - **Recording a decision** at a gate, or a waiver of one, is **adlc-gate-record**. The one page that starts a capability is **adlc-frame-brief**; the full requirements baseline for gate 1 - a BRD - is **adlc-requirements**. Writing what goes to gate 2 is **adlc-architecture-review**.
 - **Documents by their reader.** What must be true: **adlc-requirements**. How it is configured for one customer, as an exhibit to an agreement: **adlc-design-document**. A policy, standard, procedure or register an auditor reads: **adlc-controlled-document**. Slides for people who decide: **adlc-walkthrough-deck**.
@@ -46,7 +47,7 @@ Each record in `.adlc/` has its own checker. To read across them - a gate record
 1. adlc-codebase-onboard (the map exists)
 2. adlc-modernise (path declared, where a legacy executor is involved)
 3. adlc-discovery (where nobody has yet decided to start), then adlc-frame-brief, then adlc-requirements
-4. adlc-eval-set (the key approved before build), adlc-architecture-review, adlc-security-review, adlc-human-loop
+4. adlc-eval-set (the key approved before build), adlc-data-governance (gate 6 before the design is signed), adlc-architecture-review, adlc-security-review, adlc-human-loop
    adlc-process-flow and adlc-delivery-plan, then adlc-design-document
 5. adlc-pod-manifest, adlc-model-change
 6. adlc-harness-guard

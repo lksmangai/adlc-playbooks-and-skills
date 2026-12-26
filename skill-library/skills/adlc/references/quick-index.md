@@ -18,6 +18,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | incident, post-incident review, recovery plan, restore, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
 | embedding model, re-index, OCR or parser upgrade, knowledge graph build | adlc-model-change |
 | answer key, eval set, smoke set, regression set, pass rate claim, `evalset.py` | adlc-eval-set |
+| data register, gate 6, data readiness, retention period, erasure or deletion request, residency, lawful basis, `data_register.py` | adlc-data-governance |
 | threat model, ASI01-ASI10, goal hijack, memory poisoning, red team | adlc-security-review |
 | go/no-go, load test, cost at peak, reviewer training, system card, bill of materials | adlc-go-live |
 | discovery, intake screen, evidence grade, key question, stop line, playback, `discovery.py` | adlc-discovery |

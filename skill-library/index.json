@@ -107,8 +107,13 @@
       "playbook": "Dev"
     },
     {
+      "name": "adlc-data-governance",
+      "purpose": "Data register, gate 6 readiness, retention, an erasure request to a receipt",
+      "playbook": "Engineering, Operations"
+    },
+    {
       "name": "adlc-security-review",
-      "purpose": "Threat model on the ten agentic risks, data rules, red-team plan",
+      "purpose": "Threat model on the ten agentic risks, access to memory and traces, red-team plan",
       "playbook": "QA"
     },
     {

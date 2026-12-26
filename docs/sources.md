@@ -71,7 +71,7 @@ A source being listed here does not mean the skill follows it in every detail, o
 
 | Source | Informed |
 | --- | --- |
-| [Agent Skills specification](https://agentskills.io/specification) and its reference validator | Every skill validated; the `compatibility` field on the thirteen skills that ship scripts |
+| [Agent Skills specification](https://agentskills.io/specification) and its reference validator | Every skill validated; the `compatibility` field on the fourteen skills that ship scripts |
 | [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) | Checked against how this library measures routing (labelled prompts, near-misses, three passes). Descriptions left as measured |
 | Anthropic, Effective context engineering for AI agents, as summarised in [a public digest](https://agentic-ai.readthedocs.io/en/latest/ContextEngineering/anthropic/), and other 2026 writing on context rot and compaction | `adlc-architecture-review`: `context.md`. The rules themselves come from the Architecture and Developer playbooks; the points on tool results kept in files and on re-reading rules after compaction were sharpened by this reading |
 | Published skill sets and indexes: [awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) and the most-starred general sets of 2026 | Compared by kind of skill. The general development workflow they share (plan, test first, review, debug) is already here; nothing was copied |

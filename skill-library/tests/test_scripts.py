@@ -1480,6 +1480,68 @@ class EvalSet(Case):
             r = self.run_(*args); self.assertEqual(r.returncode, 1, args); self.assertIn("error:", r.stderr)
 
 
+class DataRegister(Case):
+    script = "adlc-data-governance/scripts/data_register.py"
+
+    def reg(self, **change):
+        d = {"capability": "renewal-check",
+             "datasets": [{"id": "policies", "what": "client policy documents", "owner": "A. Rao", "class": "confidential", "personal": True,
+                           "purpose": "compare renewal terms", "processed_in": "own tenant", "basis": "service contract, clause 7"},
+                          {"id": "forms", "what": "carrier form catalogue", "owner": "B. Iyer", "class": "internal", "personal": False,
+                           "purpose": "name the form", "processed_in": "own tenant"}],
+             "stores": [{"id": "trace-corpus", "holds": ["policies", "forms"], "keeps_for": "90 days", "removed_by": "nightly sweep",
+                         "on_erasure": "swept", "erasure_tested": "2026-12-01"},
+                        {"id": "index", "holds": ["forms"], "keeps_for": "until the next knowledge release", "removed_by": "rebuild"}]}
+        for path, v in change.items():
+            kind, i, field = path.split("__"); d[kind][int(i)][field] = v
+        self.write(".adlc/data-register.json", d)
+
+    def test_a_complete_register_is_clean_and_nothing_is_written(self):
+        self.reg(); before = sorted(p.name for p in (self.tmp / ".adlc").iterdir())
+        r = self.run_("check")
+        self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("2 dataset(s), 2 store(s), 0 gap(s)", r.stdout)
+        self.assertEqual(before, sorted(p.name for p in (self.tmp / ".adlc").iterdir()))
+
+    def test_each_gap_is_named(self):
+        for change, needle in (({"datasets__0__owner": "TBD"}, "policies: no named owner"),
+                               ({"datasets__0__basis": ""}, "personal data with no 'basis'"),
+                               ({"datasets__1__personal": "unknown"}, "'personal' must be true or false"),
+                               ({"datasets__1__purpose": " "}, "forms: 'purpose' is empty"),
+                               ({"stores__0__keeps_for": "for debugging"}, "trace-corpus: 'keeps_for' is not a period"),
+                               ({"stores__0__removed_by": ""}, "a period with nothing that removes the data"),
+                               ({"stores__0__on_erasure": ""}, "does not say what an erasure request does here"),
+                               ({"stores__0__erasure_tested": "soon"}, "erasure here has not been tried"),
+                               ({"stores__1__holds": ["letters"]}, "holds 'letters', which is not a dataset"),
+                               ({"stores__0__holds": ["forms"]}, "policies: no store holds it")):
+            with self.subTest(change=change):
+                self.reg(**change); r = self.run_("check")
+                self.assertEqual(r.returncode, 2, r.stdout); self.assertIn(needle, r.stdout)
+
+    def test_a_store_without_personal_data_owes_no_erasure_answer(self):
+        self.reg(); r = self.run_("check", "--json")
+        self.assertEqual(json.loads(r.stdout)["gaps"], [])
+
+    def test_no_register_and_an_unreadable_one_are_not_clean(self):
+        self.assertEqual(self.run_("check").returncode, 3)
+        self.write(".adlc/data-register.json", "{not json"); self.assertEqual(self.run_("check").returncode, 4)
+        self.write(".adlc/data-register.json", {"datasets": "all of it", "stores": []}); self.assertEqual(self.run_("check").returncode, 4)
+        self.write(".adlc/data-register.json", {"datasets": ["policies"], "stores": []}); self.assertEqual(self.run_("receipt", "ER-1").returncode, 4)
+
+    def test_the_receipt_has_a_row_for_each_store_holding_personal_data_only(self):
+        self.reg(); r = self.run_("receipt", "ER-2027-001")
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertIn("request: ER-2027-001", r.stdout)
+        self.assertIn("trace-corpus", r.stdout); self.assertNotIn("\nindex", r.stdout); self.assertIn("every one of the 1 row(s)", r.stdout)
+
+    def test_no_receipt_from_a_register_with_gaps(self):
+        self.reg(stores__0__erasure_tested=""); r = self.run_("receipt", "ER-1")
+        self.assertEqual(r.returncode, 2); self.assertEqual(r.stdout, ""); self.assertIn("could miss a store", r.stderr)
+
+    def test_a_mistyped_command_is_not_a_finding(self):
+        self.reg()
+        for args in ((), ("chekc",), ("receipt",), ("check", "--jsn")):
+            self.assertEqual(self.run_(*args).returncode, 1, args)
+
+
 class MistypedCommands(Case):
     """Where exit 2 means a finding, a command that cannot be understood must not also exit 2."""
 

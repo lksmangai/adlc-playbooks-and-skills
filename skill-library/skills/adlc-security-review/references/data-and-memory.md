@@ -2,9 +2,9 @@
 
 An agent makes copies. A rule that covers the system of record and misses the copies is not being followed.
 
-## Classify first
+## Start from the register
 
-For each kind of data the capability reads or produces, record: what it is, its class under the organisation's scheme, who owns it, where it may be processed, and how long it may be kept. Use the classes in `.adlc/profile.md` where they exist.
+What each dataset is, its class, its owner, where it may be processed and how long each copy is kept are recorded in the data register: **adlc-data-governance** writes and checks it. This reference is the security reading of the same copies: who can reach them, and who can write to them.
 
 ## Where the copies are
 
@@ -23,9 +23,9 @@ For each kind of data the capability reads or produces, record: what it is, its 
 2. **Access is checked when the question is asked.** A document a user may not open must not come back through retrieval. Test it with two users of different rights.
 3. **Memory is attributed.** Every durable entry records who or what wrote it and when. An entry with no source cannot be trusted or cleaned up.
 
-## Retention
+## Retention and erasure
 
-State a period for each copy and what removes it. "Kept for debugging" with no end date is not a period.
+A period for each copy, what removes it, and an erasure request carried to a receipt from every store are **adlc-data-governance**. A copy that register does not list is a finding here.
 
 ## A cache can be written as well as read
 

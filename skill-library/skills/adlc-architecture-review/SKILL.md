@@ -24,8 +24,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/composition.md`
 5. **Retries, lost replies, several steps in one transaction, events, two runs on one record; identifiers; "walk the design through the failure cases"**
    - Load: `references/execution-semantics.md`
-6. **Is the data ready for this design?**
-   - Load: `references/data-readiness.md`
+6. **Is the data ready for this design? Gate 6, the data register, retention, erasure**
+   - Use **adlc-data-governance**.
 7. **What the model reads on each step: the order and budget of the context, what happens when the window fills, what is remembered, the prompt cache; "the agent forgot its rules"**
    - Load: `references/context.md`
 8. **How work arrives, the review queue, the approval screen, what each role sees**

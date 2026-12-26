@@ -1,6 +1,6 @@
 # ADLC skill library - team guide
 
-Thirty skills that make an AI coding agent work the way our nine playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
+Thirty-one skills that make an AI coding agent work the way our nine playbooks say to work. The playbooks explain the standard. The skills are the standard in a form an agent follows: what to read first, which template to fill, which command produces the number, and when to stop and ask.
 
 You do not need to know the skill names. Ask for what you want in plain words, or start with `/adlc`.
 
@@ -8,7 +8,7 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 
 ## Set-up (ten minutes, once per repository)
 
-1. **Install the whole library.** Skills hand work to each other, so install all thirty folders from `skills/` (not `_template`). One command does it: `python3 tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`), run from the repository you want them in; add `--user` to install for yourself everywhere, or `--dry-run` to see what it would do. It refuses to write over skills that are already there. To copy by hand instead:
+1. **Install the whole library.** Skills hand work to each other, so install all thirty-one folders from `skills/` (not `_template`). One command does it: `python3 tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`), run from the repository you want them in; add `--user` to install for yourself everywhere, or `--dry-run` to see what it would do. It refuses to write over skills that are already there. To copy by hand instead:
    The skills are plain `SKILL.md` folders in the open Agent Skills format, so the same folders work in every agent that reads it. Only the destination differs:
 
    | Coding agent | For one repository (commit it) | For yourself, everywhere |
@@ -50,6 +50,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Let it run on its own | "Run this unattended" / "Why did it stop?" | `adlc-unattended-run` | Settings resolved, ceilings checked, assumptions logged, a stop record |
 | Use several agents at once | "Split these tasks across agents" | `adlc-parallel-waves` | A computed wave plan and validated reports |
 | Build the answer key | "Turn the acceptance criteria into cases" / "What does 40 of 40 let us claim?" | `adlc-eval-set` | A checked, approved key in `.adlc/evalset.json`, cut into four sets, and a statement of what a result supports |
+| Govern the data | "Is the data ready for gate 6?" / "A customer asked us to delete their data" | `adlc-data-governance` | A data register that passes its check, the seven readiness checks with evidence, an erasure receipt with a row for every store |
 | Review security | "Write the threat model against the agentic top 10" / "Plan a red-team exercise" | `adlc-security-review` | A threat model, attack cases for the adversarial set, a red-team plan |
 | Prove a control | "Write a test for the approval gate" | `adlc-control-test` | A test seen red, then green, with the record |
 | Review a change | "Review this PR" / "Review phase 2" | `adlc-code-review` | Findings with `file:line` and severity |

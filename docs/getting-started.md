@@ -38,15 +38,15 @@ The playbooks link to the same files: each "Skills for this playbook" table has 
    - Commit the folder when you install for one repository, so the whole team gets the same skills.
    - A team on more than one of these agents can use `.agents/skills/`, which Copilot, Cursor, Antigravity and Codex all read; Claude Code needs `.claude/skills/`.
    - Folder names were checked against each vendor's documentation in December 2026. They change; if a skill does not load, check that agent's documentation first.
-   - Thirteen skills call small Python scripts. They need a mode in which the agent may run commands (agent mode). In a chat-only mode the instructions still load, but the numbers the scripts produce will not.
-   - The routing figure in this repository (221 of 221 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
+   - Fourteen skills call small Python scripts. They need a mode in which the agent may run commands (agent mode). In a chat-only mode the instructions still load, but the numbers the scripts produce will not.
+   - The routing figure in this repository (229 of 229 prompts) was measured with one model. Another agent may choose differently; `skill-library/tests/` holds the prompts (`routing-cases.json`), a recorder and a scorer to measure it there.
    - The Claude app: run `python3 skill-library/tools/package.py`. It writes one `.skill` file per skill to `skill-library/dist/`, which you can add in the app if your organisation allows uploaded skills.
 2. Start a new session so the skills are picked up.
 3. Say: "Set up ADLC here and map this repo." `adlc-codebase-onboard` reads the code and writes `.adlc/profile.md`, `.adlc/code-map.md` and `.adlc/inventory.md`. It changes nothing else.
 4. Read what it wrote. Every fact is marked extracted, inferred or ambiguous. Correct the ones it flags for confirmation.
 5. Commit `.adlc/`.
 
-Install all thirty. The skills hand work to each other, and a missing one shows up as a dead end in the middle of a task.
+Install all thirty-one. The skills hand work to each other, and a missing one shows up as a dead end in the middle of a task.
 
 ## 3. Run one piece of work
 
@@ -65,7 +65,7 @@ Every arrow that crosses a gate is a person's decision. The skills prepare the e
 
 ## Starting smaller than the set
 
-Thirty skills and nine playbooks are the whole shelf, not the first week. A first capability owes less:
+Thirty-one skills and nine playbooks are the whole shelf, not the first week. A first capability owes less:
 
 - **Three gates are on every change:** the requirement baseline, the architecture and the merge. The other six bind only when their trigger holds (a change request, a release, data in scope, AI behaviour in scope, an exception, a rung change). The Engineering playbook's gate lesson has the table.
 - **Start at the lowest rung.** At A1 a person does the work and the agent assists, and the cap asks for no more than level 1. Each rung above is earned by evidence, so the controls arrive when the autonomy does.

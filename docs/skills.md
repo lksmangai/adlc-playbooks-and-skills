@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 2.2.0. Thirty skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 13 cases helper scripts (16 in all) that use the Python standard library only.
+Version 2.2.0. Thirty-one skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 14 cases helper scripts (17 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -41,7 +41,8 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | --- | --- | --- | --- |
 | [`adlc-build-change`](../skill-library/skills/adlc-build-change/SKILL.md) | Make a change: ask, reuse, test first, smallest diff | `scope_check.py` | Dev |
 | [`adlc-eval-set`](../skill-library/skills/adlc-eval-set/SKILL.md) | The answer key: approved cases, four sets, path and outcome | `evalset.py` | QA |
-| [`adlc-security-review`](../skill-library/skills/adlc-security-review/SKILL.md) | Threat model on the ten agentic risks, data rules, red-team plan | - | QA |
+| [`adlc-data-governance`](../skill-library/skills/adlc-data-governance/SKILL.md) | The data register and store map, the seven readiness checks for gate 6, retention, an erasure request carried to a receipt | `data_register.py` | Engineering, Operations |
+| [`adlc-security-review`](../skill-library/skills/adlc-security-review/SKILL.md) | Threat model on the ten agentic risks, access to memory and traces, red-team plan | - | QA |
 | [`adlc-control-test`](../skill-library/skills/adlc-control-test/SKILL.md) | Prove a control refuses; the tests the rules ask for (disclosure, marking, fairness, accessibility) | - | QA |
 | [`adlc-code-review`](../skill-library/skills/adlc-code-review/SKILL.md) | Five-lens review | - | QA, Dev |
 | [`adlc-debug`](../skill-library/skills/adlc-debug/SKILL.md) | Hypothesis-led debugging | - | Dev |

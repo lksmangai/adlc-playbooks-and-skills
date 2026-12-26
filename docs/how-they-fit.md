@@ -9,6 +9,7 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Decide whether to start | Discovery: all sixteen lessons | `adlc-discovery` | `.adlc/discovery.json`, the internal record and the client outcome, a signed verdict |
 | Frame | Engineering lesson 01 | `adlc-frame-brief` | One-page brief; change impact note |
 | Requirements | Engineering lesson 01: a requirement that can be failed | `adlc-requirements` | Requirements document, generated traceability, readiness score |
+| Data | Engineering lesson 01: data ready; Architecture: labels at the door; Operations lesson 11: data operations | `adlc-data-governance` | `.adlc/data-register.json`, the seven checks with evidence, an erasure receipt |
 | Architecture | Architecture lessons 02 and 05 to 11: composition, a run that pauses | `adlc-architecture-review` | Decision record, fitness functions, the additive-change checklist |
 | Where people meet it | Architecture lessons 03 and 04: how work arrives, the review queue, what each role sees | `adlc-human-loop` | A review of each door, queue, approval screen and role view |
 | Process flow | Architecture lesson 11: a flow is evidence | `adlc-process-flow` | A checked flow and its diagram |

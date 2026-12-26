@@ -166,6 +166,10 @@
         [
           "Sample five percent of auto-approved claims for a person to check - how should that work?",
           "adlc-human-loop"
+        ],
+        [
+          "Profile a real sample before the design is signed - is the data fit to use?",
+          "adlc-data-governance"
         ]
       ]
     },
@@ -470,12 +474,30 @@
         ]
       ]
     },
+    "adlc-data-governance": {
+      "must_select": [
+        "A customer asked us to delete their data. Does that reach the agent's memory and the traces?",
+        "Is the data ready for gate 6?",
+        "Write the data register for the claims agent: what it reads and where every copy ends up",
+        "How long may we keep the traces, and what removes them?",
+        "Which country is this data processed in, and does that break our residency rule?"
+      ],
+      "near_miss": [
+        [
+          "Can someone plant an entry in the shared cache so that another user receives it?",
+          "adlc-security-review"
+        ],
+        [
+          "We want to fine-tune on last year's tickets - build the training set",
+          "adlc-model-change"
+        ]
+      ]
+    },
     "adlc-security-review": {
       "must_select": [
         "Write the threat model for the renewal agent against the OWASP agentic top 10",
         "Could a poisoned document in the index make the agent change its goal? Review the design for that",
         "Plan a red-team exercise before we raise this capability's autonomy",
-        "A customer asked us to delete their data. Does that reach the agent's memory and the traces?",
         "Could someone plant an answer in the shared response cache that other tenants then receive?"
       ],
       "near_miss": [
@@ -490,6 +512,10 @@
         [
           "Review this pull request for security problems",
           "adlc-code-review"
+        ],
+        [
+          "Set a retention period for every store the agent writes to",
+          "adlc-data-governance"
         ]
       ]
     },
