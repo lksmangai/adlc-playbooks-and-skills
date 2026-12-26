@@ -209,6 +209,17 @@ footer{background:var(--wash);margin-top:clamp(1rem,3vw,2rem)}
 .more a{font-weight:400}.more a [lang=ta]{margin-inline-end:.45em;font-weight:500}
 .ln .h{display:block}
 </style>
+<style>
+/* presentation polish */
+.frame{box-shadow:0 10px 30px rgba(10,15,30,.10),0 2px 8px rgba(10,15,30,.06);transition:box-shadow .3s ease}
+figure:hover .frame{box-shadow:0 14px 36px rgba(10,15,30,.15),0 3px 10px rgba(10,15,30,.08)}
+figcaption{letter-spacing:.01em}
+.listen{margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.listen .playbtn{cursor:pointer;font:inherit;min-height:44px;padding:.45rem 1rem;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit}
+.listen .playbtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px currentColor}
+.listen .playbtn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.frame{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#poem">Skip to the poem</a>
@@ -240,7 +251,25 @@ footer{background:var(--wash);margin-top:clamp(1rem,3vw,2rem)}
 <g class="petals"><circle class="petal" style="animation-delay:-0s" cx="60" cy="250" r="2.6" fill="#ffd1e3"/><circle class="petal" style="animation-delay:-1s" cx="155" cy="287" r="3.1" fill="#fff0b3"/><circle class="petal" style="animation-delay:-2s" cx="250" cy="264" r="3.6" fill="#ffe1ee"/><circle class="petal" style="animation-delay:-3s" cx="345" cy="301" r="2.6" fill="#ffd1e3"/><circle class="petal" style="animation-delay:-4s" cx="440" cy="278" r="3.1" fill="#fff0b3"/><circle class="petal" style="animation-delay:-5s" cx="535" cy="255" r="3.6" fill="#ffe1ee"/><circle class="petal" style="animation-delay:-6s" cx="630" cy="292" r="2.6" fill="#ffd1e3"/><circle class="petal" style="animation-delay:-7s" cx="725" cy="269" r="3.1" fill="#fff0b3"/></g>
 </svg><span class="num">2027</span><button type="button" id="pause" class="pause" aria-pressed="false">Pause picture</button></div>
 <div class="below"><p class="count" id="count" role="timer">Welcome to 2027!</p>
-<div class="party"><button type="button" id="celebrate">Start the celebration</button><button type="button" id="confetti" class="quiet" aria-pressed="false">Keep confetti falling</button></div></div>
+<div class="party"><button type="button" id="celebrate">Start the celebration</button><button type="button" id="confetti" class="quiet" aria-pressed="false">Keep confetti falling</button></div>
+<div class="listen" role="group" aria-label="Listen to the poem, sung">
+<button type="button" class="playbtn" data-src="song-ta.mp3" data-label="Listen in Tamil" aria-pressed="false"><span aria-hidden="true">&#9654;</span> Listen in Tamil</button>
+<button type="button" class="playbtn" data-src="song-en.mp3" data-label="Listen in English" aria-pressed="false"><span aria-hidden="true">&#9654;</span> Listen in English</button>
+<audio class="poemsong" preload="none"></audio>
+</div>
+<script>
+(function(){
+var a=document.querySelector('.poemsong'),bs=[].slice.call(document.querySelectorAll('.listen .playbtn')),now=null;
+if(!a||!bs.length)return;
+function show(){bs.forEach(function(b){var on=b===now&&!a.paused;b.setAttribute('aria-pressed',on?'true':'false');
+b.innerHTML='<span aria-hidden="true">'+(on?'&#9208;':'&#9654;')+'</span> '+(on?'Pause':b.getAttribute('data-label'));});}
+bs.forEach(function(b){b.addEventListener('click',function(){
+if(now===b&&!a.paused){a.pause();return;}
+if(now!==b){now=b;a.src=b.getAttribute('data-src');}
+var p=a.play();if(p&&p.catch)p.catch(function(){show();});});});
+['play','pause','ended'].forEach(function(e){a.addEventListener(e,show);});
+})();
+</script></div>
 </div>
 </header>
 <main id="poem" class="wrap" tabindex="-1" style="--gap:clamp(2rem,5vw,4.5rem);--cols:minmax(min(30.11em,100% - var(--gap) - 13em),30.11fr) minmax(0,23fr)">

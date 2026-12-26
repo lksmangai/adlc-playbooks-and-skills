@@ -25,6 +25,8 @@ Published at https://lksmangai.github.io/adlc-playbooks-and-skills/poems/. The p
 
 Each folder holds its page and the pictures that page uses. Thirteen of the pages also carry a moving picture drawn from what the poem says (the New Year 2027 page has its own). Each can be paused, and none moves for a reader who has asked for no motion. `index.html` in this folder is the list of all sixteen.
 
+Nine of the poems can be heard sung, in Tamil and in English: New Year 2027, New Year 2026, Pongal, Mother's Day, Father's Day, Doctors' Day, Independence Day, Diwali and the birthday thanks. Each of those folders holds `song-ta.mp3` and `song-en.mp3`, and the page has two buttons that play them. Nothing plays until a reader asks.
+
 ## Rights
 
 See [`LICENSE.md`](LICENSE.md). In short: these works belong to their authors, all rights are reserved, and the MIT licence that covers the rest of this repository does not cover this folder.

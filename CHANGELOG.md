@@ -21,6 +21,11 @@ The release for 1 January 2027. An independent recheck of the thirty skills agai
 - Checked and found current: the dates the playbooks give for the EU AI Act after the 2026 omnibus (stand-alone high-risk rules from 2 December 2027).
 - Playbook edition 2.2.0.
 
+## Poems - 2026-12-26
+
+- Nine poems can now be heard sung, in Tamil and in English, from two buttons on the page: New Year 2027 and 2026, Pongal, Mother's Day, Father's Day, Doctors' Day, Independence Day, Diwali and the birthday thanks. Each recording was checked against the words of its own poem.
+- Fourteen pictures were redrawn in fuller colour, and every picture has a soft shadow. Ten other redrawn pictures were not taken, because each had lost words, labels or part of the picture that the original carries; those pages keep the originals.
+
 ## Poems - 2026-12-23
 
 - Thirteen poem pages gained a moving picture drawn from the poem: the pot boiling over for Pongal, the flag being hoisted for Independence Day, the letter உ and the offerings for Vinayaka Chaturthi, and so on. Each has a pause button and a text description, and stays still for readers who ask for no motion. The playbooks and the skills are untouched.
