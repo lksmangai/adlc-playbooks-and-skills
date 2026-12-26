@@ -83,6 +83,13 @@
       "changelog_sha256": "0560d1e18088791a3c8ad8a276b0e9fecb7dbf864f4147a8bb45289072b0b2d0",
       "library_zip_sha256": "e9577ebba20630df6997712703aedfbfb456ad8cc8846bdb1e0f42a7f064cc33",
       "commit": "ef6a4e5adb6f1033fb9ecb6f16fb80259749e88c"
+    },
+    {
+      "version": "2.2.0",
+      "published": "2026-12-26",
+      "changelog_sha256": "0cb6f7a0c77b2830ef4a9e2c8522cf88f2872e7f806989b6762937a2ab6d48d3",
+      "library_zip_sha256": "627c9f89978168fc9047e2a915a7d589256a109345651b92ee0f0ac83921be4b",
+      "commit": "efa39d612f92c75a33383b8c8a6528d2f42d46ad"
     }
   ]
 }
