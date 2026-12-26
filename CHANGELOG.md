@@ -5,6 +5,7 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 ## Poems - 2026-12-23
 
 - Thirteen poem pages gained a moving picture drawn from the poem: the pot boiling over for Pongal, the flag being hoisted for Independence Day, the letter உ and the offerings for Vinayaka Chaturthi, and so on. Each has a pause button and a text description, and stays still for readers who ask for no motion. The playbooks and the skills are untouched.
+- All sixteen poem pages now pass the accessibility scan with nothing outstanding: the Women's Day picture strip and the New Year 2026 page have the landmarks a screen reader steers by, and the dimmed numbers on the Ramanujan Day page stay readable.
 
 ## 2.1.0 - 2026-12-23
 
