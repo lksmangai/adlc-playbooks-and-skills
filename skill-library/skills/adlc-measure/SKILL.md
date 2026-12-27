@@ -2,8 +2,9 @@
 name: adlc-measure
 description: "Define, defend or review a number about agentic delivery: write a metric card, find the paired metric, send a measurement-break notice, set a baseline, or find where delivery spend leaks. Covers metric card, paired metric, harness metrics, waiver count, gate bypass, rework rate, overturn rate, time to containment, baseline, straight-through processing, cost per completed case, measurement break, re-baseline, spend leaks, cost by size class S/M/L, 'is this metric safe'."
 license: MIT
+compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Measure
@@ -23,6 +24,11 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - "Are we faster with AI?", review queues, or cost per accepted outcome: load `references/delivery-with-agents.md`
 4. **A series changed because the model, prompt, harness or instrumentation changed**
    - Load: `references/metric-card.md` (section: notices)
+5. **A figure or a compliance statement used outside the team: a website, a proposal, a slide, a security questionnaire; "can we say this?"; two documents that disagree**
+   - Load: `references/claims-register.md`
+   - Run `python3 scripts/claims.py check`
+6. **"Is this capability worth running?" / price against cost, margin per case**
+   - Load: `references/spend-leaks.md` (section: unit economics)
 
 ## Procedure for any reported number
 

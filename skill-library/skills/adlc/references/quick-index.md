@@ -14,7 +14,7 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | protected path, ratchet, change guard | adlc-harness-guard |
 | call sites, wiring coverage | adlc-wiring-audit |
 | grid code, `ADLC1-`, the cap | adlc-readiness-audit |
-| metric card, paired metric, spend leak | adlc-measure |
+| metric card, paired metric, spend leak, unit economics, a figure or compliance statement used outside the team, claims register, `claims.py` | adlc-measure |
 | incident, post-incident review, recovery plan, restore, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
 | embedding model, re-index, OCR or parser upgrade, knowledge graph build | adlc-model-change |
 | answer key, eval set, smoke set, regression set, pass rate claim, `evalset.py` | adlc-eval-set |

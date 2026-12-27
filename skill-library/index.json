@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "skills": [
     {
       "name": "adlc",
@@ -133,7 +133,7 @@
     },
     {
       "name": "adlc-measure",
-      "purpose": "Metric cards, pairs, spend leaks",
+      "purpose": "Metric cards, pairs, spend leaks, the claims register",
       "playbook": "Measurement"
     },
     {

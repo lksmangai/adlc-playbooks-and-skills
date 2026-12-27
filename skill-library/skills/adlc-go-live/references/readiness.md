@@ -27,6 +27,7 @@ Every line points at evidence or says "not done" with an owner. A named person r
 - [ ] Route to report a wrong result, tested ....... <owner, test date>
 - [ ] The capability's card published .............. <link, date>
 - [ ] Duties from the intake screen met ............ <each duty, its owner>
+- [ ] What is said outside matches the evidence .... <claims register checked, date; gaps and owners>
 
 ## Known
 - [ ] List of what it is made of ................... <link, date>

@@ -1667,6 +1667,87 @@ class DataRegister(Case):
             self.assertEqual(self.run_(*args).returncode, 1, args)
 
 
+class Claims(Case):
+    script = "adlc-measure/scripts/claims.py"
+
+    def good(self, **over):
+        c = {"id": "uptime", "subject": "platform availability", "claim": "99.9% availability, measured monthly", "basis": "measured",
+             "evidence": "metrics/availability.md", "measure": {"population": "all tenants", "sample": 14, "period": "2026-06 to 2026-11"},
+             "appears": ["home page"], "owner": "A. Rao", "review_by": "2027-03-01"}
+        c.update(over); return c
+
+    def register(self, *claims):
+        self.write("metrics/availability.md", "card\n")
+        self.write(".adlc/claims.json", {"version": 1, "claims": list(claims)})
+
+    def check(self, *more):
+        return self.run_("check", "--today", "2026-12-27", *more)
+
+    def gaps(self, *claims):
+        self.register(*claims); r = self.check()
+        self.assertEqual(r.returncode, 2, r.stdout); return r.stdout
+
+    def test_no_register_is_not_a_pass(self):
+        self.assertEqual(self.check().returncode, 3)
+
+    def test_a_file_that_is_not_a_register(self):
+        self.write(".adlc/claims.json", "[1, 2"); self.assertEqual(self.check().returncode, 4)
+        self.write(".adlc/claims.json", {"version": 2, "claims": []}); self.assertEqual(self.check().returncode, 4)
+
+    def test_a_register_that_holds(self):
+        self.register(self.good(), self.good(id="iso", subject="security standard", claim="Certification targeted for April 2027", basis="planned", evidence="plan 12", measure=None))
+        r = self.check(); self.assertEqual(r.returncode, 0, r.stdout); self.assertIn("2 claim(s), 0 gap(s)", r.stdout)
+
+    def test_a_claim_nobody_can_trace(self):
+        self.assertIn("no evidence pointer", self.gaps(self.good(evidence="")))
+
+    def test_evidence_written_as_a_file_must_be_there(self):
+        self.assertIn("not there", self.gaps(self.good(evidence="metrics/missing.md")))
+
+    def test_a_team_is_not_an_owner(self):
+        self.assertIn("no named owner", self.gaps(self.good(owner="Marketing team")))
+
+    def test_past_its_review_date(self):
+        self.assertIn("past its review date", self.gaps(self.good(review_by="2026-06-01")))
+        self.assertIn("needs a date", self.gaps(self.good(review_by="next quarter")))
+
+    def test_a_measured_claim_carries_its_denominator(self):
+        out = self.gaps(self.good(measure={"population": "all tenants", "sample": True}))
+        self.assertIn("no sample size", out); self.assertIn("no period", out)
+
+    def test_a_planned_claim_in_the_present_tense(self):
+        out = self.gaps(self.good(id="iso", subject="standard", claim="We are certified", basis="planned", measure=None))
+        self.assertIn("does not allow", out); self.assertIn("target", out)
+
+    def test_aligned_is_not_compliant(self):
+        self.assertIn("'compliant'", self.gaps(self.good(id="law", subject="a law", claim="Fully compliant with the regulation", basis="aligned", measure=None)).lower())
+
+    def test_an_absolute_is_not_a_measurement(self):
+        self.assertIn("absolute", self.gaps(self.good(claim="Zero errors on 99.9% of cases")))
+
+    def test_two_figures_for_one_subject(self):
+        out = self.gaps(self.good(), self.good(id="uptime-deck", subject="Platform  Availability", claim="99.97% uptime"))
+        self.assertIn("conflict on 'platform availability'", out); self.assertIn("99.97%", out)
+
+    def test_two_grades_for_one_subject(self):
+        out = self.gaps(self.good(id="a", subject="standard", claim="Aligned to the standard; mapping available", basis="aligned", measure=None),
+                        self.good(id="b", subject="standard", claim="Certification targeted for April 2027", basis="planned", measure=None))
+        self.assertIn("one subject has one basis", out)
+
+    def test_a_claim_that_appears_nowhere(self):
+        self.assertIn("'appears'", self.gaps(self.good(appears=[])))
+
+    def test_json_output_and_a_file_given_from_a_subfolder(self):
+        self.register(self.good(review_by="2026-01-01"))
+        d = json.loads(self.check("--json").stdout); self.assertEqual(d["claims"], 1); self.assertEqual(len(d["gaps"]), 1)
+        (self.tmp / "sub").mkdir(); self.write("sub/c.json", {"version": 1, "claims": [self.good()]})
+        self.assertEqual(self.run_("check", "--file", "c.json", "--today", "2026-12-27", cwd=self.tmp / "sub").returncode, 0)
+
+    def test_a_command_it_does_not_know(self):
+        self.assertEqual(self.run_("chek").returncode, 1); self.assertEqual(self.run_().returncode, 1)
+        self.register(self.good()); self.assertEqual(self.run_("check", "--today", "soon").returncode, 1)
+
+
 class MistypedCommands(Case):
     """Where exit 2 means a finding, a command that cannot be understood must not also exit 2."""
 

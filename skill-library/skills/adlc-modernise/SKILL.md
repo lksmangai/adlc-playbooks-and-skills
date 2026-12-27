@@ -3,7 +3,7 @@ name: adlc-modernise
 description: "Decide and declare how agents meet an existing system - overlay it, modernise it or replace it - and prepare what each path owes: the seam, parity, migration scope, recovered knowledge and the handover. Covers legacy, brownfield, Path O / Path M / Path R, overlay, strangler, seam register, parity set, deliberately-dropped list, extracted|inferred|ambiguous marks, handover pack, exit test."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Overlay, modernise or replace
@@ -20,6 +20,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/recovered-facts.md`
 3. **Handing a system to another team, a client or back in-house**
    - Load: `references/handover.md`
+4. **Several systems with different names and identifiers for the same thing; an entity map; two systems that disagree**
+   - Load: `references/canonical-model.md`
 
 ## Refuse, on any path
 

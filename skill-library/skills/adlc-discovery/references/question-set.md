@@ -21,6 +21,10 @@ A key question can decide go or stop by itself.
 
 The other eighteen (O3, O4, W3, W4, D2 to D4, S2 to S4, R3, R4, P2 to P4, M2 to M4) change the plan, the cost or the order.
 
+## Reserved acts, inside S1 and R1
+
+When S1 and R1 are answered, list every act in the work that a law, a licence, a professional rule or a contract reserves to a named kind of person: advice only a licensed person may give, committing the organisation, signing a filing. Record the act, the rule and who performs it today. The agent may prepare these; no design may perform them, at any rung. The list goes into the decision record and from there to the design (**adlc-architecture-review**, reserved acts).
+
 ## The two states
 
 Every question ends in one of these.

@@ -4,7 +4,7 @@ description: "Grade an agentic capability on the seven-stage by seven-rail readi
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Readiness audit

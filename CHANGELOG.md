@@ -2,9 +2,19 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
-## After 2.2.0 - 2026-12-27
+## 2.3.0 - 2026-12-27
 
-- The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them, so this repository runs 337 tests: 298 for the skill library and 39 for its own checkers and the reference implementation.
+Eight additions to the playbooks and the skills, from practice in regulated, document-heavy service work.
+
+- Measurement playbook: **What you say outside: the claims register** (four grades of assurance and the words each allows, one figure in one home, a measured claim with its denominator) and **Three questions from one set of evidence: worth, affordable, cost**.
+- Architecture playbook: **Reading a document: the ladder, and the one gate that promotes**; **Acts the agent prepares and never performs**; **When it runs on their machines**.
+- Operations playbook: **One contract for every exception**; **Standing instructions, and the day an account leaves**.
+- Overlay, modernise or replace: **One model between the systems**.
+- Discovery playbook, lesson 04: the reserved acts are listed inside questions S1 and R1.
+- Skill library 2.3.0 carries each of them; `adlc-measure` gains `claims.py`. See `skill-library/CHANGELOG.md`.
+- 353 tests: 314 for the skill library and 39 for the repository's checkers and the reference implementation.
+
+- The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them.
 
 ## 2.2.0 - 2026-12-26
 

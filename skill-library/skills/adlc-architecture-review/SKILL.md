@@ -3,7 +3,7 @@ name: adlc-architecture-review
 description: "Write or review an architecture decision record and design for an agentic capability before build: deterministic-first decisions, which actions need a person's approval at all, the governed boundary, tool contracts, fitness functions, and how a capability is described when exposed to other agents. Covers ADR, gate 2, decision ladder, 'does this need an approval gate', approval policy, choke point, egress, idempotency key, fitness function, MCP exposure, tool description, agent-to-agent, plug-in, registry, extension point, additive change, 'design review', context design, context window, compaction."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Architecture review
@@ -32,6 +32,12 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Use **adlc-human-loop**.
 9. **The threat model**
    - Use **adlc-security-review**.
+10. **Turning documents into fields: extraction, OCR, "send it all to the model?", where a field came from, straight-through or review**
+   - Load: `references/reading-ladder.md`
+11. **An act only a licensed or accountable person may perform: advice, binding, signing, filing; "the agent prepares, the person acts"**
+   - Load: `references/reserved-acts.md`
+12. **The capability runs on the customer's machines: a desktop application, enrolment, working offline, a retired device**
+   - Load: `references/on-device.md`
 
 ## Procedure
 

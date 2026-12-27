@@ -2875,7 +2875,16 @@ footer.setfoot{container-type:inline-size}
 <li><strong>Report cost per escalated case on its own line.</strong> Folded into the average, it hides exactly the cases that decide whether the Agent pays.</li>
 <li><strong>State the break-even rate beside the actual rate</strong> on the metric card, so a fall in <em>r</em> is read against the line it must stay above.</li>
 </ul>
-<h3 class="sub-h" id="energy">Energy and carbon: a line on the card, with its limits</h3>
+<h3 class="sub-h" id="uniteconomics">Three questions from one set of evidence: worth, affordable, cost</h3>
+  <p>A price for agent work is usually argued from one of three numbers, and each of them alone gives a wrong answer. Ask all three of the same cases, in the same period.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col" style="width:250px">The question</th><th scope="col">Answered from</th><th scope="col">Asked alone, it gives</th></tr></thead><tbody>
+  <tr><td><strong>What is the work worth to the buyer?</strong></td><td>The baseline: hours, error cost and delay before, on the cases in scope</td><td>A price the buyer cannot pay</td></tr>
+  <tr><td><strong>What can the buyer afford?</strong></td><td>Their budget for this work today, and who holds it</td><td>A price that loses money on every case</td></tr>
+  <tr><td><strong>What does it cost to do?</strong></td><td>The full cost for each completed case: inference, review time, evaluation, platform, support</td><td>A price with no relation to value</td></tr>
+  </tbody></table></div>
+  <p>Inference is the cost that behaves differently from software: it grows with every unit of work, and it grows faster when cases get harder. So a price is never shown apart from its cost at the volume and case mix it assumes, and a margin floor is written down before the first proposal. A price the buyer can afford and that breaks the floor is not offered. It is taken back as a finding: narrow the eligible cases, change the rung so fewer cases need a person, or move work down the decision cascade to a cheaper method.</p>
+
+  <h3 class="sub-h" id="energy">Energy and carbon: a line on the card, with its limits</h3>
 <p>Sustainability reporting increasingly asks what purchased AI services consume. An agent programme can answer for its own use if it counts the right thing, and misleads if it borrows a headline figure.</p>
 <ul>
 <li><strong>A provider&rsquo;s per-prompt figure is not your figure.</strong> One provider reports 0.24 Wh for its median text prompt in a consumer assistant (Elsworth and others, Google, 2025). That is a median, for chat, on that provider&rsquo;s infrastructure. Published figures differ in what they count and cannot be compared with each other.</li>
@@ -3741,6 +3750,32 @@ footer.setfoot{container-type:inline-size}
 </pre>
 
   <p style="margin-top:14px">The last field is the one worth arguing for. A measurement break annotated by hand is annotated for as long as somebody remembers, and the annotations stop appearing around the same week the manual fields start emptying. Stamped on the event, the chart annotates itself and the decision log has something to reconcile against.</p>
+
+  <h3 class="sub-h" id="claimsregister">What you say outside: the claims register</h3>
+  <p>Every number in this playbook has a card. The numbers that leave the building need one more thing, because they are repeated by people who never saw the card: on a website, in a proposal, in the answers to a customer&rsquo;s security questionnaire, on a slide. Two pages that give two uptime figures, or a page that says &ldquo;certified&rdquo; beside one that says &ldquo;in progress&rdquo;, cost more trust than either figure earned. The claims register is one list of everything the team says outside, each line with what stands behind it.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col" style="width:190px">A line records</th><th scope="col">What it holds</th><th scope="col">A gap looks like</th></tr></thead><tbody>
+  <tr><td><strong>The claim</strong></td><td>The sentence as it is published, and every place it appears</td><td>The same subject worded two ways on two pages</td></tr>
+  <tr><td><strong>Its basis</strong></td><td>One of four grades, below. A figure is <em>measured</em> and carries its measure</td><td>&ldquo;Compliant&rdquo; with no word for who checked</td></tr>
+  <tr><td><strong>Its evidence</strong></td><td>A pointer: the metric card, the certificate, the report, the contract clause</td><td>A figure nobody can trace to a source</td></tr>
+  <tr><td><strong>Its measure</strong>, for a measured claim</td><td>The population, the sample size, the period, and what was left out</td><td>A percentage with no count behind it</td></tr>
+  <tr><td><strong>Its owner and review date</strong></td><td>A named person, and the date after which it may not be repeated unchecked</td><td>A two-year-old figure still on the home page</td></tr>
+  </tbody></table></div>
+  <p><strong>Four grades of assurance, and the words each one allows.</strong> The grade is chosen by what exists today, never by what is planned.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col" style="width:110px">Grade</th><th scope="col">What exists</th><th scope="col">Words it allows</th><th scope="col">Words it does not</th></tr></thead><tbody>
+  <tr><td><strong>Certified</strong></td><td>A certificate from an accredited body, in date, for a stated scope</td><td>&ldquo;Certified to &hellip;, scope &hellip;, valid to &hellip;&rdquo;</td><td>The same words for anything outside that scope</td></tr>
+  <tr><td><strong>Attested</strong></td><td>An independent report covering a stated period</td><td>&ldquo;Independently examined for the period &hellip;&rdquo;</td><td>&ldquo;Certified&rdquo;</td></tr>
+  <tr><td><strong>Aligned</strong></td><td>The team&rsquo;s own mapping of its controls to a framework, available to read</td><td>&ldquo;Aligned to &hellip;; the control mapping is available&rdquo;</td><td>&ldquo;Compliant&rdquo;, &ldquo;fully&rdquo;, &ldquo;meets&rdquo;</td></tr>
+  <tr><td><strong>Planned</strong></td><td>A dated plan and an owner</td><td>&ldquo;Targeted for &hellip;&rdquo;, with the date</td><td>Any present-tense word</td></tr>
+  </tbody></table></div>
+  <ul>
+  <li><strong>One figure, one home.</strong> A claim is written once in the register and quoted from there. Two different values for one subject is a conflict, and a conflict is settled before either is repeated.</li>
+  <li><strong>A measured claim carries its denominator.</strong> &ldquo;Ninety-four percent accuracy&rdquo; is a claim only with the cases it was measured on, how many, and when. A break in the series (a model, a prompt, an answer key) ages the claim on the same day.</li>
+  <li><strong>Absolutes are not measurements.</strong> &ldquo;Zero&rdquo;, &ldquo;eliminates&rdquo;, &ldquo;never&rdquo; and &ldquo;guaranteed&rdquo; describe a design intent. Publish the measured rate and how it is measured.</li>
+  <li><strong>A short time is named for what it is.</strong> &ldquo;Running in two days&rdquo; and &ldquo;a first use case in eight weeks&rdquo; are both true when the first is an environment and the second is a result. Say which.</li>
+  <li><strong>An illustration is labelled.</strong> A figure from another kind of organisation, a pilot or a model is given with its source, and is not offered as what this customer will get.</li>
+  <li><strong>A questionnaire is answered from the register.</strong> When the question is worded so that the honest answer is &ldquo;no&rdquo;, the answer is &ldquo;no&rdquo; with the explanation, and never a &ldquo;yes&rdquo; beside text that says the opposite.</li>
+  </ul>
+  <p>The register is checked by a program the same way a requirement is: a claim with no evidence, a measured claim with no sample, a present-tense word on a planned line, or one subject with two values, fails the check. It is read again before each release, and whenever a certificate, a model or a published page changes.</p>
 
   <h3 class="sub-h" id="change-evidence">Change evidence: did the change do only what it claimed?</h3>
   <p>Most of this playbook measures what a capability achieves. A smaller set measures whether the changes to it behaved as described - the refactor that was meant to change nothing, the port that was meant to reach parity, the learned rule that was meant to fix one carrier's form. These numbers are cheap, they come straight out of artefacts the release already produces, and they are the ones an auditor asks for first.</p>
@@ -5611,7 +5646,7 @@ footer.setfoot{container-type:inline-size}
 
 <footer class="setfoot"><div class="wrap">
 <div class="sf-id"><b>Agentic AI &middot; Measurement Playbook</b><span>Five dimensions, one unit - what you report upward.</span></div>
-<div class="sf-meta"><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What this edition changed">Edition 2.2.0</a> &middot; <time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
+<div class="sf-meta"><a href="https://github.com/lksmangai/adlc-playbooks-and-skills/blob/main/CHANGELOG.md" target="_blank" rel="noopener" title="What this edition changed">Edition 2.3.0</a> &middot; <time datetime="2026-12">December 2026</time> &middot; Maintained by S. Lakshmanaraj, Enterprise Architect (Agentic AI Harness). <a href="https://github.com/lksmangai/adlc-playbooks-and-skills" target="_blank" rel="noopener">Skills and source on GitHub</a>.</div>
 <nav class="sf-set" aria-label="The playbook set"><span class="sf-lab">The set</span><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/playbook-set/" target="_blank" rel="noopener">Start here: all nine<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/" target="_blank" rel="noopener">Engineering Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/discovery-playbook/" target="_blank" rel="noopener">Discovery Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/" target="_blank" rel="noopener">Architecture Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/" target="_blank" rel="noopener">Dev Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/" target="_blank" rel="noopener">QA Playbook<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/" target="_blank" rel="noopener">Operations Playbook<span class="vh"> (opens in a new tab)</span></a><span aria-current="page">Measurement Playbook</span><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/" target="_blank" rel="noopener">Overlay, modernise or replace<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/" target="_blank" rel="noopener">ADLC audit sheet<span class="vh"> (opens in a new tab)</span></a><a href="https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#pathgates" target="_blank" rel="noopener">Path gates<span class="vh"> (opens in a new tab)</span></a></nav>
 </div></footer>
 

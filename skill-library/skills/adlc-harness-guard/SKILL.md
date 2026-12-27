@@ -4,7 +4,7 @@ description: "Set up, check or work within the guard rails on coding agents in a
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Harness guard

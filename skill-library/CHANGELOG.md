@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.3.0
+
+Eight practices from running agents in regulated, document-heavy service work, where most of the effort goes into what is said to customers, who may perform an act, and what happens to the cases that do not finish. Each is written for any organisation. No skill was added and no description changed, so the routing measurement stands.
+
+- **The claims register, with a script.** `adlc-measure` gains `references/claims-register.md` and `scripts/claims.py`. Every figure or compliance statement used outside the team (a website, a proposal, a slide, a questionnaire answer) is one line with its basis (certified, attested, aligned, measured or planned), its evidence, its owner and a review date. `claims.py check` reports a claim with no evidence, no named owner or a passed review date; a measured claim with no population, sample or period; words a basis does not allow ("certified" on an attested line, a present-tense word on a planned one, an absolute such as "zero" on anything not certified); and two lines that give one subject two figures or two bases. Exit 0, 2, 3, 4 and 1 as the other scripts.
+- **Unit economics.** `adlc-measure/references/spend-leaks.md`: worth, affordable and cost asked of the same cases, a margin floor written before the first proposal, and review time counted as a cost.
+- **The reading ladder.** `adlc-architecture-review/references/reading-ladder.md`: five ways to read a document, cheapest first; where each field came from; no reading layer promotes its own output; one deterministic gate decides straight-through or review; a failed lookup is unknown, never no.
+- **Reserved acts.** `adlc-architecture-review/references/reserved-acts.md`: what a law, a licence or a contract reserves to a named kind of person. The agent prepares, the person performs with their own credentials, no tool can perform it at any rung, and a fitness function fails the build if one appears. `adlc-discovery` asks for the list inside S1 and R1.
+- **On the customer's machines.** `adlc-architecture-review/references/on-device.md`: signed, enrolled to one tenant, told what it may run, kept current, recorded, retired with a receipt; and four things to try on a test machine.
+- **One exception contract.** `adlc-human-loop/references/exceptions.md`: what every exception says, an outcome for every item in a batch, the outside clock and the team's own, a long wait held by its own run, and standing instructions, suppression and permission to contact held as records every capability reads.
+- **An account leaves.** `adlc-operate/references/account-leaves.md`: the checklist for one customer or business unit leaving a capability that keeps running, and the check a month later.
+- **One model between the systems.** `adlc-modernise/references/canonical-model.md`: business objects, an identity map, the authority for each field, and differences reported with their likely kind.
+- `adlc-go-live`'s checklist gains a line: what is said outside matches the evidence.
+- 314 tests in this folder (16 new, for `claims.py`). Eighteen scripts in fifteen skills.
+
 ## v2.2.0
 
 An independent recheck of all thirty skills against the playbooks, the published format and other published skill sets. It found seven playbook sections that no skill carried, and that two scripts knew about only one coding agent. A thirty-first skill, for the data itself, was added afterwards.

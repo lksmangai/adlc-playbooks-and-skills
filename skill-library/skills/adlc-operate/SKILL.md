@@ -3,7 +3,7 @@ name: adlc-operate
 description: "Operate a live agentic capability: route a change to its release lane, plan and judge a model or provider swap, watch for drift, retire a capability, review the compensation left over from an older model, write an incident record, and check the run record and objectives. Covers release lane, prompt change, threshold or rule change, knowledge release, retrieval index, shadow, canary, rollback, drift, decommission, retire an agent, model swap, swap rehearsal, model retirement, T-60/T-30/T-7 watch card, incident record, severity, run record, end_state, fallback, compensation review, fleet register, restore, safe to resume."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Operate
@@ -28,6 +28,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/retire.md`
 7. **A recovery plan, a restore, "is it safe to resume?", or "what should happen when X fails?"**
    - Load: `references/recovery.md`
+8. **One customer, client or business unit leaves and the capability keeps running**
+   - Load: `references/account-leaves.md`
 
 ## Rules
 

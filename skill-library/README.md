@@ -140,6 +140,7 @@ python3 skills/adlc-gate-record/scripts/gate.py check g3-merge          # exit 0
 python3 skills/adlc-discovery/scripts/discovery.py check                  # exit 0 only when nothing stands in the way of a go
 python3 skills/adlc-eval-set/scripts/evalset.py check                     # the answer key is sound, approved and unchanged since
 python3 skills/adlc-data-governance/scripts/data_register.py check        # every dataset owned, every store with a period, erasure tried
+python3 skills/adlc-measure/scripts/claims.py check                       # everything said outside has evidence, an owner and a date
 python3 skills/adlc-unattended-run/scripts/run_state.py mode
 python3 skills/adlc-unattended-run/scripts/run_state.py status
 python3 skills/adlc-parallel-waves/scripts/waves.py plan .adlc/tasks.json --max-width 3
@@ -150,7 +151,7 @@ python3 skills/adlc-wiring-audit/scripts/reach.py src/controls --root src --entr
 python3 skills/adlc-build-change/scripts/scope_check.py --base main --scope 'src/intake/*'
 python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
 python3 skills/adlc-harness-guard/scripts/skill_scan.py path/to/someone-elses-skill   # reads, runs nothing
-python3 tools/identify.py path/to/adlc-skills-2.2.0.zip    # the published release, or a build made before it?
+python3 tools/identify.py path/to/adlc-skills-2.3.0.zip    # the published release, or a build made before it?
 python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
 python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd
 python3 skills/adlc-delivery-plan/scripts/gantt.py plan.json -o plan.svg

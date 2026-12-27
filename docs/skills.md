@@ -1,6 +1,6 @@
 # Skill catalogue
 
-Version 2.2.0. Thirty-one skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 14 cases helper scripts (17 in all) that use the Python standard library only.
+Version 2.3.0. Thirty-one skills, grouped by when you reach for them. Each is a folder under `skill-library/skills/` holding a short `SKILL.md`, reference files loaded only when needed, and in 15 cases helper scripts (18 in all) that use the Python standard library only.
 
 You do not need the names. Ask in plain words, or start with `/adlc`, and the router picks. The team guide in [`skill-library/README.md`](../skill-library/README.md) lists what to say for each.
 
@@ -10,7 +10,7 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | --- | --- | --- | --- |
 | [`adlc`](../skill-library/skills/adlc/SKILL.md) | Router | - | All |
 | [`adlc-codebase-onboard`](../skill-library/skills/adlc-codebase-onboard/SKILL.md) | Map an existing repository | - | Dev, Modernise |
-| [`adlc-modernise`](../skill-library/skills/adlc-modernise/SKILL.md) | Overlay, modernise or replace | - | Modernise |
+| [`adlc-modernise`](../skill-library/skills/adlc-modernise/SKILL.md) | Overlay, modernise or replace; one model between the systems | - | Modernise |
 
 ## Frame and design
 
@@ -19,8 +19,8 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | [`adlc-discovery`](../skill-library/skills/adlc-discovery/SKILL.md) | Discovery before the brief: seats, question set, graded evidence, signed verdict | `discovery.py` | Discovery |
 | [`adlc-frame-brief`](../skill-library/skills/adlc-frame-brief/SKILL.md) | Which capability first, frame brief, change impact | - | Engineering |
 | [`adlc-requirements`](../skill-library/skills/adlc-requirements/SKILL.md) | Requirements document (BRD) with traceability | `trace.py` | Engineering |
-| [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure, what the model reads (context, compaction, memory) | - | Architecture |
-| [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role, in-the-loop or on-the-loop | - | Architecture |
+| [`adlc-architecture-review`](../skill-library/skills/adlc-architecture-review/SKILL.md) | ADR, fitness functions, exposure, what the model reads (context, compaction, memory), the document reading ladder, reserved acts, running on the customer's machines | - | Architecture |
+| [`adlc-human-loop`](../skill-library/skills/adlc-human-loop/SKILL.md) | Intake, review queue, approval surface, disclosure by role, in-the-loop or on-the-loop, the exception contract and standing instructions | - | Architecture |
 | [`adlc-process-flow`](../skill-library/skills/adlc-process-flow/SKILL.md) | Process flows with owners and failure routes | `flow.py` | Engineering, Architecture |
 | [`adlc-delivery-plan`](../skill-library/skills/adlc-delivery-plan/SKILL.md) | Delivery plan and Gantt chart | `gantt.py` | Dev |
 | [`adlc-design-document`](../skill-library/skills/adlc-design-document/SKILL.md) | Solution design document for one customer | - | Engineering |
@@ -54,9 +54,9 @@ You do not need the names. Ask in plain words, or start with `/adlc`, and the ro
 | --- | --- | --- | --- |
 | [`adlc-gate-record`](../skill-library/skills/adlc-gate-record/SKILL.md) | Make a gate hold; named waivers; evidence digest | `gate.py` | Engineering |
 | [`adlc-readiness-audit`](../skill-library/skills/adlc-readiness-audit/SKILL.md) | Grade the 7x7 grid | `grid.py` | Audit sheet |
-| [`adlc-measure`](../skill-library/skills/adlc-measure/SKILL.md) | Metric cards, pairs, spend leaks, measures of the delivery system | - | Measurement |
+| [`adlc-measure`](../skill-library/skills/adlc-measure/SKILL.md) | Metric cards, pairs, spend leaks, unit economics, measures of the delivery system, the claims register for what is said outside | `claims.py` | Measurement |
 | [`adlc-go-live`](../skill-library/skills/adlc-go-live/SKILL.md) | Go or no-go: readiness, load and cost, people, card, inventory | - | Operations |
-| [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Release lanes, swaps, drift, incidents and their review, recovery, run record, retirement | - | Operations |
+| [`adlc-operate`](../skill-library/skills/adlc-operate/SKILL.md) | Release lanes, swaps, drift, incidents and their review, recovery, run record, retirement, an account that leaves | - | Operations |
 
 ## Documents
 

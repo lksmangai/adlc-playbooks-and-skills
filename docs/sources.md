@@ -73,7 +73,7 @@ Read these again before the next minor version, and sooner when one of them chan
 
 | Source | Informed |
 | --- | --- |
-| [Agent Skills specification](https://agentskills.io/specification) and its reference validator | Every skill validated; the `compatibility` field on the fourteen skills that ship scripts |
+| [Agent Skills specification](https://agentskills.io/specification) and its reference validator | Every skill validated; the `compatibility` field on the skills that ship scripts |
 | [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) | Checked against how this library measures routing (labelled prompts, near-misses, three passes). Descriptions left as measured |
 | Anthropic, Effective context engineering for AI agents, as summarised in [a public digest](https://agentic-ai.readthedocs.io/en/latest/ContextEngineering/anthropic/), and other 2026 writing on context rot and compaction | `adlc-architecture-review`: `context.md`. The rules themselves come from the Architecture and Developer playbooks; the points on tool results kept in files and on re-reading rules after compaction were sharpened by this reading |
 | Published skill sets and indexes: [awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) and the most-starred general sets of 2026 | Compared by kind of skill. The general development workflow they share (plan, test first, review, debug) is already here; nothing was copied |
@@ -114,3 +114,17 @@ Left as they are, on purpose:
 | Two figures draw fewer rows than their tables now hold (anomaly signals, a record's copies) | The tables are right. The figures are redrawn in the next edition |
 | `discovery.py` accepts an option whose four numbers are blank | The sign-off is by three named people who read the options; the script checks the record's shape |
 
+## Practice from regulated service work, 27 December 2026
+
+Read for 2.3.0: operating material from document-heavy, licensed service work, where an agent prepares and a licensed person acts. Eight practices were general enough to belong here, and each was rewritten without anything particular to one organisation or one industry.
+
+| Practice | Where it went |
+| --- | --- |
+| A register of everything said outside, with four grades of assurance | Measurement playbook; `adlc-measure`, `claims.py` |
+| Worth, affordable and cost asked together; a margin floor | Measurement playbook; `adlc-measure` |
+| Reading a document with the cheapest method that can prove its answer; one promotion gate; unknown is not no | Architecture playbook; `adlc-architecture-review` |
+| Acts reserved to a licensed or accountable person | Architecture and Discovery; `adlc-architecture-review`, `adlc-discovery` |
+| The lifecycle of software on the customer's machines | Architecture playbook; `adlc-architecture-review` |
+| One exception contract; an outcome for every item in a batch; two clocks | Operations playbook; `adlc-human-loop` |
+| Standing instructions, suppression, and an account that leaves | Operations playbook; `adlc-human-loop`, `adlc-operate` |
+| One model between the systems, with an identity map | Overlay playbook; `adlc-modernise` |

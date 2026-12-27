@@ -3,7 +3,7 @@ name: adlc-human-loop
 description: "Design or review the places where people meet a capability, once it is decided that a person is involved: how work arrives, the review queue, the screen a person approves from, and what each role is shown. Covers intake, trigger, inbox, mailbox, webhook, 'how does work reach the agent', review queue, needs review, work queue, approval screen, approval surface, human in the loop, HITL, human on the loop, HOTL, oversight mode, sampled review, exception monitoring, stop control, who sees what, role-based navigation, disclosure, attention list, 'only when it needs a person'."
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # The human loop
@@ -24,6 +24,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/disclosure.md`
 5. **In the loop or on the loop; "do they approve each one or review a sample?"; exception monitoring**
    - Load: `references/oversight-mode.md`
+6. **What happens to the cases it cannot finish: the exception contract, batch outcomes, deadlines set outside, standing instructions, "never contact" lists**
+   - Load: `references/exceptions.md`
 
 ## Procedure
 
