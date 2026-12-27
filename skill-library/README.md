@@ -35,12 +35,12 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | You want to | Say something like | Skill | You get |
 | --- | --- | --- | --- |
 | Start in an existing repo | "Map this repo" | `adlc-codebase-onboard` | Profile, code map, inventory |
-| Decide how agents meet a legacy system | "Should we wrap or rebuild the policy system?" | `adlc-modernise` | A path declaration (O, M or R), seam register, handover pack |
+| Decide how agents meet a legacy system | "Should we wrap or rebuild the policy system?" / "Three systems, three customer ids: design one model between them" | `adlc-modernise` | A path declaration (O, M or R), seam register, handover pack |
 | Decide whether to start | "A new client wants an agent on claims intake - run the discovery" / "Does the sign-off still stand?" | `adlc-discovery` | A graded record in `.adlc/discovery.json`, a checker that refuses, and a signed go, fix gaps or stop |
 | Start a capability | "Which process should we automate first?" / "Write a frame brief for renewal triage" | `adlc-frame-brief` | A ranked capability map and the as-is bottleneck; one page for gate 1; or a change impact note |
 | Write the requirements | "Write the BRD for this" | `adlc-requirements` | A requirements document whose every row can be failed, with stories, scenarios and a generated traceability matrix |
-| Design it | "Draft the ADR for this" | `adlc-architecture-review` | ADR answering the eight questions; fitness functions |
-| Design where people meet it | "How does work reach it?" / "Design the review queue" / "Who sees what?" | `adlc-human-loop` | A review of each door, queue, approval screen and role view, with checks run by a person |
+| Design it | "Draft the ADR for this" / "Design how the forms are read" / "Only a licensed person may sign this" | `adlc-architecture-review` | ADR answering the eight questions; fitness functions |
+| Design where people meet it | "How does work reach it?" / "Design the review queue" / "Who sees what?" / "Write the exception contract" | `adlc-human-loop` | A review of each door, queue, approval screen and role view, with checks run by a person |
 | Draw the process | "Draw the to-be flow" | `adlc-process-flow` | A checked flow: every step owned, every failure routed |
 | Plan the delivery | "Build the Gantt chart" | `adlc-delivery-plan` | The plan figure and the table of what the customer sees |
 | Write it up for a customer | "Write the design document" | `adlc-design-document` | The technical exhibit to an agreement |
@@ -59,9 +59,9 @@ Requirements: Python 3.9 or later for the helper scripts. No packages to install
 | Find what is not connected | "Which controls actually run?" | `adlc-wiring-audit` | Six scans, wiring coverage, a fix order |
 | Record a gate | "Record gate 2 as approved by ..." / "Can we go ahead anyway?" | `adlc-gate-record` | A decision record, machine-readable state, a named waiver with an end date |
 | Know where you stand | "What level are we? Can we go to A3?" | `adlc-readiness-audit` | Rail levels, the capping rail, the ceiling |
-| Defend a number | "Is this metric safe to report?" | `adlc-measure` | A metric card, its pair, the break events |
+| Defend a number, or a statement made outside | "Is this metric safe to report?" / "Can we put that figure on our website?" | `adlc-measure` | A metric card, its pair, the break events; a checked claims register |
 | Get ready for the first live case | "Put together the go/no-go checklist" / "Plan a load test for month-end" | `adlc-go-live` | A checklist where every line points at evidence, a load and cost result, the capability's card and the list of what it is made of |
-| Run it in production | "Plan the model swap" / "We are changing the prompt" / "Is this drift?" / "Write up the incident" | `adlc-operate` | Release lane and record, watch card, drift signals, incident record, retirement list |
+| Run it in production | "Plan the model swap" / "We are changing the prompt" / "Is this drift?" / "Write up the incident" / "A client is leaving: what do we switch off?" | `adlc-operate` | Release lane and record, watch card, drift signals, incident record, retirement list |
 | Write a policy or register | "Put this policy in our format" | `adlc-controlled-document` | A controlled document, checked as an auditor would |
 | Present it | "Build the gate review deck" | `adlc-walkthrough-deck` | Slides with one claim each, in the house theme |
 
@@ -116,6 +116,7 @@ Everything lives in `.adlc/` at the repository root; the scripts find that root 
 | `frame/`, `adr/` | Frame briefs and decision records | frame-brief, architecture-review |
 | `evalset.json` | The answer key: cases, sets, approval, locked regression cases | eval-set |
 | `data-register.json`, `erasure/` | What is read, where every copy is kept, and the receipts of erasure requests | data-governance |
+| `claims.json` | The claims register: every figure or compliance statement used outside the team, with its basis, evidence, owner and review date | measure |
 | `security/`, `go-live/` | The threat model and red-team plan; the go-live checklist and its evidence | security-review, go-live |
 | `gates.json`, `gates/`, `no-waiver` | Gate state and decision records; the gates that may never be waived, one a line | gate-record, by a person |
 | `settings`, `run_state.json`, `progress.md` | Unattended-run settings, why it stopped, where it is | unattended-run |

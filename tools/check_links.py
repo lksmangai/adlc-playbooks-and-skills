@@ -138,6 +138,25 @@ if not _m or (_m.group(1), int(_m.group(2)), int(_m.group(3))) != (_ver, len(_wi
 for _s in _scripts:
     if _s.name not in _cat:
         fails.append(f"docs/skills.md does not name {_s.parent.parent.name}/scripts/{_s.name}")
+_NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+_say = lambda n: _NUM[n] if n < len(_NUM) else str(n)
+_pages = len([d for d in (ROOT / "playbooks").iterdir() if (d / "index.html").exists()])
+for _file, _pattern, _want in (
+        ("docs/getting-started.md", r"(\w+) skills call small Python scripts \((\w+) scripts in all\)", (_say(len(_with)), _say(len(_scripts)))),
+        ("docs/release-notes.md", r"for (\w+) of them, standard-library scripts", (_say(len(_with)),)),
+        ("docs/maintaining.md", r"Search all (\w+) pages for links", (_say(_pages),)),
+        ("docs/maintaining.md", r"publishes all (\w+) pages together", (_say(_pages),))):
+    _t = (ROOT / _file).read_text(encoding="utf-8") if (ROOT / _file).exists() else ""
+    _m = re.search(_pattern, _t, re.I)
+    if not _m or tuple(g.lower() for g in _m.groups()) != _want:
+        fails.append(f"{_file} should say {' and '.join(_want)} where it counts ({_pattern.split('(')[0].strip() or 'skills with scripts'}...); it says {_m.groups() if _m else 'nothing that matches'}")
+_map = (ROOT / "docs" / "how-they-fit.md").read_text(encoding="utf-8")
+_mapped = set(re.findall(r"`(adlc[\w-]*)`", _map))
+_all = {d.name for d in (ROOT / "skill-library" / "skills").iterdir() if (d / "SKILL.md").exists()}
+for _n in sorted(_all - _mapped - {"adlc"}):
+    fails.append(f"docs/how-they-fit.md has no row for {_n}: the map lists every skill beside the playbook section it carries")
+for _n in sorted(_mapped - _all):
+    fails.append(f"docs/how-they-fit.md names {_n}, which is not a skill in the library")
 _guide = (ROOT / "docs" / "playbooks.md").read_text(encoding="utf-8")
 for _folder, _figs in re.findall(r"^\| [^|]+ \| `([\w-]+)` \| [^|]+ \| (\d+)(?: diagrams)? \|", _guide, re.M):
     _page = ROOT / "playbooks" / _folder / "index.html"

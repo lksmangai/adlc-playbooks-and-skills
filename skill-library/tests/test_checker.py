@@ -39,6 +39,14 @@ class Checker(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-800:])
         self.assertEqual(before, sorted(str(p.relative_to(self.lib)) for p in self.lib.rglob("*")), "the checker wrote into the tree it checked")
 
+    def test_a_reference_with_two_closing_links_is_named(self):
+        self.edit("skills/adlc-measure/references/unit-economics.md", lambda t: "Go deeper: https://example.com/#a\n\n" + t)
+        self.expect("unit-economics.md: a 'Go deeper:' line has text after it")
+
+    def test_a_record_the_readme_does_not_list_is_named(self):
+        self.edit("README.md", lambda t: t.replace("| `claims.json` |", "| the claims register |"))
+        self.expect("no row for `claims.json`, which skills/adlc-measure/scripts/claims.py reads or writes")
+
     def test_a_skill_missing_from_the_literal_index_is_named(self):
         self.edit("skills/adlc/references/quick-index.md", lambda t: "\n".join(l for l in t.splitlines() if "adlc-code-review" not in l) + "\n")
         self.expect("quick-index.md has no row for adlc-code-review")

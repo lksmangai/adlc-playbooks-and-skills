@@ -115,6 +115,12 @@ for b, s in docs.items():
     can = re.search(r'<link rel="canonical" href="https://lksmangai\.github\.io/adlc-playbooks-and-skills/([a-z-]+)/"', s)
     if not can or can.group(1) != b:
         f.append(f'the folder is "{b}" and the page says its site is "{can.group(1) if can else "nothing"}": a folder carries the name of the path it is published at')
+    stamp = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', s)
+    site_map = root / b / 'sitemap.xml'
+    if site_map.exists():
+        last = re.search(r'<lastmod>([^<]*)</lastmod>', site_map.read_text(encoding='utf-8'))
+        if not stamp or not last or stamp.group(1) != last.group(1):
+            f.append(f'sitemap.xml says the page last changed on {last.group(1) if last else "no date"} and the page says {stamp.group(1) if stamp else "no date"}: change both when the page changes')
     for tag in ('section', 'figure', 'table', 'svg'):
         o, c = len(re.findall(rf'<{tag}[\s>]', s)), len(re.findall(rf'</{tag}>', s))
         if o != c: f.append(f'<{tag}> opened {o} times, closed {c}')

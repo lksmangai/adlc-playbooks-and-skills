@@ -1342,6 +1342,18 @@ class State(Case):
         m = subprocess.run([sys.executable, str(SK / "adlc-unattended-run/scripts/run_state.py"), "mode"], cwd=sub, env=ENV, capture_output=True, text=True)
         self.assertIn("unattended", m.stdout, m.stdout + m.stderr)
 
+    CLAIM = {"id": "uptime", "subject": "availability", "claim": "99.9% availability, measured monthly", "basis": "measured", "evidence": "run 41",
+             "measure": {"population": "all tenants", "sample": 14, "period": "2026-06 to 2026-11"}, "appears": ["home page"], "owner": "A. Rao", "review_by": "2099-01-01"}
+
+    def test_go_live_passed_and_what_is_said_outside_has_gaps(self):
+        self.key(); self.gate("7", ".adlc/evalset.json"); self.gate("G5")
+        self.assertEqual(self.run_("check").returncode, 0, "a capability that says nothing outside has no register, and that is not a gap")
+        self.write(".adlc/claims.json", {"version": 1, "claims": [self.CLAIM]})
+        self.assertEqual(self.run_("check").returncode, 0)
+        self.write(".adlc/claims.json", {"version": 1, "claims": [dict(self.CLAIM, review_by="2020-01-01")]})
+        r = self.run_("check"); self.assertEqual(r.returncode, 2); self.assertIn("the claims register has gaps", r.stdout)
+        self.write(".adlc/claims.json", "{not json"); self.assertEqual(self.run_("check").returncode, 4)
+
     def test_gate_7_passed_with_no_answer_key(self):
         self.gate("7")
         r = self.run_("check")
@@ -1733,6 +1745,17 @@ class Claims(Case):
         out = self.gaps(self.good(id="a", subject="standard", claim="Aligned to the standard; mapping available", basis="aligned", measure=None),
                         self.good(id="b", subject="standard", claim="Certification targeted for April 2027", basis="planned", measure=None))
         self.assertIn("one subject has one basis", out)
+
+    def test_two_figures_in_one_unit_that_are_not_percentages(self):
+        a = self.good(id="a", subject="handling time", claim="Cuts handling time from 11 days to 4 days")
+        out = self.gaps(a, self.good(id="b", subject="handling time", claim="Cuts handling time from 9 days to 3 days"))
+        self.assertIn("conflict on 'handling time'", out); self.assertIn("day", out)
+        self.register(a, self.good(id="b", subject="handling time", claim="From 11 days to 4 days across 14 tenants since 2024"))
+        r = self.check(); self.assertEqual(r.returncode, 0, r.stdout + ": a figure only one line gives, and a year, are not a conflict")
+
+    def test_a_mistyped_basis_is_one_gap_not_a_conflict(self):
+        out = self.gaps(self.good(), self.good(id="b", basis="mesured"))
+        self.assertIn("'basis' must be one of", out); self.assertNotIn("one subject has one basis", out)
 
     def test_a_claim_that_appears_nowhere(self):
         self.assertIn("'appears'", self.gaps(self.good(appears=[])))

@@ -24,6 +24,7 @@ Every artefact the playbooks ask for, under one name and one identifier. Use the
 | AR-18 | Incident record | Quality lead | `per the profile` | `adlc-operate` |
 | AR-19 | Handover pack, on a legacy path | System owner | `per the profile` | `adlc-modernise` |
 | AR-20 | Data register | Data owner | `.adlc/data-register.json` | `adlc-data-governance` |
+| AR-21 | Claims register, where anything is said outside the team | Capability owner | `.adlc/claims.json` | `adlc-measure` |
 
 ## Handing an artefact on
 
@@ -45,6 +46,7 @@ Who reads each artefact next, and what must be true of it first. A reader checks
 | AR-13 Gate record | every later step | `gate.py check` exits 0: passed, or waived by a named person until a date that has not gone by |
 | AR-14 Go-live checklist | `adlc-operate` | Gate 5 is passed by name |
 | AR-18 Incident record | `adlc-eval-set`, `adlc-gate-record` | Severity called by the quality lead (gate 8) |
+| AR-21 Claims register | `adlc-go-live`, and anyone about to repeat a figure or a compliance statement | `claims.py check` exits 0: every line has evidence, a named owner and a review date that has not gone by |
 
 What the reader does with what it finds:
 

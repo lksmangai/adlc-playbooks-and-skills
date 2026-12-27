@@ -101,6 +101,10 @@ for n in dirs:
         tail = ([l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] or [""])[-1]
         if not re.match(r"Go deeper:.*https://", tail):
             fail(f"{p.relative_to(ROOT)}: the last line must be 'Go deeper: <playbook link>'")
+        _body = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+        _first = next((k for k, l in enumerate(_body) if l.startswith("Go deeper:")), len(_body))
+        if any(not l.startswith("Go deeper:") for l in _body[_first:]):
+            fail(f"{p.relative_to(ROOT)}: a 'Go deeper:' line has text after it. The links close the file; a reader stops at the first one")
     if n != "adlc" and readme and f"`{n}`" not in readme:
         fail(f"README.md: the skill table does not list `{n}`")
     if n != "adlc" and router and n not in router:
@@ -240,6 +244,12 @@ for md in [SK / "adlc" / "SKILL.md", *sorted((SK / "adlc" / "references").glob("
             fail(f"{md.relative_to(ROOT)}: names {name}, and there is no such skill")
 
 # every helper script has a test class
+_readme = (ROOT / "README.md").read_text(encoding="utf-8") if (ROOT / "README.md").exists() else ""
+_kept = re.search(r"Everything lives in `\.adlc/`(.*?)(?=^## |\Z)", _readme, re.S | re.M)
+for p in sorted(SK.glob("*/scripts/*.py")):
+    for rel in sorted(set(re.findall(r"\.adlc[/\\]{1,2}([A-Za-z0-9_-]+\.json)", p.read_text(encoding="utf-8")) + re.findall(r'"\.adlc", "([A-Za-z0-9_-]+\.json)"', p.read_text(encoding="utf-8")))):
+        if _kept and f"`{rel}`" not in _kept.group(1):
+            fail(f"README.md: the table of what lives in .adlc/ has no row for `{rel}`, which {p.relative_to(ROOT)} reads or writes")
 tests_src = (ROOT / "tests" / "test_scripts.py").read_text(encoding="utf-8") if (ROOT / "tests" / "test_scripts.py").exists() else ""
 for p in sorted(SK.glob("*/scripts/*.py")):
     if f'script = "{p.relative_to(SK).as_posix()}"' not in tests_src:

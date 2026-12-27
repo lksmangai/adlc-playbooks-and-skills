@@ -13,7 +13,12 @@ Eight practices from running agents in regulated, document-heavy service work, w
 - **An account leaves.** `adlc-operate/references/account-leaves.md`: the checklist for one customer or business unit leaving a capability that keeps running, and the check a month later.
 - **One model between the systems.** `adlc-modernise/references/canonical-model.md`: business objects, an identity map, the authority for each field, and differences reported with their likely kind.
 - `adlc-go-live`'s checklist gains a line: what is said outside matches the evidence.
-- 314 tests in this folder (16 new, for `claims.py`). Eighteen scripts in fifteen skills.
+- **The records read across.** The claims register is artefact AR-21 in `adlc/references/artefacts.md`. `state.py check` reports gate 5 recorded as passed while a claims register exists and has gaps. A capability that says nothing outside has no register, and that is not a finding.
+- `claims.py` compares like with like: two percentages, or two figures in one unit ("4 days" against "3 days"). A figure only one line gives, and a year, are not a conflict. A mistyped basis is reported once and not again as a conflict.
+- Unit economics has its own reference, `adlc-measure/references/unit-economics.md`.
+- **Finding them.** The router's index (`adlc/references/quick-index.md`) names every practice above, and the README's "what to say" table gives a phrase for each. No description changed, so the routing figure is the 2.2.0 figure: no recorded prompt asks for one of these practices yet, and `tests/ROUTING-RESULTS.md` says so.
+- Two more things the checker refuses: a reference with text after its closing `Go deeper:` links, and a record under `.adlc/` that a script reads or writes and the README's table does not list.
+- 319 tests in this folder (21 new). Eighteen scripts in fifteen skills.
 
 ## v2.2.0
 

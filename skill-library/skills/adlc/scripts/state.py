@@ -11,6 +11,7 @@ is recorded as passed while the record it rests on says otherwise.
   gate 7 (evaluation set) passed         and the answer key is missing, has gaps, or changed after approval
   gate 5 (go or no-go) passed            and gate 7 is neither passed nor under a live waiver
   gate 5 (go or no-go) passed            and no regression case is locked in the answer key
+  gate 5 (go or no-go) passed            and a claims register exists that has gaps
   any gate passed                        and the evidence file behind it changed after the decision
 
 A gate is matched by its number: `7`, `G7`, `gate-7` and `g7-evalset` are the same gate. A phase gate inside a build
@@ -31,7 +32,8 @@ import argparse, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.normpath(os.path.join(HERE, "..", ".."))
 SIBLINGS = {"gate": "adlc-gate-record/scripts/gate.py", "evalset": "adlc-eval-set/scripts/evalset.py",
-            "discovery": "adlc-discovery/scripts/discovery.py", "data": "adlc-data-governance/scripts/data_register.py"}
+            "discovery": "adlc-discovery/scripts/discovery.py", "data": "adlc-data-governance/scripts/data_register.py",
+            "claims": "adlc-measure/scripts/claims.py"}
 
 
 class Parser(argparse.ArgumentParser):
@@ -142,6 +144,13 @@ def main():
         except (OSError, ValueError, AttributeError):
             if ".adlc/evalset.json" not in unreadable:
                 unreadable.append(".adlc/evalset.json")
+        if os.path.exists(os.path.join(".adlc", "claims.json")):
+            code, _ = run("claims", "check")
+            if code == 4:
+                unreadable.append(".adlc/claims.json")
+            elif code != 0:
+                findings.append("gate 5 (go or no-go) is recorded as passed, and the claims register has gaps: something said outside has no "
+                                "evidence, no owner, a review date gone by, or disagrees with another line. Run claims.py check")
     code, out = run("gate", "verify")
     if code == 2:
         for line in out.splitlines():
@@ -161,7 +170,7 @@ def main():
         for x in findings:
             print(f"DISAGREE    {x}")
         if not findings and not unreadable:
-            print(f"the records agree: {len(rows)} gate(s) read against the discovery record, the data register, the answer key and the evidence files")
+            print(f"the records agree: {len(rows)} gate(s) read against the discovery record, the data register, the answer key, the claims register and the evidence files")
     return 4 if unreadable else 2 if findings else 0
 
 

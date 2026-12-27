@@ -8,8 +8,8 @@ Each playbook is one hand-edited HTML file. Four things break when one is edited
 | --- | --- |
 | Added or removed a figure | Renumber every later `id="fig-N"` and its caption; update in-text "Fig N" references; update the list and the count under "Figures in this playbook"; update any other playbook that cites the figure by number |
 | Added a section with an `id` | Add it to the sidebar navigation; if it introduces a term, add the term to that playbook's key terms |
-| Renamed or removed an `id` | Search all nine files for links to it, including links from other playbooks |
-| Changed a shared number or name (stages, gates, rails, grades, levels, rungs) | Change it in all nine |
+| Renamed or removed an `id` | Search all ten pages for links to it, including links from other playbooks |
+| Changed a shared number or name (stages, gates, rails, grades, levels, rungs) | Change it in all ten |
 
 Then:
 
@@ -25,7 +25,7 @@ House style, so a change does not stand out:
 - New figures are inline SVG using the palette and components already in that file. Six playbooks share one design; QA and the audit sheet each have their own.
 - Every figure has a title, a text description for screen readers and a caption that says what to notice.
 - A dated external fact says when it was checked. Re-check those before each release; standards, regulations and tool versions move.
-- Update the month in the footer and `dateModified` in the page metadata.
+- Update the month in the footer, `dateModified` in the JSON-LD block in the page head, and `lastmod` in the folder's `sitemap.xml`. The check fails when the last two differ.
 
 ### Publishing a playbook change
 

@@ -72,6 +72,10 @@ class Playbooks(Copy):
         (self.repo / "playbooks" / "operations-playbook" / "LICENSE.txt").unlink()
         self.expect("the page links to LICENSE.txt and the folder does not hold it")
 
+    def test_a_sitemap_date_the_page_does_not_share(self):
+        self.edit("playbooks/measurement-playbook/sitemap.xml", "<lastmod>2026-12-27", "<lastmod>2026-12-23")
+        self.expect("sitemap.xml says the page last changed on 2026-12-23 and the page says 2026-12-27")
+
     def test_a_page_with_no_edition_line(self):
         self.edit(self.OPS, "Edition ", "Printing ")
         self.expect("no edition line")
@@ -154,6 +158,14 @@ class Links(Copy):
     def test_a_playbook_that_states_the_wrong_number_of_skills(self):
         self.edit("playbooks/operations-playbook/index.html", "THIRTY-ONE SKILLS", "TWENTY-SIX SKILLS")
         self.expect("playbooks/operations-playbook says TWENTY-SIX skills; the library has 31")
+
+    def test_a_guide_that_states_a_count_the_tree_does_not_have(self):
+        self.edit("docs/getting-started.md", "Fifteen skills call", "Fourteen skills call")
+        self.expect("docs/getting-started.md should say fifteen and eighteen")
+
+    def test_a_skill_left_off_the_map(self):
+        self.edit("docs/how-they-fit.md", "`adlc-go-live`", "the go-live skill")
+        self.expect("docs/how-they-fit.md has no row for adlc-go-live")
 
     def test_library_zip_of_another_version(self):
         z = next((self.repo / "skill-library/dist").glob("adlc-skills-*.zip")); z.rename(z.with_name("adlc-skills-0.0.1.zip"))

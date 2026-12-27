@@ -28,7 +28,7 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/claims-register.md`
    - Run `python3 scripts/claims.py check`
 6. **"Is this capability worth running?" / price against cost, margin per case**
-   - Load: `references/spend-leaks.md` (section: unit economics)
+   - Load: `references/unit-economics.md`
 
 ## Procedure for any reported number
 

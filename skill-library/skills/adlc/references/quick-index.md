@@ -14,7 +14,12 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | protected path, ratchet, change guard | adlc-harness-guard |
 | call sites, wiring coverage | adlc-wiring-audit |
 | grid code, `ADLC1-`, the cap | adlc-readiness-audit |
-| metric card, paired metric, spend leak, unit economics, a figure or compliance statement used outside the team, claims register, `claims.py` | adlc-measure |
+| metric card, paired metric, spend leak, unit economics, price per case, margin floor, a figure or compliance statement used outside the team, claims register, `claims.py` | adlc-measure |
+| reading ladder, OCR, scanned form, extracted field and where it came from, straight-through or review, reserved act, licensed person, on-device, on the customer's machine, enrolment, offline | adlc-architecture-review |
+| exception contract, exception class, batch outcomes, standing instruction, suppression list, "never contact", permission to contact | adlc-human-loop |
+| an account, client or business unit leaves; client offboarding; revoke our agents' access | adlc-operate |
+| canonical model, identity map, master data, one model between systems, field authority, two systems disagree | adlc-modernise |
+| which acts only a licensed person may perform, asked in discovery | adlc-discovery |
 | incident, post-incident review, recovery plan, restore, model swap, T-60 / T-30 / T-7, release lane, prompt or threshold change, drift, decommission | adlc-operate |
 | embedding model, re-index, OCR or parser upgrade, knowledge graph build | adlc-model-change |
 | answer key, eval set, smoke set, regression set, pass rate claim, `evalset.py` | adlc-eval-set |

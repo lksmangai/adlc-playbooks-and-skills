@@ -5,13 +5,13 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Stage of work | Playbook section | Skill | What the skill leaves behind |
 | --- | --- | --- | --- |
 | Meet an existing codebase | Developer: the repository profile; Engineering: say which parts are real | `adlc-codebase-onboard` | `.adlc/profile.md`, code map, inventory |
-| Meet an existing system | Modernise: path gates, inherited constraints, hazards | `adlc-modernise` | Path declaration, seam register, handover pack |
-| Decide whether to start | Discovery: all sixteen lessons | `adlc-discovery` | `.adlc/discovery.json`, the internal record and the client outcome, a signed verdict |
+| Meet an existing system | Modernise: path gates, inherited constraints, hazards; one model between the systems | `adlc-modernise` | Path declaration, seam register, handover pack; the canonical model and identity map |
+| Decide whether to start | Discovery: all sixteen lessons | `adlc-discovery` | `.adlc/discovery.json`, the internal record and the client outcome, the list of reserved acts, a signed verdict |
 | Frame | Engineering lesson 01 | `adlc-frame-brief` | One-page brief; change impact note |
 | Requirements | Engineering lesson 01: a requirement that can be failed | `adlc-requirements` | Requirements document, generated traceability, readiness score |
 | Data | Engineering lesson 01: data ready, the data register; Architecture: labels at the door; Operations lesson 11: data operations | `adlc-data-governance` | `.adlc/data-register.json`, the seven checks with evidence, an erasure receipt |
-| Architecture | Architecture lessons 02 and 05 to 11: composition, a run that pauses | `adlc-architecture-review` | Decision record, fitness functions, the additive-change checklist |
-| Where people meet it | Architecture lessons 03 and 04: how work arrives, the review queue, what each role sees | `adlc-human-loop` | A review of each door, queue, approval screen and role view |
+| Architecture | Architecture lessons 02 and 05 to 11: composition, a run that pauses; the reading ladder for documents, reserved acts, running on the customer's machines | `adlc-architecture-review` | Decision record, fitness functions, the additive-change checklist |
+| Where people meet it | Architecture lessons 03 and 04: how work arrives, the review queue, what each role sees; Operations: one contract for every exception, standing instructions | `adlc-human-loop` | A review of each door, queue, approval screen and role view; the exception contract |
 | Process flow | Architecture lesson 11: a flow is evidence | `adlc-process-flow` | A checked flow and its diagram |
 | Plan | Engineering lesson 01: the plan says what the customer sees | `adlc-delivery-plan` | Gantt chart; what the customer sees each period |
 | Design document | Engineering lesson 01: each document has one reader | `adlc-design-document` | The technical exhibit |
@@ -30,8 +30,9 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Check wiring | Developer: wiring coverage; a call site is not a path | `adlc-wiring-audit` | Six scans, reachability from entry points, a fix order |
 | Record a gate | Engineering lesson 01: nine gates | `adlc-gate-record` | Decision record and machine-readable state |
 | Grade readiness | Readiness audit sheet | `adlc-readiness-audit` | Grid code, capping rail, first move |
-| Measure | Measurement: metric cards, pairs, leaks, estimates | `adlc-measure` | Metric card, break notice |
-| Operate | Operations: swaps, incidents, compensation review | `adlc-operate` | Watch card, incident record |
+| Measure | Measurement: metric cards, pairs, leaks, estimates, unit economics | `adlc-measure` | Metric card, break notice |
+| Say only what the evidence supports | Measurement: the claims register | `adlc-measure` | `.adlc/claims.json`: each claim with its basis, evidence, owner and review date |
+| Operate | Operations: swaps, incidents, compensation review, the day an account leaves | `adlc-operate` | Watch card, incident record, the account-leaves checklist |
 | Policy and registers | Operations lesson 13: policy, control, record | `adlc-controlled-document` | A controlled document |
 | Present | Engineering: each document has one reader | `adlc-walkthrough-deck` | A gate-review deck |
 

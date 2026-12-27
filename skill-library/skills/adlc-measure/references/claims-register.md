@@ -15,7 +15,7 @@ A number on a metric card is read by people who can ask what it means. A number 
 | --- | --- |
 | `subject` | What the claim is about, in a few plain words. Two lines with one subject must not disagree |
 | `claim` | The sentence as published |
-| `basis` | One of the four grades of assurance below for a statement about a standard or a law, or `measured` for a figure |
+| `basis` | One of the five in the table below: `certified`, `attested` or `aligned` for a statement about a standard or a law, `planned` for a statement of intent, `measured` for a figure |
 | `evidence` | Where the proof is: a metric card, a certificate, a report, a contract clause. A path that is written as a file must exist |
 | `measure` | Required when the basis is `measured`: the population, the sample size, the period, and what was left out |
 | `appears` | Every place the sentence is used, so a change reaches all of them |
@@ -31,13 +31,13 @@ A number on a metric card is read by people who can ask what it means. A number 
 | `measured` | A metric card and its source events | The figure with its sample and period | The figure alone |
 | `planned` | A dated plan with an owner | "Targeted for ..." with the date | Any present-tense word |
 
-The basis is chosen by what exists today. A certificate expected next quarter is `planned` today.
+The basis is chosen by what exists today. Where the only thing that exists is a plan with an owner and a date, the basis is `planned`: a certificate expected next quarter is `planned` today.
 
 ## Rules
 
-- One figure, one home. Write the claim once here and quote it from here. One subject with two values is a conflict; settle it before either is repeated.
+- One figure, one home. Write the claim once here and quote it from here. One subject with two values is a conflict; settle it before either is repeated. The check compares like with like: two percentages, or two figures in the same unit ("4 days" against "3 days"). A figure only one line gives is not a conflict.
 - A measured claim carries its denominator. A break in the series (a model, a prompt, an answer key, the instrumentation) ages the claim that day: re-measure or withdraw.
-- Absolutes are not measurements. "Zero", "eliminates", "never", "guaranteed", "100%" describe an intent. Publish the measured rate and how it is measured. The check reports these words on any line that is not `certified`.
+- Absolutes are not measurements. "Zero", "eliminates", "never", "guaranteed", "100%" describe an intent. Publish the measured rate and how it is measured. The check reports these words wherever they appear on a line that is not `certified`, "always" and "never" included. The fix is the measured rate, not another word.
 - Name a short time for what it is: an environment provisioned, a first case processed, a first use case in production. They differ by weeks.
 - Label an illustration. A figure from another kind of organisation, a pilot or a model is given with its source and is not offered as what this customer will get.
 - Answer a questionnaire from the register. Where the question is worded so the honest answer is "no", the answer is "no" with the explanation.

@@ -40,7 +40,7 @@ Choose the narrowest skill whose `description` matches. When several match, appl
 
 ## Do the records agree?
 
-Each record in `.adlc/` has its own checker. To read across them - a gate recorded as passed while the answer key changed, data readiness passed while the data register has gaps, go-live passed before the evaluation set was approved, evidence edited after a decision - run `python3 scripts/state.py check`. Exit 0 they agree, 2 they disagree, 3 no gate is recorded, 4 a record cannot be read. It needs the whole library installed.
+Each record in `.adlc/` has its own checker. To read across them - a gate recorded as passed while the answer key changed, data readiness passed while the data register has gaps, go-live passed before the evaluation set was approved, go-live passed while something said outside has no evidence, evidence edited after a decision - run `python3 scripts/state.py check`. Exit 0 they agree, 2 they disagree, 3 no gate is recorded, 4 a record cannot be read. It needs the whole library installed.
 
 ## Dependency order
 

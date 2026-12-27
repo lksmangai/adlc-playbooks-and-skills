@@ -10,7 +10,8 @@ A claim fails when it has no evidence pointer, no named owner or no review date;
 population, sample or period; when its evidence is written as a file that is not there; when it is past its review date;
 when its words claim more than its basis allows (a present-tense word on a planned line, "certified" on an attested or
 aligned one, "compliant" on an aligned one, an absolute such as "zero" or "guaranteed" on anything not certified); or
-when two claims on one subject give different values or different bases.
+when two claims on one subject give different bases, or different figures in the same unit (two percentages, or
+"4 days" against "3 days"; a figure only one of them gives is not a conflict).
 
 Exit 0 the register holds, 2 it has gaps (each is printed), 3 there is no register, 4 it cannot be read,
 1 the command could not be understood. Reads only. Standard library only.
@@ -25,7 +26,23 @@ PRESENT = re.compile(r"\b((we|it|they) (are|is)|is|are|has been|have been) (now 
 PLANNED_OK = re.compile(r"\b(target\w*|planned|expected|intend\w*|by (q[1-4]|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december))\b", re.I)
 NOT_A_PERSON = {"tbd", "tbc", "todo", "none", "unknown", "owner", "team", "the", "marketing", "sales", "legal", "security", "compliance", "product",
                 "engineering", "platform", "everyone", "nobody", "someone", "department", "group", "of", "and", "n", "a"}
-NUMBER = re.compile(r"\d+(?:[.,]\d+)?\s?%?")
+FIGURE = re.compile(r"(?<![\w.])(\d+(?:[.,]\d+)?)\s?(%|[^\W\d_]+)?")
+NOT_A_UNIT = {"to", "and", "or", "of", "in", "on", "for", "by", "at", "the", "a", "an", "is", "are", "from", "with", "per", "than", "over", "under", "since", "until", "as"}
+
+
+def figures(words):
+    """The figures in a sentence, by unit: {'%': {'99.9'}, 'day': {'11', '4'}}. A year is a date, not a figure."""
+    out = {}
+    for n, unit in FIGURE.findall(words):
+        unit = (unit or "").lower()
+        if re.fullmatch(r"(19|20)\d\d", n) and unit != "%":
+            continue
+        if unit in NOT_A_UNIT or not unit:
+            unit = ""
+        elif unit != "%" and len(unit) > 3 and unit.endswith("s"):
+            unit = unit[:-1]
+        out.setdefault(unit, set()).add(n.replace(",", "."))
+    return out
 
 
 def to_root():
@@ -101,15 +118,16 @@ def check(d, today):
         if not (isinstance(c.get("appears"), list) and c["appears"] and all(text(x) for x in c["appears"])):
             out.append(f"{i}: 'appears' lists nowhere, so a correction cannot reach every place it is used")
         s = re.sub(r"\s+", " ", text(c.get("subject")).lower())
-        if s: by_subject.setdefault(s, []).append((i, basis, tuple(x.replace(" ", "").replace(",", ".") for x in NUMBER.findall(words) if re.search(r"\d", x))))
+        if s: by_subject.setdefault(s, []).append((i, basis, figures(words)))
     for s, rows in by_subject.items():
         if len(rows) > 1:
-            if len({r[1] for r in rows}) > 1:
-                out.append(f"conflict on '{s}': {', '.join(f'{r[0]} is {r[1]}' for r in rows)}; one subject has one basis")
-            figures = {r[0]: {x for x in r[2] if x.endswith('%')} for r in rows}
-            sets = [v for v in figures.values() if v]
-            if len(sets) > 1 and any(a != b for a in sets for b in sets):
-                out.append(f"conflict on '{s}': " + "; ".join(f"{k} says {', '.join(sorted(v))}" for k, v in figures.items() if v) + ". One figure, one home")
+            if len({r[1] for r in rows if r[1]}) > 1:
+                out.append(f"conflict on '{s}': {', '.join(f'{r[0]} is {r[1]}' for r in rows if r[1])}; one subject has one basis")
+            for unit in sorted({u for r in rows for u in r[2] if u}):
+                have = [(r[0], r[2][unit]) for r in rows if unit in r[2]]
+                if len(have) > 1 and any(a[1] != b[1] for a in have for b in have):
+                    label = "" if unit == "%" else " " + unit
+                    out.append(f"conflict on '{s}': " + "; ".join(f"{k} says {', '.join(x + ('%' if unit == '%' else '') for x in sorted(v))}{label}" for k, v in have) + ". One figure, one home")
     return out
 
 
