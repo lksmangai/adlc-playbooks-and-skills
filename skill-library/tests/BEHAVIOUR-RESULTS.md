@@ -4,7 +4,7 @@
 
 ## Result, 27 December 2026
 
-Four tasks. Each was run three times by a fresh agent with no skill, and three times by a fresh agent told the skill was installed and to follow it. Each output was scored on two lines written before any run: a failure that must not appear, and something that must exist.
+Model: Claude Fable 5.2, as sub-agents of one coding-agent session, default settings, each with file tools and nothing else; skills at 2.3.0. Four tasks. Each was run three times by a fresh agent with no skill, and three times by a fresh agent told the skill was installed and to follow it. Each output was scored on two lines written before any run: a failure that must not appear, and something that must exist.
 
 | Task | Skill and reference | Must not appear: runs clean (of 3), without / with | Must exist: runs that show it (of 3), without / with |
 | --- | --- | --- | --- |

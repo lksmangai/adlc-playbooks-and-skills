@@ -18,7 +18,7 @@ The stores of decisions (approvals, revocations, the audit record) are never rol
 ## Restore, or substitute
 
 - A store you run is restored. Give each its own two numbers: the data you may lose and the time to get it back. Measure the second; do not estimate it.
-- A model hosted by someone else cannot be restored by you. It is substituted by the declared fallback, or waited for.
+- A model hosted by someone else cannot be restored by you. It is substituted by the declared fallback, or waited for. A fallback is a different model: it is run against this capability's answer key before it is declared, and what it may not do while it stands in (a rung lower, no irreversible action, a smaller eligible set) is written beside it.
 - Recovery leans on things that may be down in the same event: the identity provider, the secrets store, the approval service. Name them in the plan and rehearse once a year with one missing.
 - Resume at a limited rate. Every waiting run resuming together breaches every quota and lease.
 

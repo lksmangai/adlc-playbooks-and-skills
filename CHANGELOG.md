@@ -16,7 +16,8 @@ Eight additions to the playbooks and the skills, from practice in regulated, doc
 - What each edition added is now data (`docs/editions.json`), and so are the addresses that have moved (`tools/moved.json`). `tools/sitemaps.py` writes each sitemap from the page's own date.
 - Two more things the checks now refuse: a page whose `sitemap.xml` date differs from the date in its own metadata, and a guide that states a count the tree does not have or leaves a skill off the map in `docs/how-they-fit.md`.
 - The checks also refuse a guide that quotes a routing figure other than the measured one, a behaviour record with an output missing, a footer month that differs from the page's own date, and a data file in the wrong shape (named, not a stack trace).
-- 369 tests: 321 for the skill library and 48 for the repository's checkers and the reference implementation.
+- `tools/release_check.py` runs every check in order and prints one report; what was not run is reported as not run. `docs/roadmap.md` says what this edition does not yet show: that the skills change an agent's work beyond four tasks, that the controls refuse in a running system, and that the lifecycle holds on its failure paths.
+- 370 tests: 321 for the skill library and 49 for the repository's checkers and the reference implementation.
 - Playbook edition 2.3.0.
 
 - The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them.

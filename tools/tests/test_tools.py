@@ -213,6 +213,15 @@ class Links(Copy):
         self.assertIn("docs/getting-started.md contains something shaped like a credential", r.stdout)
 
 
+class ReleaseCheck(unittest.TestCase):
+    def test_what_was_not_run_is_never_reported_as_passed(self):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--quick"], env=ENV, capture_output=True, text=True, timeout=120)
+        self.assertNotIn("Traceback", r.stderr); self.assertEqual(r.returncode, 0, r.stdout)
+        tests = [l for l in r.stdout.splitlines() if l.startswith(("Skill library tests", "Repository tests"))]
+        self.assertEqual(len(tests), 2); self.assertTrue(all("NOT RUN" in l and "PASS" not in l for l in tests), r.stdout)
+        self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--fast"], env=ENV, capture_output=True, text=True).returncode, 1)
+
+
 class Archive(unittest.TestCase):
     """A copy handed to someone carries a list of what it holds and what was left out on purpose."""
 

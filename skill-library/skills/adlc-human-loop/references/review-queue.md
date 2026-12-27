@@ -39,5 +39,6 @@ A run that pauses is a result, not an error and not a success. Whatever started 
 3. Remove a fact a row depends on. The row shows it as missing.
 4. Read ten rows aloud to someone who does the work. Each one tells them what to decide without opening it.
 5. Count decisions per reviewer per hour at expected volume. Past the point where each is read, change the volume or the rung.
+6. State the queue's capacity: reviewers at the peak, with one away. Write the trigger beforehand: when the oldest item is older than its deadline allows, or the backlog passes what the people on shift can read, intake slows or the capability steps down a rung. A queue nobody can clear is approval by default with a delay.
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/architecture-playbook/#reviewqueue
