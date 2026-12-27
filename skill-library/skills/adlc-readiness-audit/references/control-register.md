@@ -5,7 +5,7 @@
 ## Using it
 
 1. Copy the table for the capability to `.adlc/controls/<capability>.md`.
-2. Strike the rows that do not apply, using the last column. Say why for each.
+2. Strike the rows that do not apply, using the last column. Say why for each, from stated facts about the capability: `references/applicability.md`.
 3. For every row left, add three things: **the named owner**, **how often it is verified**, and **its state** - designed, wired or tested.
 4. Do not mark a row wired because the code exists. **adlc-wiring-audit** decides that. Do not mark it tested until a test has been seen to fail: **adlc-control-test**.
 5. A row with a waiver names the waiver and its close date (**adlc-gate-record**).

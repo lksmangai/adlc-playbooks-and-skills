@@ -416,7 +416,9 @@
         "This control test has never failed - is that a problem?",
         "Add tests for the budget ceiling",
         "Write the test that the AI disclosure is shown before the first model output",
-        "Test that the fairness thresholds block a release"
+        "Test that the fairness thresholds block a release",
+        "The approval control has a call site - show that it actually ran and refused in the deployed build",
+        "Prove the deny paths through every entry point: the API, the queue and the nightly job"
       ],
       "near_miss": [
         [
@@ -434,6 +436,10 @@
         [
           "Cut the answer key into a smoke set and a full set",
           "adlc-eval-set"
+        ],
+        [
+          "Which of the controls in src/controls have no caller at all?",
+          "adlc-wiring-audit"
         ]
       ]
     },
@@ -593,7 +599,9 @@
         "What level are we at? ADLC1-3333323232331233333332332232333333333333333333333",
         "Can we move this capability to A3?",
         "Grade the security rail",
-        "This evidence is a year old - does the grade of 3 still stand?"
+        "This evidence is a year old - does the grade of 3 still stand?",
+        "It is an internal assistant that writes nothing - which of the sixteen controls apply to it?",
+        "Two graders gave the same cell a 2 and a 3 - how do we settle it?"
       ],
       "near_miss": [
         [

@@ -537,7 +537,7 @@ footer.setfoot{container-type:inline-size}
     <a href="#proof"><span class="nn">05</span>Proving it works</a><a href="#measure"><span class="nn">06</span>Measuring it</a><a href="#eightdims">&rsaquo; Eight-dimension view</a><a href="#paths"><span class="nn">07</span>Which path</a>
     <span class="navgrp">Act on it</span>
     <a href="#trends"><span class="nn">08</span>Where the field is going</a><a href="#names">&rsaquo; Three things called ADLC</a><a href="#standards">&rsaquo; Global standards</a><a href="#operate"><span class="nn">09</span>Running it</a><a href="#antipatterns"><span class="nn">10</span>Anti-patterns</a><a href="#asks"><span class="nn">11</span>Decisions</a><span class="navgrp">Reference</span>
-    <a href="#gate-raci">A &middot; Gate operating table</a><a href="#templates">B &middot; Six templates</a><a href="#domainmap">C &middot; A domain map</a><a href="#controlregister">D &middot; Control register</a><a href="#exceptions">&rsaquo; One way to make an exception</a><a href="#artefactregister">E &middot; Artefact register</a><a href="#handoffs">&rsaquo; Handing an artefact on</a><a href="#byrole">&rsaquo; Start by role</a><a href="#takeaway">Takeaway</a>
+    <a href="#gate-raci">A &middot; Gate operating table</a><a href="#templates">B &middot; Six templates</a><a href="#domainmap">C &middot; A domain map</a><a href="#controlregister">D &middot; Control register</a><a href="#applicability">&rsaquo; Which controls apply</a><a href="#exceptions">&rsaquo; One way to make an exception</a><a href="#artefactregister">E &middot; Artefact register</a><a href="#handoffs">&rsaquo; Handing an artefact on</a><a href="#byrole">&rsaquo; Start by role</a><a href="#takeaway">Takeaway</a>
   </nav>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
@@ -547,7 +547,7 @@ footer.setfoot{container-type:inline-size}
   <div class="eyebrow">Engineering Playbook &middot; the front door to the <a href="https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/" target="_blank" rel="noopener">Dev</a>, <a href="https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/" target="_blank" rel="noopener">QA</a> and <a href="https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/" target="_blank" rel="noopener">Measurement</a> playbooks</div>
   <h1>Build agents that <em>run</em>, not agents that exist</h1>
   <p class="lede">The working standard for building, testing, measuring and running agentic AI in production - whoever builds it, and wherever it runs. <strong>The agent proposes, a governed layer decides, deterministic systems execute, and people stay accountable for the result.</strong> Everything below is how to make that sentence true on a real engagement - taught one lesson at a time, with one example carried all the way through.</p>
-  <p class="readtime" style="margin:-12px 0 30px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85">About 2&frac12; hours to read in full &middot; <a href="#quickstart" style="color:inherit">30 minutes if you start here</a></p>
+  <p class="readtime" style="margin:-12px 0 30px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.76rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85">About 3 hours to read in full &middot; <a href="#quickstart" style="color:inherit">30 minutes if you start here</a></p>
   <div class="eqs">
     <div><b>Declared &ne; Wired &ne; Effective &ne; Evidenced</b><span>A control that exists is not a control that runs.</span></div>
     <div><b>Shipped &ne; Adopted &ne; Working &ne; Worth it</b><span>A live capability that nobody uses passes every delivery metric.</span></div>
@@ -1993,6 +1993,26 @@ footer.setfoot{container-type:inline-size}
   </tbody></table></div>
   <h3 class="sub-h" id="compliant">Meeting the standard is not the same as being mature</h3>
   <p>Two questions are easy to confuse. <strong>Does the capability meet the standard?</strong> It does when every row that applies to it is on the request path, has been seen to refuse, and has an owner. <strong>How mature is it?</strong> That is the level read from the <a href="https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/" target="_blank" rel="noopener">audit sheet</a>, and it sets how much autonomy is allowed. A capability can meet the standard at a low level, and it should not be given the highest level of scrutiny when its autonomy and the cost of an error are both small. The “Applies to” column says which rows a capability owes at all.</p>
+  <h3 class="sub-h" id="applicability">Which controls apply: decided from facts, and recorded</h3>
+  <p>Sixteen rows do not all apply to every capability, and a team left to strike rows by feel strikes the inconvenient ones. Decide from stated facts about the capability: the consequence of a wrong result, whether it acts on the outside world and whether those acts can be undone, whether it reaches people outside, what data it holds and where that may be processed, the rung asked for, and who reviews.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col" style="width:190px">State of a row</th><th scope="col">Meaning</th><th scope="col">What is recorded</th></tr></thead><tbody>
+  <tr><td><strong>Applies, always</strong></td><td>No fact switches it off: a named owner, a record for every run, one governed way out, a stop control, a ceiling on spend</td><td>Owner, how often it is verified, its state</td></tr>
+  <tr><td><strong>Applies, because</strong></td><td>A stated fact triggers it</td><td>The fact, then as above</td></tr>
+  <tr><td><strong>Not applicable</strong></td><td>No fact triggers it</td><td>The reason in one sentence, and the named person who agreed</td></tr>
+  <tr><td><strong>Waived until a date</strong></td><td>It applies and is not yet in place</td><td>The waiver in the gate record, with its end date</td></tr>
+  </tbody></table></div>
+  <ul>
+  <li><strong>A row that applies always cannot be struck.</strong> The only way round it is a waiver, and a waiver ends.</li>
+  <li><strong>&ldquo;Not applicable&rdquo; is a claim,</strong> re-read when any fact changes: a new tool, a new kind of data, a higher rung. Raising the rung re-opens every one.</li>
+  </ul>
+  <div class="tablewrap"><table><thead><tr><td style="width:150px"></td><th scope="col">An internal assistant answering from published policy</th><th scope="col">A capability that reads documents and proposes entries</th><th scope="col">A capability that pays, files or writes to customers</th></tr></thead><tbody>
+  <tr><td><strong>Consequence</strong></td><td>Inconvenience</td><td>Money or time</td><td>Harm, or a regulated decision</td></tr>
+  <tr><td><strong>Acts outside</strong></td><td>No</td><td>Yes, and it can be undone</td><td>Yes, and some cannot</td></tr>
+  <tr><td><strong>Rung asked for</strong></td><td>A1</td><td>A2</td><td>A3</td></tr>
+  <tr><td><strong>Applies because</strong></td><td>The answer key</td><td>Also: untrusted input kept out of tool arguments, the data register, one effect for one key</td><td>Also: approval by a named person for one action as shown, disclosure, recovery rehearsed, fairness tested</td></tr>
+  <tr><td><strong>Not applicable</strong></td><td>Approval, idempotency, erasure: it acts on nothing and keeps no personal data</td><td>Approval of each entry: every entry can be undone and a sample is reviewed</td><td>None</td></tr>
+  </tbody></table></div>
+
   <h3 class="sub-h" id="exceptions">One way to make an exception</h3>
   <p>Every playbook uses the same exception: the <a href="#gatelayers">waiver</a>. It names one control, the reason, the measure that stands in meanwhile, a close date after which the control applies again, and one accountable person. Two rules complete it. <strong>Nobody waives a control on their own work</strong>: the person who signs is not the person who built or tested the thing. And <strong>a waiver is closed with evidence</strong> that the control is now in place, not by its date passing unnoticed.</p>
 </div></section>

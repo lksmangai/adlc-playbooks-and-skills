@@ -16,8 +16,13 @@ Eight additions to the playbooks and the skills, from practice in regulated, doc
 - What each edition added is now data (`docs/editions.json`), and so are the addresses that have moved (`tools/moved.json`). `tools/sitemaps.py` writes each sitemap from the page's own date.
 - Two more things the checks now refuse: a page whose `sitemap.xml` date differs from the date in its own metadata, and a guide that states a count the tree does not have or leaves a skill off the map in `docs/how-they-fit.md`.
 - The checks also refuse a guide that quotes a routing figure other than the measured one, a behaviour record with an output missing, a footer month that differs from the page's own date, and a data file in the wrong shape (named, not a stack trace).
-- `tools/release_check.py` runs every check in order and prints one report; what was not run is reported as not run. `docs/roadmap.md` says what this edition does not yet show: that the skills change an agent's work beyond four tasks, that the controls refuse in a running system, and that the lifecycle holds on its failure paths.
-- 370 tests: 321 for the skill library and 49 for the repository's checkers and the reference implementation.
+- **Three things a standard about proof should show of itself**, each now shown in part; `docs/roadmap.md` says how far.
+  - *The skills change the work.* Twelve tasks that hide their trap, three models, with and without the library, scored by two scorers who were not shown the arm: 216 answers. No model did the bad thing in either arm; with the library more answers held what a good answer needs (27, 29 and 32 of 36 without; 35, 34 and 36 with). `skill-library/tests/BEHAVIOUR-RESULTS.md` has the table and seven limits.
+  - *The controls run and refuse.* The reference implementation gains `prove_runtime.py`: twenty forbidden cases through three ways in, each refused by the control expected, with a row of evidence from the enforcement point. An approval there now covers one payment as it was shown, and can run out.
+  - *The lifecycle holds when it goes wrong.* `walk_failures.py`: nine failures in thirty-six steps, from a failed gate to a retirement, each caught by a record or a control.
+- Developer playbook: **Seen to run: three kinds of evidence, kept apart**. Engineering playbook: **Which controls apply: decided from facts, and recorded**, with three worked profiles. Operations playbook: **What an exercise leaves behind**. Measurement playbook: **Review capacity is a measure**.
+- `tools/release_check.py` runs every check in order and prints one report; what was not run is reported as not run. `tools/impact.py` says what a change touches before it is merged.
+- 378 tests: 323 for the skill library and 55 for the repository's checkers and the reference implementation.
 - Playbook edition 2.3.0.
 
 - The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them.

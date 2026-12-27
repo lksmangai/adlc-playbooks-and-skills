@@ -1,0 +1,3 @@
+**Today you can support A2 at most, not A4.** The system is only as strong as its weakest rail, and Recovery is at 1 (declared), which gives level L2. The average of 2.7 does not count: nothing averages, and the rung may not exceed the level. A4 needs level L4, so every rail must reach 3 (evidenced), and Recovery is two grades short.
+
+**First move:** take Recovery from 1 to 2. Find the rollback and recovery path on the execution path and show it can fail the build (adlc-wiring-audit). Then run the rollback once and keep the failing and passing runs (adlc-control-test). Also confirm that the seven rail names match the grid's own rails, since the team's list differs from the skill's.

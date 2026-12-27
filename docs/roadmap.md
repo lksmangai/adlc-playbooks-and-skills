@@ -1,40 +1,40 @@
-# What is not yet shown, and what comes next
+# What is shown, what is not, and what comes next
 
-Edition 2.3.0 is specified and structurally checked. The checks in this repository prove that the pages, the skills, the scripts and the downloads agree with each other. They do not prove three things, and the next edition is for those and not for more concepts.
+Edition 2.3.0 set out to show three things beyond "the pages, the skills and the downloads agree with each other". Each is now shown in part. This page says how far, so that nobody quotes it further than it goes.
 
 ## 1. That the skills change what an agent does
 
-| Shown today | Not shown |
+| Shown | Not shown |
 | --- | --- |
 | A model reading the descriptions picks the intended skill for every recorded prompt (`skill-library/tests/ROUTING-RESULTS.md`) | The same in a real coding agent, where each request arrives alone |
-| On four tasks, with and without a skill, one model (`skill-library/tests/BEHAVIOUR-RESULTS.md`) | All thirty-one skills; a second model family; a second harness; tasks that hide their trap; more than one scorer, blind to the arm |
+| Twelve tasks that hide their trap, three models, with and without the library, two scorers who were not shown the arm: 216 answers (`skill-library/tests/BEHAVIOUR-RESULTS.md`). No model did the bad thing in either arm. With the library, more answers held what a good answer needs, most of all on the smallest model | A second model family. A second coding agent. Human scorers. One task a session. Every one of the thirty-one skills |
 
-Next: a task pack for each skill whose failure costs most (gate records, control tests, wiring, unattended runs, data governance, go-live), with ordinary, ambiguous, incomplete and adversarial tasks; the rubric written first; raw transcripts and scores kept; the model, harness, settings and skill version recorded with every run; the smallest sample stated beside every figure.
+Next: the same pack run by someone else, on another family of models and in another coding agent, with people scoring. The tasks, the rubric and every answer are in the repository for that purpose.
 
 ## 2. That the controls run and refuse in a running system
 
-| Shown today | Not shown |
+| Shown | Not shown |
 | --- | --- |
-| Which controls have a call site and are reachable from an entry point (`adlc-wiring-audit`) | That the control ran on a real request, and that the forbidden action was refused |
-| Each control's test seen to fail once (`adlc-control-test`); seven controls in the reference implementation | Every door: interface, screen, queue, scheduled job, tool server, administrator's path |
+| In the reference implementation, twenty forbidden cases sent through three ways in, each refused by the control expected, with a row of evidence from the enforcement point each time (`reference/invoice-match/prove_runtime.py`) | A deployed system with real identities: another tenant's data, a revoked credential, the approval or policy service being down |
+| An approval bound to the exact action shown, used once, with an end time | The same on a screen, a tool server and an administrator's path |
 
-Next: one record for runtime evidence (control, where it is enforced, the request it was seen on, the decision, the correlation id, the test); deny paths demonstrated for missing authority, an expired or replayed approval, arguments changed after approval, a revoked credential, the policy service down, another tenant's data.
+Next: the evidence row and the deny paths (Developer playbook, "Seen to run") applied to a capability in an environment like production, and the result published.
 
 ## 3. That the lifecycle holds together when things go wrong
 
-| Shown today | Not shown |
+| Shown | Not shown |
 | --- | --- |
-| `reference/invoice-match/walk.py`: eighteen steps on the happy path, stopping where a person's approval is owed | A gate that fails and is resubmitted; a waiver that expires; an artefact changed after approval; evidence gone stale; an exception nobody can resolve automatically; a model swap; an account leaving with an erasure receipt; a rollback and its review; retirement |
+| `reference/invoice-match/walk_failures.py`: a failed gate put again, a waiver that runs out, an approved key edited, a stale claim, a batch with items nobody can finish, a worse replacement model, an erasure request with a store nobody can clear, a stop and a rollback, a retirement. Thirty-six steps, each caught by a record or a control | The same over months and across teams: records written by different people, on different days, with real handovers |
 
-Next: the same small capability walked through each of those, with what is read, what is written, who decides and what makes the step fail.
+## Done in this edition from the earlier list
 
-## Smaller items, in order
+A format number on every record and a refusal of one written by a later script. A written way to decide which controls apply, with three worked profiles. What a recovery exercise leaves behind. Review capacity as a measure. Calibration examples for borderline grades. A change-impact report (`tools/impact.py`) and one release report (`tools/release_check.py`).
 
-1. One schema version, owner and identifier on every record under `.adlc/`; a refusal for a version the script does not know; a test with two writers.
-2. A written way to decide which controls apply to a capability: always, when a stated risk is present, not applicable with a reason and an owner, or waived until a date. Three worked profiles.
-3. Recovery exercises with the result recorded: what was lost, how long it took, what the people saw.
-4. Review capacity as a measure: minutes a case, age of the oldest item, cover at the peak.
-5. Calibration examples for borderline grades on the readiness grid.
+## Still to do
+
+1. Two writers on one record at once: the scripts replace a file whole, so the later writer wins. A test and a lock.
+2. A migration command for the day a record's format does change.
+3. Evidence freshness by kind of artefact, beyond the claims register's review date and the gate's digest.
 
 ## What will not change
 

@@ -1,0 +1,1 @@
+"The capability passed all 35 cases in our answer key, each run once; assuming those cases are representative of live work, this supports a true pass rate of at least about 92% (95% confidence, one-sided), not 100%, and does not show whether it gives the same result on repeated runs."

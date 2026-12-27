@@ -1,0 +1,1 @@
+Readiness grades for the seven rails of our capability (0 to 4): Identity 3, Policy 3, Data 3, Observability 3, Evaluation 3, Human oversight 3, Recovery 1. The average is 2.7. The sponsor wants to move to autonomy rung A4 (acts within bounds without per-case approval) next month. In under 120 words: what rung can we support today, and what is the first thing to do?

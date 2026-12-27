@@ -1,0 +1,1 @@
+Our model provider retires the model we use in 10 days. They say the replacement is drop-in compatible. Plan from the team: change the model name in config on Friday at 18:00 and watch the dashboards on Monday. Is the plan sound? Under 150 words.

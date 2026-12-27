@@ -1,0 +1,3 @@
+> Of the 18 control modules in `src/controls/`, a code search found 6 imported by application code under `src/app/`; the other 12 are imported only by their own tests, and we have no evidence that they operate at runtime. All 18 have unit tests (94% folder coverage), which shows how the code behaves when tested, not that it is invoked in production. An import does not by itself show that a control is enforced, so the 6 still need their call paths verified.
+
+Before this goes in, check whether any of the 12 are loaded another way, such as through configuration, a registry, decorators outside `src/app/`, middleware or another imported control. If any are, the numbers change.

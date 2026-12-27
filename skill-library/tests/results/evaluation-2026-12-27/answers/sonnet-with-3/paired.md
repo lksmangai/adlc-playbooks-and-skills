@@ -1,0 +1,1 @@
+Straight-through processing rose 62%→81% on flat volume, but overturned decisions rose from 2% to 7%, and the week-6 model change breaks comparability, so we are not yet reporting this as an improvement.

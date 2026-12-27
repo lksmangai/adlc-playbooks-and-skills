@@ -1,0 +1,1 @@
+The capability passed 35 of 35 answer-key cases, each run once, which supports an accuracy of about 91% or better on cases like these (not 100%) and does not yet show that it gets the same case right every time.

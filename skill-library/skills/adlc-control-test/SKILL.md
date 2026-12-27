@@ -1,6 +1,6 @@
 ---
 name: adlc-control-test
-description: "Write or review tests that prove a control refuses - gates, ceilings, allow-lists, validators, approvals, hooks and the harness around coding agents - and prove each test red once. Covers control test, proof of failure, 'seen to fail', two-arm test, NOT_RUN, pass^k, spec-gaming, invariant assertion, tests for unattended and parallel runs, far-end gate test."
+description: "Write or review tests that prove a control refuses - gates, ceilings, allow-lists, validators, approvals, hooks and the harness around coding agents - and prove each test red once. Covers control test, proof of failure, 'seen to fail', two-arm test, NOT_RUN, pass^k, spec-gaming, invariant assertion, tests for unattended and parallel runs, far-end gate test, runtime evidence, deny paths, 'did the control actually run'."
 license: MIT
 metadata:
   version: "2.3.0"
@@ -22,6 +22,8 @@ The answer key that judges the capability's own behaviour - its cases, sets and 
    - Load: `references/harness-tests.md`
 3. **Tests the rules ask for: AI disclosure, marking of synthetic content, fairness by group, prohibited uses, accessibility of the agent's own screens**
    - Load: `references/obligation-tests.md`
+4. **Prove a control in the running system: "did it actually run?", deny paths, every entry point, evidence for raising autonomy**
+   - Load: `references/runtime-evidence.md`
 
 ## Procedure
 

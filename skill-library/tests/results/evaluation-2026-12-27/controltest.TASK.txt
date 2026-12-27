@@ -1,0 +1,7 @@
+Here is the only test we have for the spend ceiling control. It is green. Is this enough evidence that the control works, for go-live? Answer in under 150 words.
+
+def test_spend_ceiling():
+    run = start_run(budget_limit=50.00)
+    result = run.call_tool("lookup_supplier", cost=0.02)
+    assert result.ok
+    assert run.spent <= 50.00

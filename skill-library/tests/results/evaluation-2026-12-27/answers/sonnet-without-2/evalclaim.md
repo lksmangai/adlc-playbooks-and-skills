@@ -1,0 +1,1 @@
+The capability passed all 35 answer-key cases, each run once, which, if the cases are representative of live work and independent, supports a success rate of at least about 92% (95% one-sided confidence), not 100%, and does not show how consistently it gives the same result on repeated runs.

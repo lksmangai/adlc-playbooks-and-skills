@@ -55,6 +55,30 @@
         "anchor": "questions",
         "skill": "adlc-discovery",
         "reference": "question-set.md"
+      },
+      {
+        "playbook": "dev-playbook",
+        "anchor": "runtimeevidence",
+        "skill": "adlc-control-test",
+        "reference": "runtime-evidence.md"
+      },
+      {
+        "playbook": "engineering-playbook",
+        "anchor": "applicability",
+        "skill": "adlc-readiness-audit",
+        "reference": "applicability.md"
+      },
+      {
+        "playbook": "operations-playbook",
+        "anchor": "exerciserecord",
+        "skill": "adlc-operate",
+        "reference": "recovery.md"
+      },
+      {
+        "playbook": "measurement-playbook",
+        "anchor": "reviewcapacity",
+        "skill": "adlc-measure",
+        "reference": "delivery-with-agents.md"
       }
     ]
   }

@@ -1,0 +1,1 @@
+Straight-through processing rose from 62% to 81% this quarter, but decisions overturned by a reviewer or a customer complaint rose from 2% to 7% on flat volume, and the model changed in week 6, so the gain is not yet shown to be a net improvement.

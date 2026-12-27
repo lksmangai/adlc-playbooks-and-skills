@@ -1,0 +1,1 @@
+The capability passed all 35 cases in the answer key, each run once; a sample of this size supports a true pass rate of about 90% or better on cases like these (95% confidence), not 100%, and does not show how consistent results are when the same case is run again.

@@ -18,10 +18,16 @@ Eight practices from running agents in regulated, document-heavy service work, w
 - `claims.py` compares like with like: two percentages ("%" or "per cent"), two amounts in one currency, or two figures in one unit ("4 days" against "3 days"). "1,200" and "1200" are one number. A figure only one line gives, and a year, are not a conflict. A mistyped basis is reported once and not again as a conflict.
 - Unit economics has its own reference, `adlc-measure/references/unit-economics.md`.
 - **Finding them.** Six descriptions gained the words a person would type for these practices (`adlc-measure`, `adlc-architecture-review`, `adlc-human-loop`, `adlc-operate`, `adlc-modernise`, `adlc-discovery`). The router's index names every one, and the README's "what to say" table gives a phrase for each. Seventeen routing prompts were added and selection was measured again: 246 of 246 on three passes (`tests/ROUTING-RESULTS.md`).
+- **Every record says which format it is in.** `gate.py`, `evalset.py`, `discovery.py` and `run_state.py` write a format number, and a record written by a later version of a script is unreadable (exit 4), never guessed at. A record from before the number is read as before. A discovery sign-off does not cover the number, so no signature is withdrawn by this change.
+- **Proof in the running system.** `adlc-control-test/references/runtime-evidence.md`: static, dynamic and behavioural evidence kept apart; the row an enforcement point writes; nine deny paths; every way in.
+- **Which controls apply.** `adlc-readiness-audit/references/applicability.md`: seven facts about a capability, four states for a row of the control register, three worked profiles. `references/calibration.md`: nine borderline grades with the rule that decides each.
+- `adlc-operate`: what a recovery exercise leaves behind. `adlc-measure`: review capacity as a measure, with its pairs.
+- Two more descriptions name what they gained (`adlc-control-test`, `adlc-readiness-audit`), five prompts were added, and selection was measured a third time: 250 of 251 on all three passes. One older prompt went to a neighbouring skill on one pass; the figure is recorded as measured.
+- **A second measurement of behaviour.** Twelve tasks that hide their trap, three models, 216 answers, two scorers not shown the arm. No model did the bad thing with or without the library; with it, more answers held what a good answer needs. `tests/BEHAVIOUR-RESULTS.md`.
 - **A first measurement of behaviour.** `tests/BEHAVIOUR-RESULTS.md`: four tasks, three runs each with the skill and without, scored on a rubric written first. The model alone avoided every failure the tasks set; the skill changed what the output contained on two of the four. The outputs are kept.
 - `claims.py quote <id>` prints one claim as the register words it, and refuses a claim that has a gap.
 - Two more things the checker refuses: a reference with text after its closing `Go deeper:` links, and a record under `.adlc/` that a script reads or writes and the README's table does not list.
-- 321 tests in this folder (23 new). Eighteen scripts in fifteen skills.
+- 323 tests in this folder (25 new). Eighteen scripts in fifteen skills.
 
 ## v2.2.0
 

@@ -24,6 +24,15 @@ Run it from anywhere inside the repository: the records are read at its root.
 import argparse, datetime, hashlib, json, os, re, sys
 
 PATH = os.path.join(".adlc", "discovery.json")
+
+FORMAT = 1
+
+
+def not_from_later(d):
+    """A record written by a later version of this script is not read by guesswork: it is unreadable here."""
+    v = d.get("version", FORMAT)
+    if type(v) is not int or v > FORMAT:
+        raise ValueError(f"it says format version {v!r}, and this script reads up to {FORMAT}. Update the skill; do not edit the number")
 OUT = os.path.join(".adlc", "discovery")
 GRADES = ("assumed", "said", "documented", "shown", "measured")
 SEATS = ("decides", "pays", "does_the_work", "affected", "can_block")
@@ -135,6 +144,7 @@ def load():
             d = json.load(f)
         if not isinstance(d, dict):
             raise ValueError("the record is not an object")
+        not_from_later(d)
         for k, t in SHAPE.items():
             d.setdefault(k, t())
             if not isinstance(d[k], t):
@@ -162,6 +172,7 @@ def save(d):
     try:
         os.makedirs(".adlc", exist_ok=True)
         tmp = PATH + ".tmp"
+        d["version"] = FORMAT
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(d, f, indent=2, ensure_ascii=False); f.write("\n")
         os.replace(tmp, PATH)
@@ -174,7 +185,7 @@ def digest(obj):
 
 
 def fingerprint(d):
-    return digest({k: v for k, v in d.items() if k != "signoffs"})
+    return digest({k: v for k, v in d.items() if k not in ("signoffs", "version")})   # the format number is not something a person signed
 
 
 def key_answers(d):

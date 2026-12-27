@@ -13,6 +13,8 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | gate review deck, walkthrough deck | adlc-walkthrough-deck |
 | protected path, ratchet, change guard | adlc-harness-guard |
 | call sites, wiring coverage | adlc-wiring-audit |
+| runtime evidence, "did the control actually run", deny paths, every entry point | adlc-control-test |
+| applicability profile, "does this control apply to us", not applicable, calibration examples, two graders disagree | adlc-readiness-audit |
 | grid code, `ADLC1-`, the cap | adlc-readiness-audit |
 | metric card, paired metric, spend leak, unit economics, price per case, margin floor, a figure or compliance statement used outside the team, claims register, `claims.py` | adlc-measure |
 | extension point, reading ladder, OCR, scanned form, extracted field and where it came from, straight-through or review, reserved act, licensed person, on-device, on the customer's machine, enrolment, offline | adlc-architecture-review |

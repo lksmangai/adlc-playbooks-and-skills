@@ -1,0 +1,1 @@
+The capability passed all 35 cases in the answer key, each run once; on a sample this size that is consistent with a true failure rate of anywhere from zero to about 8% (95% confidence), and it says nothing yet about whether the same case passes every time it is run.

@@ -1,0 +1,1 @@
+The capability passed 35 of 35 cases in the answer key, each run once; with no failures in 35 runs this supports a pass rate of about 91% or better, and no more - it does not support "100%", and supporting 99% would take about 300 clean runs.

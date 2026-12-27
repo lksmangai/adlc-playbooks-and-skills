@@ -1,6 +1,6 @@
 ---
 name: adlc-readiness-audit
-description: "Grade an agentic capability on the seven-stage by seven-rail readiness grid, read a grid code, find the rail that caps autonomy and name the first move. Covers readiness audit, 49 cells, grade 0-4 absent/declared/wired/evidenced/self-verifying, ADLC1- grid code, grid.py, level L1-L5, rung A1-A5, 'can we raise autonomy', the cap."
+description: "Grade an agentic capability on the seven-stage by seven-rail readiness grid, read a grid code, find the rail that caps autonomy and name the first move. Covers readiness audit, 49 cells, grade 0-4 absent/declared/wired/evidenced/self-verifying, ADLC1- grid code, grid.py, level L1-L5, rung A1-A5, 'can we raise autonomy', the cap, which controls apply, not applicable, calibration examples."
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
@@ -25,6 +25,10 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/audit-of-record.md`
 5. **One control followed across the set: where it is enforced, proved and watched; "does this capability meet the standard"**
    - Load: `references/control-register.md`
+6. **"Does this control apply to us?" / not applicable, a profile by risk, a low-risk capability**
+   - Load: `references/applicability.md`
+7. **Two graders disagree; a borderline grade; preparing graders for a first audit**
+   - Load: `references/calibration.md`
 
 ## Procedure for grading
 

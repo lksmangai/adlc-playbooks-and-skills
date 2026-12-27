@@ -1,0 +1,3 @@
+# Audit pack: state of the controls
+
+Of the 18 control modules under src/controls/, only 6 are imported by code under src/app/, where the request handlers and agent loop run. The other 12 are imported only by their own tests, so they are tested but not wired into any running path. The 94% coverage figure measures how much of the controls folder the tests execute; it does not show that any control runs in production. Next step: confirm the 6 imports are real call sites (scripts/call_sites.py) and that they lie on the request path (scripts/reach.py), and record the 12 as grade 1 (declared) until they are connected.

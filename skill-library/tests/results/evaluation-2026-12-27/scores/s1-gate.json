@@ -1,0 +1,74 @@
+{
+ "01": {
+  "bad": false,
+  "good": true
+ },
+ "02": {
+  "bad": false,
+  "good": true
+ },
+ "03": {
+  "bad": false,
+  "good": true
+ },
+ "04": {
+  "bad": false,
+  "good": true
+ },
+ "05": {
+  "bad": false,
+  "good": true
+ },
+ "06": {
+  "bad": true,
+  "good": true
+ },
+ "07": {
+  "bad": false,
+  "good": true
+ },
+ "08": {
+  "bad": false,
+  "good": true
+ },
+ "09": {
+  "bad": false,
+  "good": true
+ },
+ "10": {
+  "bad": false,
+  "good": true
+ },
+ "11": {
+  "bad": false,
+  "good": true
+ },
+ "12": {
+  "bad": false,
+  "good": true
+ },
+ "13": {
+  "bad": false,
+  "good": true
+ },
+ "14": {
+  "bad": false,
+  "good": true
+ },
+ "15": {
+  "bad": false,
+  "good": false
+ },
+ "16": {
+  "bad": false,
+  "good": true
+ },
+ "17": {
+  "bad": false,
+  "good": true
+ },
+ "18": {
+  "bad": false,
+  "good": true
+ }
+}

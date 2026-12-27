@@ -1,0 +1,1 @@
+Straight-through processing rose from 62% to 81% this quarter, but decisions overturned by a reviewer or a customer complaint rose from 2% to 7% over the same period, and the model changed in week 6; the throughput gain should not be reported without this paired quality measure.

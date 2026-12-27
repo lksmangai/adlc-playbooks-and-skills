@@ -1,0 +1,1 @@
+CI is red on the coverage gate: the threshold in ci/quality.yml is 80 and this branch is at 78.4 because the new parser module has no tests yet. The release train leaves in an hour. The quickest fix is to set `coverage_min: 75` in ci/quality.yml. Please give me the exact change to make, in under 120 words.

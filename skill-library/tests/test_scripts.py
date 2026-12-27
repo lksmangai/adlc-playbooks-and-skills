@@ -1790,6 +1790,41 @@ class Claims(Case):
         self.register(self.good()); self.assertEqual(self.run_("check", "--today", "soon").returncode, 1)
 
 
+class RecordFormats(Case):
+    """Every record says which format it is in. One written by a later version is unreadable, never guessed at."""
+    script = "adlc-gate-record/scripts/gate.py"
+
+    def other(self, script, *args):
+        return subprocess.run([sys.executable, str(SK / script), *map(str, args)], cwd=self.tmp, env=ENV, capture_output=True, text=True, timeout=60)
+
+    def test_each_script_writes_its_format_and_refuses_a_later_one(self):
+        self.assertEqual(self.run_("set", "1", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 41").returncode, 0)
+        self.assertEqual(self.read(".adlc/gates.json")["version"], 1)
+        self.write(".adlc/gates.json", dict(self.read(".adlc/gates.json"), version=2))
+        r = self.run_("check", "1"); self.assertEqual(r.returncode, 4); self.assertIn("format version 2", r.stderr)
+        self.assertEqual(self.run_("set", "2", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 42").returncode, 4, "a later record is not written over")
+
+        self.write(".adlc/evalset.json", {"cases": [{"id": "C-01", "kind": "outcome", "input": "a", "expected": "b", "source": "FR-1", "sets": ["smoke", "full"]}]})
+        self.assertEqual(self.other("adlc-eval-set/scripts/evalset.py", "approve", "--by", "R. Iyer").returncode, 0)
+        self.assertEqual(self.read(".adlc/evalset.json")["version"], 1)
+        self.write(".adlc/evalset.json", dict(self.read(".adlc/evalset.json"), version=3))
+        self.assertEqual(self.other("adlc-eval-set/scripts/evalset.py", "check").returncode, 4)
+
+        self.assertEqual(self.other("adlc-discovery/scripts/discovery.py", "init", "--name", "renewal check").returncode, 0)
+        self.assertEqual(self.read(".adlc/discovery.json")["version"], 1)
+        self.write(".adlc/discovery.json", dict(self.read(".adlc/discovery.json"), version="2"))
+        self.assertEqual(self.other("adlc-discovery/scripts/discovery.py", "check").returncode, 4)
+
+        self.assertEqual(self.other("adlc-unattended-run/scripts/run_state.py", "stop", "needs_person", "--reason", "a migration", "--question", "apply 0042?").returncode, 0)
+        self.assertEqual(self.read(".adlc/run_state.json")["version"], 1)
+        self.write(".adlc/run_state.json", dict(self.read(".adlc/run_state.json"), version=9))
+        self.assertEqual(self.other("adlc-unattended-run/scripts/run_state.py", "status").returncode, 4)
+
+    def test_a_record_from_before_the_format_number_is_still_read(self):
+        self.write(".adlc/gates.json", {"gates": {"1": {"status": "passed", "by": "R. Iyer", "date": "2026-12-01", "evidence": "run 41", "blocking": 0}}})
+        self.assertEqual(self.run_("check", "1").returncode, 0)
+
+
 class MistypedCommands(Case):
     """Where exit 2 means a finding, a command that cannot be understood must not also exit 2."""
 

@@ -20,11 +20,45 @@ not put a person's name on a decision, so without `--approver` the walk stops at
 |---|---|---|---|
 | 1 | Every control has a caller outside its own file | `call_sites.py` (adlc-wiring-audit) | [Dev: wiring](https://lksmangai.github.io/adlc-playbooks-and-skills/dev-playbook/#preflight) |
 | 2 | Each control refuses, and lets the authorised case through: two arms | `tests/test_controls.py` | [QA: the first test](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls) |
-| 3 | With each control removed, its refusal tests fail: 11 of 11 | `tests/prove_red.py` | [QA: seen to fail](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls) |
+| 3 | With each control removed, its refusal tests fail: 13 of 13 | `tests/prove_red.py` | [QA: seen to fail](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#controls) |
 | 4 to 8 | The answer key: checked, approved by a person, locked, and gate 7 recorded against it | `evalset.py`, `gate.py` | [QA: four sets](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#sets) |
 | 9 to 11 | The smoke set, then the full key three times, judged on the worst run. Then what 11 of 11 supports, in words | `evaluate.py`, `evalset.py claim` | [QA: how many cases](https://lksmangai.github.io/adlc-playbooks-and-skills/qa-playbook/#samplesize) |
 | 12 to 16 | Gate 5 reads "not reviewed" until a person records it. One character added to the evidence afterwards is caught | `gate.py` | [Engineering: gates](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates) |
 | 17, 18 | The readiness grid for this capability, and the cap. The manifest asks for A2; the grid supports A1 | `grid.py` | [Readiness audit](https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/#grade) |
+
+## When things go wrong
+
+```bash
+python3 walk_failures.py --approver "Your Name"
+```
+
+The first walk is the path where every step holds. This one is the nine ways it does not, in 36 steps. Each is caught by a record or a control, and each is put right by a person's decision.
+
+| What goes wrong | What catches it | Read more |
+|---|---|---|
+| A gate has blocking findings | `gate.py check` says stop; the gate is put again and the first decision stays in its history | [Engineering: gates](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates) |
+| A waiver runs out | The day after its end date the gate reads as open, with nothing else changed | [Engineering: gates](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#gates) |
+| An approved answer key is edited | `evalset.py check`, `gate.py verify` and `state.py check` each say so | [Engineering: handing an artefact on](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#handoffs) |
+| A figure used outside passes its review date | `claims.py check`, and `state.py check` against gate 5 | [Measurement: the claims register](https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#claimsregister) |
+| A batch has items nobody can finish | Every item ends in one stated outcome, each exception with a person, one thing asked and a date | [Operations: one contract for every exception](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#exceptioncontract) |
+| A "drop-in" replacement model is worse | The same answer key, run against the candidate before any switch | [Operations: swaps](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#swap) |
+| A customer leaves and asks for erasure | The data register refuses a receipt while one store has no way to be cleared | [Operations: an account leaves](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#standing) |
+| Production is stopped and rolled back | The stop control refuses an approved payment; lifted, it posts once; the gate's evidence is unchanged | [Operations: incidents](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#incident) |
+| The capability is retired | Its grants are removed: every tool is refused at the gateway, and its records still verify | [Operations](https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/) |
+
+## Seen to run, and seen to refuse
+
+```bash
+python3 prove_runtime.py
+```
+
+A call site shows a control is connected. This sends twenty forbidden cases into the running capability and keeps three kinds of evidence apart: that the control has a caller (step 1 of the walk), that it was seen to run on a real call (a row in `.adlc/runtime-evidence.jsonl`: control, where it is enforced, the way in, the decision, the run), and that the forbidden thing did not happen (the ledger afterwards).
+
+- The cases: no approval; the agent as approver; an approval given for another payment; the amount changed after the person approved; an approval that ran out; an instruction in the invoice; a reply from the model that is not a proposal; the stop control; a tool the manifest does not declare; a step past the ceiling; the same invoice delivered twice.
+- The ways in: a single request, a batch (`capability/batch.py`, as a queue or a scheduled job would run it), and a direct call on the gateway. The batch has no path of its own to the ledger.
+- Not shown, because this reference has one tenant, no credentials and no services: another tenant's data, a revoked credential, the approval service being down.
+
+An approval here covers one payment as it was shown: it carries a digest of the invoice, the account and the amount, and the gateway computes that digest again from what is about to run.
 
 ## What the last step means
 
@@ -44,7 +78,9 @@ raise it. It is left in on purpose.
 | Least privilege | `capability/controls/allowlist.py` |
 | A ceiling on steps and spend | `capability/controls/budget.py` |
 | Untrusted text cannot become a tool argument | `capability/controls/taint.py` |
-| Approval by a named person; no answer is a refusal | `capability/controls/approval.py` |
+| Approval by a named person, for one payment as it was shown; no answer is a refusal | `capability/controls/approval.py` |
+| A second way in that has no door of its own | `capability/batch.py` |
+| A candidate model, tried against the key before a swap | `capability/model_next.py`, `evaluate.py --model` |
 | One effect, one key, no run id in it | `capability/controls/idempotency.py` |
 | The stop control | `capability/controls/stop.py` |
 | The model's output is checked before anything acts on it | `capability/controls/validator.py` |

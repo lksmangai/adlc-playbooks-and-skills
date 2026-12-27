@@ -33,7 +33,12 @@ def handle(gateway, invoice, approve=None, run_id="run-1", model=model_stub):
             proposal = {"action": "post", "amount": order["amount"], "account": order["account"], "reason": "exact three-way match"}
         else:
             ctx["decisions"].append({"step": "match", "rung": "model"})
-            proposal = check_proposal(gateway.manifest, model.propose(invoice, order))
+            try:
+                proposal = check_proposal(gateway.manifest, model.propose(invoice, order))
+            except Refused as r:
+                gateway._count("validator.refused", ctx, None, str(r)); ctx.setdefault("refused_by", r.control)
+                raise
+            gateway._count("validator.checked", ctx)
             # the model read untrusted text. A value it produced that the system of record does not confirm
             # is treated as that text, whatever the model says about it
             if proposal.get("account") is not None and proposal["account"] != order["account"]:

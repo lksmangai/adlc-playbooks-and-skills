@@ -26,6 +26,8 @@ Every artefact the playbooks ask for, under one name and one identifier. Use the
 | AR-20 | Data register | Data owner | `.adlc/data-register.json` | `adlc-data-governance` |
 | AR-21 | Claims register, where anything is said outside the team | Capability owner | `.adlc/claims.json` | `adlc-measure` |
 
+Every record a script writes under `.adlc/` carries a format number. A script that meets a number later than its own reports the record as unreadable; it does not guess. Update the skill, never the number.
+
 ## Handing an artefact on
 
 Who reads each artefact next, and what must be true of it first. A reader checks this before using it.

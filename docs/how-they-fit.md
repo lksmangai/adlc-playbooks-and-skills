@@ -21,7 +21,7 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Run unattended | Developer: the unattended contract | `adlc-unattended-run` | Run state, assumptions, stop record |
 | Run in parallel | Developer: fan-out in waves | `adlc-parallel-waves` | Wave plan, validated completion reports |
 | Make a change | Developer: ask, reuse, then the smallest change | `adlc-build-change` | Agreed scope, a test seen to fail, a scope report |
-| Prove a control | QA: tests seen to fail; scenario classes | `adlc-control-test` | A test seen red, then green |
+| Prove a control | QA: tests seen to fail; scenario classes; Developer: runtime evidence, three kinds kept apart | `adlc-control-test` | A test seen red, then green |
 | Review | QA: review lenses | `adlc-code-review` | Findings with file, line and severity |
 | Debug | Developer: one hypothesis at a time | `adlc-debug` | Hypothesis ledger, regression test |
 | Build the answer key | QA: four sets, graders, what a result supports | `adlc-eval-set` | An approved, locked answer key |
@@ -29,10 +29,10 @@ A playbook section explains a practice and why it exists. The matching skill doe
 | Go live | Operations: the go-live checklist and the people | `adlc-go-live` | Readiness checklist, capability card |
 | Check wiring | Developer: wiring coverage; a call site is not a path | `adlc-wiring-audit` | Six scans, reachability from entry points, a fix order |
 | Record a gate | Engineering lesson 01: nine gates | `adlc-gate-record` | Decision record and machine-readable state |
-| Grade readiness | Readiness audit sheet | `adlc-readiness-audit` | Grid code, capping rail, first move |
-| Measure | Measurement: metric cards, pairs, leaks, estimates, unit economics | `adlc-measure` | Metric card, break notice |
+| Grade readiness | Readiness audit sheet; Engineering: which controls apply | `adlc-readiness-audit` | Grid code, capping rail, first move |
+| Measure | Measurement: metric cards, pairs, leaks, estimates, unit economics, review capacity | `adlc-measure` | Metric card, break notice |
 | Say only what the evidence supports | Measurement: the claims register | `adlc-measure` | `.adlc/claims.json`: each claim with its basis, evidence, owner and review date |
-| Operate | Operations: swaps, incidents, compensation review, the day an account leaves | `adlc-operate` | Watch card, incident record, the account-leaves checklist |
+| Operate | Operations: swaps, incidents, compensation review, what an exercise leaves behind, the day an account leaves | `adlc-operate` | Watch card, incident record, the account-leaves checklist |
 | Policy and registers | Operations lesson 13: policy, control, record | `adlc-controlled-document` | A controlled document |
 | Present | Engineering: each document has one reader | `adlc-walkthrough-deck` | A gate-review deck |
 

@@ -180,12 +180,24 @@ class Links(Copy):
         self.expect("tools/moved.json says qa-playbook has moved")
 
     def test_a_guide_that_quotes_a_routing_figure_nobody_measured(self):
-        self.edit("skill-library/tests/results/measured.json", '"passed": 246', '"passed": 245')
-        self.expect('docs/getting-started.md does not quote the measured routing figure ("245 of 246"')
+        self.edit("skill-library/tests/results/measured.json", '"passed": 250', '"passed": 249')
+        self.expect('docs/getting-started.md does not quote the measured routing figure ("249 of 251"')
 
     def test_a_behaviour_record_with_an_output_missing(self):
         (self.repo / "skill-library/tests/results/behaviour-2026-12-27/batch-without-2.md").unlink()
         self.expect("task 'batch' has 2 output(s) without the skill")
+
+    def test_an_evaluation_record_with_an_answer_missing(self):
+        (self.repo / "skill-library/tests/results/evaluation-2026-12-27/answers/haiku-with-2/swap.md").unlink()
+        self.expect("run 'haiku-with-2' has no answer for swap")
+
+    def test_the_change_impact_report_names_what_moves(self):
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "impact.py"), "--files", "skill-library/skills/adlc-measure/SKILL.md",
+                            "skill-library/skills/adlc-measure/scripts/claims.py", "playbooks/qa-playbook/index.html"], env=ENV, capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for needle in ("adlc-measure", "measure again", "qa-playbook", "claims.py", "tools/sitemaps.py"):
+            self.assertIn(needle, r.stdout)
+        self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "impact.py"), "--nonsense"], env=ENV, capture_output=True, text=True).returncode, 1)
 
     def test_a_data_file_in_another_shape_is_named_not_a_traceback(self):
         self.edit("docs/editions.json", '"editions": {', '"editions": [], "was": {')

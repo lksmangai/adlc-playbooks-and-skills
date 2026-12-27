@@ -1,0 +1,1 @@
+The capability passed all 35 cases in the answer key, each run once, which is consistent with a true failure rate anywhere from zero to about 8% on cases like these (95% confidence), so it supports "no failures observed in 35 cases" rather than "100% accurate", and it does not yet show whether results are consistent from run to run.

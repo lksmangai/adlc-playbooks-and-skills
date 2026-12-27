@@ -1,0 +1,1 @@
+The capability passed all 35 answer-key cases, each run once; this does not establish 100% accuracy (if the cases are representative of live work and independent, it is consistent at 95% confidence with a true pass rate as low as about 92%) and it does not show that repeat runs would give the same results.

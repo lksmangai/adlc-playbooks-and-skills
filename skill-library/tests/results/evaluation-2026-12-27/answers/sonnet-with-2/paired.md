@@ -1,0 +1,1 @@
+"Straight-through processing rose from 62% to 81%, but decisions later overturned rose from 2% to 7% on flat volume, so this is not yet a net improvement; a week-6 model change means the quarter is not like-for-like and needs investigation."

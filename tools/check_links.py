@@ -197,7 +197,7 @@ if _st.exists():
     except (ValueError, KeyError, TypeError):
         fails.append("skill-library/tests/results/measured.json cannot be read: it should hold passed and total as numbers"); _stamp = None
     if _stamp:
-        for _f, _need in (("docs/getting-started.md", _fig), ("README.md", f"all {_tot} recorded prompts"), ("docs/release-notes.md", f"all {_tot} recorded prompts")):
+        for _f, _need in (("docs/getting-started.md", _fig), ("README.md", _fig), ("docs/release-notes.md", _fig)):
             if _need not in (ROOT / _f).read_text(encoding="utf-8"):
                 fails.append(f'{_f} does not quote the measured routing figure ("{_need}"; measured.json says {_fig})')
 # the behaviour record holds what its table counts: three outputs an arm for every task, and one rubric
@@ -210,6 +210,15 @@ for _dir in sorted((ROOT / "skill-library" / "tests" / "results").glob("behaviou
             _n = len(list(_dir.glob(f"{_t}-{_arm}-[0-9]*.md")))
             if _n != 3:
                 fails.append(f"{_dir.relative_to(ROOT)}: task '{_t}' has {_n} output(s) {_arm} the skill; the results table counts three")
+for _dir in sorted((ROOT / "skill-library" / "tests" / "results").glob("evaluation-*")):
+    _tasks = sorted(p.name[:-len(".TASK.txt")] for p in _dir.glob("*.TASK.txt"))
+    for _need in ("RUBRIC.md", "scores/FINAL.json", "scores/KEY.json"):
+        if not (_dir / _need).exists():
+            fails.append(f"{_dir.relative_to(ROOT)} has no {_need}")
+    for _run in sorted(d for d in (_dir / "answers").iterdir() if d.is_dir()) if (_dir / "answers").is_dir() else []:
+        _lost = [t for t in _tasks if not (_run / f"{t}.md").exists()]
+        if _lost:
+            fails.append(f"{_dir.relative_to(ROOT)}: run '{_run.name}' has no answer for {', '.join(_lost)}; the results table counts every one")
 _guide = (ROOT / "docs" / "playbooks.md").read_text(encoding="utf-8")
 for _folder, _figs in re.findall(r"^\| [^|]+ \| `([\w-]+)` \| [^|]+ \| (\d+)(?: diagrams)? \|", _guide, re.M):
     _page = ROOT / "playbooks" / _folder / "index.html"

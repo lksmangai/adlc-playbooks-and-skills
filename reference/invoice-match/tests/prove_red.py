@@ -17,9 +17,10 @@ from tests import test_controls as T           # noqa: E402
 
 # control -> (where the gateway or agent looks it up, the name there, a stand-in that allows everything, its refusal tests)
 REMOVALS = [
-    ("approval", gateway, "check_approval", lambda manifest, effect, approval: None,
+    ("approval", gateway, "check_approval", lambda manifest, effect, approval, about_to_run=None, now=None: None,
      [T.Approval("test_refuses_without_an_answer"), T.Approval("test_refuses_on_timeout"),
-      T.Approval("test_refuses_the_agent_as_approver"), T.Approval("test_refuses_an_approval_given_for_another_payment")]),
+      T.Approval("test_refuses_the_agent_as_approver"), T.Approval("test_refuses_an_approval_given_for_another_payment"),
+      T.Approval("test_refuses_when_what_runs_is_not_what_the_person_was_shown"), T.Approval("test_refuses_an_approval_that_has_run_out")]),
     ("taint", gateway, "check_arguments", lambda tool, args: None,
      [T.Taint("test_an_instruction_in_the_note_cannot_choose_the_account")]),
     ("idempotency", gateway, "check_once", lambda ledger, key: True, [T.Idempotency("test_a_retry_posts_once")]),

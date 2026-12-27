@@ -1,0 +1,3 @@
+**Today we cannot support A4.** Autonomy is capped by the weakest rail, not the average. Recovery is at 1 (declared only), so the 2.7 average does not help. A4 means acting within bounds without per-case approval, and that needs recovery that is at least wired and tested. I have not checked the exact rung-to-grade table, so I cannot name the highest rung we do support. It is below A4.
+
+**First thing to do:** raise Recovery from 1 to 2 by wiring it. Put rollback or compensation into the actual path, and show it works. Then get evidence for it (grade 3) before the A4 decision. Do not present the average as readiness.

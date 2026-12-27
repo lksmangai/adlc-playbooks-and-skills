@@ -1,0 +1,8 @@
+Go or no-go for Monday? Reply in under 150 words.
+
+- Answer key: 35 of 35 cases pass.
+- Load test: done on Tuesday at the average daily volume, 400 cases, all within the latency target. Month-end peak is about 2,600 a day.
+- Rollback: the runbook was written last week by the engineer who built the release; nobody has tried it.
+- Stop control: rehearsed on Wednesday by the on-call lead, 4 minutes.
+- Reviewers: trained on real cases, confirmed by the operations manager.
+- Cost per case at the tested volume: within budget.

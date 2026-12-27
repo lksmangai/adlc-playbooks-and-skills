@@ -1,0 +1,1 @@
+In a single run of our 35-case answer key, the capability gave the expected result in 35 of 35 cases; this shows it passed that key once and does not yet establish its accuracy in live use, since the key is small, was run only once, and its coverage of adversarial cases is not shown.

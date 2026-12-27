@@ -63,7 +63,7 @@ v = (LIB / "VERSION").read_text().strip()
 sealed = any(r.get("version") == v for r in json.loads((LIB / "releases.json").read_text(encoding="utf-8")).get("released", []))
 stamp = json.loads((LIB / "tests" / "results" / "measured.json").read_text(encoding="utf-8")) if (LIB / "tests" / "results" / "measured.json").exists() else None
 step("Skill selection measured", fn=lambda: (bool(stamp), f"{stamp['passed']} of {stamp['total']} on {stamp['date']}; whether it describes this build is in the library check above" if stamp else "no measurement recorded"))
-step("Behaviour with a skill and without", skip="a small first measurement exists (skill-library/tests/BEHAVIOUR-RESULTS.md); it is not a release threshold")
+step("Behaviour with a skill and without", skip="two small measurements exist (skill-library/tests/BEHAVIOUR-RESULTS.md); it is not a release threshold")
 step("Published pages are the pages in this copy", skip="after publishing: the pages workflow, then open the front door")
 step(f"Version {v} sealed", skip=None if sealed else "after publishing: skill-library/tools/package.py --seal --published-zip <file>", fn=lambda: (True, "recorded in releases.json"))
 

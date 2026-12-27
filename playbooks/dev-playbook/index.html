@@ -7533,6 +7533,23 @@ CLASS_CAP = {C.MALFORMED: 2, C.DEP_DOWN: 1, C.STALE: 1}   <span class="c"># per-
   </div>
 
   <div class="note warn"><strong>The mistake to avoid - reporting a verdict where a number was asked for.</strong> &lsquo;We are mostly covered&rsquo; cannot be checked or compared next quarter. Report the six numbers and keep the raw output so the next scan shows movement.</div>
+<h3 class="sub-h" id="runtimeevidence">Seen to run: three kinds of evidence, kept apart</h3>
+  <p>The scans above answer one question: is the control connected? Two more questions decide whether it can be relied on, and a report that blurs the three has answered none of them.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col" style="width:130px">Kind</th><th scope="col">It shows</th><th scope="col">Where it comes from</th><th scope="col">It does not show</th></tr></thead><tbody>
+  <tr><td><strong>Static</strong></td><td>The control has a caller on the request path</td><td>The scans: call sites, and reach from an entry point</td><td>That it ran</td></tr>
+  <tr><td><strong>Dynamic</strong></td><td>The control ran on a real call</td><td>A row written by the enforcement point each time it decides</td><td>That it refused the right thing</td></tr>
+  <tr><td><strong>Behavioural</strong></td><td>The forbidden thing did not happen</td><td>The system of record afterwards: no payment, no row, exactly one effect</td><td>Which control stopped it</td></tr>
+  </tbody></table></div>
+  <p>The dynamic row is written by the enforcement point itself, never by the test: the control, where it is enforced, which way in the call came by, what it decided and why, and the run&rsquo;s correlation id, which is the same id the run record carries.</p>
+  <ul>
+  <li><strong>Demonstrate the deny paths in the running system.</strong> No approval; an approval given for another action; arguments changed after the person approved; an approval that ran out or was already used; a revoked credential; the policy service down; another tenant&rsquo;s object; the same request delivered twice; the stop control set.</li>
+  <li><strong>Through every way in.</strong> List the entry points first: the interface, the screen, a queue consumer, a scheduled job, a tool server, an administrator&rsquo;s path. A control proved at one door says nothing about the next, and a new door re-runs the proof.</li>
+  <li><strong>Against the deployed build.</strong> A mock of the control proves the mock.</li>
+  <li><strong>Say what was not shown, by name.</strong> &ldquo;Not shown: revoked credential, service outage&rdquo; is a finding with an owner.</li>
+  <li><strong>Autonomy is not raised on static evidence.</strong> A control that was never seen to run is wired at most. Before a rung goes up, its deny paths are seen in an environment like production.</li>
+  </ul>
+  <p>The <a href="https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/reference/invoice-match" target="_blank" rel="noopener">reference implementation</a> shows the shape in about a hundred lines: twenty forbidden cases sent through three ways in, each refused by the control expected, with the rows kept.</p>
+
   <details class="check"><summary>Check yourself - 2 questions - try each before you reveal its answer</summary><div class="ck-body"><p class="ck-q">The scan finds 70% of the agent&rsquo;s permission set is never used. Is that an incident?</p><details class="ck-reveal"><summary>Show the answer</summary><p class="ck-a">No. It is an exposure. Unused authority is what an attacker or a bad plan gets for free, so trim it.</p></details><p class="ck-q">The scan finds five policy rules written in prompts. What does that tell you?</p><details class="ck-reveal"><summary>Show the answer</summary><p class="ck-a">Not always dangerous, always unenforceable. Each one is a rule with no code checking it.</p></details></div></details>
 </div></section>
 

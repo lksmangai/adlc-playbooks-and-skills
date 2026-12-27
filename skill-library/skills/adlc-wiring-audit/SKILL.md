@@ -24,6 +24,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 4. **A gate or handoff between two stages or two skills**
    - Use **adlc-gate-record**, which audits a gate from the receiving end.
 
+A call site shows a control is connected. Whether it was seen to run and to refuse in the running system is **adlc-control-test** (`runtime-evidence.md` there).
+
 ## Procedure
 
 1. Take module locations from `.adlc/code-map.md`. If it is missing, run **adlc-codebase-onboard** first.

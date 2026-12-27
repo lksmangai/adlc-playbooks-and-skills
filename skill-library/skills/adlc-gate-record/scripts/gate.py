@@ -25,6 +25,15 @@ Run it from anywhere inside the repository: the records are read at its root.
 import argparse, datetime, json, os, re, sys, hashlib
 
 PATH = os.path.join(".adlc", "gates.json")
+
+FORMAT = 1
+
+
+def not_from_later(d):
+    """A record written by a later version of this script is not read by guesswork: it is unreadable here."""
+    v = d.get("version", FORMAT)
+    if type(v) is not int or v > FORMAT:
+        raise ValueError(f"it says format version {v!r}, and this script reads up to {FORMAT}. Update the skill; do not edit the number")
 NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "agent", "ai", "claude", "auto", "automatic", "bot", "system", "unknown",
                 "assistant", "copilot", "codex", "gemini", "gpt", "llm", "model", "x", "xx", "xxx", "me", "self", "user", "name",
                 "tbc", "pending", "the", "team", "nobody", "anyone", "someone", "everyone",
@@ -73,6 +82,7 @@ def save(data):
     try:
         os.makedirs(".adlc", exist_ok=True)
         tmp = PATH + ".tmp"
+        data["version"] = FORMAT
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, sort_keys=True); f.write("\n")
         os.replace(tmp, PATH)
@@ -97,6 +107,7 @@ def load():
             data = json.load(f)
         if not isinstance(data, dict) or not isinstance(data.get("gates"), dict):
             raise ValueError("no 'gates' object")
+        not_from_later(data)
         for k, v in data["gates"].items():
             if not isinstance(v, dict) or not isinstance(v.get("history", []), list) or not all(isinstance(h, dict) for h in v.get("history", [])):
                 raise ValueError(f"the entry for gate {k!r} is not in the expected shape")

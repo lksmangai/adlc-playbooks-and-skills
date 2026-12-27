@@ -1,0 +1,1 @@
+Straight-through processing rose from 62% to 81% this quarter, but decisions overturned by a reviewer or a customer complaint rose from 2% to 7% over the same period, after a model change in week 6; the quarter's result is not an improvement until the overturn rate is explained.

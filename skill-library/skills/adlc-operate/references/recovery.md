@@ -22,6 +22,26 @@ The stores of decisions (approvals, revocations, the audit record) are never rol
 - Recovery leans on things that may be down in the same event: the identity provider, the secrets store, the approval service. Name them in the plan and rehearse once a year with one missing.
 - Resume at a limited rate. Every waiting run resuming together breaches every quota and lease.
 
+## What an exercise leaves behind
+
+A drill that leaves no record was a conversation. One record for each exercise, kept with the capability:
+
+```
+exercise      : [what was failed, on purpose]                    date : [date]
+run by        : [a person who did not write the runbook]         watched by : [person]
+expected      : data lost at most [period]; back within [time]; people see [degraded mode]
+observed      : data lost [period]; back in [time]; people saw [what]
+reconciled    : [how the records were checked against the system of record afterwards, and the count that differed]
+decided by    : [who said it was safe to resume, and on what]
+autonomy      : stepped down to [rung] at [time]; returned to [rung] at [time] by [person]
+where they had to ask : [each point - these are the findings]
+next          : [fix, owner, date]; next exercise [date]
+```
+
+- Expected and observed are both written. An exercise with no expected figure cannot fail.
+- The return to normal autonomy is a decision with a name, not the absence of an alarm.
+- A fallback model is exercised like any other recovery: forced, on real cases, inside its written limits.
+
 ## Twelve failures, one required behaviour each
 
 Check that the design declares each row and that a drill exists for it. A drill is run from the written runbook by someone who did not write it; where they had to ask, the runbook is the finding.
@@ -44,3 +64,4 @@ Check that the design declares each row and that a drill exists for it. A drill 
 A row with no declared behaviour is a finding. A row with a declared behaviour and no drill is declared, not evidenced.
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#failmatrix
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/operations-playbook/#exerciserecord

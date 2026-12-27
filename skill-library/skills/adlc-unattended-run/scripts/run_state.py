@@ -193,7 +193,7 @@ def main():
             except OSError:
                 pass
         write(os.path.join(D, "run_state.json"), {"state": a.state, "reason": a.reason, "next_action": a.next,
-                                                   "question": a.question, "at": now, "started": started})
+                                                   "question": a.question, "at": now, "started": started, "version": 1})
         print(f"{a.state}: {a.reason}"); return 0
     if a.cmd == "status":
         p = os.path.join(D, "run_state.json")
@@ -204,6 +204,8 @@ def main():
                 r = json.load(fh)
             if not isinstance(r, dict) or r.get("state") not in STATES:
                 raise ValueError("no known state in it")
+            if type(r.get("version", 1)) is not int or r.get("version", 1) > 1:
+                raise ValueError(f"it says format version {r.get('version')!r}, and this script reads up to 1")
         except (OSError, ValueError) as e:
             print(f"stop record unreadable ({e}) - treat as crashed, not complete"); return 4
         print(f"{r['state']}: {r.get('reason', '')}" + (f"   (recorded {r['at']})" if r.get("at") else "")

@@ -1605,6 +1605,18 @@ footer.setfoot{container-type:inline-size}
   <p>Each drill is run from the written runbook by someone who did not write it. Where they had to ask, the runbook is the finding. A drill that fails on the first pass is the drill working. Record the failure and the fix, with dates. A missed drill is a finding at the quarterly gate, not an intention to reschedule.</p>
   <div class="worked"><h5 role="heading" aria-level="4">Worked example &middot; the checkpoint is 14 minutes old</h5><p>The run-state store fails at 10:40 and is restored from the 10:26 checkpoint. Who decides what? The platform on-call resumes: oldest deadline first, at a limited rate against the quota inventory, with lease conflicts backing off. Eleven runs were between steps in the gap. Each goes to reconciliation, where the policy system is read before anything is retried, and two turn out to have filed already. The capability owner decides anything about those effects. Nobody presses "retry all".</p></div>
   <div class="note warn"><strong>The mistake to avoid - testing failover for the application and calling it recovery.</strong> The hardest thing to get back is run state: runs in flight, approvals waiting, idempotency claims pending. An application that fails over perfectly onto empty run state remembers nothing and owes everyone an answer.</div>
+  <h3 class="sub-h" id="exerciserecord">What an exercise leaves behind</h3>
+  <p>A drill that leaves no record was a conversation. Each exercise on the calendar leaves one, kept with the capability.</p>
+  <div class="tablewrap"><table><thead><tr><th scope="col" style="width:360px">The record holds</th><th scope="col">Why</th></tr></thead><tbody>
+  <tr><td><strong>What was failed, on purpose</strong>, by whom, and who watched</td><td>Run by someone who did not write the runbook; where they had to ask is the finding</td></tr>
+  <tr><td><strong>Expected</strong>: data lost at most, back within, what people see meanwhile</td><td>An exercise with no expected figure cannot fail</td></tr>
+  <tr><td><strong>Observed</strong>: the same three, as they happened</td><td>The second number is measured, never estimated</td></tr>
+  <tr><td><strong>Reconciled</strong>: how the records were checked against the system of record, and the count that differed</td><td>Restored is not yet correct</td></tr>
+  <tr><td><strong>Autonomy</strong>: stepped down to which rung and when; returned by whom</td><td>The return to normal is a decision with a name, not the absence of an alarm</td></tr>
+  <tr><td><strong>Next</strong>: the fix, its owner, the next date</td><td>An exercise that changes nothing was not read</td></tr>
+  </tbody></table></div>
+  <p>A fallback model is exercised like any other recovery: forced, on real cases, inside limits that were written before it was needed. It is a different model, so it is run against this capability&rsquo;s answer key before it is declared.</p>
+
   <h3 class="sub-h" id="failmatrix">Twelve failures, and the one behaviour each requires</h3>
 <p>Almost nothing in this table is new. It is the index: one row for each thing that can fail, the one behaviour that is acceptable, and where the set argues it. Use it to check a design, and to check that a drill exists for each row.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col" style="width:210px">When this fails</th><th scope="col">The required behaviour</th><th scope="col" style="width:210px">Argued in</th></tr></thead><tbody>

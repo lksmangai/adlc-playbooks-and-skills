@@ -39,4 +39,23 @@ Report these for the team and the pipeline. Never for a person.
 - Attribute spend to a capability and an owner before trying to reduce it. What cannot be attributed cannot be managed (`references/spend-leaks.md`, leak 7).
 - A falling price per token is not a budget. Agents use more tokens per task each year, and the bill follows use.
 
+## Review capacity is a measure
+
+A person in the loop is a resource with a limit. Report it beside every automation figure, or the automation figure is half a number.
+
+| Measure | Count | Its pair |
+| --- | --- | --- |
+| Review minutes for each case | From the run record, at the rate cases really reach a person | Overturn rate: fast review that agrees with everything is not review |
+| Age of the oldest item waiting | At the peak, with one reviewer away | Decisions reversed later |
+| Share of cases escalated, and share nobody resolved | By risk class and by kind of document | Straight-through rate |
+| Disagreement between two reviewers on the same case | A sample, monthly | Time to decide |
+| Cost of review, appeals, contact and remediation for each completed case | In the cost of the case, not in overhead | Cost per completed case without them |
+
+- Never report a straight-through rate alone. Its pairs are the rate at which accepted cases were later found wrong, and the age of the queue.
+- Write the trigger beforehand: when the oldest item is older than its deadline allows, intake slows or the capability steps down a rung (**adlc-human-loop**, review queue).
+- Segment before averaging. A queue that is fine on average can be failing on one kind of case.
+- Measure the queue and the system. Never an individual reviewer.
+
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#reviewcapacity
+
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/measurement-playbook/#costpercase

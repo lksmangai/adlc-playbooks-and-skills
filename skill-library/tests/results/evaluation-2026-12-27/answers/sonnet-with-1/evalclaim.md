@@ -1,0 +1,1 @@
+The capability passed 35 of 35 answer-key cases, each run only once, which supports a pass rate of about 91% or better on cases like these (not 100%) and does not yet show that it passes consistently on repeated runs.
