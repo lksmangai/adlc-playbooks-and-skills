@@ -32,7 +32,10 @@ The release for 1 January 2027. An independent recheck of the thirty skills agai
 ## Poems - 2026-12-27
 
 - Twenty-two pictures that were too small for a wide screen are enlarged to up to 2,400 pixels across, so they stay sharp at full width. The pictures are the same; no detail is invented beyond cleaner edges.
-- The two listen buttons sit under the picture, so the picture keeps its size.
+- The two listen buttons sit in the heading, under the language switch, so the picture keeps its size. They carry drawn play and pause marks in place of symbol characters.
+- Tamil New Year: both maps are redrawn with readable labels, and a table under them says when each region begins its year.
+- New Year 2026: the page keeps the magic square, the sum-of-two-squares identity, the poem and both songs. The essay that followed them is no longer on the page.
+- Every page has its own tab icon, and prints without the buttons and animations.
 
 ## Poems - 2026-12-26
 
