@@ -76,8 +76,7 @@ Every skill reads the repository's own profile first and uses its tools and its 
 | [`skill-library/`](skill-library/) | The skills, their index, routing test cases and four tools (check, package, install, identify). Version in `skill-library/VERSION` |
 | [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes, and the [sources](docs/sources.md) the skills were last checked against |
 | [`reference/`](reference/) | A small capability you can run: manifest, one choke point, seven controls, control tests, proof of failure and an answer key. `python3 walk.py` takes it through eighteen steps with the skill library's own scripts |
-| [`poems/`](poems/) | Sixteen pages of the author's poems in Tamil and English, published beside the playbooks. Not part of the standard. **All rights reserved: the MIT licence does not cover this folder** |
-| [`tools/`](tools/) | `check_playbooks.py`, `check_links.py`, `check_poems.py`, `check_live.py` and `archive.py`, with their own tests |
+| [`tools/`](tools/) | `check_playbooks.py`, `check_links.py`, `check_live.py` and `archive.py`, with their own tests |
 | `.github/` | The automated check, and templates for issues and pull requests |
 
 ## Start here
@@ -128,4 +127,4 @@ Some practices here were sharpened by studying how other open agent-skill projec
 
 ## Licence
 
-MIT. Copyright (c) 2026 S. Lakshmanaraj. You may copy, change and share the playbooks, the skills, the scripts and these guides, provided the copyright notice and the licence text stay with them. **The one exception is the `poems/` folder**: the poems belong to their authors, all rights are reserved, and the MIT licence does not cover them (see [`poems/LICENSE.md`](poems/LICENSE.md)). See [`LICENSE`](LICENSE).
+MIT. Copyright (c) 2026 S. Lakshmanaraj. You may copy, change and share the playbooks, the skills, the scripts and these guides, provided the copyright notice and the licence text stay with them. See [`LICENSE`](LICENSE).

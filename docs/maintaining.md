@@ -55,7 +55,7 @@ When a playbook gains a practice, ask whether a skill should carry it. When a sk
 
 ## Handing someone a copy
 
-To send the repository to a reviewer as one file, and smaller where that helps: `python3 tools/archive.py make adlc-copy.zip --without poems`. The zip carries `ARCHIVE-MANIFEST.json`: the commit, what was left out on purpose, and the SHA-256 of every file. The person who receives it runs `python3 tools/archive.py check adlc-copy.zip` (or points it at the folder they extracted) and learns whether it is the copy that was made, and what was left out by intent and not by accident. This is for copies passed by hand; a release is identified by `skill-library/tools/identify.py`.
+To send the repository to a reviewer as one file, and smaller where that helps: `python3 tools/archive.py make adlc-copy.zip --without reference`. The zip carries `ARCHIVE-MANIFEST.json`: the commit, what was left out on purpose, and the SHA-256 of every file. The person who receives it runs `python3 tools/archive.py check adlc-copy.zip` (or points it at the folder they extracted) and learns whether it is the copy that was made, and what was left out by intent and not by accident. This is for copies passed by hand; a release is identified by `skill-library/tools/identify.py`.
 
 ## Releases
 

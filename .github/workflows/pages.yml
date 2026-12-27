@@ -1,9 +1,9 @@
 name: pages
-# Publishes playbooks/ and poems/ to GitHub Pages. Runs when a push to main changes a playbook, or by hand from the Actions tab.
+# Publishes playbooks/ to GitHub Pages, with forwarding pages at the addresses the poems used to have. Runs when a push to main changes a playbook, or by hand from the Actions tab.
 on:
   push:
     branches: [main]
-    paths: ["playbooks/**", "poems/**", ".github/workflows/pages.yml"]
+    paths: ["playbooks/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,16 +25,23 @@ jobs:
           python-version: "3.11"
       - name: The pages pass their check before they are published
         run: python3 tools/check_playbooks.py
-      - name: The poems pass their check too
-        run: python3 tools/check_poems.py
-      - name: Put the playbooks and the poems in one site
+      - name: Put the playbooks in the site, and send the old poem addresses on
         run: |
-          mkdir -p _site/poems _site/new-year-2027
+          mkdir -p _site
           cp -r playbooks/. _site/
-          cp -r poems/. _site/poems/
-          rm -f _site/poems/README.md
-          # the New Year page was first published one level up: send that address on
-          printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Happy New Year 2027</title><link rel="canonical" href="https://lksmangai.github.io/adlc-playbooks-and-skills/poems/new-year-2027/"><meta http-equiv="refresh" content="0; url=../poems/new-year-2027/"></head><body><p><a href="../poems/new-year-2027/">Happy New Year 2027</a></p></body></html>' > _site/new-year-2027/index.html
+          python3 - <<'PY'
+          # the poems were published here until 27 December 2026 and now have a site of their own: every old address forwards
+          import pathlib
+          new = 'https://lksmangai.github.io/tamil-english-poems/'
+          pages = ['birthday-thanks', 'diwali', 'doctors-day', 'fathers-day', 'independence-day', 'mothers-day', 'new-year-2026', 'new-year-2027', 'pongal',
+                   'ramanujan-day-2026', 'republic-day', 'tamil-new-year', 'teachers-day', 'valentines-day', 'vinayaka-chaturthi', 'womens-day']
+          stub = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="{u}">'
+                  '<meta http-equiv="refresh" content="0; url={u}"><meta name="robots" content="noindex"></head>'
+                  '<body><p>This page has moved to <a href="{u}">{u}</a>.</p></body></html>\n')
+          for old, to in [('poems', '')] + [(f'poems/{p}', f'{p}/') for p in pages] + [('new-year-2027', 'new-year-2027/')]:
+              d = pathlib.Path('_site') / old; d.mkdir(parents=True, exist_ok=True)
+              (d / 'index.html').write_text(stub.format(u=new + to), encoding='utf-8')
+          PY
       - name: Say which source this publication was built from
         run: |
           python3 - <<'PY'

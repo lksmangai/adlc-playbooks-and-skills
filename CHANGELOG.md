@@ -2,6 +2,10 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## After 2.2.0 - 2026-12-27
+
+- The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them, so this repository runs 337 tests: 298 for the skill library and 39 for its own checkers and the reference implementation.
+
 ## 2.2.0 - 2026-12-26
 
 The release for 1 January 2027. An independent recheck of the thirty skills against the playbooks, the published Agent Skills format and other published skill sets.
