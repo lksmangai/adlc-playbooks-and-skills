@@ -28,7 +28,7 @@ A must-select prompt passes only when its skill loaded on every run. One pass in
 | 2026-12-26 | 2.2.0, with eight prompts added that should load nothing | The same | 217 / 221 | Four, all on prompts added in the row above for content the descriptions did not name. "Review what goes into the model's context window and in what order" went to the router `adlc` on all three passes, and the compaction prompt on one; the prompt about a model spotting test cases went to `adlc-model-change` on all three; "Is it safe to resume the runs after last night's restore?" went to `adlc-unattended-run` on one. The eight new prompts loaded nothing on every pass. The row above passed the same four with the same descriptions, so read the two together: those four sat on the spread between runs |
 | 2026-12-26 | 2.2.0, three descriptions changed | The same | 221 / 221 | None. `adlc-architecture-review` gained "context design, context window, compaction", `adlc-eval-set` gained "a model that recognises a test" and `adlc-operate` gained "restore, safe to resume". No other description changed. One run after a fix is one run: it shows the four now pass, not that they always will |
 | 2026-12-26 | 2.2.0, with `adlc-data-governance` added (31 skills) | The same | 229 / 229 | None. One skill was added, and the prompts went from 221 to 229: four new ones it must take, two near misses of its own, one near miss each on `adlc-security-review` and `adlc-architecture-review` that should land on it, and one prompt moved to it from `adlc-security-review` ("A customer asked us to delete their data..."). The description of `adlc-security-review` changed to give up retention and deletion; no other description changed |
-| 2026-12-27 | 2.3.0 | Not run again | 229 / 229 stands | None. No description and no prompt changed in 2.3.0, so the measurement above is the measurement for this build (the hashes in `tests/results/measured.json` still match). The eight practices 2.3.0 added to seven existing skills have no prompt of their own yet: this figure says nothing about whether a request for one of them reaches its skill. The router's index names each of them |
+| 2026-12-27 | 2.3.0, six descriptions changed (31 skills) | The same | 246 / 246 | None. 2.3.0 added eight practices to seven existing skills. Six descriptions gained the words a person would type for them (`adlc-measure`, `adlc-architecture-review`, `adlc-human-loop`, `adlc-operate`, `adlc-modernise`, `adlc-discovery`); two lost a phrase to stay under the ceiling ("extension point", "T-60/T-30/T-7"), and both phrases are in the router's index. Seventeen prompts were added: thirteen a skill must take, three near misses on the new boundaries (an OCR engine upgrade, where a failed step routes, a departed client's erasure request) and one that should load nothing. No earlier prompt moved |
 
 The raw results are kept in the repository, which is public and is the source of truth, not in the installed copy: https://github.com/lksmangai/adlc-playbooks-and-skills/tree/main/skill-library/tests/results - each file written by `record_routing.py` and kept beside the cases file it was recorded against. The installed copy carries only the stamp, `tests/results/measured.json`: the date, the score, and a hash of the descriptions and cases it was measured on. The commands below run in a checkout of the repository. The cases file grows, so score an old run with its own:
 
@@ -43,6 +43,7 @@ python3 tests/routing_score.py tests/results/2026-12-26-run7.jsonl --cases tests
 python3 tests/routing_score.py tests/results/2026-12-26-run8.jsonl --cases tests/results/2026-12-26-run8.cases.json        # 217/221
 python3 tests/routing_score.py tests/results/2026-12-26-run9.jsonl --cases tests/results/2026-12-26-run9.cases.json        # 221/221
 python3 tests/routing_score.py tests/results/2026-12-26-run10.jsonl --cases tests/results/2026-12-26-run10.cases.json      # 229/229
+python3 tests/routing_score.py tests/results/2026-12-27-run12.jsonl --cases tests/results/2026-12-27-run12.cases.json      # 246/246
 ```
 
 Scored against today's cases file, the first two report six prompts with no runs: those prompts were added later. The scorer says so.
@@ -55,20 +56,21 @@ A coding agent does not always show the model every description in full. Claude 
 
 | What the model was shown | Prompts right on all three passes | Runs right |
 | --- | --- | --- |
-| Name and full description (the stamped run above) | 229 / 229 | 687 / 687 |
+| Name and full description (the stamped 2.2.0 run, run 10) | 229 / 229 | 687 / 687 |
 | Name and the first 150 characters of the description | 211 / 229 | 651 / 687 |
 | Name only | 199 / 229 | 607 / 687 |
 
 - The eight prompts that should load nothing loaded nothing in every pass of both.
 - The misses fall on skills whose name does not say what they are asked for: `adlc-frame-brief` and `adlc-harness-guard` most, then `adlc-model-change` and `adlc-operate`.
 - A request sent to the router `adlc` is not lost: the router's own precedence list and index then choose. That second step is not scored here.
+- These two were measured on 2.2.0 and were not repeated for 2.3.0; the six longer descriptions add about 300 characters to the listing.
 - These are not stamped: the stamp is for the full descriptions. The results are `results/2026-12-26-run11-short.jsonl` and `results/2026-12-26-run11-names.jsonl`, against the same cases file as the last stamped run.
 
 What to do about it is in the README: raise the budget where the agent lets you, and keep the first sentence of a description the one that says what the skill is for.
 
 ### Method of these runs, and what it does not show
 
-- Each pass was a fresh agent given only the name and description of every skill in that version (26 up to 1.8.0, 27 in 1.9.0, 30 from 2.0.0, 31 in the last 2.2.0 row), in a shuffled order, and all the prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run. From the second 2.2.0 row on, the cases file also holds `no_skill` prompts: requests that use this library's words (a gate, an audit, a review, a rail) and are not its work. They pass only when nothing loads.
+- Each pass was a fresh agent given only the name and description of every skill in that version (26 up to 1.8.0, 27 in 1.9.0, 30 from 2.0.0, 31 from the last 2.2.0 row), in a shuffled order, and all the prompts, also shuffled. It was told to judge each prompt alone and to answer one skill or none. Three passes a run. From the second 2.2.0 row on, the cases file also holds `no_skill` prompts: requests that use this library's words (a gate, an audit, a review, a rail) and are not its work. They pass only when nothing loads.
 - This measures the descriptions: whether a model reading them picks the intended skill. It is the part of selection this library controls.
 - It is **not** a run in a real harness. There, each prompt arrives alone in its own session, other installed skills compete, and the harness's own loader decides. A prompt answered beside all the others may be judged more consistently than one answered alone.
 - One model was used. A different model may draw the boundaries differently.

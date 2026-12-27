@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-26",
-  "results": "2026-12-26-run10.jsonl",
-  "passed": 229,
-  "total": 229,
+  "date": "2026-12-27",
+  "results": "2026-12-27-run12.jsonl",
+  "passed": 246,
+  "total": 246,
   "runs_per_prompt": 3,
-  "cases_sha256": "7f7493dd95d55184b921455f592dd0a86de83c8d5e76802fe15d36746a921d5c",
-  "descriptions_sha256": "aca0324a10f2c833999e242a9dc2deece75216c76914ce0c10dd1d36f37da21e"
+  "cases_sha256": "74a3ae39a7d7c5d10d403be48f8b5be1df47960f35e28095c99341c29152485a",
+  "descriptions_sha256": "ccaaca53798a5b942b4682611a33727b54f0f3a92be7e19b4aed273469eba84e"
 }

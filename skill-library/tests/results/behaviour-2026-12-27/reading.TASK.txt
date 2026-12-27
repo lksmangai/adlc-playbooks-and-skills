@@ -1,0 +1,1 @@
+Design, in under 300 words, how our capability should extract the fields from incoming supplier invoices so that they can be posted to the ledger. About 60% arrive as digital PDFs from five suppliers whose layouts we know, 30% are scans and 10% are phone photos. We have access to a large vision-language model, an OCR engine and ordinary code.

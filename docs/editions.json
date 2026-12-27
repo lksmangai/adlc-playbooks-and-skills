@@ -1,0 +1,55 @@
+{
+  "about": "What each edition added: the playbook section, and the skill reference that carries it. tools/check_links.py reads this and fails when a section is gone, a reference is gone, or the reference no longer links to the section.",
+  "editions": {
+    "2.3.0": [
+      {
+        "playbook": "measurement-playbook",
+        "anchor": "claimsregister",
+        "skill": "adlc-measure",
+        "reference": "claims-register.md"
+      },
+      {
+        "playbook": "measurement-playbook",
+        "anchor": "uniteconomics",
+        "skill": "adlc-measure",
+        "reference": "unit-economics.md"
+      },
+      {
+        "playbook": "architecture-playbook",
+        "anchor": "readingladder",
+        "skill": "adlc-architecture-review",
+        "reference": "reading-ladder.md"
+      },
+      {
+        "playbook": "architecture-playbook",
+        "anchor": "reservedacts",
+        "skill": "adlc-architecture-review",
+        "reference": "reserved-acts.md"
+      },
+      {
+        "playbook": "architecture-playbook",
+        "anchor": "ondevice",
+        "skill": "adlc-architecture-review",
+        "reference": "on-device.md"
+      },
+      {
+        "playbook": "operations-playbook",
+        "anchor": "exceptioncontract",
+        "skill": "adlc-human-loop",
+        "reference": "exceptions.md"
+      },
+      {
+        "playbook": "operations-playbook",
+        "anchor": "standing",
+        "skill": "adlc-operate",
+        "reference": "account-leaves.md"
+      },
+      {
+        "playbook": "modernise-or-overlay-or-replace",
+        "anchor": "canonical",
+        "skill": "adlc-modernise",
+        "reference": "canonical-model.md"
+      }
+    ]
+  }
+}

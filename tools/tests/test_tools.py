@@ -167,6 +167,14 @@ class Links(Copy):
         self.edit("docs/how-they-fit.md", "`adlc-go-live`", "the go-live skill")
         self.expect("docs/how-they-fit.md has no row for adlc-go-live")
 
+    def test_a_section_an_edition_added_that_its_reference_no_longer_links_to(self):
+        self.edit("skill-library/skills/adlc-modernise/references/canonical-model.md", "/#canonical", "/#routing")
+        self.expect("modernise-or-overlay-or-replace#canonical and adlc-modernise/references/canonical-model.md: the reference does not end in a link to that section")
+
+    def test_an_address_listed_as_moved_that_is_still_published(self):
+        self.edit("tools/moved.json", '"new-year-2027"', '"qa-playbook"')
+        self.expect("tools/moved.json says qa-playbook has moved")
+
     def test_library_zip_of_another_version(self):
         z = next((self.repo / "skill-library/dist").glob("adlc-skills-*.zip")); z.rename(z.with_name("adlc-skills-0.0.1.zip"))
         self.expect("should hold exactly adlc-skills-")

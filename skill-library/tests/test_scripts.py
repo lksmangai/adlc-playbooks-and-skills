@@ -1757,6 +1757,13 @@ class Claims(Case):
         out = self.gaps(self.good(), self.good(id="b", basis="mesured"))
         self.assertIn("'basis' must be one of", out); self.assertNotIn("one subject has one basis", out)
 
+    def test_quote_prints_the_register_wording_and_refuses_a_claim_with_a_gap(self):
+        self.register(self.good(), self.good(id="old", subject="speed", claim="Answers in 2 hours", review_by="2026-01-01"))
+        r = self.run_("quote", "uptime", "--today", "2026-12-27")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertEqual(r.stdout.splitlines()[0], "99.9% availability, measured monthly"); self.assertIn("review by 2027-03-01", r.stdout)
+        r = self.run_("quote", "old", "--today", "2026-12-27"); self.assertEqual(r.returncode, 2); self.assertIn("not quoted", r.stdout)
+        self.assertEqual(self.run_("quote", "nothing", "--today", "2026-12-27").returncode, 3)
+
     def test_a_claim_that_appears_nowhere(self):
         self.assertIn("'appears'", self.gaps(self.good(appears=[])))
 

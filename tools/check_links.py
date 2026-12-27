@@ -157,6 +157,23 @@ for _n in sorted(_all - _mapped - {"adlc"}):
     fails.append(f"docs/how-they-fit.md has no row for {_n}: the map lists every skill beside the playbook section it carries")
 for _n in sorted(_mapped - _all):
     fails.append(f"docs/how-they-fit.md names {_n}, which is not a skill in the library")
+# what each edition added is data: the section, and the reference that carries it, must still point at each other
+_ed = ROOT / "docs" / "editions.json"
+for _edition, _rows in (json.loads(_ed.read_text(encoding="utf-8"))["editions"] if _ed.exists() else {}).items():
+    for _r in _rows:
+        _page = books.get(_r["playbook"], "")
+        _ref = ROOT / "skill-library" / "skills" / _r["skill"] / "references" / _r["reference"]
+        _what = f'docs/editions.json, {_edition}: {_r["playbook"]}#{_r["anchor"]} and {_r["skill"]}/references/{_r["reference"]}'
+        if f'id="{_r["anchor"]}"' not in _page:
+            fails.append(f"{_what}: the playbook has no section with that id")
+        elif not _ref.exists():
+            fails.append(f"{_what}: the reference is not there")
+        elif not re.search(rf'^Go deeper: \S*/{re.escape(_r["playbook"])}/#{re.escape(_r["anchor"])}\s*$', _ref.read_text(encoding="utf-8"), re.M):
+            fails.append(f"{_what}: the reference does not end in a link to that section")
+_mv = ROOT / "tools" / "moved.json"
+for _old in (json.loads(_mv.read_text(encoding="utf-8"))["moved"] if _mv.exists() else {}):
+    if (ROOT / "playbooks" / _old / "index.html").exists():
+        fails.append(f"tools/moved.json says {_old} has moved, and playbooks/{_old}/ is still here: the forwarding page would replace it")
 _guide = (ROOT / "docs" / "playbooks.md").read_text(encoding="utf-8")
 for _folder, _figs in re.findall(r"^\| [^|]+ \| `([\w-]+)` \| [^|]+ \| (\d+)(?: diagrams)? \|", _guide, re.M):
     _page = ROOT / "playbooks" / _folder / "index.html"

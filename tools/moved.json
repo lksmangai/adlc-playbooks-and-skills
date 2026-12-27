@@ -1,0 +1,23 @@
+{
+  "about": "Addresses this site once served and no longer does. The pages workflow writes a forwarding page at each. Path under the site root: the address it forwards to.",
+  "moved": {
+    "poems": "https://lksmangai.github.io/tamil-english-poems/",
+    "poems/birthday-thanks": "https://lksmangai.github.io/tamil-english-poems/birthday-thanks/",
+    "poems/diwali": "https://lksmangai.github.io/tamil-english-poems/diwali/",
+    "poems/doctors-day": "https://lksmangai.github.io/tamil-english-poems/doctors-day/",
+    "poems/fathers-day": "https://lksmangai.github.io/tamil-english-poems/fathers-day/",
+    "poems/independence-day": "https://lksmangai.github.io/tamil-english-poems/independence-day/",
+    "poems/mothers-day": "https://lksmangai.github.io/tamil-english-poems/mothers-day/",
+    "poems/new-year-2026": "https://lksmangai.github.io/tamil-english-poems/new-year-2026/",
+    "poems/new-year-2027": "https://lksmangai.github.io/tamil-english-poems/new-year-2027/",
+    "poems/pongal": "https://lksmangai.github.io/tamil-english-poems/pongal/",
+    "poems/ramanujan-day-2026": "https://lksmangai.github.io/tamil-english-poems/ramanujan-day-2026/",
+    "poems/republic-day": "https://lksmangai.github.io/tamil-english-poems/republic-day/",
+    "poems/tamil-new-year": "https://lksmangai.github.io/tamil-english-poems/tamil-new-year/",
+    "poems/teachers-day": "https://lksmangai.github.io/tamil-english-poems/teachers-day/",
+    "poems/valentines-day": "https://lksmangai.github.io/tamil-english-poems/valentines-day/",
+    "poems/vinayaka-chaturthi": "https://lksmangai.github.io/tamil-english-poems/vinayaka-chaturthi/",
+    "poems/womens-day": "https://lksmangai.github.io/tamil-english-poems/womens-day/",
+    "new-year-2027": "https://lksmangai.github.io/tamil-english-poems/new-year-2027/"
+  }
+}

@@ -13,8 +13,9 @@ Eight additions to the playbooks and the skills, from practice in regulated, doc
 - Discovery playbook, lesson 04: the reserved acts are listed inside questions S1 and R1.
 - Skill library 2.3.0 carries each of them; `adlc-measure` gains `claims.py`. See `skill-library/CHANGELOG.md`.
 - The artefact register gains AR-21, the claims register, in the Engineering playbook and in the skills.
+- What each edition added is now data (`docs/editions.json`), and so are the addresses that have moved (`tools/moved.json`). `tools/sitemaps.py` writes each sitemap from the page's own date.
 - Two more things the checks now refuse: a page whose `sitemap.xml` date differs from the date in its own metadata, and a guide that states a count the tree does not have or leaves a skill off the map in `docs/how-they-fit.md`.
-- 361 tests: 319 for the skill library and 42 for the repository's checkers and the reference implementation.
+- 364 tests: 320 for the skill library and 44 for the repository's checkers and the reference implementation.
 - Playbook edition 2.3.0.
 
 - The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them.

@@ -8,7 +8,8 @@
     "Explain how TCP slow start works",
     "Draft a thank-you note to the caterer",
     "Measure how long the hallway is from this floor plan",
-    "Which rail pass is cheapest for a week in Japan?"
+    "Which rail pass is cheapest for a week in Japan?",
+    "Write the marketing copy for our website's home page"
   ],
   "cases": {
     "adlc": {
@@ -50,7 +51,9 @@
         "Should we put agents in front of the legacy policy system or rebuild it?",
         "Declare the path for claims intake: O, M or R",
         "Prepare the handover pack for the client's engineering team",
-        "The legacy system has no API - may the agent drive its screens instead?"
+        "The legacy system has no API - may the agent drive its screens instead?",
+        "Our three systems each keep their own customer id - design one model between them",
+        "Where should the identity map live for the overlay, and which system is the authority for each field?"
       ],
       "near_miss": [
         [
@@ -69,7 +72,8 @@
         "Which of the things the sponsor told us were actually measured, and which were only said in a meeting?",
         "Two answers changed after the sponsor signed the go. Does the sign-off still stand?",
         "Before anyone writes a brief: are we even allowed to use AI on shortlisting job applicants here?",
-        "We watched thirty cases with the team. Help me decide go, fix gaps or stop"
+        "We watched thirty cases with the team. Help me decide go, fix gaps or stop",
+        "Before we decide to start: which acts in this work may only a licensed person perform?"
       ],
       "near_miss": [
         [
@@ -148,7 +152,10 @@
         "Review this design before gate 2",
         "Write the description for the tool we expose over MCP",
         "The agent forgets its rules once the history has been compacted - review the context design",
-        "Review what goes into the model's context window and in what order"
+        "Review what goes into the model's context window and in what order",
+        "Design how the scanned forms are read, and where a field goes to a person",
+        "Only a licensed person may sign this filing - make sure the design lets the agent prepare it and nothing more",
+        "The agent will run on the customer's own laptops, sometimes offline - what must the design state?"
       ],
       "near_miss": [
         [
@@ -170,6 +177,10 @@
         [
           "Profile a real sample before the design is signed - is the data fit to use?",
           "adlc-data-governance"
+        ],
+        [
+          "Upgrade the OCR engine to the new version",
+          "adlc-model-change"
         ]
       ]
     },
@@ -178,7 +189,9 @@
         "How should work reach the renewal agent - an inbox, or a task from the policy system?",
         "Design the review queue for paused runs",
         "The navigation is too technical for the service team - what should each role see?",
-        "Should reviewers approve every renewal, or only watch a sample and the exceptions?"
+        "Should reviewers approve every renewal, or only watch a sample and the exceptions?",
+        "Write the exception contract for the cases the batch cannot finish",
+        "A customer said never to contact them again - how does that reach every capability?"
       ],
       "near_miss": [
         [
@@ -188,6 +201,10 @@
         [
           "Write a test proving the approval gate denies on timeout",
           "adlc-control-test"
+        ],
+        [
+          "Draw where each failed step routes in the flow",
+          "adlc-process-flow"
         ]
       ]
     },
@@ -600,7 +617,10 @@
         "Where is our AI delivery spend going?",
         "How often are our gates being waived or overridden?",
         "What share of cases must the agent finish before it saves any money?",
-        "Estimate the energy used per completed case"
+        "Estimate the energy used per completed case",
+        "Can we put 'certified to the security standard' on our website?",
+        "Our proposal says 99.9% uptime and the questionnaire answer says 99.5% - which one may we repeat?",
+        "What should we charge per case, and where is the margin floor?"
       ],
       "near_miss": [
         [
@@ -644,7 +664,9 @@
         "Completion rate fell and nothing was released - is this drift?",
         "Decommission the old reconciliation agent",
         "Is it safe to resume the runs after last night's restore?",
-        "Write up the post-incident review for the wrong filings"
+        "Write up the post-incident review for the wrong filings",
+        "A client is leaving next month and the capability keeps running for the rest - what do we switch off?",
+        "Has anything run for the account that left last month?"
       ],
       "near_miss": [
         [
@@ -666,6 +688,10 @@
         [
           "Are we ready for the first live case? Check the reviewers, the card and the load test",
           "adlc-go-live"
+        ],
+        [
+          "The client who left wants their personal data deleted from every store",
+          "adlc-data-governance"
         ]
       ]
     },

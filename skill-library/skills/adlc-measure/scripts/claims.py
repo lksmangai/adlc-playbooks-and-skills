@@ -2,6 +2,8 @@
 """Check the claims register: every statement made outside about a capability, and what stands behind it.
 
   claims.py check [--file .adlc/claims.json] [--today YYYY-MM-DD] [--json]
+  claims.py quote <id> [--file .adlc/claims.json] [--today YYYY-MM-DD]
+        print one claim as the register words it, to paste instead of retyping; refused when that claim has a gap
 
 Reads {"version": 1, "claims": [{"id", "subject", "claim", "basis", "evidence", "measure", "appears", "owner", "review_by"}]}.
 basis: certified | attested | aligned | measured | planned.
@@ -13,8 +15,8 @@ aligned one, "compliant" on an aligned one, an absolute such as "zero" or "guara
 when two claims on one subject give different bases, or different figures in the same unit (two percentages, or
 "4 days" against "3 days"; a figure only one of them gives is not a conflict).
 
-Exit 0 the register holds, 2 it has gaps (each is printed), 3 there is no register, 4 it cannot be read,
-1 the command could not be understood. Reads only. Standard library only.
+Exit 0 the register holds (or the claim was printed), 2 it has gaps (each is printed; a claim with a gap is not
+quoted), 3 there is no register or no claim with that id, 4 it cannot be read, 1 the command could not be understood. Reads only. Standard library only.
 """
 import argparse, datetime, json, os, pathlib, re, sys
 
@@ -140,9 +142,10 @@ def main():
     here = os.getcwd(); to_root()
     ap = Parser(description="Check the claims register."); sub = ap.add_subparsers(dest="cmd")
     c = sub.add_parser("check"); c.add_argument("--file", default=".adlc/claims.json"); c.add_argument("--today"); c.add_argument("--json", action="store_true")
+    q = sub.add_parser("quote"); q.add_argument("id"); q.add_argument("--file", default=".adlc/claims.json"); q.add_argument("--today")
     a = ap.parse_args()
-    if a.cmd != "check":
-        ap.error("say what to do: check")
+    if a.cmd not in ("check", "quote"):
+        ap.error("say what to do: check, or quote <id>")
     if a.file != ".adlc/claims.json" and not os.path.isabs(a.file):
         a.file = os.path.join(here, a.file)
     today = a_date(a.today) if a.today else datetime.date.today()
@@ -157,6 +160,17 @@ def main():
     except (OSError, ValueError, AssertionError):
         print(f'{a.file} cannot be read as a claims register ({{"version": 1, "claims": [...]}})', file=sys.stderr); return 4
     gaps = check(d, today)
+    if a.cmd == "quote":
+        one = [c for c in d["claims"] if isinstance(c, dict) and text(c.get("id")) == a.id]
+        if not one:
+            print(f"no claim with the id '{a.id}' in {a.file}", file=sys.stderr); return 3
+        mine = [g for g in gaps if g.startswith(a.id + ":") or (g.startswith("conflict on") and (f"{a.id} says" in g or f"{a.id} is" in g))]
+        if mine:
+            for g in mine: print("GAP  " + g)
+            print(f"not quoted: '{a.id}' has {len(mine)} gap(s). Settle them, then quote it"); return 2
+        c = one[0]
+        print(c["claim"]); print(f"  basis: {c['basis']}; evidence: {c['evidence']}; owner: {c['owner']}; review by {c['review_by']}")
+        return 0
     if a.json:
         print(json.dumps({"claims": len(d["claims"]), "gaps": gaps}, indent=2))
     else:

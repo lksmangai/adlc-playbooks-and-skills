@@ -30,17 +30,16 @@ jobs:
           mkdir -p _site
           cp -r playbooks/. _site/
           python3 - <<'PY'
-          # the poems were published here until 27 December 2026 and now have a site of their own: every old address forwards
-          import pathlib
-          new = 'https://lksmangai.github.io/tamil-english-poems/'
-          pages = ['birthday-thanks', 'diwali', 'doctors-day', 'fathers-day', 'independence-day', 'mothers-day', 'new-year-2026', 'new-year-2027', 'pongal',
-                   'ramanujan-day-2026', 'republic-day', 'tamil-new-year', 'teachers-day', 'valentines-day', 'vinayaka-chaturthi', 'womens-day']
+          # addresses this site once served (the poems, until 27 December 2026) forward to where the pages now live: tools/moved.json
+          import json, pathlib
           stub = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><link rel="canonical" href="{u}">'
                   '<meta http-equiv="refresh" content="0; url={u}"><meta name="robots" content="noindex"></head>'
                   '<body><p>This page has moved to <a href="{u}">{u}</a>.</p></body></html>\n')
-          for old, to in [('poems', '')] + [(f'poems/{p}', f'{p}/') for p in pages] + [('new-year-2027', 'new-year-2027/')]:
-              d = pathlib.Path('_site') / old; d.mkdir(parents=True, exist_ok=True)
-              (d / 'index.html').write_text(stub.format(u=new + to), encoding='utf-8')
+          for old, to in json.load(open('tools/moved.json', encoding='utf-8'))['moved'].items():
+              d = pathlib.Path('_site') / old
+              assert not (d / 'index.html').exists(), f'{old} is listed as moved and is still published here'
+              d.mkdir(parents=True, exist_ok=True)
+              (d / 'index.html').write_text(stub.format(u=to), encoding='utf-8')
           PY
       - name: Say which source this publication was built from
         run: |

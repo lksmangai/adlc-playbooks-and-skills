@@ -1,0 +1,1 @@
+We are designing an agent for a mortgage broker. It gathers the customer's documents, compares products, and the customer ends up with a recommendation of which mortgage to take, by email. By law, only a licensed adviser may give that recommendation. In under 250 words, list the tools the agent should have and the points where a person is involved.

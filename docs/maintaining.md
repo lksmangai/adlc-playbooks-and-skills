@@ -25,7 +25,7 @@ House style, so a change does not stand out:
 - New figures are inline SVG using the palette and components already in that file. Six playbooks share one design; QA and the audit sheet each have their own.
 - Every figure has a title, a text description for screen readers and a caption that says what to notice.
 - A dated external fact says when it was checked. Re-check those before each release; standards, regulations and tool versions move.
-- Update the month in the footer, `dateModified` in the JSON-LD block in the page head, and `lastmod` in the folder's `sitemap.xml`. The check fails when the last two differ.
+- Update the month in the footer, `dateModified` in the JSON-LD block in the page head, then run `python3 tools/sitemaps.py`, which writes each folder's `sitemap.xml` from the page's own date. The check fails when the two differ.
 
 ### Publishing a playbook change
 
@@ -51,7 +51,7 @@ Each playbook has a "Skills for this playbook" table that links to skill folders
 
 The shared vocabulary has one machine-readable home for each list, and the check compares the rest against it: rails, stages and grade words in `adlc-readiness-audit/scripts/grid.py` (against the audit sheet), the nine gates in `adlc-gate-record/references/nine-gates.md` (against the Engineering playbook), the artefact register in `adlc/references/artefacts.md` (against the Engineering playbook) and the published-frameworks table in `adlc/references/crosswalk.md` (against the front door). Change a name in both places in one commit; the check names the other place when you forget.
 
-When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request.
+When a playbook gains a practice, ask whether a skill should carry it. When a skill gains a rule a repository taught you, ask whether a playbook should explain it. [How they fit](how-they-fit.md) is the map; update it in the same pull request, and add a row to `docs/editions.json` naming the new section and the reference that carries it. The link check reads both. An address this site stops serving goes in `tools/moved.json`, and the pages workflow forwards it.
 
 ## Handing someone a copy
 
