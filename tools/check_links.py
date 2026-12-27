@@ -157,9 +157,24 @@ for _n in sorted(_all - _mapped - {"adlc"}):
     fails.append(f"docs/how-they-fit.md has no row for {_n}: the map lists every skill beside the playbook section it carries")
 for _n in sorted(_mapped - _all):
     fails.append(f"docs/how-they-fit.md names {_n}, which is not a skill in the library")
+def _data(path, key, shape):
+    """A data file read for one key. A file that cannot be read as that shape is a named failure, never a traceback."""
+    if not path.exists():
+        return shape()
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))[key]
+        assert isinstance(value, shape)
+        if key == "editions":
+            assert all(isinstance(rows, list) and all(isinstance(r, dict) and {"playbook", "anchor", "skill", "reference"} <= set(r) for r in rows) for rows in value.values())
+        return value
+    except (ValueError, KeyError, TypeError, AssertionError):
+        fails.append(f'{path.relative_to(ROOT)} cannot be read: it should hold "{key}" as {"a table of editions, each a list of rows with playbook, anchor, skill and reference" if key == "editions" else "a table of old path to new address" if key == "moved" else "numbers"}')
+        return shape()
+
+
 # what each edition added is data: the section, and the reference that carries it, must still point at each other
 _ed = ROOT / "docs" / "editions.json"
-for _edition, _rows in (json.loads(_ed.read_text(encoding="utf-8"))["editions"] if _ed.exists() else {}).items():
+for _edition, _rows in _data(_ed, "editions", dict).items():
     for _r in _rows:
         _page = books.get(_r["playbook"], "")
         _ref = ROOT / "skill-library" / "skills" / _r["skill"] / "references" / _r["reference"]
@@ -171,9 +186,30 @@ for _edition, _rows in (json.loads(_ed.read_text(encoding="utf-8"))["editions"] 
         elif not re.search(rf'^Go deeper: \S*/{re.escape(_r["playbook"])}/#{re.escape(_r["anchor"])}\s*$', _ref.read_text(encoding="utf-8"), re.M):
             fails.append(f"{_what}: the reference does not end in a link to that section")
 _mv = ROOT / "tools" / "moved.json"
-for _old in (json.loads(_mv.read_text(encoding="utf-8"))["moved"] if _mv.exists() else {}):
+for _old in _data(_mv, "moved", dict):
     if (ROOT / "playbooks" / _old / "index.html").exists():
         fails.append(f"tools/moved.json says {_old} has moved, and playbooks/{_old}/ is still here: the forwarding page would replace it")
+# the routing figure the guides quote is the one that was measured
+_st = ROOT / "skill-library" / "tests" / "results" / "measured.json"
+if _st.exists():
+    try:
+        _stamp = json.loads(_st.read_text(encoding="utf-8")); _fig = f"{int(_stamp['passed'])} of {int(_stamp['total'])}"; _tot = str(int(_stamp["total"]))
+    except (ValueError, KeyError, TypeError):
+        fails.append("skill-library/tests/results/measured.json cannot be read: it should hold passed and total as numbers"); _stamp = None
+    if _stamp:
+        for _f, _need in (("docs/getting-started.md", _fig), ("README.md", f"all {_tot} recorded prompts"), ("docs/release-notes.md", f"all {_tot} recorded prompts")):
+            if _need not in (ROOT / _f).read_text(encoding="utf-8"):
+                fails.append(f'{_f} does not quote the measured routing figure ("{_need}"; measured.json says {_fig})')
+# the behaviour record holds what its table counts: three outputs an arm for every task, and one rubric
+for _dir in sorted((ROOT / "skill-library" / "tests" / "results").glob("behaviour-*")):
+    if not (_dir / "RUBRIC.md").exists():
+        fails.append(f"{_dir.relative_to(ROOT)} has no RUBRIC.md: the rubric is written before the runs and kept with them")
+    for _task in sorted(_dir.glob("*.TASK.txt")):
+        _t = _task.name[:-len(".TASK.txt")]
+        for _arm in ("with", "without"):
+            _n = len(list(_dir.glob(f"{_t}-{_arm}-[0-9]*.md")))
+            if _n != 3:
+                fails.append(f"{_dir.relative_to(ROOT)}: task '{_t}' has {_n} output(s) {_arm} the skill; the results table counts three")
 _guide = (ROOT / "docs" / "playbooks.md").read_text(encoding="utf-8")
 for _folder, _figs in re.findall(r"^\| [^|]+ \| `([\w-]+)` \| [^|]+ \| (\d+)(?: diagrams)? \|", _guide, re.M):
     _page = ROOT / "playbooks" / _folder / "index.html"

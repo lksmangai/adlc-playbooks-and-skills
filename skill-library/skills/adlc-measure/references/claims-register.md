@@ -35,7 +35,7 @@ The basis is chosen by what exists today. Where the only thing that exists is a 
 
 ## Rules
 
-- One figure, one home. Write the claim once here and quote it from here: `python3 scripts/claims.py quote <id>` prints the sentence as the register words it, and refuses a claim that has a gap. One subject with two values is a conflict; settle it before either is repeated. The check compares like with like: two percentages, or two figures in the same unit ("4 days" against "3 days"). A figure only one line gives is not a conflict.
+- One figure, one home. Write the claim once here and quote it from here: `python3 scripts/claims.py quote <id>` prints the sentence as the register words it, and refuses a claim that has a gap. One subject with two values is a conflict; settle it before either is repeated. The check compares like with like: two percentages ("%" or "per cent"), two amounts with the same currency sign, or two figures followed by the same word ("4 days" against "3 days"). "1,200" and "1200" are one number. A figure only one line gives, a year, and a bare number with no unit are not compared.
 - A measured claim carries its denominator. A break in the series (a model, a prompt, an answer key, the instrumentation) ages the claim that day: re-measure or withdraw.
 - Absolutes are not measurements. "Zero", "eliminates", "never", "guaranteed", "100%" describe an intent. Publish the measured rate and how it is measured. The check reports these words wherever they appear on a line that is not `certified`, "always" and "never" included. The fix is the measured rate, not another word.
 - Name a short time for what it is: an environment provisioned, a first case processed, a first use case in production. They differ by weeks.

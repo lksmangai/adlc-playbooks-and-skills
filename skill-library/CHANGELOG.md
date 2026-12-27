@@ -14,13 +14,13 @@ Eight practices from running agents in regulated, document-heavy service work, w
 - **One model between the systems.** `adlc-modernise/references/canonical-model.md`: business objects, an identity map, the authority for each field, and differences reported with their likely kind.
 - `adlc-go-live`'s checklist gains a line: what is said outside matches the evidence.
 - **The records read across.** The claims register is artefact AR-21 in `adlc/references/artefacts.md`. `state.py check` reports gate 5 recorded as passed while a claims register exists and has gaps. A capability that says nothing outside has no register, and that is not a finding.
-- `claims.py` compares like with like: two percentages, or two figures in one unit ("4 days" against "3 days"). A figure only one line gives, and a year, are not a conflict. A mistyped basis is reported once and not again as a conflict.
+- `claims.py` compares like with like: two percentages ("%" or "per cent"), two amounts in one currency, or two figures in one unit ("4 days" against "3 days"). "1,200" and "1200" are one number. A figure only one line gives, and a year, are not a conflict. A mistyped basis is reported once and not again as a conflict.
 - Unit economics has its own reference, `adlc-measure/references/unit-economics.md`.
 - **Finding them.** Six descriptions gained the words a person would type for these practices (`adlc-measure`, `adlc-architecture-review`, `adlc-human-loop`, `adlc-operate`, `adlc-modernise`, `adlc-discovery`). The router's index names every one, and the README's "what to say" table gives a phrase for each. Seventeen routing prompts were added and selection was measured again: 246 of 246 on three passes (`tests/ROUTING-RESULTS.md`).
 - **A first measurement of behaviour.** `tests/BEHAVIOUR-RESULTS.md`: four tasks, three runs each with the skill and without, scored on a rubric written first. The model alone avoided every failure the tasks set; the skill changed what the output contained on two of the four. The outputs are kept.
 - `claims.py quote <id>` prints one claim as the register words it, and refuses a claim that has a gap.
 - Two more things the checker refuses: a reference with text after its closing `Go deeper:` links, and a record under `.adlc/` that a script reads or writes and the README's table does not list.
-- 320 tests in this folder (22 new). Eighteen scripts in fifteen skills.
+- 321 tests in this folder (23 new). Eighteen scripts in fifteen skills.
 
 ## v2.2.0
 

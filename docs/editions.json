@@ -1,5 +1,5 @@
 {
-  "about": "What each edition added: the playbook section, and the skill reference that carries it. tools/check_links.py reads this and fails when a section is gone, a reference is gone, or the reference no longer links to the section.",
+  "about": "What each edition from 2.3.0 on added: the playbook section, and the skill reference that carries it. Earlier editions are in CHANGELOG.md and are not listed here. tools/check_links.py reads this and fails when a section is gone, a reference is gone, or the reference no longer links to the section.",
   "editions": {
     "2.3.0": [
       {
@@ -49,6 +49,12 @@
         "anchor": "canonical",
         "skill": "adlc-modernise",
         "reference": "canonical-model.md"
+      },
+      {
+        "playbook": "discovery-playbook",
+        "anchor": "questions",
+        "skill": "adlc-discovery",
+        "reference": "question-set.md"
       }
     ]
   }

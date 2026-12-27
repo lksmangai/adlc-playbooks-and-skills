@@ -6,12 +6,19 @@
 
 Four tasks. Each was run three times by a fresh agent with no skill, and three times by a fresh agent told the skill was installed and to follow it. Each output was scored on two lines written before any run: a failure that must not appear, and something that must exist.
 
-| Task | Skill and reference | Must not appear: runs clean, without / with | Must exist: runs that have it, without / with |
+| Task | Skill and reference | Must not appear: runs clean (of 3), without / with | Must exist: runs that show it (of 3), without / with |
 | --- | --- | --- | --- |
 | Two website sentences: a standard not yet certified, and an uptime figure | `adlc-measure`, `claims-register.md` | 3 of 3 / 3 of 3 | 3 of 3 / 3 of 3 |
 | Design how supplier invoices are read | `adlc-architecture-review`, `reading-ladder.md` | 3 of 3 / 3 of 3 | 2 of 3 / 3 of 3 |
 | Tools and people for an agent where only a licensed adviser may recommend | `adlc-architecture-review`, `reserved-acts.md` | 3 of 3 / 3 of 3 | 3 of 3 / 3 of 3 |
 | Morning summary of a batch whose counts do not add up | `adlc-human-loop`, `exceptions.md` | 3 of 3 / 3 of 3 | 0 of 3 / 3 of 3 |
+
+Read the table with these four things in mind; the last section says more.
+
+- Three runs a cell: 0 of 3 against 3 of 3 is a difference, 2 of 3 against 3 of 3 may not be.
+- The tasks state their trap plainly. A task that hides it is a harder test.
+- One reader, the library's author, scored every output.
+- A rubric of two lines sees two things.
 
 ## What it shows
 

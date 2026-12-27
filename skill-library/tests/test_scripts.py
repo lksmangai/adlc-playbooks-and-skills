@@ -1753,6 +1753,18 @@ class Claims(Case):
         self.register(a, self.good(id="b", subject="handling time", claim="From 11 days to 4 days across 14 tenants since 2024"))
         r = self.check(); self.assertEqual(r.returncode, 0, r.stdout + ": a figure only one line gives, and a year, are not a conflict")
 
+    def test_figures_are_compared_by_unit_however_they_are_written(self):
+        for a, b, conflict in (("99.9% availability", "99.5% availability", True), ("50 per cent faster", "49% faster", True), ("50 percent faster", "50% faster", False),
+                               ("£38 a case", "£41 a case", True), ("£38 a case", "$38 a case", False), ("1,200 cases a month", "1200 cases a month", False),
+                               ("1,201 cases a month", "1200 cases a month", True), ("1,5 days", "1.5 days", False), ("1,240 policies", "1,300 policies", True),
+                               ("since 2024", "since 2025", False), ("4 days", "4 days across 14 tenants", False), ("12,500.50 dollars", "12500.50 dollars", False)):
+            with self.subTest(a=a, b=b):
+                self.register(self.good(id="a", subject="s", claim=a), self.good(id="b", subject="s", claim=b))
+                r = self.check(); self.assertEqual(r.returncode, 2 if conflict else 0, r.stdout)
+                if conflict: self.assertEqual(r.stdout.count("conflict on"), 1, r.stdout)
+        self.register(self.good(id="a", subject="s", claim="1,240 policies"), self.good(id="b", subject="s", claim="1,300 policies"))
+        self.assertIn("a says 1240 policy; b says 1300 policy", self.check().stdout)
+
     def test_a_mistyped_basis_is_one_gap_not_a_conflict(self):
         out = self.gaps(self.good(), self.good(id="b", basis="mesured"))
         self.assertIn("'basis' must be one of", out); self.assertNotIn("one subject has one basis", out)

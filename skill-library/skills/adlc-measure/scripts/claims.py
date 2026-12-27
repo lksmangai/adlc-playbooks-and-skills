@@ -12,8 +12,8 @@ A claim fails when it has no evidence pointer, no named owner or no review date;
 population, sample or period; when its evidence is written as a file that is not there; when it is past its review date;
 when its words claim more than its basis allows (a present-tense word on a planned line, "certified" on an attested or
 aligned one, "compliant" on an aligned one, an absolute such as "zero" or "guaranteed" on anything not certified); or
-when two claims on one subject give different bases, or different figures in the same unit (two percentages, or
-"4 days" against "3 days"; a figure only one of them gives is not a conflict).
+when two claims on one subject give different bases, or different figures in the same unit (two percentages, two amounts
+in one currency, or "4 days" against "3 days"; a figure only one of them gives is not a conflict).
 
 Exit 0 the register holds (or the claim was printed), 2 it has gaps (each is printed; a claim with a gap is not
 quoted), 3 there is no register or no claim with that id, 4 it cannot be read, 1 the command could not be understood. Reads only. Standard library only.
@@ -28,22 +28,35 @@ PRESENT = re.compile(r"\b((we|it|they) (are|is)|is|are|has been|have been) (now 
 PLANNED_OK = re.compile(r"\b(target\w*|planned|expected|intend\w*|by (q[1-4]|20\d\d|january|february|march|april|may|june|july|august|september|october|november|december))\b", re.I)
 NOT_A_PERSON = {"tbd", "tbc", "todo", "none", "unknown", "owner", "team", "the", "marketing", "sales", "legal", "security", "compliance", "product",
                 "engineering", "platform", "everyone", "nobody", "someone", "department", "group", "of", "and", "n", "a"}
-FIGURE = re.compile(r"(?<![\w.])(\d+(?:[.,]\d+)?)\s?(%|[^\W\d_]+)?")
+FIGURE = re.compile(r"(?<![\w.,])([$£€¥₹])?\s?(\d+(?:[.,]\d+)*)\s?(%|per\s?cent\b|[^\W\d_]+)?")
 NOT_A_UNIT = {"to", "and", "or", "of", "in", "on", "for", "by", "at", "the", "a", "an", "is", "are", "from", "with", "per", "than", "over", "under", "since", "until", "as"}
 
 
+def number_of(n):
+    """1200, 1,200 and 1,200.5 are one number: a comma with three digits after it separates thousands. 1,5 is one and a half."""
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", n):
+        return n.replace(",", "")
+    return n.replace(",", ".")
+
+
 def figures(words):
-    """The figures in a sentence, by unit: {'%': {'99.9'}, 'day': {'11', '4'}}. A year is a date, not a figure."""
+    """The figures in a sentence, by unit: {'%': {'99.9'}, 'day': {'11', '4'}, '£': {'38'}}. A year is a date, not a figure."""
     out = {}
-    for n, unit in FIGURE.findall(words):
+    for money, n, unit in FIGURE.findall(words):
         unit = (unit or "").lower()
-        if re.fullmatch(r"(19|20)\d\d", n) and unit != "%":
+        if re.fullmatch(r"(19|20)\d\d", n) and unit != "%" and not money:
             continue
-        if unit in NOT_A_UNIT or not unit:
+        if money:
+            unit = money
+        elif unit == "%" or re.fullmatch(r"per\s?cent", unit):
+            unit = "%"
+        elif unit in NOT_A_UNIT or not unit:
             unit = ""
-        elif unit != "%" and len(unit) > 3 and unit.endswith("s"):
+        elif len(unit) > 4 and unit.endswith("ies"):
+            unit = unit[:-3] + "y"
+        elif len(unit) > 3 and unit.endswith("s") and not unit.endswith("ss"):
             unit = unit[:-1]
-        out.setdefault(unit, set()).add(n.replace(",", "."))
+        out.setdefault(unit, set()).add(number_of(n))
     return out
 
 
@@ -128,8 +141,8 @@ def check(d, today):
             for unit in sorted({u for r in rows for u in r[2] if u}):
                 have = [(r[0], r[2][unit]) for r in rows if unit in r[2]]
                 if len(have) > 1 and any(a[1] != b[1] for a in have for b in have):
-                    label = "" if unit == "%" else " " + unit
-                    out.append(f"conflict on '{s}': " + "; ".join(f"{k} says {', '.join(x + ('%' if unit == '%' else '') for x in sorted(v))}{label}" for k, v in have) + ". One figure, one home")
+                    show = (lambda x: x + "%") if unit == "%" else (lambda x: unit + x) if unit in "$£€¥₹" else (lambda x: f"{x} {unit}")
+                    out.append(f"conflict on '{s}': " + "; ".join(f"{k} says {', '.join(show(x) for x in sorted(v))}" for k, v in have) + ". One figure, one home")
     return out
 
 

@@ -76,6 +76,10 @@ class Playbooks(Copy):
         self.edit("playbooks/measurement-playbook/sitemap.xml", "<lastmod>2026-12-27", "<lastmod>2026-12-23")
         self.expect("sitemap.xml says the page last changed on 2026-12-23 and the page says 2026-12-27")
 
+    def test_a_footer_month_older_than_the_page(self):
+        self.edit("playbooks/qa-playbook/index.html", '<time datetime="2026-12">', '<time datetime="2026-11">')
+        self.expect("the footer says 2026-11 and the page metadata says it last changed on 2026-12-27")
+
     def test_a_page_with_no_edition_line(self):
         self.edit(self.OPS, "Edition ", "Printing ")
         self.expect("no edition line")
@@ -174,6 +178,18 @@ class Links(Copy):
     def test_an_address_listed_as_moved_that_is_still_published(self):
         self.edit("tools/moved.json", '"new-year-2027"', '"qa-playbook"')
         self.expect("tools/moved.json says qa-playbook has moved")
+
+    def test_a_guide_that_quotes_a_routing_figure_nobody_measured(self):
+        self.edit("skill-library/tests/results/measured.json", '"passed": 246', '"passed": 245')
+        self.expect('docs/getting-started.md does not quote the measured routing figure ("245 of 246"')
+
+    def test_a_behaviour_record_with_an_output_missing(self):
+        (self.repo / "skill-library/tests/results/behaviour-2026-12-27/batch-without-2.md").unlink()
+        self.expect("task 'batch' has 2 output(s) without the skill")
+
+    def test_a_data_file_in_another_shape_is_named_not_a_traceback(self):
+        self.edit("docs/editions.json", '"editions": {', '"editions": [], "was": {')
+        self.expect("docs/editions.json cannot be read")
 
     def test_library_zip_of_another_version(self):
         z = next((self.repo / "skill-library/dist").glob("adlc-skills-*.zip")); z.rename(z.with_name("adlc-skills-0.0.1.zip"))

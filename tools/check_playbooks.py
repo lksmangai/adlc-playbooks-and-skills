@@ -117,6 +117,9 @@ for b, s in docs.items():
         f.append(f'the folder is "{b}" and the page says its site is "{can.group(1) if can else "nothing"}": a folder carries the name of the path it is published at')
     stamp = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', s)
     site_map = root / b / 'sitemap.xml'
+    foot = re.search(r'<time datetime="(\d{4}-\d{2})">', s)
+    if stamp and foot and foot.group(1) != stamp.group(1)[:7]:
+        f.append(f'the footer says {foot.group(1)} and the page metadata says it last changed on {stamp.group(1)}: the month in the footer moves with the page')
     if site_map.exists():
         last = re.search(r'<lastmod>([^<]*)</lastmod>', site_map.read_text(encoding='utf-8'))
         if not stamp or not last or stamp.group(1) != last.group(1):
