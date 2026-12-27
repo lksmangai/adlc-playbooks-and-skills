@@ -74,6 +74,13 @@ def main():
         print("STOPPED: the records in this walk carry a person's name. Run again with --approver \"<your name>\".")
         return 2
     shutil.rmtree(WORK, ignore_errors=True); os.makedirs(os.path.join(WORK, ".adlc"))
+    trial = subprocess.run([sys.executable, L["gate"], "set", "9", "--status", "open", "--by", who, "--evidence", "a trial of the name", "--blocking", "1"],
+                           cwd=WORK, capture_output=True, text=True, env=ENV)
+    shutil.rmtree(WORK, ignore_errors=True); os.makedirs(os.path.join(WORK, ".adlc"))
+    if trial.returncode != 0:              # the gate record refuses a role, a team or the agent as the person who decided
+        print(f"STOPPED: \"{who}\" is not taken as a person's name: a role or a group cannot be asked about a decision. "
+              "Run again with --approver \"<your name>\".")
+        return 2
     today = datetime.datetime.now(datetime.timezone.utc).date()
     evaluate = os.path.join(HERE, "evaluate.py")
     from capability import agent, batch

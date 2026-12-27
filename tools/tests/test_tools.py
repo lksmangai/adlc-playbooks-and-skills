@@ -199,6 +199,14 @@ class Links(Copy):
             self.assertIn(needle, r.stdout)
         self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "impact.py"), "--nonsense"], env=ENV, capture_output=True, text=True).returncode, 1)
 
+    def test_a_guide_nothing_links_to(self):
+        (self.repo / "docs" / "orphan.md").write_text("# A guide nobody can find\n", encoding="utf-8")
+        self.expect("docs/orphan.md is linked from neither README.md nor another guide")
+
+    def test_a_new_section_missing_from_its_page_menu(self):
+        self.edit("playbooks/engineering-playbook/index.html", '<a href="#applicability">', '<a href="#controlregister">')
+        self.expect("engineering-playbook: the section #applicability is listed in docs/editions.json for 2.3.0 and is not in the page's side menu")
+
     def test_a_data_file_in_another_shape_is_named_not_a_traceback(self):
         self.edit("docs/editions.json", '"editions": {', '"editions": [], "was": {')
         self.expect("docs/editions.json cannot be read")
@@ -232,6 +240,16 @@ class ReleaseCheck(unittest.TestCase):
         tests = [l for l in r.stdout.splitlines() if l.startswith(("Skill library tests", "Repository tests"))]
         self.assertEqual(len(tests), 2); self.assertTrue(all("NOT RUN" in l and "PASS" not in l for l in tests), r.stdout)
         self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--fast"], env=ENV, capture_output=True, text=True).returncode, 1)
+
+
+class Package(unittest.TestCase):
+    def test_asking_for_help_packages_nothing(self):
+        tool, sums = ROOT / "skill-library" / "tools" / "package.py", ROOT / "skill-library" / "dist" / "SHA256SUMS"
+        before = (sums.read_bytes(), sums.stat().st_mtime_ns) if sums.exists() else None
+        r = subprocess.run([sys.executable, str(tool), "--help"], env=ENV, capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0); self.assertIn("--seal", r.stdout); self.assertNotIn("packaged and verified", r.stdout)
+        self.assertNotEqual(subprocess.run([sys.executable, str(tool), "--sael"], env=ENV, capture_output=True, text=True, timeout=60).returncode, 0)
+        self.assertEqual(before, (sums.read_bytes(), sums.stat().st_mtime_ns) if sums.exists() else None, "dist/ was rebuilt by a request for help")
 
 
 class Archive(unittest.TestCase):

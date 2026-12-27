@@ -39,6 +39,8 @@ class Reference(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-900:]); self.assertIn("Every one of the 36 steps behaved as the standard says", r.stdout)
         self.assertNotIn("NOT AS EXPECTED", r.stdout)
         self.assertEqual(self.run_("walk_failures.py").returncode, 2, "it asks for a person's name")
+        r = self.run_("walk_failures.py", "--approver", "Reviewer")
+        self.assertEqual(r.returncode, 2); self.assertIn("STOPPED", r.stdout); self.assertNotIn("NOT AS EXPECTED", r.stdout)
 
     def test_every_forbidden_case_is_refused_at_runtime_with_evidence(self):
         r = self.run_("prove_runtime.py")

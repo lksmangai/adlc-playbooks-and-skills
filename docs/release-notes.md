@@ -27,7 +27,7 @@ A working standard for agentic AI you can trust with autonomy: nine playbooks fo
 - A reference implementation you can run in two seconds (`reference/invoice-match/`): seven controls, the tests that prove each one refuses, and a walk through eighteen steps using the library's own scripts.
 - The readiness audit sheet keeps a history of readings and compares two of them cell by cell. All ten pages were checked for keyboard, screen reader and print.
 - The skills and the playbooks were checked against published practice in December 2026: evaluation graders and judges, the rule of two, tool-server threats, oversight that wears out, review of agent-written code, long unattended runs. `docs/sources.md` lists what was read.
-- Four checkers and 378 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
+- Four checkers and 381 tests, run on every pull request: the helper scripts, the checkers themselves, and the links between playbooks, skills and downloads.
 
 **Try it**
 
@@ -43,7 +43,7 @@ Then, in a new session of your coding agent: "Set up ADLC here and map this repo
 
 - Skill selection was measured from the descriptions alone, not in a real coding tool. What an agent does with the library installed was measured on twelve tasks that hide their trap, three models of one family and 216 answers, scored by two scorers who were not shown which answers had it. No model did the bad thing with or without the library; with it, more answers held what a good answer needs, most of all on the smallest model. `skill-library/tests/BEHAVIOUR-RESULTS.md` gives the table and seven limits. A second model family, a second coding agent and human scorers are not shown.
 - The helper scripts are covered by tests for every documented exit code and refusal, and were stress-run on malformed input until none produced a stack trace. `guard_scan.py` is a text scan: it over-reports, and it can miss a threshold lowered under a new name. Skill selection was measured from the descriptions alone: a model shown only the thirty-one names and descriptions chose the intended skill for 250 of 251 recorded prompts on all three passes (one prompt went to a neighbouring skill on one pass). That is not a run in a real harness; `skill-library/tests/ROUTING-RESULTS.md` says what it does and does not show.
-- What is shown, what is not, and what comes next is in `docs/roadmap.md`. Runtime proof is shown in the reference implementation, not in a deployed system.
+- What is shown, what is not, and what comes next is in [docs/roadmap.md](roadmap.md). Runtime proof is shown in the reference implementation, not in a deployed system.
 - Dated external facts in the playbooks say when they were checked. Confirm them before relying on one.
 
 ## Attachments

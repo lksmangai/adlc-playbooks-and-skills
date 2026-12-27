@@ -12,6 +12,13 @@ a version already recorded as published is never rebuilt)
 """
 import json, pathlib, shutil, subprocess, sys, tempfile, zipfile
 
+_known = {"--seal", "--published-zip"}
+_args = sys.argv[1:]
+if any(x in ("-h", "--help") for x in _args):
+    print(__doc__.strip()); sys.exit(0)                     # asking what it does changes nothing
+_odd = [x for i, x in enumerate(_args) if x not in _known and not (i and _args[i - 1] == "--published-zip")]
+if _odd:
+    sys.exit(f"error: {_odd[0]} is not an option here (--seal, --published-zip <file>, --help). Nothing was packaged.")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 try:                                               # a published version is never rebuilt: its file is on record
     _published = [r["version"] for r in json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))["released"]]

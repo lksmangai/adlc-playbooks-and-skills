@@ -219,6 +219,18 @@ for _dir in sorted((ROOT / "skill-library" / "tests" / "results").glob("evaluati
         _lost = [t for t in _tasks if not (_run / f"{t}.md").exists()]
         if _lost:
             fails.append(f"{_dir.relative_to(ROOT)}: run '{_run.name}' has no answer for {', '.join(_lost)}; the results table counts every one")
+# a guide nobody links to is a guide nobody finds
+_reach = (ROOT / "README.md").read_text(encoding="utf-8") + "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "docs").glob("*.md")))
+for _doc in sorted((ROOT / "docs").glob("*.md")):
+    if not re.search(r"\]\((?:docs/|\./)?" + re.escape(_doc.name) + r"(?:#[\w-]*)?\)", _reach.replace(_doc.read_text(encoding="utf-8"), "")):
+        fails.append(f"docs/{_doc.name} is linked from neither README.md nor another guide: add it to the README's list of guides")
+# every section an edition added can be found from its page's own menu
+for _edition, _rows in _data(_ed, "editions", dict).items():
+    for _r in _rows:
+        _page = books.get(_r["playbook"], "")
+        _menu = re.search(r'<(nav|aside)\b[^>]*id="sidenav"[^>]*>.*?</\1>', _page, re.S)
+        if _menu and f'id="{_r["anchor"]}"' in _page and f'href="#{_r["anchor"]}"' not in _menu.group(0):
+            fails.append(f'{_r["playbook"]}: the section #{_r["anchor"]} is listed in docs/editions.json for {_edition} and is not in the page\'s side menu')
 _guide = (ROOT / "docs" / "playbooks.md").read_text(encoding="utf-8")
 for _folder, _figs in re.findall(r"^\| [^|]+ \| `([\w-]+)` \| [^|]+ \| (\d+)(?: diagrams)? \|", _guide, re.M):
     _page = ROOT / "playbooks" / _folder / "index.html"

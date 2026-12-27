@@ -212,7 +212,7 @@ def main():
         if a.status == "passed" and a.blocking != 0:
             sys.exit("refused: 'passed' with blocking findings outstanding")
         if not names_a_person(a.by):
-            sys.exit("refused: --by must name the person who decided")
+            sys.exit("refused: --by must name the person who decided (a personal name, not a role, a team or the agent)")
         if not a.gate.strip() or not a.evidence.strip():
             sys.exit("refused: the gate and --evidence cannot be empty")
         if a.blocking < 0:

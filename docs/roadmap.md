@@ -11,6 +11,8 @@ Edition 2.3.0 set out to show three things beyond "the pages, the skills and the
 
 Next: the same pack run by someone else, on another family of models and in another coding agent, with people scoring. The tasks, the rubric and every answer are in the repository for that purpose.
 
+Smallest thing that would move this on: one real coding agent, fifty of the recorded prompts, one a session, scored with `routing_score.py`; and a second model family on the same twelve tasks with the same rubric and one person scoring without seeing the arm.
+
 ## 2. That the controls run and refuse in a running system
 
 | Shown | Not shown |
@@ -20,11 +22,15 @@ Next: the same pack run by someone else, on another family of models and in anot
 
 Next: the evidence row and the deny paths (Developer playbook, "Seen to run") applied to a capability in an environment like production, and the result published.
 
+Smallest thing that would move this on: `prove_runtime.py` adapted to one deployed capability with two tenants and real credentials, run by someone outside its team, with the evidence rows kept beside the gate record.
+
 ## 3. That the lifecycle holds together when things go wrong
 
 | Shown | Not shown |
 | --- | --- |
 | `reference/invoice-match/walk_failures.py`: a failed gate put again, a waiver that runs out, an approved key edited, a stale claim, a batch with items nobody can finish, a worse replacement model, an erasure request with a store nobody can clear, a stop and a rollback, a retirement. Thirty-six steps, each caught by a record or a control | The same over months and across teams: records written by different people, on different days, with real handovers |
+
+Smallest thing that would move this on: one team keeping the records of one real capability for a quarter and running `state.py check` weekly, with the findings published.
 
 ## Done in this edition from the earlier list
 

@@ -22,7 +22,8 @@ Eight additions to the playbooks and the skills, from practice in regulated, doc
   - *The lifecycle holds when it goes wrong.* `walk_failures.py`: nine failures in thirty-six steps, from a failed gate to a retirement, each caught by a record or a control.
 - Developer playbook: **Seen to run: three kinds of evidence, kept apart**. Engineering playbook: **Which controls apply: decided from facts, and recorded**, with three worked profiles. Operations playbook: **What an exercise leaves behind**. Measurement playbook: **Review capacity is a measure**.
 - `tools/release_check.py` runs every check in order and prints one report; what was not run is reported as not run. `tools/impact.py` says what a change touches before it is merged.
-- 378 tests: 323 for the skill library and 55 for the repository's checkers and the reference implementation.
+- Every section this edition added is in its page's side menu, and the check now requires it. A guide nothing links to is also refused. `package.py --help` prints what it does and packages nothing. `docs/maintaining.md` says what a release looks like before and after publishing.
+- 381 tests: 323 for the skill library and 58 for the repository's checkers and the reference implementation.
 - Playbook edition 2.3.0.
 
 - The poems have a repository and a site of their own: https://lksmangai.github.io/tamil-english-poems/. They were never part of the standard, and now this repository holds only the standard. Every address a poem had here forwards to its new one. The poems' checker and its tests went with them.

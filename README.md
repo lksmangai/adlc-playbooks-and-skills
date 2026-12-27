@@ -74,7 +74,7 @@ Every skill reads the repository's own profile first and uses its tools and its 
 | --- | --- |
 | [`playbooks/`](playbooks/) | Ten self-contained HTML pages: the front door, eight playbooks and the audit sheet. Open any `index.html` in a browser; nothing to install |
 | [`skill-library/`](skill-library/) | The skills, their index, routing test cases and four tools (check, package, install, identify). Version in `skill-library/VERSION` |
-| [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes, and the [sources](docs/sources.md) the skills were last checked against |
+| [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes, [what is shown and what comes next](docs/roadmap.md), and the [sources](docs/sources.md) the skills were last checked against |
 | [`reference/`](reference/) | A small capability you can run: manifest, one choke point, seven controls, control tests, proof of failure and an answer key. `python3 walk.py` takes it through eighteen steps with the skill library's own scripts |
 | [`tools/`](tools/) | `check_playbooks.py`, `check_links.py`, `check_live.py` and `archive.py`, with their own tests |
 | `.github/` | The automated check, and templates for issues and pull requests |
@@ -97,6 +97,8 @@ Every skill reads the repository's own profile first and uses its tools and its 
 python3 tools/check_playbooks.py                      # figures, indexes, links, lesson numbers, headings, reading time, licence
 python3 skill-library/tools/check_library.py          # skill structure, routing cases, links
 python3 tools/check_links.py                          # playbooks, skills and downloads agree
+python3 tools/release_check.py                        # all of these in one report: PASS, FAIL or NOT RUN for each (--quick leaves the tests out)
+python3 tools/impact.py                               # what an uncommitted change touches: removed ids, pages to publish, packages to rebuild
 python3 -m unittest discover -s skill-library/tests   # the helper scripts and the checker
 python3 -m unittest discover -s tools/tests           # the repository checkers and the reference implementation
 ```

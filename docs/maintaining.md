@@ -7,7 +7,7 @@ Each playbook is one hand-edited HTML file. Four things break when one is edited
 | What you changed | What else must change |
 | --- | --- |
 | Added or removed a figure | Renumber every later `id="fig-N"` and its caption; update in-text "Fig N" references; update the list and the count under "Figures in this playbook"; update any other playbook that cites the figure by number |
-| Added a section with an `id` | Add it to the sidebar navigation; if it introduces a term, add the term to that playbook's key terms |
+| Added a section with an `id` | Add it to the sidebar navigation, under the section it sits in and in page order (the menu is a selection, not every sub-heading; a section listed in `docs/editions.json` must be in it, and the check says so); if it introduces a term, add the term to that playbook's key terms |
 | Renamed or removed an `id` | Search all ten pages for links to it, including links from other playbooks |
 | Changed a shared number or name (stages, gates, rails, grades, levels, rungs) | Change it in all ten |
 
@@ -65,3 +65,30 @@ To send the repository to a reviewer as one file, and smaller where that helps: 
 - Before a release, `python3 tools/release_check.py` runs every check in order and prints one report: PASS, FAIL or NOT RUN for each, with the time it took. `--quick` leaves the two test suites out and says so.
 - After the release is published, download its `adlc-skills-<version>.zip`, run `python3 skill-library/tools/package.py --seal --published-zip <that file>` and commit `releases.json`. Naming the downloaded file records the hash of what people can actually get: a rebuild on another day or another Python is not always byte-identical, and `identify.py` compares against the hash on record. The check then fails if that version's changelog entry is ever edited. Until then the check prints a note that the version is not recorded as published, and any zip built from it is a pre-release build: `python3 skill-library/tools/identify.py <zip>` tells the two apart. Publish the files from the commit the tag points at, and do not hand out a zip under a version number before that.
 - To hand the skills to people who do not use git, run `python3 skill-library/tools/package.py` and attach the files from `skill-library/dist/` to the release.
+
+## A release, before and after: what you should see
+
+Three messages read like failures the first time. Before a release is published they are the correct state.
+
+**Before you publish**
+
+| Run | Expect |
+| --- | --- |
+| `python3 tools/release_check.py` | Nothing FAIL. Three lines NOT RUN: behaviour (measured separately, not a threshold), the published pages, and sealing |
+| `python3 skill-library/tools/check_library.py` | 0 failures, and the note "v<version> is not recorded as published" |
+| `python3 skill-library/tools/identify.py skill-library/dist/adlc-skills-<version>.zip` | Exit 2: "not recorded as published here", followed by the build record |
+
+**Publish**: tag `v<version>` on `main`, paste the notes from `docs/release-notes.md`, attach every file in `skill-library/dist/`.
+
+**After you publish**
+
+1. Download `adlc-skills-<version>.zip` from the release itself.
+2. `python3 skill-library/tools/package.py --seal --published-zip <that file>`
+3. Commit `skill-library/releases.json`. Do not edit the row by hand.
+
+| Then run | Expect |
+| --- | --- |
+| `python3 skill-library/tools/check_library.py` | 0 failures and no note |
+| `python3 skill-library/tools/identify.py <the downloaded zip>` | Exit 0: it is the published release |
+| `python3 skill-library/tools/package.py` | It refuses: a published version is never rebuilt. The next change starts by raising `VERSION` |
+
