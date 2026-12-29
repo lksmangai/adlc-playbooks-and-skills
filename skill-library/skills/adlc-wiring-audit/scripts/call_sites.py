@@ -12,6 +12,9 @@ Python sources only. Exit 2 when any control has fewer than --min uses (default 
 1 when a directory does not exist or the controls directory is outside --root.
 """
 import argparse, ast, pathlib, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 SKIP = {"tests", "test", "__pycache__", ".venv", "venv", "node_modules", ".git"}
 
@@ -85,9 +88,9 @@ def main():
             return ".".join([n.id] + parts[::-1]) if isinstance(n, ast.Name) else None
         for n in ast.walk(tree):
             if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load) and n.id in imported:
-                uses[imported[n.id]].append(f"{f.relative_to(root)}:{n.lineno}")
+                uses[imported[n.id]].append(f"{f.relative_to(root).as_posix()}:{n.lineno}")
             elif chains and isinstance(n, ast.Attribute) and dotted_name(n) in chains:
-                uses[chains[dotted_name(n)]].append(f"{f.relative_to(root)}:{n.lineno}")
+                uses[chains[dotted_name(n)]].append(f"{f.relative_to(root).as_posix()}:{n.lineno}")
     low = 0
     for p, sites in uses.items():
         sites = sorted(set(sites))

@@ -18,6 +18,9 @@ kind: source | agent | system | person | decision | document | exception | hub. 
 Step ids and track names are yours; the chart is written with ids of its own, so any name is safe to draw.
 """
 import argparse, json, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 KINDS = {"source", "agent", "system", "person", "decision", "document", "exception", "hub"}
 SHAPE = {"decision": ("{{", "}}"), "document": ("[/", "/]"), "hub": ("((", "))"), "source": ("([", "])")}

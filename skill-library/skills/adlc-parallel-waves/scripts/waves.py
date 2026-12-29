@@ -13,6 +13,9 @@ Exit 1 on a dependency cycle, a task depending on itself, an unknown dependency,
 is not in the shape above or a width below 1 - nothing is scheduled.
 """
 import argparse, json, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 SINGLE_WRITER = {".adlc/tasks.json", ".adlc/code-map.md", ".adlc/decisions.md", ".adlc/progress.md",
                  "AGENTS.md", "CLAUDE.md"}

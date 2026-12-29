@@ -246,10 +246,10 @@ for md in [SK / "adlc" / "SKILL.md", *sorted((SK / "adlc" / "references").glob("
 # every helper script has a test class
 _readme = (ROOT / "README.md").read_text(encoding="utf-8") if (ROOT / "README.md").exists() else ""
 _kept = re.search(r"Everything lives in `\.adlc/`(.*?)(?=^## |\Z)", _readme, re.S | re.M)
-for p in sorted(SK.glob("*/scripts/*.py")):
+for p in sorted(SK.glob("*/scripts/*.py"), key=lambda q: q.as_posix()):
     for rel in sorted(set(re.findall(r"\.adlc[/\\]{1,2}([A-Za-z0-9_-]+\.json)", p.read_text(encoding="utf-8")) + re.findall(r'"\.adlc", "([A-Za-z0-9_-]+\.json)"', p.read_text(encoding="utf-8")))):
         if _kept and f"`{rel}`" not in _kept.group(1):
-            fail(f"README.md: the table of what lives in .adlc/ has no row for `{rel}`, which {p.relative_to(ROOT)} reads or writes")
+            fail(f"README.md: the table of what lives in .adlc/ has no row for `{rel}`, which {p.relative_to(ROOT).as_posix()} reads or writes")
 tests_src = (ROOT / "tests" / "test_scripts.py").read_text(encoding="utf-8") if (ROOT / "tests" / "test_scripts.py").exists() else ""
 for p in sorted(SK.glob("*/scripts/*.py")):
     if f'script = "{p.relative_to(SK).as_posix()}"' not in tests_src:
@@ -309,7 +309,7 @@ try:                                               # was skill selection measure
     for d in sorted(p for p in SK.iterdir() if p.is_dir() and not p.name.startswith("_")):
         m_ = re.search(r'^description:\s*(.*)$', (d / "SKILL.md").read_text(encoding="utf-8"), re.M)
         h.update((d.name + "\n" + (m_.group(1) if m_ else "") + "\n").encode("utf-8"))
-    now = {"descriptions_sha256": h.hexdigest(), "cases_sha256": hashlib.sha256((ROOT / "tests" / "routing-cases.json").read_bytes()).hexdigest()}
+    now = {"descriptions_sha256": h.hexdigest(), "cases_sha256": hashlib.sha256((ROOT / "tests" / "routing-cases.json").read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
     changed = [k.split("_")[0] for k in now if stamp.get(k) != now[k]]
     if changed:
         print(f"note: the {' and the '.join(changed)} changed since skill selection was last measured ({stamp.get('date')}: {stamp.get('passed')}/{stamp.get('total')}). "

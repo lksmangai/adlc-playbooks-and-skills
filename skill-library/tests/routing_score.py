@@ -16,6 +16,9 @@ times, 1 unreadable input, a prompt that is not in the cases file, or a prompt t
 description as they stand, so the library check can say when either has changed since.
 """
 import argparse, collections, json, pathlib, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 
 class Parser(argparse.ArgumentParser):
@@ -91,7 +94,7 @@ def main():
             h.update((d.name + "\n" + (m.group(1) if m else "") + "\n").encode("utf-8"))
         out = lib / "tests" / "results" / "measured.json"; out.parent.mkdir(exist_ok=True)
         out.write_text(json.dumps({"date": datetime.date.today().isoformat(), "results": pathlib.Path(a.results).name, "passed": tot[0], "total": tot[1],
-                                   "runs_per_prompt": a.min_runs, "cases_sha256": hashlib.sha256(pathlib.Path(a.cases).read_bytes()).hexdigest(),
+                                   "runs_per_prompt": a.min_runs, "cases_sha256": hashlib.sha256(pathlib.Path(a.cases).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                                    "descriptions_sha256": h.hexdigest()}, indent=2) + "\n", encoding="utf-8")
         print(f"stamped {out.relative_to(lib)}")
     never = [k for k in expected if not got.get(k)]

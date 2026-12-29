@@ -16,6 +16,9 @@ understood. Prefer the repository's own
 change guard where one exists.
 """
 import argparse, fnmatch, json, os, re, subprocess, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 DEFAULT_PROTECTED = [".github/workflows/*", ".github/CODEOWNERS", "CODEOWNERS", ".claude/settings.json", ".claude/hooks/*",
                      ".mcp.json", ".cursor/mcp.json", ".cursor/hooks.json", ".vscode/mcp.json", ".codex/config.toml", ".gemini/settings.json", ".github/hooks/*",

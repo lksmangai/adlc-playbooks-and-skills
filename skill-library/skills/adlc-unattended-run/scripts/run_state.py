@@ -20,6 +20,9 @@ damaged is never read as "fine": status answers 4 and fix-cycle answers 2.
 Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, atexit, datetime, json, os, subprocess, sys, time
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 D = ".adlc"
 DEFAULTS = {"EXECUTION": "attended", "SIGNOFF": "person", "CONTINUE": "stop"}

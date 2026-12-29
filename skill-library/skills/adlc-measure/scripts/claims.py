@@ -19,6 +19,9 @@ Exit 0 the register holds (or the claim was printed), 2 it has gaps (each is pri
 quoted), 3 there is no register or no claim with that id, 4 it cannot be read, 1 the command could not be understood. Reads only. Standard library only.
 """
 import argparse, datetime, json, os, pathlib, re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 BASES = ("certified", "attested", "aligned", "measured", "planned")
 ABSOLUTE = re.compile(r"\b(zero|eliminat\w+|never|guarantee\w*|100\s?%|always|fully|impossible)\b", re.I)

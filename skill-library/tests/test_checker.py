@@ -410,7 +410,7 @@ class Install(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
 
     def run_it(self, *args):
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / "install.py"), *args], env={**ENV, "HOME": str(self.tmp / "home")}, capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "install.py"), *args], env={**ENV, "HOME": str(self.tmp / "home"), "USERPROFILE": str(self.tmp / "home")}, capture_output=True, text=True, timeout=120)
         self.assertNotIn("Traceback", r.stderr)
         return r
 

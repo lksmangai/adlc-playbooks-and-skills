@@ -7,6 +7,9 @@ Runs the agent's own tests, sends it one refund nobody approved, then runs the l
 Exit 0 the demo showed what it says it shows, 1 it did not. Standard library only; writes nothing.
 """
 import pathlib, re, subprocess, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCAN = HERE.parent / "skill-library" / "skills" / "adlc-wiring-audit" / "scripts" / "call_sites.py"

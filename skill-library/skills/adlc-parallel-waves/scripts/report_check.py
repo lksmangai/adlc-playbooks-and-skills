@@ -7,6 +7,9 @@ A report that says done with unmet criteria or failing tests is read as partial.
 tests run is accepted, with a note: the coordinator decides whether that task could be done untested.
 """
 import json, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 REQUIRED = {"task_id": str, "status": str, "files_modified": list, "files_created": list, "tests": dict,
             "criteria": list, "blockers": list, "decisions": list, "error": (str, type(None))}

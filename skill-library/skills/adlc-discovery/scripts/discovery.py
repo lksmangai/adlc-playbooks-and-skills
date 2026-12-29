@@ -22,6 +22,9 @@ answer is true, and it does not try: those are for the playback and the people w
 Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, atexit, datetime, hashlib, json, os, re, sys, time
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 PATH = os.path.join(".adlc", "discovery.json")
 

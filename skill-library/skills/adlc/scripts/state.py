@@ -28,6 +28,9 @@ It writes nothing. It cannot tell whether a decision was right: it tells you tha
 Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, json, os, re, subprocess, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILLS = os.path.normpath(os.path.join(HERE, "..", ".."))

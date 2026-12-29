@@ -14,6 +14,9 @@ All the skills are copied, because they hand work to each other. Nothing outside
 Exit 0 copied (or would copy), 2 refused, 1 cannot be read.
 """
 import argparse, pathlib, shutil, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 PROJECT = {"claude": ".claude/skills", "copilot": ".github/skills", "cursor": ".cursor/skills", "antigravity": ".agents/skills", "codex": ".agents/skills"}

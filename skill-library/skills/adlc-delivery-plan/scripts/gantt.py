@@ -14,6 +14,9 @@ plan.json:
 Dates are ISO and inclusive. Colours are one per kind of work; keep them the same across documents.
 """
 import argparse, datetime as dt, json, sys, re
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 from html import escape
 
 DEFAULT = {"discovery": "#6E6E78", "data": "#2E7D8F", "build": "#3C8C4A", "test": "#7A4FBF", "parallel": "#C8873A", "deploy": "#2F4470"}

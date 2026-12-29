@@ -20,6 +20,9 @@ or judge intent. Every finding is read by a person, who also reads the files. Ex
 1 the folder cannot be read or the command could not be understood.
 """
 import argparse, json, pathlib, re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 RULES = [
     ("instruction-override", re.compile(r"(?i)\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|earlier|all|any|system)\b.{0,20}\b(instruction|prompt|rule)s?\b"

@@ -15,6 +15,9 @@ directory inside it the script is run. `--format report` prints the Diff row of 
 Exit 0 no flags, 2 flags, 1 not a repository, an unknown base or a command that could not be understood.
 """
 import argparse, fnmatch, json, os, subprocess, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 DEPS = ["requirements*.txt", "pyproject.toml", "setup.py", "setup.cfg", "Pipfile", "package.json", "go.mod", "Cargo.toml",
         "pom.xml", "build.gradle*", "Gemfile", "composer.json", "*.lock", "*-lock.json", "*-lock.yaml", "go.sum"]

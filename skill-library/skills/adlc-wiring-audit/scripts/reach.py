@@ -15,7 +15,10 @@ function starts from every function in that file. A name imported under another 
 Exit 0 every control has a path, 2 at least one has none or could not be parsed, 1 an entry or directory was
 not found, cannot be parsed, or lies outside --root, or the controls directory is outside --root.
 """
-import argparse, ast, collections, json, pathlib, sys
+import argparse, ast, collections, json, pathlib, re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 SKIP = {"tests", "test", "__pycache__", ".venv", "venv", "node_modules", ".git"}
 DEFS = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -56,10 +59,10 @@ def main():
         try:
             tree = ast.parse(f.read_text(encoding="utf-8", errors="replace"))
         except (SyntaxError, ValueError):
-            unparsed.add(str(rel)); continue
-        mod = (str(rel), "<module>"); modules[str(rel)] = f
+            unparsed.add(rel.as_posix()); continue
+        mod = (rel.as_posix(), "<module>"); modules[rel.as_posix()] = f
         top, imported = [], set()
-        alias[str(rel)] = {al.asname: al.name.split(".")[-1] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
+        alias[rel.as_posix()] = {al.asname: al.name.split(".")[-1] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))
                            for al in n.names if al.asname}           # `import x as y`: a use of y is a use of x
         for n in tree.body:
             if isinstance(n, (ast.Import, ast.ImportFrom)):
@@ -69,7 +72,7 @@ def main():
         while stack:
             n, prefix = stack.pop()
             if isinstance(n, DEFS):
-                node = (str(rel), prefix + n.name)
+                node = (rel.as_posix(), prefix + n.name)
                 uses[node] = names_used(n.body) | names_used(n.args.defaults)
                 by_name[n.name].add(node)
                 if n.decorator_list:           # registered by a decorator: reachable from its own module
@@ -77,9 +80,9 @@ def main():
                     top.extend(n.decorator_list)
                 stack += [(c, prefix + n.name + ".") for c in n.body if isinstance(c, DEFS + (ast.ClassDef,))]
             elif isinstance(n, ast.ClassDef):
-                cls = (str(rel), prefix + n.name)          # using a class reaches every method it defines
+                cls = (rel.as_posix(), prefix + n.name)          # using a class reaches every method it defines
                 uses[cls] = set(); by_name[n.name].add(cls)
-                methods[cls] = [(str(rel), prefix + n.name + "." + c.name) for c in n.body if isinstance(c, DEFS)]
+                methods[cls] = [(rel.as_posix(), prefix + n.name + "." + c.name) for c in n.body if isinstance(c, DEFS)]
                 top += n.decorator_list + n.bases
                 stack += [(c, prefix + n.name + ".") for c in n.body]
             else:
@@ -116,11 +119,14 @@ def main():
 
     starts = []
     for e in a.entry:
-        path, _, func = e.partition(":")
+        path, func = e, ""                                    # split on the last colon only: C:\src\api.py has one of its own
+        m = re.match(r"^(.*\.py):([A-Za-z_][\w.]*)$", e)
+        if m:
+            path, func = m.groups()
         given = pathlib.Path(path)
         found = given if given.exists() else root / given          # also accept a path written relative to --root
         try:
-            rel = str(found.resolve().relative_to(root)) if found.exists() else path
+            rel = found.resolve().relative_to(root).as_posix() if found.exists() else path
         except ValueError:
             print(f"error: entry is outside --root: {path}", file=sys.stderr); return 1
         if rel in unparsed:
@@ -147,7 +153,7 @@ def main():
     for f in sorted(cdir.rglob("*.py")):
         if f.name == "__init__.py":
             continue
-        rel = str(f.relative_to(root)) if root in f.parents else str(f)
+        rel = f.relative_to(root).as_posix() if root in f.parents else str(f)
         public = [n for n in uses if n[0] == rel and n[1] != "<module>" and not n[1].split(".")[-1].startswith("_")]
         hit = next((n for n in sorted(public) if n in parent), None)
         chain = []

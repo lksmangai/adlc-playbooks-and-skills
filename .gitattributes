@@ -1,0 +1,8 @@
+# One line ending everywhere, so a checkout on Windows gives the same bytes the checksums and the routing stamp were made from.
+* text=auto eol=lf
+*.skill binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary

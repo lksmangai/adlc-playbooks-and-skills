@@ -22,6 +22,9 @@ This reads only. It writes nothing. Exit 1 is a command that could not be unders
 Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, datetime, json, os, pathlib, re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 NOT_A_PERSON = {"tbd", "todo", "n/a", "na", "none", "unknown", "owner", "someone", "team", "the", "data", "platform", "agent", "ai", "bot",
                 "system", "tbc", "pending", "nobody", "anyone", "everyone", "client", "customer", "lead", "manager", "ops", "support",

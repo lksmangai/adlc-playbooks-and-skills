@@ -24,6 +24,9 @@ a waiver with no reason, measure or readable end date, is read as open (2): nobo
 Run it from anywhere inside the repository: the records are read at its root.
 """
 import argparse, atexit, datetime, json, os, re, sys, hashlib, time
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 PATH = os.path.join(".adlc", "gates.json")
 

@@ -17,6 +17,9 @@ read, holds no requirement rows, the --csv file cannot be written or the command
 Never claim coverage without running this first.
 """
 import argparse, csv, json, re, sys, zipfile
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 from html import unescape
 
 

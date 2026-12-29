@@ -13,6 +13,9 @@ appended. Prompts are compared without case or extra spaces and written as the c
 Exit 0 written or listed, 1 refused.
 """
 import argparse, json, pathlib, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 
 class Parser(argparse.ArgumentParser):

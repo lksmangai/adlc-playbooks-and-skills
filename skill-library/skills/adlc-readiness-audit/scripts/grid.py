@@ -7,6 +7,9 @@ Exit 0 when the rung (if given) is within the cap, 2 when it exceeds it, 1 on a 
 The rail and stage names below are the audit sheet's; change them there and here together.
 """
 import re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked: a name in another script must not crash
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 RAILS = ["Evaluation & observability", "Security & guardrails", "Governance & oversight", "Cost & token economics",
          "Context & memory", "Value & outcome", "Reliability & recovery"]
