@@ -9,7 +9,7 @@ Your agent has an approval gate. The gate has tests. The tests pass. **Does anyt
 That is real output from a small agent in this repository. Run it yourself, with nothing to install:
 
 ```
-git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git
+git clone --depth 1 https://github.com/lksmangai/adlc-playbooks-and-skills.git
 cd adlc-playbooks-and-skills
 python3 demo/run.py
 ```

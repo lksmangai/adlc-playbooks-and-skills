@@ -17,7 +17,7 @@ Requirements: Python 3.9 or later for the helper scripts. No packages.
 | You want | Do this |
 | --- | --- |
 | Everything, no git | On the repository page: **Code > Download ZIP**. The skills are in `skill-library/skills/` |
-| Everything, with updates | `git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git`, then `git pull` later |
+| Everything, with updates | `git clone --depth 1 https://github.com/lksmangai/adlc-playbooks-and-skills.git` (the latest copy only, about a tenth of the full history), then `git pull` later |
 | One skill | Download its `.skill` file from [`skill-library/dist/`](../skill-library/dist/) (open the file, then **Download raw file**). It is a ZIP of that skill's folder; rename it to `.zip` to unpack it, or add it in the Claude app as it is |
 | A fixed version | The **Releases** page: the source ZIP for that version, and the packaged files if they are attached |
 
