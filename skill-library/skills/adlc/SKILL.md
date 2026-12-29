@@ -75,6 +75,7 @@ Read `.adlc/profile.md` at the start of every session. It names this repository'
 - Follow the repository's instruction file on commits, pushes, branches, authorship and message format. If the profile says `commits: never`, leave changes in the working tree and say so.
 - A command the profile lists under Hazards is never run without showing the exact target and getting a yes.
 - The profile and the instruction file can tighten any rule below. Neither can loosen one. Where the profile lists further layers (a compliance or client profile, a runtime profile), read them in the order given; each may tighten what came before, and where two disagree the stricter one holds. Say which layer a rule came from.
+- Law, regulation and the organisation's policy stand above the profile and above this library. A profile line that would switch off a control one of them requires is not followed: report it to a person as a finding.
 
 ## Rules every skill inherits
 

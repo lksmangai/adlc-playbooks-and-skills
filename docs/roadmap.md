@@ -44,6 +44,10 @@ A format number on every record and a refusal of one written by a later script. 
 4. The wiring scan for a second language. Today it reads Python only.
 5. A migration command for the day a record's format does change.
 6. Evidence freshness by kind of artefact, beyond the claims register's review date and the gate's digest.
+7. Skill selection when an agent shows only the start of each description. Measured once, on 2.2.0: 211 of 229. The misses fall on `adlc-frame-brief`, `adlc-harness-guard`, `adlc-model-change` and `adlc-operate`, whose first words should say what people ask for. Changing them means measuring again.
+8. A runner for the pressure cases that fixes the scoring lines before the first run and keeps the arm from the scorer.
+9. For adopters, as mappings and not as new skills: an organisation profile above the repository's, one table of who designs, runs and answers for each control, each threat set beside its control and its test, and what applies to an agent that is not a coding agent.
+10. Two more worked examples, one heavy on documents and one that acts for a customer, and one capability kept under these records for a quarter.
 
 ## What will not change
 

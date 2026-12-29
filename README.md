@@ -29,6 +29,8 @@ A working standard for building AI agents you can trust to act, in two forms. MI
 - **Thirty-one skills** for your coding agent. Each is a short instruction file, and fifteen of them carry small Python scripts for whatever should be computed and not guessed.
 - **Nine playbooks** for people, which explain each practice once and say why.
 
+New in 2.4.0: [release notes](docs/release-notes.md). Too much for a first week? [Start smaller](docs/getting-started.md#starting-smaller-than-the-set).
+
 ## Install the skills
 
 **Claude Code**, inside a session:
@@ -54,10 +56,10 @@ Then start a new session and ask in your own words:
 | "Which controls actually run?" | Six scans, wiring coverage and an order to fix things in |
 | "Write a test for the approval gate" | A test seen to fail with the gate removed, then to pass with it back |
 | "Review this PR" | Findings with file, line and severity, each S1 and S2 checked by a second pass that tries to disprove it |
-| "/adlc We fixed it. Where else do we do this?" | The same fault, searched for across the repository |
-| "/adlc Is this repo ready for coding agents?" | Ten yes-or-no checks with evidence, and the one to fix first |
+| "We fixed it. Where else do we do this?" | The same fault, searched for across the repository |
+| "Is this repo ready for coding agents?" | Ten yes-or-no checks with evidence, and the one to fix first |
 
-You never need a skill's name. If a request goes to the wrong place, start it with `/adlc` (`/adlc-skills:adlc` with the plugin), as the last two do. The [catalogue](docs/skills.md) has all thirty-one.
+You never need a skill's name. If a request goes to the wrong place, start it with `/adlc` (`/adlc-skills:adlc` with the plugin). The [catalogue](docs/skills.md) has all thirty-one.
 
 ## You do not need all of it
 

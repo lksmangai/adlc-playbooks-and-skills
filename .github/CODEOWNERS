@@ -1,0 +1,6 @@
+# Every change is reviewed by the owner. The skills tell agents to leave protected paths alone; these are this repository's.
+*                      @lksmangai
+/.github/              @lksmangai
+/skill-library/skills/ @lksmangai
+/skill-library/tools/  @lksmangai
+/tools/                @lksmangai

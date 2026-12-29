@@ -40,7 +40,12 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | a skill, plugin or tool server from someone else, `skill_scan.py` | adlc-harness-guard |
 | waiver, override, `.adlc/no-waiver`, evidence digest | adlc-gate-record |
 | on the loop, sampled review, stop control | adlc-human-loop |
-| fine-tune, adapter, quantise, checkpoint, promotion in the registry | adlc-model-change |
+| fine-tune, adapter, quantise, checkpoint, promotion in the registry, "a new model version is out" | adlc-model-change |
+| deploy, ship it, roll out, canary, roll back, "release this change" (a capability already live) | adlc-operate |
+| first launch, "are we ready to go live" | adlc-go-live |
+| guardrail on the coding agent, "the agent may not edit this", protected file | adlc-harness-guard |
+| "which idea should we build first", "is this worth an agent" | adlc-frame-brief |
+| sign-off, "who signs this off", record the decision | adlc-gate-record |
 | implement, add a feature, refactor, test first | adlc-build-change |
 | trigger, inbox, review queue, approval screen | adlc-human-loop |
 | code review, PR review, "is this ready to merge", finding with file:line | adlc-code-review |

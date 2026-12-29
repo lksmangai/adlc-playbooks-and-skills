@@ -67,7 +67,7 @@ A coding agent does not always show the model every description in full. Claude 
 - The eight prompts that should load nothing loaded nothing in every pass of both.
 - The misses fall on skills whose name does not say what they are asked for: `adlc-frame-brief` and `adlc-harness-guard` most, then `adlc-model-change` and `adlc-operate`.
 - A request sent to the router `adlc` is not lost: the router's own precedence list and index then choose. That second step is not scored here.
-- These two were measured on 2.2.0 and were not repeated for 2.3.0; the six longer descriptions add about 300 characters to the listing.
+- These two shortened runs were measured on 2.2.0 only. They were not repeated for 2.3.0 or 2.4.0, whose longer descriptions add about 900 characters to the listing. The full-description run in the table above was repeated for both.
 - These are not stamped: the stamp is for the full descriptions. The results are `results/2026-12-26-run11-short.jsonl` and `results/2026-12-26-run11-names.jsonl`, against the same cases file as the last stamped run.
 
 What to do about it is in the README: raise the budget where the agent lets you, and keep the first sentence of a description the one that says what the skill is for.

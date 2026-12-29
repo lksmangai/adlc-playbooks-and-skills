@@ -14,6 +14,8 @@ Changes to the repository as a whole. The skill library keeps its own detailed l
 - The front page was rewritten. The acknowledgements moved to `docs/acknowledgements.md`.
 - A field report template, for what a scan found on real code.
 - Seven skill descriptions name the new practices, and skill selection was measured again: 260 of 261 prompts on all three passes.
+- The helper scripts' tests and the demo now also run on Windows and macOS on every change. Workflow actions are pinned to a commit, and a CODEOWNERS file names the reviewer.
+- Which rule wins when law, policy, the playbooks, a repository's profile and a request disagree: `docs/how-they-fit.md` and the router skill.
 - 393 tests: 331 for the skill library and 62 for the repository's checkers, the demo and the reference implementation.
 
 ## 2.3.0 - 2026-12-27
