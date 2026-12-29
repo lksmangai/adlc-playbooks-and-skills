@@ -59,6 +59,10 @@ Ceilings bound how long a run goes on. They do not bound what it can reach. Sett
 
 If the place the run executes has none of these, say so before starting and run attended.
 
+## Whether this repository can carry it
+
+Checks 1, 2, 4 and 9 in **adlc-codebase-onboard** (`ready-for-agents.md`) are answered *yes*: it builds, its tests run locally, they give the same answer twice, and the guards refuse. With any of them missing, run attended.
+
 ## The stop record
 
 | State | When | Carries |

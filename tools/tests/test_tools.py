@@ -73,12 +73,12 @@ class Playbooks(Copy):
         self.expect("the page links to LICENSE.txt and the folder does not hold it")
 
     def test_a_sitemap_date_the_page_does_not_share(self):
-        self.edit("playbooks/measurement-playbook/sitemap.xml", "<lastmod>2026-12-27", "<lastmod>2026-12-23")
-        self.expect("sitemap.xml says the page last changed on 2026-12-23 and the page says 2026-12-27")
+        self.edit("playbooks/measurement-playbook/sitemap.xml", "<lastmod>2026-12-29", "<lastmod>2026-12-23")
+        self.expect("sitemap.xml says the page last changed on 2026-12-23 and the page says 2026-12-29")
 
     def test_a_footer_month_older_than_the_page(self):
         self.edit("playbooks/qa-playbook/index.html", '<time datetime="2026-12">', '<time datetime="2026-11">')
-        self.expect("the footer says 2026-11 and the page metadata says it last changed on 2026-12-27")
+        self.expect("the footer says 2026-11 and the page metadata says it last changed on 2026-12-29")
 
     def test_a_page_with_no_edition_line(self):
         self.edit(self.OPS, "Edition ", "Printing ")
@@ -180,8 +180,8 @@ class Links(Copy):
         self.expect("tools/moved.json says qa-playbook has moved")
 
     def test_a_guide_that_quotes_a_routing_figure_nobody_measured(self):
-        self.edit("skill-library/tests/results/measured.json", '"passed": 250', '"passed": 249')
-        self.expect('docs/getting-started.md does not quote the measured routing figure ("249 of 251"')
+        self.edit("skill-library/tests/results/measured.json", '"passed": 260', '"passed": 259')
+        self.expect('docs/getting-started.md does not quote the measured routing figure ("259 of 261"')
 
     def test_a_behaviour_record_with_an_output_missing(self):
         (self.repo / "skill-library/tests/results/behaviour-2026-12-27/batch-without-2.md").unlink()

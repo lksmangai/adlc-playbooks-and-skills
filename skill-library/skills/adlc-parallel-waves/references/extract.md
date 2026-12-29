@@ -4,7 +4,7 @@
 {
   "hub_files": ["src/core/types.py"],
   "tasks": [
-    {"id": "T1", "deps": [], "writes": ["api/quote.py"], "reads": ["src/core/types.py"], "size": "M"},
+    {"id": "T1", "deps": [], "writes": ["api/quote.py"], "reads": ["src/core/types.py"], "size": "M", "reqs": ["FR-004"]},
     {"id": "T6", "deps": ["T1"], "writes": null, "reads": [], "size": "L"}
   ]
 }
@@ -16,6 +16,7 @@
 | `deps` | Task ids that must be done first. A cycle is an error |
 | `writes` | Every file the task will create or change. `null` if you cannot say - the task then runs alone |
 | `reads` | Files it depends on reading but will not change |
+| `reqs` | The requirement ids the task serves. The scheduler ignores it; **adlc-requirements** reads it to find a requirement no task serves |
 | `size` | S, M or L. Recorded for cost by size class |
 | `hub_files` | Files most of the codebase imports. Take the top entries by inbound references from `.adlc/code-map.md`. A task that edits one runs alone |
 

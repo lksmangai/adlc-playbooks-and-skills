@@ -1,6 +1,6 @@
 # What is shown, what is not, and what comes next
 
-Edition 2.3.0 set out to show three things beyond "the pages, the skills and the downloads agree with each other". Each is now shown in part. This page says how far, so that nobody quotes it further than it goes.
+Two writers on one record at once are now both kept (2.4.0). Edition 2.3.0 set out to show three things beyond "the pages, the skills and the downloads agree with each other". Each is now shown in part. This page says how far, so that nobody quotes it further than it goes.
 
 ## 1. That the skills change what an agent does
 
@@ -38,9 +38,12 @@ A format number on every record and a refusal of one written by a later script. 
 
 ## Still to do
 
-1. Two writers on one record at once: the scripts replace a file whole, so the later writer wins. A test and a lock.
-2. A migration command for the day a record's format does change.
-3. Evidence freshness by kind of artefact, beyond the claims register's review date and the gate's digest.
+1. The pressure cases (`skill-library/tests/PRESSURE-CASES.md`): written, not run.
+2. A pre-tool hook that ships with the plugin, in observe mode first.
+3. A program that compares a manifest with the policy an engine enforces.
+4. The wiring scan for a second language. Today it reads Python only.
+5. A migration command for the day a record's format does change.
+6. Evidence freshness by kind of artefact, beyond the claims register's review date and the gate's digest.
 
 ## What will not change
 

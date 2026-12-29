@@ -4,7 +4,7 @@ description: "Record, check or audit a delivery gate so that it holds: write the
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Gate record

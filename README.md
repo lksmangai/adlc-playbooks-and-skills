@@ -1,49 +1,82 @@
-# ADLC playbooks and skills
+# ADLC: find the agent safety controls that never run
 
 [![check](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml/badge.svg)](https://github.com/lksmangai/adlc-playbooks-and-skills/actions/workflows/check.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-[![Build agents that run, not agents that exist](playbooks/engineering-playbook/og-card.png)](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/)
+Your agent has an approval gate. The gate has tests. The tests pass. **Does anything call it?**
 
-**A working standard for agentic AI you can trust with autonomy - free to download, use and change.**
+![Terminal output of demo/run.py. Four control tests pass. A refund of 9000 that nobody approved is paid. The wiring scan then shows approval.py with 0 uses, declared and not wired, and wiring coverage of 2 out of 3](demo/output.svg)
 
-Most teams building AI agents can show you their safety controls in code. Fewer can show which of those controls is actually called when a real request runs. This repository is how to close that gap, in two forms:
+That is real output from a small agent in this repository. Run it yourself, with nothing to install:
 
-- **Nine playbooks** that explain the standard, lesson by lesson, for people.
-- **Thirty-one skills** that carry the same standard out inside a repository, for an AI coding agent to follow.
+```
+git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git
+cd adlc-playbooks-and-skills
+python3 demo/run.py
+```
 
-A playbook explains a practice once and says why. A skill does it every time: what to read first, which template to fill, which command produces the number, and when to stop and ask a person. Each playbook names the skills that carry it out, and each skill links back to the section it implements.
+Then point the same scan at your own Python code:
 
-## Try it in ten minutes
+```
+python3 skill-library/skills/adlc-wiring-audit/scripts/call_sites.py src/controls --root src
+```
 
-1. **Read** the [Engineering playbook](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/): the summary and lessons 00 to 03 give you the vocabulary.
-2. **Install** the skills where your coding agent loads them. They are plain `SKILL.md` folders, so the same ones work in Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex and any other agent that reads the open Agent Skills format; only the folder differs. For Claude Code, in the repository you want to work in:
+It reads your source, runs none of it and sends nothing anywhere. A control with no caller is a finding. A control with a caller is only a lead: open it and look.
 
-   ```
-   git clone https://github.com/lksmangai/adlc-playbooks-and-skills.git /tmp/adlc
-   mkdir -p .claude/skills
-   cp -r /tmp/adlc/skill-library/skills/adlc* .claude/skills/
-   ```
+## What this is
 
-   | Coding agent | Copy into (one repository) |
-   | --- | --- |
-   | Claude Code | `.claude/skills/` |
-   | GitHub Copilot | `.github/skills/` |
-   | Cursor | `.cursor/skills/` |
-   | Google Antigravity | `.agents/skills/` |
-   | OpenAI Codex | `.agents/skills/` |
+A working standard for building AI agents you can trust to act, in two forms. MIT licence, no account, no telemetry, no packages.
 
-3. **Ask**, in a new session: *"Set up ADLC here and map this repo."* It reads the code and writes a profile, a code map and an inventory. It changes nothing else.
-4. **Then ask** the question this standard starts from: *"Which controls actually run?"*
+- **Thirty-one skills** for your coding agent. Each is a short instruction file, and fifteen of them carry small Python scripts for whatever should be computed and not guessed.
+- **Nine playbooks** for people, which explain each practice once and say why.
 
-No git? Use **Code > Download ZIP** on this page, or take a single skill as a `.skill` file from [`skill-library/dist/`](skill-library/dist/).
+## Install the skills
 
-Python 3.9 or later for the helper scripts; no packages, no service, no cost. Or let one command do the copying: `python3 skill-library/tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`). Add `--user` to install for all your repositories: that works for Claude Code, Copilot, Antigravity and Codex, and for Cursor the script asks you to name the folder with `--dest`. The folders for each agent, for one repository or for all of yours, and the fuller set-up are in [Getting started](docs/getting-started.md).
+**Claude Code**, inside a session:
 
-## Three ideas worth taking
+```
+/plugin marketplace add lksmangai/adlc-playbooks-and-skills
+/plugin install adlc-skills@adlc
+```
 
-- **A control is graded by evidence, not existence.** Absent, declared, wired, evidenced, self-verifying. "We have a policy" is declared. "The build fails when it is removed, and we watched it fail" is evidenced.
-- **Autonomy is capped by the weakest rail.** Seven rails are graded; an agent's permitted autonomy is set by the lowest, not the average.
-- **A requirement is a sentence that can be failed.** Every prohibition gets its own must-not-happen test, and that test alone can block a release.
+**Copilot, Cursor, Antigravity, Codex**, or Claude Code without the plugin. From the repository you want them in:
+
+```
+python3 <path-to-the-clone>/skill-library/tools/install.py --agent copilot   # or cursor, antigravity, codex, claude
+```
+
+They are plain `SKILL.md` folders in the open Agent Skills format, so any agent that reads it can use them. Python 3.9 or later runs the scripts. More in [Getting started](docs/getting-started.md).
+
+Then start a new session and ask in your own words:
+
+| Ask | You get |
+| --- | --- |
+| "Set up ADLC here and map this repo" | A profile, a code map and an inventory under `.adlc/`. Nothing else is touched. Start here |
+| "Which controls actually run?" | Six scans, wiring coverage and an order to fix things in |
+| "Write a test for the approval gate" | A test seen to fail with the gate removed, then to pass with it back |
+| "Review this PR" | Findings with file, line and severity, each S1 and S2 checked by a second pass that tries to disprove it |
+| "/adlc We fixed it. Where else do we do this?" | The same fault, searched for across the repository |
+| "/adlc Is this repo ready for coding agents?" | Ten yes-or-no checks with evidence, and the one to fix first |
+
+You never need a skill's name. If a request goes to the wrong place, start it with `/adlc` (`/adlc-skills:adlc` with the plugin), as the last two do. The [catalogue](docs/skills.md) has all thirty-one.
+
+## You do not need all of it
+
+A small change needs a test, a review and a release note. It does not need nine gates. The [rule for how much to do](https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#howmuch) picks the depth from facts, such as whether the effect can be undone. If you take only three ideas, take these:
+
+- **Grade a control by evidence, not by existence.** Absent, declared, wired, evidenced, self-verifying. "We have a policy" is *declared*.
+- **Autonomy is capped by the weakest rail**, never by the average.
+- **A test that has never failed is not a test.** Remove the control and watch it go red once.
+
+## Does it work? What we measured
+
+| Question | Result | Read it with this in mind |
+| --- | --- | --- |
+| Does the scan find controls nobody calls? | Yes, in Python source. It counts callers; it does not prove a caller is reachable | `reach.py`, beside it, looks for a path from your entry points |
+| Does a request reach the right skill? | 260 of 261 recorded prompts, on all three passes | Measured from the descriptions alone, with one model. In your agent, other skills compete. Starting with `/adlc` always reaches the router |
+| Does an agent behave better with the skills? | On twelve tasks and three models, answers that held what a good answer needs: 27, 29 and 32 of 36 without; 35, 34 and 36 with | **No model did the bad thing in either arm**, so this does not show that the skills prevent failures |
+| Do the rules hold under pressure? | Not known. Eight harder cases are [written and not yet run](skill-library/tests/PRESSURE-CASES.md) | This is the most useful thing you could help with |
+
+Every prompt, answer and score is in the repository: [routing](skill-library/tests/ROUTING-RESULTS.md), [behaviour](skill-library/tests/BEHAVIOUR-RESULTS.md), and [what is shown and what is not](docs/roadmap.md).
 
 ## The playbooks
 
@@ -60,73 +93,24 @@ Python 3.9 or later for the helper scripts; no packages, no service, no cost. Or
 | Overlay, modernise or replace | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/modernise-or-overlay-or-replace/) | Overlay first, then modernise what it proved |
 | Readiness audit sheet | [open](https://lksmangai.github.io/adlc-playbooks-and-skills/adlc-audit/) | Seven stages by seven rails, graded 0 to 4. Autonomy never above the weakest rail |
 
-The same pages are in [`playbooks/`](playbooks/) as self-contained HTML; open any `index.html` in a browser.
+Self-contained HTML, also in [`playbooks/`](playbooks/). For coding agents, each section is published as a small Markdown file too, listed in [`llms.txt`](https://lksmangai.github.io/adlc-playbooks-and-skills/llms.txt).
 
-## The skills
+## See it as code
 
-Thirty-one, grouped by when you reach for them: start, frame and design, build, prove, decide and run, documents. You do not need the names - ask in plain words, or begin with `/adlc`, and the router picks. See the [skill catalogue](docs/skills.md) and [what to say for each](skill-library/README.md).
+[`reference/invoice-match/`](reference/invoice-match/) is a small capability built the way the playbooks say: a manifest, one choke point and seven controls. `python3 reference/invoice-match/prove_runtime.py` sends twenty forbidden requests through three ways in and shows each one refused.
 
-Every skill reads the repository's own profile first and uses its tools and its commit policy. At every gate a person decides; the skills prepare the evidence and record the outcome.
+## Contribute
 
-## What is here
+- **Ran the scan on real code?** [Tell us what it found](https://github.com/lksmangai/adlc-playbooks-and-skills/issues/new?template=field-report.md), including "nothing" and "it was wrong". No code needed.
+- **Disagree with a practice?** Open an issue with the case that breaks it. That is how it gets better.
+- **Want something small?** Look for `good first issue`, or start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-| Folder | Contents |
-| --- | --- |
-| [`playbooks/`](playbooks/) | Ten self-contained HTML pages: the front door, eight playbooks and the audit sheet. Open any `index.html` in a browser; nothing to install |
-| [`skill-library/`](skill-library/) | The skills, their index, routing test cases and four tools (check, package, install, identify). Version in `skill-library/VERSION` |
-| [`docs/`](docs/) | Guides: getting started, the playbooks, the skill catalogue, how the two fit, maintaining, publishing, release notes, [what is shown and what comes next](docs/roadmap.md), and the [sources](docs/sources.md) the skills were last checked against |
-| [`reference/`](reference/) | A small capability you can run: manifest, one choke point, seven controls, control tests, proof of failure and an answer key. `python3 walk.py` takes it through eighteen steps with the skill library's own scripts |
-| [`tools/`](tools/) | `check_playbooks.py`, `check_links.py`, `check_live.py` and `archive.py`, with their own tests |
-| `.github/` | The automated check, and templates for issues and pull requests |
+If it found something in your code, a star helps the next team find it.
 
-## Start here
+## Guides
 
-| You are | Read | Then |
-| --- | --- | --- |
-| New to the standard | [Getting started](docs/getting-started.md) | The Engineering playbook, lessons 00 to 03 |
-| A developer setting up a repository | [Getting started, part 2](docs/getting-started.md#2-put-the-skills-in-a-repository) | [`skill-library/README.md`](skill-library/README.md) |
-| Wanting to see it as code | [`reference/`](reference/) | `python3 reference/invoice-match/walk.py` |
-| Looking for a particular skill | [Skill catalogue](docs/skills.md) | - |
-| Looking for a particular topic | [The playbooks](docs/playbooks.md) | [How playbooks and skills fit](docs/how-they-fit.md) |
-| Changing a playbook or a skill | [Maintaining](docs/maintaining.md) | [`skill-library/CONTRIBUTING.md`](skill-library/CONTRIBUTING.md) |
-| Setting this repository up on GitHub | [Publishing](docs/publishing.md) | - |
+[Getting started](docs/getting-started.md) · [The playbooks](docs/playbooks.md) · [Skill catalogue](docs/skills.md) · [How the two fit](docs/how-they-fit.md) · [Team guide](skill-library/README.md) · [Maintaining](docs/maintaining.md) · [Publishing](docs/publishing.md) · [Release notes](docs/release-notes.md) · [Changelog](CHANGELOG.md) · [Sources](docs/sources.md) · [Acknowledgements](docs/acknowledgements.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
-## Checks
+The playbooks are a working standard, not legal or regulatory advice. Dated facts say when they were checked. The skills do not replace your own review or your organisation's approvals.
 
-```
-python3 tools/check_playbooks.py                      # figures, indexes, links, lesson numbers, headings, reading time, licence
-python3 skill-library/tools/check_library.py          # skill structure, routing cases, links
-python3 tools/check_links.py                          # playbooks, skills and downloads agree
-python3 tools/release_check.py                        # all of these in one report: PASS, FAIL or NOT RUN for each (--quick leaves the tests out)
-python3 tools/impact.py                               # what an uncommitted change touches: removed ids, pages to publish, packages to rebuild
-python3 -m unittest discover -s skill-library/tests   # the helper scripts and the checker
-python3 -m unittest discover -s tools/tests           # the repository checkers and the reference implementation
-```
-
-All need Python 3.9 or later and no packages, and all run on every pull request. The checkers read only. Each checker is itself tested by planting one defect at a time in a copy and expecting it to be named.
-
-Whether an agent picks the right skill has been measured from the descriptions alone: a model shown only the thirty-one names and descriptions chose the intended skill for 250 of 251 recorded prompts on every one of three passes; nine of the prompts are requests that should load no skill at all, and none did. The one miss is an older prompt about an OCR upgrade that made extraction worse, which one pass in three sent to the debugging skill. Earlier runs missed one prompt of 200 and four of 221, and the results say which and what changed. That is not a run in a real harness, where each request arrives alone and other skills compete. [`skill-library/tests/ROUTING-RESULTS.md`](skill-library/tests/ROUTING-RESULTS.md) records the runs, the method and its limits, and how to measure it in yours. It also records what happens when a coding agent shortens the descriptions to fit its listing budget: 211 of 229 with the first 150 characters, 199 with names only (measured on 2.2.0). Whether an agent's output is better with a skill than without one has been measured twice, both times small. On twelve tasks that hide their trap, three models and 216 answers, no model did the bad thing with or without the library; with it, more answers held what a good answer needs (27, 29 and 32 of 36 without; 35, 34 and 36 with). [`skill-library/tests/BEHAVIOUR-RESULTS.md`](skill-library/tests/BEHAVIOUR-RESULTS.md) has the table and its limits. [`docs/roadmap.md`](docs/roadmap.md) says what is shown, what is not, and what comes next.
-
-## What is deliberately not here
-
-Repository profiles. A profile (`.adlc/profile.md`) describes one codebase - its locations, its own tools, its hazards - and lives in that codebase. This repository holds only the blank house-style template.
-
-## Contributing
-
-Corrections and proposals are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [`SECURITY.md`](SECURITY.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
-
-## A note on use
-
-The playbooks describe a working standard, not legal or regulatory advice. Dated facts about regulations, standards and tools say when they were checked; confirm them before relying on one. The skills advise an AI coding agent and do not replace your own review or your organisation's approvals.
-
-## If it helps
-
-Star the repository so other people can find it, and open an issue when a practice does not survive contact with your codebase - that is how the next version gets better. Issues marked `good first issue` are a good place to start contributing.
-
-## Acknowledgements
-
-Some practices here were sharpened by studying how other open agent-skill projects are organised, among them exasol-agent-skills, vibe-skill and antigravity-skill-engine. The build-a-change skill draws on ideas that several widely used skill collections share: interviewing before building (popularised by Matt Pocock's grill-me), test first (Superpowers and others), the smallest change and reuse before writing (the Karpathy-inspired guidelines and ponytail), short replies (caveman), tracing how code connects (graphify, Understand-Anything) and care over the surface a person decides from (impeccable). The text, figures and code in this repository are original. Version 1.7.0 took further ideas from published skill projects, each rewritten for this standard: questioning a plan until its gaps show (Matt Pocock's skills), a development method with an explicit human decision before building (Superpowers), a lifecycle with a verification step at each stage (Addy Osmani's agent-skills), a fresh verifier that tries to disprove each finding (Cloudflare's security-audit-skill), reviewers who read only the document (Google's Elephant-Goldfish Model), checking a "done" claim against the running application (Reticle), and scanning a skill before installing it (NVIDIA's SkillSpector). No text or code from any of them is included.
-
-## Licence
-
-MIT. Copyright (c) 2026 S. Lakshmanaraj. You may copy, change and share the playbooks, the skills, the scripts and these guides, provided the copyright notice and the licence text stay with them. See [`LICENSE`](LICENSE).
+MIT. Copyright (c) 2026 S. Lakshmanaraj. See [`LICENSE`](LICENSE).

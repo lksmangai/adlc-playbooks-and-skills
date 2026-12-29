@@ -2,6 +2,20 @@
 
 Changes to the repository as a whole. The skill library keeps its own detailed log in [`skill-library/CHANGELOG.md`](skill-library/CHANGELOG.md).
 
+## 2.4.0 - 2026-12-29
+
+- **A demo that needs nothing installed.** `python3 demo/run.py`: a small agent whose approval gate has passing tests and no caller, and the scan that finds it.
+- **One-command install** in Claude Code, as a plugin (`.claude-plugin/marketplace.json`). Other agents keep `install.py`.
+- **Each playbook section as Markdown**, with an `llms.txt`, written into the published site by `tools/sections.py`, so that an agent following a link reads one section and not a whole playbook.
+- Developer playbook: **The same fault elsewhere**; **Lessons**; **Is the repository ready for coding agents?**; **One statement, enforced**.
+- Engineering playbook: **How much of the route to walk**; **Was it built?**
+- QA playbook: **What was taken away, and answering a review**; **When a model plays the customer**.
+- Skill library 2.4.0 carries each of them, and fixes a fault: two people recording a gate at the same moment were both told it was recorded, and one decision could be lost.
+- The front page was rewritten. The acknowledgements moved to `docs/acknowledgements.md`.
+- A field report template, for what a scan found on real code.
+- Seven skill descriptions name the new practices, and skill selection was measured again: 260 of 261 prompts on all three passes.
+- 393 tests: 331 for the skill library and 62 for the repository's checkers, the demo and the reference implementation.
+
 ## 2.3.0 - 2026-12-27
 
 Eight additions to the playbooks and the skills, from practice in regulated, document-heavy service work.

@@ -3,7 +3,7 @@ name: adlc-security-review
 description: "Write or review the security model of an agentic capability and plan its security tests: what security owes at each phase, a threat model against the ten agentic risks, who can read or write memory, indexes, caches and traces, and a red-team plan. Covers threat model, security model, security review of an agent, OWASP agentic top 10, ASI01 to ASI10, goal hijack, prompt injection, tool misuse, memory poisoning, rogue agent, excessive agency, access to memory and traces, cache poisoning, red team, security sign-off."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Security review

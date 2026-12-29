@@ -1,10 +1,10 @@
 ---
 name: adlc-requirements
-description: "Write, review, merge or amend the business requirements document for a capability - the baseline that goes to gate 1 - with requirements that can be failed, user stories, test scenarios and traceability in one document. Covers BRD, business requirements, functional requirements, FR-/NFR- identifiers, EARS 'shall' sentences, user stories, operational test scenarios, traceability matrix, trace.py, build-readiness score, 'full requirements document', consolidating drafts."
+description: "Write, review, merge or amend the business requirements document for a capability - the baseline that goes to gate 1 - with requirements that can be failed, user stories, test scenarios and traceability in one document. Covers BRD, business requirements, functional requirements, FR-/NFR- identifiers, EARS 'shall' sentences, user stories, operational test scenarios, traceability matrix, trace.py, build-readiness score, 'full requirements document', consolidating drafts. Also 'did we build what was asked', a requirement no task covers."
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Requirements document
@@ -23,6 +23,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/review-and-readiness.md`; run `python3 scripts/trace.py <document>`
 3. **Add, change or merge requirements in an existing one; consolidate drafts**
    - Load: `references/writing-rules.md`, then `references/review-and-readiness.md` (section: changing an issued document)
+4. **"Does the plan cover it?" / "did we build what was asked?"**
+   - Load: `references/built-or-not.md`; run `python3 scripts/trace.py <document> --tasks .adlc/tasks.json --cases .adlc/evalset.json`
 
 ## Procedure
 

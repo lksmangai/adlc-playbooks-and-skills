@@ -1,9 +1,9 @@
 ---
 name: adlc-pod-manifest
-description: "Write, review or migrate a Pod manifest - the file that declares what an agent may do. Whether the platform really enforces a declared value is a wiring question, not this skill. Covers agent.yaml, pod.yaml, manifest blocks budget/actions/trust/io/gates/eval, side_effects, idempotency_key, on_timeout: deny, failure_classes, autonomy tier suggest|approve|act_reversible|act_bounded|autonomous."
+description: "Write, review or migrate a Pod manifest - the file that declares what an agent may do. Whether the platform really enforces a declared value is a wiring question, not this skill. Covers agent.yaml, pod.yaml, manifest blocks budget/actions/trust/io/gates/eval, side_effects, idempotency_key, on_timeout: deny, failure_classes, autonomy tier suggest|approve|act_reversible|act_bounded|autonomous. Also a policy generated from the manifest, Cedar, Rego."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Pod manifest
@@ -18,6 +18,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/template.md`
 2. **Review a manifest**
    - Load: `references/review.md`
+3. **Turn the manifest into rules a policy engine enforces; "is there one statement or two?"**
+   - Load: `references/policy.md`
 
 ## Procedure
 

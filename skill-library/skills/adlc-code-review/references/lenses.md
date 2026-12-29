@@ -7,6 +7,16 @@
 - **Independence.** The author does not give the only review, and that holds when the author is an agent. A review by the same model in the same session is the author reading its own work. A second agent's review is an input to a person's decision on a binding gate, not a substitute for it.
 - **Say what was read.** The report lists what was not reviewed and why (`references/report.md`). "Looks good" on four thousand lines is a statement about the reviewer.
 
+## What was taken away
+
+A diff shows what was removed and not why it was there. For each deleted or loosened check, handler, condition or test, read its history before the lenses: `git log -S'<the removed text>' --oneline -- <path>` and `git blame <base> -- <path>`.
+
+- It came in with a bug fix, an incident or a security change: the fault may be back. S1 or S2 until the change shows what now does its job.
+- Nothing says why it was there: ask. "It looked unused" is a claim about callers, and callers can be counted.
+- Then count who calls what changed. The more callers, the more a test of the changed function alone leaves unsaid.
+
+## The passes
+
 One pass each. A pass may only answer its own question.
 
 | Lens | Its question | What it flags |

@@ -39,6 +39,10 @@ class Checker(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-800:])
         self.assertEqual(before, sorted(str(p.relative_to(self.lib)) for p in self.lib.rglob("*")), "the checker wrote into the tree it checked")
 
+    def test_a_plugin_left_on_the_old_version_is_named(self):
+        self.edit(".claude-plugin/plugin.json", lambda t: t.replace('"version": "', '"version": "0.'))
+        self.expect("plugin.json says version 0.")
+
     def test_a_reference_with_two_closing_links_is_named(self):
         self.edit("skills/adlc-measure/references/unit-economics.md", lambda t: "Go deeper: https://example.com/#a\n\n" + t)
         self.expect("unit-economics.md: a 'Go deeper:' line has text after it")

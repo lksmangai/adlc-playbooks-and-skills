@@ -4,7 +4,7 @@ description: "Build or check a delivery plan: phases, tasks with dates, work typ
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Delivery plan

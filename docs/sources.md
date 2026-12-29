@@ -95,6 +95,21 @@ Two reviewers who had not seen the work read the skills and the playbooks agains
 | OWASP GenAI Security Project, [Agent Control Standard](https://genai.owasp.org/resource/agent-control-standard-acs/) (announced 1 September 2026, specification 0.1) | Developer playbook, Appendix A: hooks at which a policy check allows, denies or changes an agent's next action |
 | EU AI Act, Article 50(2) and the transitional period that ended on 2 December 2026 | QA, Developer and Measurement playbooks: the marking duty now applies to systems already on the market |
 
+## Compared with other published sets, 29 December 2026
+
+Public pages were read, not every file. Ideas were restated and no text was copied.
+
+| Source | Informed |
+| --- | --- |
+| GitHub, [Spec Kit](https://github.github.com/spec-kit/reference/agentic-sdd.html) | `adlc-requirements`: was it built |
+| Trail of Bits, [skills](https://github.com/trailofbits/skills) and [variant analysis](https://trailofbits.com/skills/variant-analysis/) | `adlc-debug`: the same fault elsewhere. `adlc-code-review`: what was taken away |
+| Every, [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) | `adlc-build-change`: lessons. `adlc-code-review`: answering a review |
+| [Superpowers](https://github.com/obra/superpowers) | `tests/PRESSURE-CASES.md` |
+| Factory, [Agent Readiness](https://docs.factory.com/agent-readiness/overview) | `adlc-codebase-onboard`: ready for coding agents |
+| AWS, [AI-DLC workflows](https://github.com/awslabs/aidlc-workflows) | `adlc`: how much of a route to walk |
+| Microsoft, [Agent Governance Toolkit](https://techcommunity.microsoft.com/t5/linux-and-open-source-blog/agent-governance-toolkit-architecture-deep-dive-policy-engines/ba-p/4510105) | `adlc-pod-manifest`: from the manifest to a policy |
+| [Lost in Simulation](https://arxiv.org/html/2601.17087v2) and [AURA](https://arxiv.org/pdf/2505.01592) | `adlc-eval-set`: a model that plays the customer |
+
 ## Reviewed, and left as they were
 
 These skills were not changed in this review: `adlc-requirements`, `adlc-design-document`, `adlc-controlled-document`, `adlc-process-flow`, `adlc-delivery-plan`, `adlc-walkthrough-deck`, `adlc-frame-brief`, `adlc-build-change`, `adlc-gate-record`, `adlc-readiness-audit`, `adlc-wiring-audit`, `adlc-control-test`, `adlc-parallel-waves`.

@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["playbooks/**", ".github/workflows/pages.yml"]
+    paths: ["playbooks/**", "tools/sections.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +41,8 @@ jobs:
               d.mkdir(parents=True, exist_ok=True)
               (d / 'index.html').write_text(stub.format(u=to), encoding='utf-8')
           PY
+      - name: Every section as Markdown, and llms.txt, for coding agents
+        run: python3 tools/sections.py _site
       - name: Say which source this publication was built from
         run: |
           python3 - <<'PY'

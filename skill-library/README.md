@@ -8,7 +8,8 @@ In the full repository the playbooks are in `../playbooks/` and the wider guides
 
 ## Set-up (ten minutes, once per repository)
 
-1. **Install the whole library.** Skills hand work to each other, so install all thirty-one folders from `skills/` (not `_template`). One command does it: `python3 tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`), run from the repository you want them in; add `--user` to install for yourself everywhere (Claude Code, Copilot, Antigravity and Codex; for Cursor it tells you to name the folder with `--dest`), or `--dry-run` to see what it would do. It refuses to write over skills that are already there. To copy by hand instead:
+1. **In Claude Code, install the plugin** and skip to step 2: `/plugin marketplace add lksmangai/adlc-playbooks-and-skills`, then `/plugin install adlc-skills@adlc`. The skills then carry the plugin's name, so the router is `/adlc-skills:adlc`. For any other agent, or to commit the skills to a repository:
+   **Install the whole library.** Skills hand work to each other, so install all thirty-one folders from `skills/` (not `_template`). One command does it: `python3 tools/install.py --agent claude` (or `copilot`, `cursor`, `antigravity`, `codex`), run from the repository you want them in; add `--user` to install for yourself everywhere (Claude Code, Copilot, Antigravity and Codex; for Cursor it tells you to name the folder with `--dest`), or `--dry-run` to see what it would do. It refuses to write over skills that are already there. To copy by hand instead:
    The skills are plain `SKILL.md` folders in the open Agent Skills format, so the same folders work in every agent that reads it. Only the destination differs:
 
    | Coding agent | For one repository (commit it) | For yourself, everywhere |
@@ -123,6 +124,8 @@ Everything lives in `.adlc/` at the repository root; the scripts find that root 
 | `fix_cycles.json` | How many fix cycles each check has used, against the bound of two | unattended-run |
 | `decisions.md` | Decisions, including every one marked `approved_by: agent` | unattended-run |
 | `tasks.json` | The task list for parallel work | parallel-waves |
+| `lessons/` | What earlier changes taught that a test cannot hold, one file each | build-change, debug |
+| `*.lock` | Present only while a script is writing a record. One left behind means a writer was stopped | the scripts |
 | `reviews/`, `bugs/`, `audit/` | Review reports, fault ledgers, audits | code-review, debug, audits |
 | `handover/` | The two handover packs | modernise |
 | `protected-paths` | The paths an agent may not edit, one pattern a line; the guard scan reads it | harness-guard, by a person |
@@ -152,7 +155,7 @@ python3 skills/adlc-wiring-audit/scripts/reach.py src/controls --root src --entr
 python3 skills/adlc-build-change/scripts/scope_check.py --base main --scope 'src/intake/*'
 python3 skills/adlc-harness-guard/scripts/guard_scan.py --base origin/main
 python3 skills/adlc-harness-guard/scripts/skill_scan.py path/to/someone-elses-skill   # reads, runs nothing
-python3 tools/identify.py path/to/adlc-skills-2.3.0.zip    # the published release, or a build made before it?
+python3 tools/identify.py path/to/adlc-skills-2.4.0.zip    # the published release, or a build made before it?
 python3 skills/adlc-requirements/scripts/trace.py requirements.md          # exit 1 on any gap
 python3 skills/adlc-process-flow/scripts/flow.py flow.json -o flow.mmd
 python3 skills/adlc-delivery-plan/scripts/gantt.py plan.json -o plan.svg

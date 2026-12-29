@@ -1,10 +1,10 @@
 ---
 name: adlc-build-change
-description: "Make a change to code the disciplined way: settle what is being built by asking, reuse before writing, a failing test first, the smallest diff that passes it, then read your own diff and run the repository's checks. Covers implement, add a feature, build this, refactor, 'make the change', test first, TDD, smallest change, minimal diff, reuse, standard library first, new dependency, scope creep, scope_check.py, 'before I start coding'."
+description: "Make a change to code the disciplined way: settle what is being built by asking, reuse before writing, a failing test first, the smallest diff that passes it, then read your own diff and run the repository's checks. Covers implement, add a feature, build this, refactor, 'make the change', test first, TDD, smallest change, minimal diff, reuse, standard library first, new dependency, scope creep, scope_check.py, 'before I start coding'. Also lessons, 'have we hit this before'."
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Build a change
@@ -19,10 +19,12 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/before-you-write.md`, then `references/smallest-change.md`
 2. **"Is this change bigger than it was asked to be?" / before opening a pull request**
    - Run `python3 scripts/scope_check.py --base <ref> --scope '<pattern>'`
+3. **"Have we hit this before?" / the change taught something the next one needs**
+   - Load: `references/lessons.md`
 
 ## Procedure
 
-1. Read `.adlc/code-map.md` for the area, and the requirement or brief the change serves. If neither exists, say so.
+1. Read `.adlc/code-map.md` for the area, and the requirement or brief the change serves. If neither exists, say so. Search `.adlc/lessons/` and `.adlc/bugs/` for what the change touches.
 2. Settle what is being built. Ask one question at a time, each with the answer you would recommend, and never ask for what the repository can tell you. Write the agreed scope as files and behaviours, and what is out of scope.
 3. Walk the reuse ladder before writing anything new. Record which rung answered.
 4. Write the test first and run it. It must fail, and fail for the reason you expect.

@@ -2,17 +2,21 @@
 """Build the traceability matrix for a requirements document and report every gap.
 
   trace.py <document.md | document.docx> [--csv out.csv] [--prefixes FR,NFR,...] [--strict]
+           [--tasks .adlc/tasks.json] [--cases .adlc/evalset.json]
 
 Reads requirement rows (an identifier alone in the first cell of a table row), user stories (a line starting
 USnn, with a "Traces to ..." line) and scenarios (a line starting Snn, with "Exercises USnn" and optionally
 "Class X"). Identifiers are read with the prefixes FR and NFR unless --prefixes names others. The first row
 that states a requirement defines it; the same identifier in a later table (the matrix, a status list) is ignored.
+--tasks also joins each requirement to the task list (the "reqs" list of a task) and --cases to the answer key (the
+identifiers in a case's "source"): a requirement neither names is a gap, and so is a name with no requirement behind it.
+These show that something claims each requirement. They do not show that the code does it.
 Exit 1 when a join is missing; with --strict also when a writing rule is broken; 2 when the document cannot be
 read, holds no requirement rows, the --csv file cannot be written or the command could not be understood
 (nothing is reported).
 Never claim coverage without running this first.
 """
-import argparse, csv, re, sys, zipfile
+import argparse, csv, json, re, sys, zipfile
 from html import unescape
 
 
@@ -45,10 +49,31 @@ def blocks_md(path):
     return out
 
 
+def joined(path, key, ids):
+    """{requirement: [item ids that name it]} from a JSON file of the form {key: [{"id": ..., ...}]}. ValueError when it is not."""
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    if not isinstance(d, dict) or not isinstance(d.get(key), list) or not all(isinstance(x, dict) for x in d[key]):
+        raise ValueError(f'expected an object with a list of objects under "{key}"')
+    out = {}
+    for x in d[key]:
+        for r in sorted(ids(x)):
+            out.setdefault(r, []).append(str(x.get("id")))
+    return out
+
+
+def task_ids(t):
+    r = t.get("reqs", [])
+    if not isinstance(r, list) or not all(isinstance(v, str) for v in r):
+        raise ValueError(f'{t.get("id")}: "reqs" is a list of requirement identifiers')
+    return set(r)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("doc"); ap.add_argument("--csv"); ap.add_argument("--strict", action="store_true")
     ap.add_argument("--prefixes", default="FR,NFR")
+    ap.add_argument("--tasks"); ap.add_argument("--cases")
     a = ap.parse_args()
     given = [p.strip() for p in a.prefixes.split(",") if p.strip()]
     if not given:
@@ -64,6 +89,14 @@ def main():
             open(a.csv, "a", encoding="utf-8").close()
         except OSError as e:
             print(f"error: cannot write --csv {a.csv}: {e}", file=sys.stderr); return 2
+
+    joins = []
+    for path, key, ids, what in ((a.tasks, "tasks", task_ids, "task"), (a.cases, "cases", lambda c: set(RID.findall(str(c.get("source", "")))), "case in the answer key")):
+        if path:
+            try:
+                joins.append((what, joined(path, key, ids)))
+            except (OSError, ValueError) as e:
+                print(f"error: {path} cannot be read: {e}. Nothing was traced.", file=sys.stderr); return 2
 
     reqs, stories, scen, cur, hdr = {}, {}, {}, None, []
     for kind, b in blocks:
@@ -127,6 +160,9 @@ def main():
             gaps.append(f"{s}: exercises {u}, which does not exist")
         if not d["us"]:
             gaps.append(f"{s}: no 'Exercises USnn'")
+    for what, by in joins:
+        gaps += [f"{r}: no {what} names it" for r in reqs if r not in by]
+        gaps += [f"{x}: names {r}, which is not in a requirement table" for r in sorted(set(by) - set(reqs)) for x in by[r]]
     frs = [r for r in reqs if r.startswith("FR")]
     must = [r for r in frs if reqs[r]["pri"] == "must"]
     if frs and len(must) * 3 >= len(frs) * 2:

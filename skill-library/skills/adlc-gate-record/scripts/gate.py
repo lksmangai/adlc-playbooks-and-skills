@@ -20,9 +20,10 @@ means stop. Every `set` is appended to that gate's `history`, so an earlier deci
 A record with an entry that is not in the expected shape is unreadable as a whole (4): one bad entry is a
 reason to distrust the file, not to skip the entry. An entry that is readable but names no person and date, or
 a waiver with no reason, measure or readable end date, is read as open (2): nobody can be asked about it.
+`set` and `waive` hold .adlc/gates.json.lock while they work, so two at once are both recorded.
 Run it from anywhere inside the repository: the records are read at its root.
 """
-import argparse, datetime, json, os, re, sys, hashlib
+import argparse, atexit, datetime, json, os, re, sys, hashlib, time
 
 PATH = os.path.join(".adlc", "gates.json")
 
@@ -76,6 +77,37 @@ def digest(path):
         for chunk in iter(lambda: f.read(1 << 16), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def hold(path):
+    """One writer at a time. The scripts read a record, change it and replace the file whole, so without this the later of
+    two writers silently undoes the earlier. Taken before the read and released on exit. A lock nobody releases is
+    refused, never broken: only a person knows whether its writer is still running."""
+    lock = path + ".lock"
+    try:
+        wait = float(os.environ.get("ADLC_LOCK_SECONDS", "15"))
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    except (OSError, ValueError) as e:
+        sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+    end = time.monotonic() + wait
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except OSError as e:
+            if not isinstance(e, FileExistsError) and not (os.name == "nt" and isinstance(e, PermissionError)):   # Windows says this for a lock being removed
+                sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+            if time.monotonic() >= end:
+                sys.exit(f"refused: {lock} is held by another writer ({e.__class__.__name__}). Nothing was written. If no other run is going, remove it and try again")
+            time.sleep(0.02)
+    os.write(fd, str(os.getpid()).encode()); os.close(fd)
+
+    def release():
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+    atexit.register(release)
 
 
 def save(data):
@@ -167,6 +199,7 @@ def main():
             sys.exit(f"refused: .adlc/no-waiver cannot be read ({e}), so no gate can be shown to be waivable")
         if a.gate in barred:
             sys.exit(f"refused: {a.gate} is listed in .adlc/no-waiver; it is decided, never waived")
+        hold(PATH)
         data, code = load()
         if code == 4:
             sys.exit(4)
@@ -217,6 +250,7 @@ def main():
             sys.exit("refused: the gate and --evidence cannot be empty")
         if a.blocking < 0:
             sys.exit("refused: --blocking is a count and cannot be negative")
+        hold(PATH)
         data, code = load()
         if code == 4:
             sys.exit(4)

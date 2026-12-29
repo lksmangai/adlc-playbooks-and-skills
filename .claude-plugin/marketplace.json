@@ -1,0 +1,12 @@
+{
+  "name": "adlc",
+  "description": "Skills that make a coding agent prove its controls run before anyone trusts them",
+  "owner": { "name": "S. Lakshmanaraj" },
+  "plugins": [
+    {
+      "name": "adlc-skills",
+      "source": "./skill-library",
+      "description": "Find the safety controls in an agent that nothing calls, prove the rest refuse, and record who decided. Thirty-one skills; ask in plain words"
+    }
+  ]
+}

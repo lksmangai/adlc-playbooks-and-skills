@@ -5,7 +5,14 @@ Literal matches only. Anything that needs judgement is settled by Precedence abo
 | The request mentions | Skill |
 | --- | --- |
 | `agent.yaml`, `pod.yaml`, a manifest block | adlc-pod-manifest |
-| BRD, FR- / NFR-, traceability | adlc-requirements |
+| BRD, FR- / NFR-, traceability, "did we build what was asked", a requirement with no task | adlc-requirements |
+| "where else do we do this", the same bug in other places | adlc-debug |
+| address the review comments, reply to a reviewer, a finding you disagree with | adlc-code-review |
+| "have we hit this before", `.adlc/lessons/` | adlc-build-change |
+| "is this repo ready for coding agents", flaky suite, clean checkout | adlc-codebase-onboard |
+| multi-turn cases, simulated user | adlc-eval-set |
+| policy engine, Cedar, Rego, policy generated from the manifest | adlc-pod-manifest |
+| how much process a small change needs, depth | adlc (`journey.md`) |
 | ADR, fitness function, tool description, context design, compaction, what is remembered | adlc-architecture-review |
 | Gantt, milestones, phase table | adlc-delivery-plan |
 | swim lanes, exception route, flowchart | adlc-process-flow |

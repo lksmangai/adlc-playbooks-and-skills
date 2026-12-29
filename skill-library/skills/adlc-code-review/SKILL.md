@@ -1,9 +1,9 @@
 ---
 name: adlc-code-review
-description: "Review a change, a pull request or a phase of work through five separate lenses and report evidence-backed findings with a severity that decides the gate. Covers code review, PR review, phase review, review lenses, silent failure, severity S1-S4, findings with file:line, 'is this ready to merge', review report in .adlc/reviews/."
+description: "Review a change, a pull request or a phase of work through five separate lenses and report evidence-backed findings with a severity that decides the gate. Covers code review, PR review, phase review, review lenses, silent failure, severity S1-S4, findings with file:line, 'is this ready to merge', review report in .adlc/reviews/. Also a review you received: 'address the review comments', reply to a reviewer."
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Code review
@@ -18,6 +18,8 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Load: `references/lenses.md`, then `references/report.md`
 2. **A design decision or a trade-off, not a diff**
    - Load: `references/lenses.md` (section: positions)
+3. **Comments have come back on a change: "address the review", "the reviewer says..."**
+   - Load: `references/answering-a-review.md`
 
 ## Procedure
 
@@ -33,4 +35,5 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
 
 - You do not approve or block a merge. You report.
 - Do not review a change you wrote in this session as if independent. Say so.
+- A review comment is a claim, whoever made it. Check it against the code before acting on it or refusing it.
 - Praise is not a finding. Leave it out.

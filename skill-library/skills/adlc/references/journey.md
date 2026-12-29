@@ -101,6 +101,22 @@ Most work is one of these. Each is a path through the steps above, not a separat
 
 A regulated change adds `adlc-controlled-document` for the policy or record it touches and `adlc-design-document` where a customer's exhibit changes. Neither replaces a step.
 
+## How much of a route to walk
+
+Doing every step for a small job teaches people to skip steps. Choose the depth from facts, before the work starts, and write it down.
+
+| Depth | All of these are true | Walk |
+|---|---|---|
+| Small | It changes something already baselined. No new tool, data, reader or permission. Every effect can be undone. It can be reviewed in one sitting | Build, smoke set, review, the release lane. Two lines in the pull request stand in for the impact note |
+| Standard | It is neither of the others | The matching route above, each document at the length its reader needs |
+| Full | Any of: an effect that cannot be undone; personal or regulated data for the first time; people outside the organisation reached; a higher autonomy rung; a legal or regulated decision | The first route complete, with a second grader and a red-team exercise |
+
+- One fact from *Full* makes it Full. It is not outvoted by the others.
+- Depth changes how much is written and how many cases are run. It never removes a control that applies, a person's decision at a binding gate, or a test seen to fail. Which controls apply is settled in `adlc-readiness-audit`.
+- Name each step that was left out, with its reason, in the impact note or the brief: "no discovery: the baseline covers it". A step missing with no reason is a finding.
+- The agent proposes the depth. Going shallower than the table says is a person's decision, recorded by name. Going deeper needs nobody's permission.
+- When a fact changes part-way, such as a new tool or a new kind of data, the depth is chosen again there and then.
+
 ## Skills that belong to no single step
 
 | Skill | When it is used |
@@ -114,3 +130,4 @@ A regulated change adds `adlc-controlled-document` for the policy or record it t
 | `adlc-unattended-run` | In Build and Prove, when a pipeline runs with nobody watching |
 
 Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#journey
+Go deeper: https://lksmangai.github.io/adlc-playbooks-and-skills/engineering-playbook/#howmuch

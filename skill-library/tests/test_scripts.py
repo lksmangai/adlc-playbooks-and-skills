@@ -191,6 +191,41 @@ class Gate(Case):
         self.assertEqual([h["status"] for h in g["history"]], ["open", "passed"])
 
 
+class TwoWriters(Case):
+    """A script that says it recorded a decision has recorded it, whoever else was writing at the time."""
+    script = "adlc-gate-record/scripts/gate.py"
+
+    def together(self, script, commands):
+        ps = [subprocess.Popen([sys.executable, str(SK / script), *c], cwd=self.tmp, env=ENV, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True) for c in commands]
+        out = [(p.communicate(timeout=60), p.returncode) for p in ps]
+        for (_, err), code in out:
+            self.assertEqual(code, 0, err); self.assertNotIn("Traceback", err)
+
+    def test_nine_gates_at_once_are_nine_records(self):
+        self.together(self.script, [["set", str(i), "--status", "passed", "--by", "R. Iyer", "--evidence", f"run {i}"] for i in range(1, 10)])
+        self.assertEqual(sorted(self.read(".adlc/gates.json")["gates"]), [str(i) for i in range(1, 10)])
+
+    def test_fix_cycles_and_decisions_are_all_counted(self):
+        s = "adlc-unattended-run/scripts/run_state.py"
+        self.together(s, [["fix-cycle", f"check-{i}"] for i in range(8)])
+        self.assertEqual(len(self.read(".adlc/fix_cycles.json")), 8)
+        self.together(s, [["decide", "--stage", "plan", "--chose", f"c{i}", "--why", "w"] for i in range(8)])
+        ids = [l.split(" - ")[0] for l in (self.tmp / ".adlc" / "decisions.md").read_text(encoding="utf-8").splitlines() if l.startswith("### D-")]
+        self.assertEqual(len(set(ids)), 8, ids)
+
+    def test_a_lock_left_behind_is_a_refusal_that_says_what_to_do(self):
+        self.write(".adlc/gates.json.lock", "4242")
+        r = self.run_("set", "3", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 1", env={"ADLC_LOCK_SECONDS": "0.3"})
+        self.assertEqual(r.returncode, 1); self.assertIn("gates.json.lock", r.stderr)
+        self.assertFalse((self.tmp / ".adlc" / "gates.json").exists()); self.assertTrue((self.tmp / ".adlc" / "gates.json.lock").exists())
+
+    def test_the_lock_is_gone_after_a_write_and_after_a_refusal(self):
+        self.run_("set", "3", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 1")
+        self.run_("set", "3", "--status", "passed", "--by", "R. Iyer", "--evidence", "no/such/file.md")
+        self.assertEqual(sorted(p.name for p in (self.tmp / ".adlc").iterdir()), ["gates.json"])
+
+
 class GateEvidence(Case):
     script = "adlc-gate-record/scripts/gate.py"
 
@@ -478,6 +513,28 @@ class Trace(Case):
     def doc(self, extra="", scenario="S02 Never file against a closed account\nExercises US01. Class G"):
         self.write("brd.md", DOC.format(extra=extra, scenario=scenario))
         return self.run_("brd.md", "--strict")
+
+    def test_a_requirement_no_task_and_no_case_names_is_a_gap(self):
+        self.doc()
+        self.write("tasks.json", {"tasks": [{"id": "T1", "reqs": []}]})
+        self.write("cases.json", {"cases": [{"id": "C1", "source": "watched case 9"}]})
+        r = self.run_("brd.md", "--tasks", "tasks.json", "--cases", "cases.json")
+        self.assertEqual(r.returncode, 1); self.assertIn("FR-001: no task names it", r.stdout); self.assertIn("FR-001: no case in the answer key names it", r.stdout)
+
+    def test_joined_and_a_task_that_names_nothing_real(self):
+        self.doc()
+        ids = sorted({w.strip("|") for w in (self.tmp / "brd.md").read_text().split() if w.startswith(("FR-", "NFR-")) and w[-1].isdigit()})
+        self.write("tasks.json", {"tasks": [{"id": "T1", "reqs": ids}]})
+        self.write("cases.json", {"cases": [{"id": "C1", "source": ", ".join(ids)}]})
+        self.assertEqual(self.run_("brd.md", "--tasks", "tasks.json", "--cases", "cases.json").returncode, 0)
+        self.write("tasks.json", {"tasks": [{"id": "T1", "reqs": ids + ["FR-999"]}]})
+        r = self.run_("brd.md", "--tasks", "tasks.json"); self.assertEqual(r.returncode, 1); self.assertIn("T1: names FR-999", r.stdout)
+
+    def test_a_damaged_task_or_case_file_is_exit_2(self):
+        self.doc()
+        for bad in ("", "[]", '{"tasks": 3}', '{"tasks": [1]}', '{"tasks": [{"id": "T1", "reqs": "FR-001"}]}'):
+            self.write("t.json", bad); self.assertEqual(self.run_("brd.md", "--tasks", "t.json").returncode, 2, bad)
+        self.write("c.json", '{"cases": [7]}'); self.assertEqual(self.run_("brd.md", "--cases", "c.json").returncode, 2)
 
     def test_clean_document(self):
         r = self.doc()

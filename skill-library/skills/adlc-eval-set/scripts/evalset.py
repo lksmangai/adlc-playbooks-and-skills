@@ -20,7 +20,7 @@ means stop. The checker reads the shape of the key. It cannot tell whether an ex
 that is what the approval is for.
 Run it from anywhere inside the repository: the records are read at its root.
 """
-import argparse, datetime, hashlib, json, math, os, re, sys
+import argparse, atexit, datetime, hashlib, json, math, os, re, sys, time
 
 PATH = os.path.join(".adlc", "evalset.json")
 
@@ -81,6 +81,37 @@ def load():
     except Exception as e:  # unreadable is its own answer, never "sound"
         print(f"answer key unreadable: {e}", file=sys.stderr)
         return None, 4
+
+
+def hold(path):
+    """One writer at a time. The scripts read a record, change it and replace the file whole, so without this the later of
+    two writers silently undoes the earlier. Taken before the read and released on exit. A lock nobody releases is
+    refused, never broken: only a person knows whether its writer is still running."""
+    lock = path + ".lock"
+    try:
+        wait = float(os.environ.get("ADLC_LOCK_SECONDS", "15"))
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    except (OSError, ValueError) as e:
+        sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+    end = time.monotonic() + wait
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except OSError as e:
+            if not isinstance(e, FileExistsError) and not (os.name == "nt" and isinstance(e, PermissionError)):   # Windows says this for a lock being removed
+                sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+            if time.monotonic() >= end:
+                sys.exit(f"refused: {lock} is held by another writer ({e.__class__.__name__}). Nothing was written. If no other run is going, remove it and try again")
+            time.sleep(0.02)
+    os.write(fd, str(os.getpid()).encode()); os.close(fd)
+
+    def release():
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+    atexit.register(release)
 
 
 def save(d):
@@ -179,6 +210,8 @@ def main():
         line = claim(a.passed, a.of)
         if line is None: sys.exit("refused: --of is at least 1, and --passed is between 0 and --of")
         print(line); return 0
+    if a.cmd == "init" or (a.cmd in ("approve", "lock") and os.path.exists(PATH)):
+        hold(PATH)
     if a.cmd == "init":
         if os.path.exists(PATH): sys.exit(f"refused: {PATH} exists. A key is never overwritten")
         save({"name": "", "cases": [], "retired": [], "locked": [], "approval": {}}); print(f"wrote {PATH}"); return 0

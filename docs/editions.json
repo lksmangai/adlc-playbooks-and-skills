@@ -80,6 +80,56 @@
         "skill": "adlc-measure",
         "reference": "delivery-with-agents.md"
       }
+    ],
+    "2.4.0": [
+      {
+        "playbook": "dev-playbook",
+        "anchor": "faultelsewhere",
+        "skill": "adlc-debug",
+        "reference": "same-fault-elsewhere.md"
+      },
+      {
+        "playbook": "dev-playbook",
+        "anchor": "lessons",
+        "skill": "adlc-build-change",
+        "reference": "lessons.md"
+      },
+      {
+        "playbook": "dev-playbook",
+        "anchor": "agentready",
+        "skill": "adlc-codebase-onboard",
+        "reference": "ready-for-agents.md"
+      },
+      {
+        "playbook": "dev-playbook",
+        "anchor": "manifestpolicy",
+        "skill": "adlc-pod-manifest",
+        "reference": "policy.md"
+      },
+      {
+        "playbook": "engineering-playbook",
+        "anchor": "builtornot",
+        "skill": "adlc-requirements",
+        "reference": "built-or-not.md"
+      },
+      {
+        "playbook": "qa-playbook",
+        "anchor": "takenaway",
+        "skill": "adlc-code-review",
+        "reference": "answering-a-review.md"
+      },
+      {
+        "playbook": "qa-playbook",
+        "anchor": "simulatedpeople",
+        "skill": "adlc-eval-set",
+        "reference": "conversations.md"
+      },
+      {
+        "playbook": "engineering-playbook",
+        "anchor": "howmuch",
+        "skill": "adlc",
+        "reference": "journey.md"
+      }
     ]
   }
 }

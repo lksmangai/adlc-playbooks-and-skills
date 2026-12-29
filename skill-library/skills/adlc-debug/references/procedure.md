@@ -29,6 +29,8 @@ The bug was    : [the wrong behaviour, in words a later reader cannot mistake fo
 Fix            : path:line - the smallest change
 Regression test: [test id]  red before: [run]  green after: [run]
 Neighbours     : [tests for everything that depends on the changed file] all green
+Same fault elsewhere: [the search and what it found - `references/same-fault-elsewhere.md` | not owed - why]
+Lesson         : [.adlc/lessons/<slug>.md | none]
 Left behind    : nothing (probes removed)
 ```
 

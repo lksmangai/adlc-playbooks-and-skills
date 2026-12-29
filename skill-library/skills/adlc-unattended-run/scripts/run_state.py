@@ -19,7 +19,7 @@ Exit 1 is a refusal or a command that could not be understood; nothing was writt
 damaged is never read as "fine": status answers 4 and fix-cycle answers 2.
 Run it from anywhere inside the repository: the records are read at its root.
 """
-import argparse, datetime, json, os, subprocess, sys
+import argparse, atexit, datetime, json, os, subprocess, sys, time
 
 D = ".adlc"
 DEFAULTS = {"EXECUTION": "attended", "SIGNOFF": "person", "CONTINUE": "stop"}
@@ -51,6 +51,37 @@ def settings():
         if v not in ALLOWED[k]:
             sys.exit(f"invalid {k}={v!r} from {src[k]}; allowed {sorted(ALLOWED[k])}")
     return out, src
+
+
+def hold(path):
+    """One writer at a time. The scripts read a record, change it and replace the file whole, so without this the later of
+    two writers silently undoes the earlier. Taken before the read and released on exit. A lock nobody releases is
+    refused, never broken: only a person knows whether its writer is still running."""
+    lock = path + ".lock"
+    try:
+        wait = float(os.environ.get("ADLC_LOCK_SECONDS", "15"))
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    except (OSError, ValueError) as e:
+        sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+    end = time.monotonic() + wait
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except OSError as e:
+            if not isinstance(e, FileExistsError) and not (os.name == "nt" and isinstance(e, PermissionError)):   # Windows says this for a lock being removed
+                sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+            if time.monotonic() >= end:
+                sys.exit(f"refused: {lock} is held by another writer ({e.__class__.__name__}). Nothing was written. If no other run is going, remove it and try again")
+            time.sleep(0.02)
+    os.write(fd, str(os.getpid()).encode()); os.close(fd)
+
+    def release():
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+    atexit.register(release)
 
 
 def write(path, obj):
@@ -179,6 +210,7 @@ def main():
             sys.exit("refused: needs_person requires --question with the exact question")
         if not a.reason.strip():
             sys.exit("refused: --reason cannot be empty")
+        hold(os.path.join(D, "run_state.json"))
         started, fresh = now, True                   # a run starts at its first record and ends at "complete"
         try:
             with open(os.path.join(D, "run_state.json"), encoding="utf-8") as fh:
@@ -216,6 +248,7 @@ def main():
         if not (a.stage.strip() and a.chose.strip() and a.why.strip()):
             sys.exit("refused: --stage, --chose and --why cannot be empty")
         p = os.path.join(D, "decisions.md")
+        hold(p)
         one = lambda s: " ".join(s.split())            # one line each, so a value cannot forge the next field
         try:
             os.makedirs(D, exist_ok=True)
@@ -233,6 +266,7 @@ def main():
         p = os.path.join(D, "fix_cycles.json")
         if not a.check.strip():
             sys.exit("refused: name the check")
+        hold(p)
         c = {}
         if os.path.exists(p):
             try:

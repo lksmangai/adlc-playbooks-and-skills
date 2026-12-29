@@ -288,6 +288,14 @@ m = re.search(r"^## v(\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 if not m or m.group(1) != version or index.get("version") != version:
     fail(f"version must match in VERSION ({version}), the first CHANGELOG.md heading ({m.group(1) if m else 'none'}) and index.json ({index.get('version')})")
 
+_pl = ROOT / ".claude-plugin" / "plugin.json"
+try:
+    _said = json.loads(_pl.read_text(encoding="utf-8")).get("version") if _pl.exists() else version
+    if _said != version:
+        fail(f".claude-plugin/plugin.json says version {_said}; VERSION says {version}. Someone who installed the plugin is kept on the old one until they match")
+except (ValueError, AttributeError) as e:
+    fail(f".claude-plugin/plugin.json cannot be read: {e}")
+
 for x in fails:
     print("FAIL", x)
 try:

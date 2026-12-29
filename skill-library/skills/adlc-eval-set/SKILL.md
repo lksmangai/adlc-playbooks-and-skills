@@ -1,10 +1,10 @@
 ---
 name: adlc-eval-set
-description: "Build, check, run or grow the answer key that says whether a capability behaves correctly: cases with a result a person approved, cut into a smoke set, a regression set, the full key and an adversarial set, with the path graded as well as the outcome. Covers answer key, eval set for a capability, evals, smoke set, regression set, eval cases from acceptance criteria, held-out cases, trajectory or path assertions, 'grade the path', pass rate claim, 'what does 35 of 35 support', incident becomes a case, evalset.py check/approve/lock/claim, .adlc/evalset.json, a model that recognises a test."
+description: "Build, check, run or grow the answer key that says whether a capability behaves correctly: cases with a result a person approved, cut into a smoke set, a regression set, the full key and an adversarial set, with the path graded as well as the outcome. Covers answer key, eval set for a capability, evals, smoke set, regression set, eval cases from acceptance criteria, held-out cases, trajectory or path assertions, 'grade the path', pass rate claim, 'what does 35 of 35 support', incident becomes a case, evalset.py check/approve/lock/claim, .adlc/evalset.json, a model that recognises a test. Also multi-turn conversations, simulated user."
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # The answer key
@@ -24,7 +24,9 @@ Read `.adlc/profile.md` first where it exists: its locations, tools and policy w
    - Run: `python3 scripts/evalset.py claim --passed N --of M`
    - Load: `references/path-and-outcome.md`
    - A model is doing the grading, or "can we trust this judge?": load `references/graders.md`
-4. **The key changed, an incident closed, or the set is going stale**
+4. **The capability holds a conversation: multi-turn cases, a simulated user**
+   - Load: `references/conversations.md`
+5. **The key changed, an incident closed, or the set is going stale**
    - Run: `python3 scripts/evalset.py check`
    - Load: `references/growing-the-set.md`
 

@@ -21,7 +21,7 @@ means stop. The checker counts sources. It cannot tell whether two sources are i
 answer is true, and it does not try: those are for the playback and the people who sign.
 Run it from anywhere inside the repository: the records are read at its root.
 """
-import argparse, datetime, hashlib, json, os, re, sys
+import argparse, atexit, datetime, hashlib, json, os, re, sys, time
 
 PATH = os.path.join(".adlc", "discovery.json")
 
@@ -166,6 +166,37 @@ def load():
     except Exception as e:  # unreadable is its own answer, never "proceed"
         print(f"discovery record unreadable: {e}", file=sys.stderr)
         return None, 4
+
+
+def hold(path):
+    """One writer at a time. The scripts read a record, change it and replace the file whole, so without this the later of
+    two writers silently undoes the earlier. Taken before the read and released on exit. A lock nobody releases is
+    refused, never broken: only a person knows whether its writer is still running."""
+    lock = path + ".lock"
+    try:
+        wait = float(os.environ.get("ADLC_LOCK_SECONDS", "15"))
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    except (OSError, ValueError) as e:
+        sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+    end = time.monotonic() + wait
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except OSError as e:
+            if not isinstance(e, FileExistsError) and not (os.name == "nt" and isinstance(e, PermissionError)):   # Windows says this for a lock being removed
+                sys.exit(f"refused: cannot write {path}: its lock could not be taken: {e}")
+            if time.monotonic() >= end:
+                sys.exit(f"refused: {lock} is held by another writer ({e.__class__.__name__}). Nothing was written. If no other run is going, remove it and try again")
+            time.sleep(0.02)
+    os.write(fd, str(os.getpid()).encode()); os.close(fd)
+
+    def release():
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+    atexit.register(release)
 
 
 def save(d):
@@ -445,6 +476,8 @@ def main():
     s.add_argument("--verdict", required=True, choices=list(VERDICTS))
     sub.add_parser("status"); sub.add_parser("render")
     a = p.parse_args()
+    if a.cmd == "init" or (a.cmd in ("playback", "sign") and os.path.exists(PATH)):
+        hold(PATH)
     if a.cmd == "init":
         if os.path.exists(PATH):
             sys.exit(f"refused: {PATH} exists. A record is never overwritten")

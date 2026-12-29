@@ -1,0 +1,11 @@
+{
+  "name": "adlc-skills",
+  "displayName": "ADLC skills",
+  "version": "2.4.0",
+  "description": "Find the safety controls in an agent that nothing calls, prove the rest refuse, and record who decided. Thirty-one skills; ask in plain words",
+  "author": { "name": "S. Lakshmanaraj" },
+  "homepage": "https://github.com/lksmangai/adlc-playbooks-and-skills",
+  "repository": "https://github.com/lksmangai/adlc-playbooks-and-skills",
+  "license": "MIT",
+  "keywords": ["ai-agents", "agent-skills", "ai-governance", "guardrails", "evals", "code-review"]
+}

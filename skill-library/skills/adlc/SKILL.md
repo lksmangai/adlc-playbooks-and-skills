@@ -4,7 +4,7 @@ description: "Top-level router for agentic AI delivery work under the team's ADL
 license: MIT
 compatibility: Requires Python 3.9 or later to run the helper scripts in scripts/; no packages to install. The instructions can be followed without the scripts.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # ADLC router
@@ -92,4 +92,5 @@ Read `.adlc/profile.md` at the start of every session. It names this repository'
 - Spend words only where they inform: no preamble, no restating the request, no closing recap. In sub-agent and unattended work the structured report is the whole reply. Never shorten a command, a path, a number or a warning.
 - Say what is real, what is simulated and what is built but not connected. An unsent message is recorded as captured, never as sent.
 - Report in plain words, answer first. Say what it means for the reader, then the detail, then the commands. Name the part you are least confident in.
+- To read what a "Go deeper" link says, open its Markdown, not the whole page: `<playbook>/#<section>` is also at `<playbook>/md/<section>.md`. If that is not there, use the page.
 - All working state lives under `.adlc/` at the repository root. Call a skill's script by its full path; the scripts find that root from any folder inside the repository.

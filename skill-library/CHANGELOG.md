@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.4.0
+
+Eleven changes from comparing the library with other published sets, and an easier way in. No skill was added.
+
+- **Two writers at once are both recorded.** `gate.py`, `evalset.py`, `discovery.py` and `run_state.py` hold a lock while they change a record. Before this, two overlapping writers both reported success and one decision could be lost.
+- **Was it built?** `trace.py --tasks --cases` joins requirements to the task list and the answer key. `adlc-requirements/references/built-or-not.md`. A task may carry `reqs`.
+- **The same fault elsewhere.** `adlc-debug/references/same-fault-elsewhere.md`.
+- **What was taken away**, in the review lenses, and **answering a review**: `adlc-code-review/references/answering-a-review.md`.
+- **Lessons.** `adlc-build-change/references/lessons.md` and `.adlc/lessons/`.
+- **Is this repository ready for coding agents?** `adlc-codebase-onboard/references/ready-for-agents.md`.
+- **From the manifest to a policy.** `adlc-pod-manifest/references/policy.md`.
+- **Cases that are conversations.** `adlc-eval-set/references/conversations.md`.
+- **How much of a route to walk.** `adlc/references/journey.md`.
+- **Pressure cases.** `tests/PRESSURE-CASES.md`. Written, not yet run.
+- **A Claude Code plugin.** `.claude-plugin/plugin.json`. The check fails when its version is not this one.
+- Seven descriptions gained the words a person would type for these practices (`adlc-code-review`, `adlc-debug`, `adlc-build-change`, `adlc-codebase-onboard`, `adlc-requirements`, `adlc-eval-set`, `adlc-pod-manifest`), ten prompts were added, and selection was measured again: 260 of 261 on all three passes. One older near-miss prompt about a reviewer's request now goes to `adlc-code-review` on every pass; the figure is recorded as measured. The router's index names each new practice.
+- 331 tests in this folder (8 new).
+
 ## v2.3.0
 
 Eight practices from running agents in regulated, document-heavy service work, where most of the effort goes into what is said to customers, who may perform an act, and what happens to the cases that do not finish. Each is written for any organisation. No skill was added.
