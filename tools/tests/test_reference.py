@@ -19,7 +19,7 @@ class Reference(unittest.TestCase):
         self.ref = self.tmp / "reference" / "invoice-match"
 
     def walk(self, *args):
-        r = subprocess.run([sys.executable, "walk.py", *args], cwd=self.ref, env=ENV, capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, "walk.py", *args], cwd=self.ref, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         self.assertNotIn("Traceback", r.stdout + r.stderr)
         return r
 
@@ -30,7 +30,7 @@ class Reference(unittest.TestCase):
         self.assertIn("rung A2 EXCEEDS the cap A1", r.stdout)
 
     def run_(self, script, *args):
-        r = subprocess.run([sys.executable, script, *args], cwd=self.ref, env=ENV, capture_output=True, text=True, timeout=180)
+        r = subprocess.run([sys.executable, script, *args], cwd=self.ref, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
         self.assertNotIn("Traceback", r.stdout + r.stderr)
         return r
 

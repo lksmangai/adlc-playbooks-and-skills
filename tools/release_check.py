@@ -9,6 +9,9 @@ release, compare the published pages, seal the version. Exit 0 nothing failed (r
 failed. Reads only; the tests work in temporary folders. Standard library only.
 """
 import hashlib, json, pathlib, subprocess, sys, time
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIB = ROOT / "skill-library"
@@ -24,7 +27,7 @@ def step(name, cmd=None, fn=None, skip=None):
         rows.append((name, "NOT RUN", 0.0, skip)); return
     t = time.time()
     if cmd:
-        r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, *cmd], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         tail = ((r.stdout.strip() or r.stderr.strip()).splitlines() or [""])[-1]
         ok, note = r.returncode == 0, tail if r.returncode == 0 else next((l for l in (r.stdout + r.stderr).splitlines() if l.startswith(("FAIL", "ERROR"))), tail)
     else:

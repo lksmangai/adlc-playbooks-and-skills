@@ -15,6 +15,9 @@ Exit 0 when every case was refused by the control expected, through every way in
 completed. Exit 2 when any did not; the line says which. Writes only .adlc/runtime-evidence.jsonl here."""
 import os
 import sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

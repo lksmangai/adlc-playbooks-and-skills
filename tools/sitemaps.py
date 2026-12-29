@@ -8,6 +8,9 @@ Change `dateModified` when you change a page, then run this. --check writes noth
 would change. Standard library only.
 """
 import pathlib, re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 root = pathlib.Path(args[0]) if args else pathlib.Path(__file__).resolve().parent.parent / "playbooks"

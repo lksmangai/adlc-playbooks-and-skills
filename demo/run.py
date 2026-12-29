@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE))
 
 def main():
     print("1. The controls have tests, and the tests pass")
-    t = subprocess.run([sys.executable, "-B", "-m", "unittest", "tests/test_controls.py"], cwd=HERE, capture_output=True, text=True)
+    t = subprocess.run([sys.executable, "-B", "-m", "unittest", "tests/test_controls.py"], cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace")
     print("   " + (re.search(r"Ran \d+ tests?", t.stderr) or [t.stderr])[0] + (": OK" if t.returncode == 0 else ": FAILED"))
 
     print("\n2. The agent is asked for a refund of 9000. Nobody approves it")
@@ -28,7 +28,7 @@ def main():
     print("   " + call(ledger, "refunds.pay", "order-17", 9000, approved_by=None))
 
     print("\n3. Which controls does anything actually call?")
-    s = subprocess.run([sys.executable, "-B", str(SCAN), "refund_agent/controls", "--root", "refund_agent"], cwd=HERE, capture_output=True, text=True)
+    s = subprocess.run([sys.executable, "-B", str(SCAN), "refund_agent/controls", "--root", "refund_agent"], cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace")
     print("\n".join("   " + l for l in s.stdout.rstrip().splitlines()))
     return 0 if t.returncode == 0 and ledger and s.returncode == 2 else 1
 

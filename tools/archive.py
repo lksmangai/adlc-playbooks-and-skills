@@ -12,6 +12,9 @@ Reads only, except that `make` writes the one zip it is asked for. Exit 0 made, 
 2 it does not match (each difference is listed); 1 it has no manifest, cannot be read, or the command was not understood.
 """
 import argparse, hashlib, json, pathlib, subprocess, sys, zipfile
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 NAME = "ARCHIVE-MANIFEST.json"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,7 +26,7 @@ class Parser(argparse.ArgumentParser):
 
 
 def git(*args):
-    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip() or "git failed")
     return r.stdout

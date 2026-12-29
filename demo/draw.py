@@ -6,6 +6,9 @@
 Run it again when the output changes; a test fails until you do. Exit 0 written, 1 the demo failed.
 """
 import html, pathlib, subprocess, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = pathlib.Path(__file__).resolve().parent
 
@@ -23,7 +26,7 @@ def picture(text):
 
 
 if __name__ == "__main__":
-    r = subprocess.run([sys.executable, "-B", str(HERE / "run.py")], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-B", str(HERE / "run.py")], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode:
         sys.stderr.write(r.stdout + r.stderr); sys.exit(1)
     (HERE / "output.svg").write_text(picture(r.stdout), encoding="utf-8")

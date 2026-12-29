@@ -10,6 +10,9 @@ nothing is committed: the HTML stays the only source.
 Drawings are left out and their captions kept. Exit 0 written, 1 a page or the output folder cannot be used.
 """
 import argparse, html, pathlib, re, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 from html.parser import HTMLParser
 
 SITE = "https://lksmangai.github.io/adlc-playbooks-and-skills"

@@ -9,6 +9,9 @@ its VERSION and the changelog entry for it. A zip that carries BUILD.json has it
 Reads only. Exit 0 a published release, 2 not one, 1 cannot be read: not a zip, a single .skill, or a bundle of release files.
 """
 import hashlib, json, pathlib, re, sys, zipfile
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 

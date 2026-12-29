@@ -24,7 +24,7 @@ class Case(unittest.TestCase):
 
     def run_(self, *args, env=None, cwd=None):
         r = subprocess.run([sys.executable, str(SK / self.script), *map(str, args)], cwd=cwd or self.tmp,
-                           env={**ENV, **(env or {})}, capture_output=True, text=True, timeout=60)
+                           env={**ENV, **(env or {})}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertNotIn("Traceback", r.stderr, f"{self.script} {args}: a traceback is never the documented answer")
         return r
 
@@ -197,7 +197,7 @@ class TwoWriters(Case):
 
     def together(self, script, commands):
         ps = [subprocess.Popen([sys.executable, str(SK / script), *c], cwd=self.tmp, env=ENV, stdout=subprocess.PIPE,
-                               stderr=subprocess.PIPE, text=True) for c in commands]
+                               stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace") for c in commands]
         out = [(p.communicate(timeout=60), p.returncode) for p in ps]
         for (_, err), code in out:
             self.assertEqual(code, 0, err); self.assertNotIn("Traceback", err)
@@ -299,7 +299,7 @@ class RunState(Case):
         r = self.run_("limits"); self.assertEqual(r.returncode, 0); self.assertIn("none set", r.stdout)
 
     def test_a_change_larger_than_its_ceiling_stops_the_run(self):
-        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, capture_output=True, text=True, env=GIT_ENV, check=True)
+        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", env=GIT_ENV, check=True)
         git("init", "-q", "-b", "main"); self.write("a.py", "x = 1\n"); git("add", "-A"); git("commit", "-qm", "base")
         self.write(".adlc/settings", "LIMIT_FILES=2\nLIMIT_LINES=10\nLIMIT_BASE=main\n")
         self.write("a.py", "x = 2\n"); self.write("b.py", "y = 1\n")
@@ -309,7 +309,7 @@ class RunState(Case):
         self.assertEqual(self.run_("limits", "--base", "no-such-ref").returncode, 2, "a base git does not know cannot be measured")
 
     def test_the_run_s_own_state_is_not_counted_as_the_change(self):
-        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, capture_output=True, text=True, env=GIT_ENV, check=True)
+        git = lambda *a: subprocess.run(["git", *a], cwd=self.tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", env=GIT_ENV, check=True)
         git("init", "-q", "-b", "main"); self.write("a.py", "x = 1\n"); git("add", "-A"); git("commit", "-qm", "base")
         self.write(".adlc/settings", "LIMIT_FILES=1\nLIMIT_BASE=main\n"); self.run_("stop", "running", "--reason", "start")
         self.run_("decide", "--stage", "s", "--chose", "c", "--why", "w"); self.write("a.py", "x = 2\n")
@@ -331,7 +331,7 @@ class RunState(Case):
         for bad in ("LIMIT_MINUTES=soon", "LIMIT_LINES=0", "LIMIT_FILES=-3"):
             self.write(".adlc/settings", bad + "\n")
             self.assertEqual(self.run_("limits").returncode, 2, bad)
-        r = subprocess.run([sys.executable, str(SK / self.script), "limits"], cwd=self.tmp, capture_output=True, text=True,
+        r = subprocess.run([sys.executable, str(SK / self.script), "limits"], cwd=self.tmp, capture_output=True, text=True, encoding="utf-8", errors="replace",
                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", ADLC_LIMIT_MINUTES="x"))
         self.assertEqual(r.returncode, 2)
 
@@ -1343,7 +1343,7 @@ class State(Case):
         {"id": "C-02", "kind": "must_not", "input": "no schedule", "expected": "files a result", "source": "FR-031", "sets": ["smoke", "regression"]}]}
 
     def tool(self, script, *args):
-        r = subprocess.run([sys.executable, str(SK / script), *map(str, args)], cwd=self.tmp, env=ENV, capture_output=True, text=True, timeout=60)
+        r = subprocess.run([sys.executable, str(SK / script), *map(str, args)], cwd=self.tmp, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertEqual(r.returncode, 0, f"{script} {args}: {r.stdout}{r.stderr}")
 
     def gate(self, g, evidence="run 41"):
@@ -1392,11 +1392,11 @@ class State(Case):
         r = self.run_("check", cwd=sub)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertFalse((sub / ".adlc").exists())
         g = subprocess.run([sys.executable, str(SK / "adlc-gate-record/scripts/gate.py"), "set", "3", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 9"],
-                           cwd=sub, env=ENV, capture_output=True, text=True)
+                           cwd=sub, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace")
         self.assertEqual(g.returncode, 0, g.stderr); self.assertFalse((sub / ".adlc").exists(), "a second .adlc was made in the sub-folder")
         self.assertIn("3", self.read(".adlc/gates.json")["gates"])
         self.write(".adlc/settings", "EXECUTION=unattended\nSIGNOFF=agent\nLIMIT_MINUTES=1\n")
-        m = subprocess.run([sys.executable, str(SK / "adlc-unattended-run/scripts/run_state.py"), "mode"], cwd=sub, env=ENV, capture_output=True, text=True)
+        m = subprocess.run([sys.executable, str(SK / "adlc-unattended-run/scripts/run_state.py"), "mode"], cwd=sub, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace")
         self.assertIn("unattended", m.stdout, m.stdout + m.stderr)
 
     CLAIM = {"id": "uptime", "subject": "availability", "claim": "99.9% availability, measured monthly", "basis": "measured", "evidence": "run 41",
@@ -1852,7 +1852,7 @@ class RecordFormats(Case):
     script = "adlc-gate-record/scripts/gate.py"
 
     def other(self, script, *args):
-        return subprocess.run([sys.executable, str(SK / script), *map(str, args)], cwd=self.tmp, env=ENV, capture_output=True, text=True, timeout=60)
+        return subprocess.run([sys.executable, str(SK / script), *map(str, args)], cwd=self.tmp, env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
 
     def test_each_script_writes_its_format_and_refuses_a_later_one(self):
         self.assertEqual(self.run_("set", "1", "--status", "passed", "--by", "R. Iyer", "--evidence", "run 41").returncode, 0)

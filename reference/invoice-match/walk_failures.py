@@ -18,6 +18,9 @@ import os
 import shutil
 import subprocess
 import sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, ".failures")
@@ -36,7 +39,7 @@ def head(title):
 def step(title, args, expect=0, show=3):
     global n
     n += 1
-    r = subprocess.run([sys.executable] + args, cwd=WORK, capture_output=True, text=True, env=ENV)
+    r = subprocess.run([sys.executable] + args, cwd=WORK, capture_output=True, text=True, encoding="utf-8", errors="replace", env=ENV)
     out = (r.stdout + r.stderr).strip().splitlines()
     print(f"{n}. {title}\n   $ python3 {' '.join(os.path.basename(a) if os.path.isabs(a) else a for a in args)}")
     for line in out[-show:]:
@@ -75,7 +78,7 @@ def main():
         return 2
     shutil.rmtree(WORK, ignore_errors=True); os.makedirs(os.path.join(WORK, ".adlc"))
     trial = subprocess.run([sys.executable, L["gate"], "set", "9", "--status", "open", "--by", who, "--evidence", "a trial of the name", "--blocking", "1"],
-                           cwd=WORK, capture_output=True, text=True, env=ENV)
+                           cwd=WORK, capture_output=True, text=True, encoding="utf-8", errors="replace", env=ENV)
     shutil.rmtree(WORK, ignore_errors=True); os.makedirs(os.path.join(WORK, ".adlc"))
     if trial.returncode != 0:              # the gate record refuses a role, a team or the agent as the person who decided
         print(f"STOPPED: \"{who}\" is not taken as a person's name: a role or a group cannot be asked about a decision. "

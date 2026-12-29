@@ -11,6 +11,9 @@ the page but not shipped beside it, a duplicate id, and a same-page link with no
 Standard library only. Usage: python3 tools/check_playbooks.py [playbooks-dir]
 """
 import bisect, html, math, re, sys, pathlib, collections
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HOSTS = {'engineering-playbook': 'engineering-playbook', 'architecture-playbook': 'architecture-playbook',
          'dev-playbook': 'dev-playbook', 'qa-playbook': 'qa-playbook', 'measurement-playbook': 'measurement-playbook',

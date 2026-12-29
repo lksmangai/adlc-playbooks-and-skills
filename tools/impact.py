@@ -10,6 +10,9 @@ again (a description or the routing cases changed); scripts whose tests and READ
 that must move with the change (the edition data, the map, the changelogs). It decides nothing and changes nothing.
 Exit 0 always, unless the command could not be understood (1)."""
 import pathlib, re, subprocess, sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 args = sys.argv[1:]
@@ -17,8 +20,8 @@ if "--files" in args:
     changed, since = [a for a in args[args.index("--files") + 1:] if not a.startswith("--")], None
 elif not args or (len(args) == 2 and args[0] == "--since"):
     since = args[1] if args else "HEAD"
-    r = subprocess.run(["git", "diff", "--name-only", since], cwd=ROOT, capture_output=True, text=True)
-    u = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(["git", "diff", "--name-only", since], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    u = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(f"error: git could not compare with {since}: {r.stderr.strip()}", file=sys.stderr); sys.exit(1)
     changed = sorted(set(r.stdout.split() + u.stdout.split()))
@@ -26,7 +29,7 @@ else:
     print(__doc__, file=sys.stderr); sys.exit(1)
 
 ids = lambda t: set(re.findall(r'\bid="([^"]+)"', t))
-before = lambda p: subprocess.run(["git", "show", f"{since}:{p}"], cwd=ROOT, capture_output=True, text=True).stdout if since else ""
+before = lambda p: subprocess.run(["git", "show", f"{since}:{p}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout if since else ""
 out = []
 
 

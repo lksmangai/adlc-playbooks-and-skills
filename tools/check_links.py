@@ -9,6 +9,9 @@ Fails (exit 1) on:
 Reads only. Standard library only. Usage: python3 tools/check_links.py [repository-root]
 """
 import html, json, pathlib, re, sys, zipfile
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 REPO = "github.com/lksmangai/adlc-playbooks-and-skills"

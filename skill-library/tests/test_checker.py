@@ -18,7 +18,7 @@ class Checker(unittest.TestCase):
         shutil.copytree(ROOT, self.lib, ignore=shutil.ignore_patterns("__pycache__", "dist", ".git"))
 
     def check(self):
-        r = subprocess.run([sys.executable, str(self.lib / "tools" / "check_library.py")], env=ENV, capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, str(self.lib / "tools" / "check_library.py")], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         self.assertNotIn("Traceback", r.stderr)
         return r
 
@@ -222,7 +222,7 @@ class RoutingScore(unittest.TestCase):
     def score(self, rows, *args):
         (self.tmp / "r.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
         r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(self.tmp / "r.jsonl"), "--cases", str(self.tmp / "cases.json"), *args],
-                           env=ENV, capture_output=True, text=True, timeout=60)
+                           env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertNotIn("Traceback", r.stderr)
         return r
 
@@ -290,7 +290,7 @@ class RoutingScore(unittest.TestCase):
     def test_unknown_prompt_and_unreadable_input(self):
         self.assertEqual(self.score([{"prompt": "never heard of it", "selected": "adlc-a"}]).returncode, 1)
         (self.tmp / "r.jsonl").write_text("{nope")
-        r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(self.tmp / "r.jsonl")], env=ENV, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(self.tmp / "r.jsonl")], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace")
         self.assertEqual(r.returncode, 1); self.assertNotIn("Traceback", r.stderr)
 
 
@@ -303,7 +303,7 @@ class RecordRouting(unittest.TestCase):
 
     def rec(self, *args):
         r = subprocess.run([sys.executable, str(ROOT / "tests" / "record_routing.py"), *map(str, args), "--cases", str(self.tmp / "cases.json")],
-                           env=ENV, capture_output=True, text=True, timeout=60, cwd=self.tmp)
+                           env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, cwd=self.tmp)
         self.assertNotIn("Traceback", r.stderr)
         return r
 
@@ -317,7 +317,7 @@ class RecordRouting(unittest.TestCase):
         self.assertIn({"prompt": "Why did it stop?", "selected": "adlc-b"}, rows, "written as the cases file spells it")
         self.assertIn({"prompt": "Resume the run", "selected": None}, rows)
         r = subprocess.run([sys.executable, str(ROOT / "tests" / "routing_score.py"), str(out), "--cases", str(self.tmp / "cases.json")],
-                           env=ENV, capture_output=True, text=True)
+                           env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace")
         self.assertEqual(r.returncode, 2); self.assertIn("2/3 prompts passed", r.stdout)
 
     def test_one_run_at_a_time_and_the_list(self):
@@ -356,7 +356,7 @@ class Identify(unittest.TestCase):
         return p
 
     def run_(self, target):
-        r = subprocess.run([sys.executable, str(self.lib / "tools" / "identify.py"), str(target)], env=ENV, capture_output=True, text=True, timeout=60)
+        r = subprocess.run([sys.executable, str(self.lib / "tools" / "identify.py"), str(target)], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertNotIn("Traceback", r.stderr)
         return r
 
@@ -410,7 +410,7 @@ class Install(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
 
     def run_it(self, *args):
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / "install.py"), *args], env={**ENV, "HOME": str(self.tmp / "home"), "USERPROFILE": str(self.tmp / "home")}, capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "install.py"), *args], env={**ENV, "HOME": str(self.tmp / "home"), "USERPROFILE": str(self.tmp / "home")}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         self.assertNotIn("Traceback", r.stderr)
         return r
 

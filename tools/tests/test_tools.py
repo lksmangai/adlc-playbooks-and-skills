@@ -20,7 +20,7 @@ class Copy(unittest.TestCase):
 
     def run_(self):
         arg = self.repo / "playbooks" if self.tool == "check_playbooks.py" else self.repo
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / self.tool), str(arg)], env=ENV, capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / self.tool), str(arg)], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         self.assertNotIn("Traceback", r.stderr)
         return r
 
@@ -193,11 +193,11 @@ class Links(Copy):
 
     def test_the_change_impact_report_names_what_moves(self):
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "impact.py"), "--files", "skill-library/skills/adlc-measure/SKILL.md",
-                            "skill-library/skills/adlc-measure/scripts/claims.py", "playbooks/qa-playbook/index.html"], env=ENV, capture_output=True, text=True, timeout=60)
+                            "skill-library/skills/adlc-measure/scripts/claims.py", "playbooks/qa-playbook/index.html"], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
         for needle in ("adlc-measure", "measure again", "qa-playbook", "claims.py", "tools/sitemaps.py"):
             self.assertIn(needle, r.stdout)
-        self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "impact.py"), "--nonsense"], env=ENV, capture_output=True, text=True).returncode, 1)
+        self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "impact.py"), "--nonsense"], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace").returncode, 1)
 
     def test_a_guide_nothing_links_to(self):
         (self.repo / "docs" / "orphan.md").write_text("# A guide nobody can find\n", encoding="utf-8")
@@ -235,20 +235,20 @@ class Links(Copy):
 
 class ReleaseCheck(unittest.TestCase):
     def test_what_was_not_run_is_never_reported_as_passed(self):
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--quick"], env=ENV, capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--quick"], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         self.assertNotIn("Traceback", r.stderr); self.assertEqual(r.returncode, 0, r.stdout)
         tests = [l for l in r.stdout.splitlines() if l.startswith(("Skill library tests", "Repository tests"))]
         self.assertEqual(len(tests), 2); self.assertTrue(all("NOT RUN" in l and "PASS" not in l for l in tests), r.stdout)
-        self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--fast"], env=ENV, capture_output=True, text=True).returncode, 1)
+        self.assertEqual(subprocess.run([sys.executable, str(ROOT / "tools" / "release_check.py"), "--fast"], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace").returncode, 1)
 
 
 class Package(unittest.TestCase):
     def test_asking_for_help_packages_nothing(self):
         tool, sums = ROOT / "skill-library" / "tools" / "package.py", ROOT / "skill-library" / "dist" / "SHA256SUMS"
         before = (sums.read_bytes(), sums.stat().st_mtime_ns) if sums.exists() else None
-        r = subprocess.run([sys.executable, str(tool), "--help"], env=ENV, capture_output=True, text=True, timeout=60)
+        r = subprocess.run([sys.executable, str(tool), "--help"], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertEqual(r.returncode, 0); self.assertIn("--seal", r.stdout); self.assertNotIn("packaged and verified", r.stdout)
-        self.assertNotEqual(subprocess.run([sys.executable, str(tool), "--sael"], env=ENV, capture_output=True, text=True, timeout=60).returncode, 0)
+        self.assertNotEqual(subprocess.run([sys.executable, str(tool), "--sael"], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60).returncode, 0)
         self.assertEqual(before, (sums.read_bytes(), sums.stat().st_mtime_ns) if sums.exists() else None, "dist/ was rebuilt by a request for help")
 
 
@@ -266,7 +266,7 @@ class Archive(unittest.TestCase):
         g("init", "-q"); g("add", "-A"); g("commit", "-qm", "base")
 
     def run_(self, *args):
-        r = subprocess.run([sys.executable, str(self.repo / "tools" / "archive.py"), *map(str, args)], env=ENV, capture_output=True, text=True, timeout=60)
+        r = subprocess.run([sys.executable, str(self.repo / "tools" / "archive.py"), *map(str, args)], env=ENV, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertNotIn("Traceback", r.stderr)
         return r
 

@@ -11,6 +11,9 @@ the built zip is then unpacked and its own check and tests are run from inside i
 a version already recorded as published is never rebuilt)
 """
 import json, pathlib, shutil, subprocess, sys, tempfile, zipfile
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 _known = {"--seal", "--published-zip"}
 _args = sys.argv[1:]
@@ -28,7 +31,7 @@ if (ROOT / "VERSION").read_text().strip() in _published:
     sys.exit(f"v{(ROOT / 'VERSION').read_text().strip()} is recorded as published. Its files are fixed: change VERSION before building again.")
 if subprocess.call([sys.executable, str(ROOT / "tools" / "check_library.py")]) != 0:
     sys.exit("check failed - nothing packaged")
-_t = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"], cwd=ROOT, capture_output=True, text=True)
+_t = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-q"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
 if _t.returncode != 0:
     sys.stderr.write(_t.stderr[-3000:]); sys.exit("tests failed - nothing packaged")
 import re as _re0, platform as _pf
@@ -86,7 +89,7 @@ with tempfile.TemporaryDirectory(prefix="adlc-artifact-") as tmp:
     env = dict(__import__("os").environ, PYTHONDONTWRITEBYTECODE="1")
     if subprocess.call([sys.executable, str(inside / "tools" / "check_library.py")], stdout=subprocess.DEVNULL, env=env) != 0:
         sys.exit("verify failed - the library check fails when run from inside the built zip")
-    r = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=inside, capture_output=True, text=True, env=env)
+    r = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-q"], cwd=inside, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     if r.returncode != 0:
         sys.exit("verify failed - the tests fail when run from inside the built zip:\n" + r.stderr[-1500:])
     import re as _re
@@ -111,7 +114,7 @@ if "--seal" in sys.argv[1:]:                      # after the release is publish
     if old and old[0]["changelog_sha256"] != digest:
         sys.exit(f"seal failed - v{version} is already recorded as released with a different changelog entry")
     if not old:
-        tag = subprocess.run(["git", "rev-list", "-n1", f"v{version}"], cwd=ROOT, capture_output=True, text=True)
+        tag = subprocess.run(["git", "rev-list", "-n1", f"v{version}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         row = {"version": version, "published": datetime.date.today().isoformat(), "changelog_sha256": digest,
                "library_zip_sha256": hashlib.sha256((dist / f"adlc-skills-{version}.zip").read_bytes()).hexdigest()}
         if "--published-zip" in sys.argv[1:]:       # the file people can download is the one on record, not this rebuild

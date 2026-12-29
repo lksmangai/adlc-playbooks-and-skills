@@ -6,6 +6,9 @@
 Reads only: it compiles scripts in memory and writes nothing into the tree it checks.
 """
 import json, pathlib, re, sys, hashlib
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SK = ROOT / "skills"

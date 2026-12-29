@@ -45,7 +45,7 @@ class Parser(argparse.ArgumentParser):
 
 
 def run(name, *args):
-    r = subprocess.run([sys.executable, os.path.join(SKILLS, SIBLINGS[name]), *args], capture_output=True, text=True,
+    r = subprocess.run([sys.executable, os.path.join(SKILLS, SIBLINGS[name]), *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     return r.returncode, r.stdout
 

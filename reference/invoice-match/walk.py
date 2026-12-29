@@ -13,6 +13,9 @@ import os
 import shutil
 import subprocess
 import sys
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.normpath(os.path.join(HERE, "..", "..", "skill-library", "skills"))
@@ -25,7 +28,7 @@ step_no = 0
 
 
 def run(args, expect=0):
-    r = subprocess.run([sys.executable] + args, cwd=HERE, capture_output=True, text=True, env=ENV)
+    r = subprocess.run([sys.executable] + args, cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace", env=ENV)
     return r.returncode == expect, r.returncode, (r.stdout + r.stderr).strip()
 
 

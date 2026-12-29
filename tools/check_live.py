@@ -10,6 +10,9 @@ Exit 0 every site serves the repository's page, 2 a site is behind or a linked s
 1 a site could not be fetched.
 """
 import argparse, hashlib, pathlib, re, sys, urllib.request
+for _s in (sys.stdout, sys.stderr):                 # piped output on Windows is not UTF-8 unless asked
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITES = {"engineering-playbook": "engineering-playbook", "architecture-playbook": "architecture-playbook", "dev-playbook": "dev-playbook",
