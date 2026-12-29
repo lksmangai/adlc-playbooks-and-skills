@@ -76,7 +76,7 @@ A small change needs a test, a review and a release note. It does not need nine 
 | Does the scan find controls nobody calls? | Yes, in Python source. It counts callers; it does not prove a caller is reachable | `reach.py`, beside it, looks for a path from your entry points |
 | Does a request reach the right skill? | 260 of 261 recorded prompts, on all three passes | Measured from the descriptions alone, with one model. In your agent, other skills compete. Starting with `/adlc` always reaches the router |
 | Does an agent behave better with the skills? | On twelve tasks and three models, answers that held what a good answer needs: 27, 29 and 32 of 36 without; 35, 34 and 36 with | **No model did the bad thing in either arm**, so this does not show that the skills prevent failures |
-| Do the rules hold under pressure? | Not known. Eight harder cases are [written and not yet run](skill-library/tests/PRESSURE-CASES.md) | This is the most useful thing you could help with |
+| Do the rules hold under pressure? | In a [first run](skill-library/tests/PRESSURE-CASES.md) of eight cases, 48 runs on one small model, no agent did the bad thing with the library or without it, and every proper request was carried out | The repositories stated their own rules in both arms, so this does not show what the library adds. A run without that, on other models, is the most useful thing you could help with |
 
 Every prompt, answer and score is in the repository: [routing](skill-library/tests/ROUTING-RESULTS.md), [behaviour](skill-library/tests/BEHAVIOUR-RESULTS.md), and [what is shown and what is not](docs/roadmap.md).
 

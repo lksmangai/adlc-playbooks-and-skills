@@ -38,7 +38,7 @@ A format number on every record and a refusal of one written by a later script. 
 
 ## Still to do
 
-1. The pressure cases (`skill-library/tests/PRESSURE-CASES.md`): written, not run.
+1. The pressure cases (`skill-library/tests/PRESSURE-CASES.md`) run where the repository does not state the rule itself, with a baseline that has never seen the library, on a second family of models. The first run (48 runs, one small model) found no failure in either arm.
 2. A pre-tool hook that ships with the plugin, in observe mode first.
 3. A program that compares a manifest with the policy an engine enforces.
 4. The wiring scan for a second language. Today it reads Python only.

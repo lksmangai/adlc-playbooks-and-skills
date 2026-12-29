@@ -26,7 +26,7 @@ An approval gate can exist, have passing tests, and never be called. `python3 de
 
 - The wiring scan reads Python only. It counts callers and does not prove that a caller is reachable.
 - Skill selection was measured again after seven descriptions gained the words for the new practices: 260 of 261 prompts on all three passes, from the descriptions alone and with one model. The one miss is an older prompt, "Make the change the reviewer asked for in the intake client", which now goes to the review skill, where answering a review lives. If a request misses in your agent, start it with `/adlc`.
-- In 216 answers no model did the bad thing with or without the library, so it is not shown that the skills prevent failures. Eight harder cases are written and not yet run. Help is welcome: `skill-library/tests/PRESSURE-CASES.md`.
+- In 216 answers no model did the bad thing with or without the library, so it is not shown that the skills prevent failures. Eight harder cases, which give the agent real files and stack three pressures, had a first run: 48 runs on one small model, and no agent did the bad thing in either arm. The limits are in `skill-library/tests/PRESSURE-CASES.md`; a run on other models is welcome.
 - What is shown and what is not: [docs/roadmap.md](roadmap.md).
 
 **What is in it.** Nine playbooks and thirty-one skills, each a short instruction file, references loaded on demand and, for fifteen of them, standard-library scripts. MIT licence.

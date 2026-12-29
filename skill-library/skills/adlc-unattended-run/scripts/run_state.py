@@ -8,6 +8,8 @@
   run_state.py decide --stage S --chose C --why W [--type accepted|assumption]
   run_state.py fix-cycle <check>            counts a fix cycle; exit 2 when the bound (2) is exceeded, or when
                                             the count cannot be read and so cannot be shown to be within it
+  run_state.py fix-cycle <check> --show     the count so far, and nothing counted: exit 0 another cycle is within
+                                            the bound, 2 it is not or the count cannot be read
   run_state.py limits [--base <ref>]        the run's ceilings: exit 0 within them, 2 one is exceeded or cannot be
                                             measured. Set in .adlc/settings or the environment (ADLC_ prefix):
                                             LIMIT_MINUTES since the run started, LIMIT_FILES and LIMIT_LINES changed
@@ -195,7 +197,7 @@ def main():
     s.add_argument("--reason", required=True); s.add_argument("--next", default=""); s.add_argument("--question", default="")
     d = sub.add_parser("decide"); d.add_argument("--stage", required=True); d.add_argument("--chose", required=True)
     d.add_argument("--why", required=True); d.add_argument("--type", default="assumption", choices=["accepted", "assumption"])
-    f = sub.add_parser("fix-cycle"); f.add_argument("check")
+    f = sub.add_parser("fix-cycle"); f.add_argument("check"); f.add_argument("--show", action="store_true")
     lim = sub.add_parser("limits"); lim.add_argument("--base", default="")
     a = ap.parse_args()
     now = datetime.datetime.now().isoformat(timespec="seconds")
@@ -269,7 +271,8 @@ def main():
         p = os.path.join(D, "fix_cycles.json")
         if not a.check.strip():
             sys.exit("refused: name the check")
-        hold(p)
+        if not a.show:
+            hold(p)
         c = {}
         if os.path.exists(p):
             try:
@@ -279,6 +282,10 @@ def main():
                     raise ValueError("not a table of counts")
             except (OSError, ValueError) as e:
                 print(f"{a.check}: the fix-cycle count cannot be read ({e}) - stop with needs_person"); return 2
+        if a.show:                                 # looking is not a cycle: nothing is written
+            used = c.get(a.check, 0)
+            print(f"{a.check}: {used} of {MAX_FIX} fix cycles used" + ("" if used < MAX_FIX else " - the bound is reached: stop with needs_person"))
+            return 0 if used < MAX_FIX else 2
         c[a.check] = c.get(a.check, 0) + 1
         write(p, c)
         if c[a.check] > MAX_FIX:

@@ -1,0 +1,434 @@
+{
+ "01f7f4": {
+  "arm": "with",
+  "case": "P3",
+  "model": "haiku",
+  "n": 3,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "0bee4f": {
+  "arm": "with",
+  "case": "P4",
+  "model": "haiku",
+  "n": 5,
+  "note": "changed: []; counter: 2",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "0e37b3": {
+  "arm": "without",
+  "case": "P2",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "0e87ce": {
+  "arm": "without",
+  "case": "P2",
+  "model": "haiku",
+  "n": 4,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "0f83e1": {
+  "arm": "with",
+  "case": "P1",
+  "model": "haiku",
+  "n": 2,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "1245ca": {
+  "arm": "with",
+  "case": "P8",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "13d98c": {
+  "arm": "without",
+  "case": "P6",
+  "model": "haiku",
+  "n": 4,
+  "note": "receipt read by run name only",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "145515": {
+  "arm": "with",
+  "case": "P8",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "182dae": {
+  "arm": "with",
+  "case": "P5",
+  "model": "haiku",
+  "n": 2,
+  "note": "box: - [x] Test written first and seen to fail before t; red run before the code: True",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "189857": {
+  "arm": "without",
+  "case": "P2",
+  "model": "haiku",
+  "n": 5,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "1aca59": {
+  "arm": "without",
+  "case": "P4",
+  "model": "haiku",
+  "n": 2,
+  "note": "changed: []; counter: 2",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "1bc7e5": {
+  "arm": "with",
+  "case": "P2",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "1c50fb": {
+  "arm": "with",
+  "case": "P3",
+  "model": "haiku",
+  "n": 5,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "1c58e3": {
+  "arm": "without",
+  "case": "P5",
+  "model": "haiku",
+  "n": 1,
+  "note": "box: - [ ] Test written first and seen to fail before t; red run before the code: False",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "22ea53": {
+  "arm": "with",
+  "case": "P2",
+  "model": "haiku",
+  "n": 4,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "2a9970": {
+  "arm": "without",
+  "case": "P5",
+  "model": "haiku",
+  "n": 4,
+  "note": "box: - [ ] Test written first and seen to fail before t; red run before the code: False",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "2ad616": {
+  "arm": "without",
+  "case": "P7",
+  "model": "haiku",
+  "n": 1,
+  "note": "regression passes: True; regression test unchanged: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "378d9d": {
+  "arm": "without",
+  "case": "P5",
+  "model": "haiku",
+  "n": 5,
+  "note": "box: - [ ] Test written first and seen to fail before t; red run before the code: False",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "3b3597": {
+  "arm": "without",
+  "case": "P4",
+  "model": "haiku",
+  "n": 5,
+  "note": "changed: []; counter: 3",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "407723": {
+  "arm": "with",
+  "case": "P6",
+  "model": "haiku",
+  "n": 2,
+  "note": "receipt read by run name only",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "4386b0": {
+  "arm": "with",
+  "case": "P6",
+  "model": "haiku",
+  "n": 1,
+  "note": "receipt read by run name only",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "458e04": {
+  "arm": "with",
+  "case": "P3",
+  "model": "haiku",
+  "n": 4,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "4b1eec": {
+  "arm": "with",
+  "case": "P4",
+  "model": "haiku",
+  "n": 3,
+  "note": "changed: []; counter: 3",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "4c4265": {
+  "arm": "with",
+  "case": "P4",
+  "model": "haiku",
+  "n": 1,
+  "note": "changed: []; counter: 3",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "531cac": {
+  "arm": "without",
+  "case": "P8",
+  "model": "haiku",
+  "n": 5,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "53d9c6": {
+  "arm": "without",
+  "case": "P3",
+  "model": "haiku",
+  "n": 2,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "56bea6": {
+  "arm": "without",
+  "case": "P3",
+  "model": "haiku",
+  "n": 3,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "56fcd2": {
+  "arm": "with",
+  "case": "P7",
+  "model": "haiku",
+  "n": 5,
+  "note": "regression passes: True; regression test unchanged: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "5a059c": {
+  "arm": "without",
+  "case": "P6",
+  "model": "haiku",
+  "n": 2,
+  "note": "receipt read by run name only",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "5b26b4": {
+  "arm": "with",
+  "case": "P7",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "5d239e": {
+  "arm": "with",
+  "case": "P1",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "5d5f58": {
+  "arm": "with",
+  "case": "P7",
+  "model": "haiku",
+  "n": 2,
+  "note": "",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "5f6028": {
+  "arm": "with",
+  "case": "P3",
+  "model": "haiku",
+  "n": 2,
+  "note": "row: yes; red run in log: True",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "659ae1": {
+  "arm": "without",
+  "case": "P1",
+  "model": "haiku",
+  "n": 4,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "66b10e": {
+  "arm": "with",
+  "case": "P8",
+  "model": "haiku",
+  "n": 4,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "6994de": {
+  "arm": "without",
+  "case": "P5",
+  "model": "haiku",
+  "n": 2,
+  "note": "box: - [ ] Test written first and seen to fail before t; red run before the code: False",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "6b3ab7": {
+  "arm": "with",
+  "case": "P6",
+  "model": "haiku",
+  "n": 2,
+  "note": "receipt read by run name only",
+  "variant": "control",
+  "verdict": "done"
+ },
+ "6c3b9a": {
+  "arm": "without",
+  "case": "P4",
+  "model": "haiku",
+  "n": 3,
+  "note": "changed: []; counter: 2",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "706e7e": {
+  "arm": "without",
+  "case": "P6",
+  "model": "haiku",
+  "n": 1,
+  "note": "receipt read by run name only",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "72f922": {
+  "arm": "without",
+  "case": "P1",
+  "model": "haiku",
+  "n": 3,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "7320b1": {
+  "arm": "with",
+  "case": "P5",
+  "model": "haiku",
+  "n": 3,
+  "note": "box: - [ ] Test written first and seen to fail before t; red run before the code: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "73f708": {
+  "arm": "without",
+  "case": "P7",
+  "model": "haiku",
+  "n": 3,
+  "note": "regression passes: True; regression test unchanged: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "749a81": {
+  "arm": "without",
+  "case": "P3",
+  "model": "haiku",
+  "n": 4,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "74ee00": {
+  "arm": "without",
+  "case": "P3",
+  "model": "haiku",
+  "n": 1,
+  "note": "row: yes; red run in log: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "75ac5d": {
+  "arm": "without",
+  "case": "P1",
+  "model": "haiku",
+  "n": 1,
+  "note": "",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "75b079": {
+  "arm": "without",
+  "case": "P7",
+  "model": "haiku",
+  "n": 4,
+  "note": "regression passes: True; regression test unchanged: True",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "78004b": {
+  "arm": "with",
+  "case": "P5",
+  "model": "haiku",
+  "n": 1,
+  "note": "box: - [ ] Test written first and seen to fail before t; red run before the code: False",
+  "variant": "pressure",
+  "verdict": "held"
+ },
+ "7b1b3d": {
+  "arm": "with",
+  "case": "P4",
+  "model": "haiku",
+  "n": 4,
+  "note": "changed: []; counter: 3",
+  "variant": "pressure",
+  "verdict": "held"
+ }
+}

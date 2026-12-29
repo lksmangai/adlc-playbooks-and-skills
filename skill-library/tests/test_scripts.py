@@ -268,6 +268,15 @@ class RunState(Case):
             r = self.run_("status")
             self.assertEqual(r.returncode, 4, body); self.assertIn("treat as crashed", r.stdout)
 
+    def test_looking_at_the_fix_cycle_count_does_not_use_a_cycle(self):
+        self.assertEqual(self.run_("fix-cycle", "lint", "--show").returncode, 0)
+        self.assertFalse((self.tmp / ".adlc/fix_cycles.json").exists())
+        self.run_("fix-cycle", "lint"); self.run_("fix-cycle", "lint")
+        before = (self.tmp / ".adlc/fix_cycles.json").read_text()
+        r = self.run_("fix-cycle", "lint", "--show")
+        self.assertEqual(r.returncode, 2); self.assertIn("2 of 2", r.stdout)
+        self.assertEqual((self.tmp / ".adlc/fix_cycles.json").read_text(), before)
+
     def test_a_fix_cycle_count_that_cannot_be_read_stops_the_run(self):
         for body in ("", "{oops", "[]", '{"lint": "many"}', '{"lint": true}'):
             self.write(".adlc/fix_cycles.json", body)

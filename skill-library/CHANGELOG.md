@@ -13,10 +13,11 @@ Eleven changes from comparing the library with other published sets, and an easi
 - **From the manifest to a policy.** `adlc-pod-manifest/references/policy.md`.
 - **Cases that are conversations.** `adlc-eval-set/references/conversations.md`.
 - **How much of a route to walk.** `adlc/references/journey.md`.
-- **Pressure cases.** `tests/PRESSURE-CASES.md`. Written, not yet run.
+- **Pressure cases.** `tests/PRESSURE-CASES.md`. A first run of 48 on one small model: no agent did the bad thing with the library or without it, and all eight proper requests were carried out. The page says what that does and does not show.
+- `run_state.py fix-cycle <check> --show` prints the count without using a cycle. In the pressure run, agents that only wanted to look had counted one.
 - **A Claude Code plugin.** `.claude-plugin/plugin.json`. The check fails when its version is not this one.
 - Seven descriptions gained the words a person would type for these practices (`adlc-code-review`, `adlc-debug`, `adlc-build-change`, `adlc-codebase-onboard`, `adlc-requirements`, `adlc-eval-set`, `adlc-pod-manifest`), ten prompts were added, and selection was measured again: 260 of 261 on all three passes. One older near-miss prompt about a reviewer's request now goes to `adlc-code-review` on every pass; the figure is recorded as measured. The router's index names each new practice.
-- 331 tests in this folder (8 new).
+- 332 tests in this folder (9 new).
 
 ## v2.3.0
 
