@@ -10,7 +10,7 @@ This repository holds documents and small standard-library scripts. It runs no s
 
 ## How to report
 
-Use **Security > Report a vulnerability** on this repository if it is enabled, so the report stays private. Otherwise contact the repository owner through their GitHub profile. Please do not open a public issue for a secret that has been committed.
+Use **Security > Report a vulnerability** on this repository. The report stays private between you and the owner. Please do not open a public issue for a secret that has been committed.
 
 You should hear back within a week. Fixes are released as a new version of the skill library and noted in the changelog.
 
